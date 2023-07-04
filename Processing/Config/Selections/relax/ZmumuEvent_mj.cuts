@@ -1,0 +1,3 @@
+ZmumuSelection: 
+- [ "mucut_n==2",							"Two muons"]
+- [ "mucut_triggerMatched[0]==1 || mucut_triggerMatched[1]==1",		"Muon trig matched"]
