@@ -15,22 +15,34 @@
 class SagittaCorrection { 
  
  public: 
-  
+ 
+  // variations
+  enum VariationType { 
+    Nominal,
+    statUp, statDown,
+    OffsetUp, OffsetDown,
+    None
+  };
+  static VariationType toEnum(std::string mode);
+  static std::string toString(SagittaCorrection::VariationType var);
+
   SagittaCorrection();
   virtual ~SagittaCorrection();
 
-  void  initialize(TString File);
+  void  initialize(TString File, bool applyOnData=true);
   void  finalize();
 
   double getSagittaBias(float eta);
-  float  getSagittaCorrection(float pt, float eta, float charge);
+  float  getSagittaCorrection(float pt, float eta, float charge, bool isMC=false, VariationType var=Nominal, int binsyst=-1);
   void   applySagittaCorrection(std::vector<float> * mu_pt, std::vector<float> * mu_eta, std::vector<float> * mu_charge,  std::vector<float> * mu_pt_corr);
-
+  int getDeltaBin(double eta) ;
  private:
 
   TFile* m_file; 
   TH1D*  m_sagittaBias;
-  
+  TH1D*  m_uncOffset;
+  bool   m_applyOnData;
+
 }; 
 
 #endif

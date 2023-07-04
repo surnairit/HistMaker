@@ -69,10 +69,11 @@ class Selector {
     PileUp,    // ... mu reweighting
     SumET,     // ... recoil calibration
     Zvtx,      // ... Vertex z distribution
+    PvLep,     // ... Pv+Lep scale factor
     Gen,       // ... generator weight (typically +1/-1)
     Truth,     // ... truth-level reweightings
     Leptons,   // ... lepton-induced event weights
-    Total      // ... PileUp * SumET * Zvtx * Gen * Truth * Leptons
+    Total      // ... PileUp * SumET * Zvtx * PvLep * Gen * Truth * Leptons
 
   };
 
@@ -86,6 +87,8 @@ class Selector {
   // weight variations
 
   vector<double> m_weightVariations;
+  bool m_drawVariations;
+  float m_VarWeightAbsCut;
 
   // index(w.r.t the miniTree) of selected/rejected objects
 
@@ -103,7 +106,10 @@ class Selector {
     double triggerMCEff;
     bool   triggerMatched;
     bool   isIsolated;
-    bool   ispassID; 
+    double ptcone20;
+    double ptvarcone20topT;
+    double topoetcone20;
+    
     TLorentzVector tlv;
     bool operator<(const selObject& rhs)const {
       return tlv.Pt()>rhs.tlv.Pt(); // this is not a bug!
@@ -158,7 +164,7 @@ class Selector {
   
   void setHistograms(string path, string name, string type, int nlevels);
 
-  void addHistogramVariations(vector<string> names);
+  void addHistogramVariations(vector<string> names, vector<string> wildcards, vector<string> veto);
   void addWeightVariations(vector<double> values);
 
   void WriteHists(string substr="", float scale=1., string dirsuffix="", string hsuffix="", bool doAll=true, bool doWeights=true);

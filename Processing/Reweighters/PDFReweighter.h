@@ -22,9 +22,11 @@ class PDFReweighter : public Reweighter {
   std::string m_wildcard;
   std::map<std::string, float> *m_Weights;
 
-  ptweight* m_ptw;
+  bool m_doUserWeight;
+  TF1* m_usrwgt;
 
   bool m_doPtConstraint;
+  ptweight* m_ptw;
   string m_ptConstraintType;
   string m_path, m_tag, m_ptConstraint1D, m_ptConstraint2D;
 

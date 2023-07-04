@@ -48,10 +48,17 @@ class PtYMReweightingTool {
   
   // most general function. Remove the others, ultimately
   double GetWeight( double mGen, double ptGen, double yGen );
+
+  void setUseAbsY(bool in) { 
+    m_useAbsY = in;
+    cout << "PtYM Reweighting : m_useAbsY = " << m_useAbsY << endl;
+  }
+
   
  private:
 
   // initialization parameters
+  bool m_useAbsY;
   RwtMode m_mode;
   std::string m_source;
   std::string m_target;

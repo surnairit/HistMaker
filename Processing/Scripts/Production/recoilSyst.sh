@@ -51,13 +51,13 @@ varList=(
     "RESPONSE_STAT1_UP" "RESPONSE_STAT1_DOWN"
     "RESPONSE_SYS_UP" "RESPONSE_SYS_DOWN"
     "RESPONSE_EXTSYS_UP" "RESPONSE_EXTSYS_DOWN"
+    "SET_STAT_UP" "SET_STAT_DOWN"
     "SET_SYS" )
 
-varBins=()
 if [ $sqrts -eq 5 ]; then #5 TeV recoil calibration uncertainties bins
-  varBins=( 12 12 12 12 1 1 1 1 20 20 20 20 1 1 1 1 1 )
+  varBins=( 16 16 16 16 1 1 1 1 20 20 20 20 1 1 1 1 48 48 1 )
 elif [ $sqrts -eq 13 ]; then #13 TeV recoil calibration uncertainties bins
-  varBins=( 14 14 14 14 1 1 1 1 15 15 15 15 1 1 1 1 1 )
+  varBins=( 18 18 18 18 1 1 1 1 15 15 15 15 1 1 1 1 48 48 1 )
 else
   echo "sqrts $sqrts not supported : use either 5 or 13"
   exit 2

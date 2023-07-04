@@ -36,8 +36,13 @@ BosonMassReweighter::BosonMassReweighter(MiniTreeMakerCommon* treeIn, TransientT
   // boson resonance reweighting
 
   string bosonType = m_config->getStringParam("BOSONTYPE","W");
+  double mass_nom = m_config->getDoubleParam("MW_NOMINALMASS",constants::Mw()*1000.) / 1000.;
+  double width_nom = m_config->getDoubleParam("MW_NOMINALWIDTH",constants::Gw()*1000.) / 1000.;
+      
+  cout << "DEBUG -- BOSONMASSREW INIT " << mass_nom << " " << width_nom << endl;
+
   if( bosonType=="W" )
-    m_lst = new LineShapeTool( constants::Mw()+massOffset, constants::Gw()+widthOffset, false, m_DEBUG);
+    m_lst = new LineShapeTool( mass_nom+massOffset, width_nom+widthOffset, false, m_DEBUG);
   else if( bosonType=="Z" )
     m_lst = new LineShapeTool( constants::Mz()+massOffset, constants::Gz()+widthOffset, true, m_DEBUG);
 
@@ -68,8 +73,6 @@ void BosonMassReweighter::calculateWeights() {
       double targetMass = m_lst->getLineShape()->getBoson( 0 )->getMass() + (*imass)/1000.;
       double targetWidth = m_lst->getLineShape()->getBoson( 0 )->getWidth() + (*iwidth)/1000.;
 
-      //      cout << "BosonMassReweighter : " << m_lst->getLineShape()->getBoson( 0 )->getMass() << " -> " << targetMass << endl;
-      
       int parton1 = m_treeIn->tparton_pdgId1;
       int parton2 = m_treeIn->tparton_pdgId2;
       
@@ -78,7 +81,9 @@ void BosonMassReweighter::calculateWeights() {
       if(m_DEBUG) {
 	cout << "BosonMassReweighter::calculateWeights" << endl;
 	cout << iwt << " " << m_weightNames[iwt] << " " << m_weightValues[iwt] << endl;
-	cout << parton1 << " " << parton2 << " " << m_treeOut->genBoson_tlv.M() << " " << targetMass << " " << targetWidth << endl;
+	cout << parton1 << " " << parton2 << " " << m_treeOut->genBoson_tlv.M() << endl;
+	cout << m_lst->getLineShape()->getBoson( 0 )->getMass() << " -> " << targetMass << endl;
+	cout << m_lst->getLineShape()->getBoson( 0 )->getWidth() << " -> " << targetWidth << endl;
       }
 
       iwt++;

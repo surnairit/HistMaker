@@ -34,5 +34,8 @@ ecalibSyst.sh -a ${analysis} -c wplusenu -s $sqrts
 recoilSyst.sh -a ${analysis} -c wminusenu -s $sqrts
 recoilSyst.sh -a ${analysis} -c wplusenu -s $sqrts
 
+#genSyst.sh -a ${analysis} -c wminusenu -s $sqrts
+#genSyst.sh -a ${analysis} -c wplusenu -s $sqrts
+
 #recoilSyst.sh -a ${analysis} -c wminusenu -s $sqrts -b
 #recoilSyst.sh -a ${analysis} -c wplusenu -s $sqrts -b

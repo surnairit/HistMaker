@@ -8,8 +8,8 @@ int main(int argc, char **argv) {
   string config   = "wenuanalysis.config", reconf="none";
   string confpath = "default";
   string inputs   = "input.txt";
-  int    first    = 0;
-  int    last     = -1;
+  long long int    first    = 0;
+  long long int    last     = -1;
   bool   isMC     = false;
   double sqrts    = 5.; // TeV!
   string outfile  = "output.root";
@@ -25,8 +25,8 @@ int main(int argc, char **argv) {
   if ( arg.Key("--reconf") )    reconf                   = arg.Get<string>("--reconf");
   if ( arg.Key("--confpath") )  confpath                 = arg.Get<string>("--confpath");
   if ( arg.Key("--inputs") )    inputs                   = arg.Get<string>("--inputs");
-  if ( arg.Key("--first") )     first                    = arg.Get<int>("--first");
-  if ( arg.Key("--last") )      last                     = arg.Get<int>("--last");
+  if ( arg.Key("--first") )     first                    = arg.Get<long long int>("--first");
+  if ( arg.Key("--last") )      last                     = arg.Get<long long int>("--last");
   if ( arg.Key("--outfile") )   outfile                  = arg.Get<string>("--outfile");
 
   // set path to configuration files

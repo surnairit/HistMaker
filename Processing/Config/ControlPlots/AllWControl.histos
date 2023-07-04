@@ -1,9 +1,10 @@
 Event:
+- ["actualMu;      #mu_{actual}",                  "1>0",               "actual_mu",    100, 0, 10 ]
 - ["uT;            u_{T} [MeV]",                   "1>0",               "ut_tlv.Pt()",  100, 0, 100000 ]
 - ["met;           E_{T}^{miss} [MeV]",            "1>0",               "met_tlv.Pt()", 100, 0, 100000 ]
 - ["mT;            m_{T}^{W} [MeV]",               "1>0",               "recoW_mT",     100, 0, 200000 ]
-- ["SET;           #Sum E_{T} [MeV]",              "1>0",               "sumEt",        100, 0, 1000000 ]
-- ["SETUE;         #Sum E_{T}-u_{T} [MeV]",      "1>0",                                                  "sumEtUE",  100, 0, 1000000 ]
+- ["SET;           #Sum E_{T} [MeV]",              "1>0",               "sumEt",        50, 0, 1000000 ]
+- ["SETUE;         #Sum E_{T}-u_{T} [MeV]",      "1>0",                                                  "sumEtUE",  50, 0, 1000000 ]
 - ["SETUE_uT1;     #Sum E_{T}-u_{T} [MeV]",      "ut_tlv.Pt()<8000",                                     "sumEtUE",  100, 0, 1000000 ]
 - ["SETUE_uT2;     #Sum E_{T}-u_{T} [MeV]",      "ut_tlv.Pt()>8000  && ut_tlv.Pt()<16000",               "sumEtUE",  100, 0, 1000000 ]
 - ["SETUE_uT3;     #Sum E_{T}-u_{T} [MeV]",      "ut_tlv.Pt()>16000 && ut_tlv.Pt()<24000",               "sumEtUE",  100, 0, 1000000 ]

@@ -9,10 +9,10 @@ cd Processing
 make clean; make -j9
 ```
 
-- Run:  
+- Run (example) :
 ```
 cd run  
-HistMaker --config $WZDIR/Config/SigmaZanalysis/zeeanalysis_DATA.config --inputs ../Inputs/data_WZ_lowMu_5TeV.txt --outfile dataWZ_5TeV.root
+HistMaker --config $WZDIR/Config/SigmaZanalysis/zee_DATA_5TeV.config --inputs ../Inputs/Samples_cern_eos/April2019/data17_WZ_lowMu_repro_5TeV.txt --outfile dataZ_5TeV.root
 ```  
 
 - Available options:  

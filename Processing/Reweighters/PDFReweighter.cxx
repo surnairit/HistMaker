@@ -16,9 +16,7 @@ PDFReweighter::PDFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
   for(auto const& var : *m_Weights) {
 
     // we only care about selected PDF weights
-    if(var.first.find("PDF")==string::npos)  
-        continue;
-    if(m_wildcard.size()>0 && var.first.find(m_wildcard)==string::npos)  
+    if(var.first.find("PDF")==string::npos && var.first.find("lhapdf")==string::npos)  
         continue;
 
     std::string varname = var.first;
@@ -28,7 +26,10 @@ PDFReweighter::PDFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
     std::string::size_type p = varname.find("=");
     if(p != std::string::npos)
         varname.erase(p, 1);
-
+    // rename...
+    if(varname.find("lhapdf")!=string::npos)
+      varname.replace(varname.find("lhapdf"),6,"PDFset");
+    
     m_weightNames.push_back(varname);
     m_weightValues.push_back(1.);
 
@@ -38,6 +39,8 @@ PDFReweighter::PDFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
 
   m_doPtConstraint = m_config->getIntParam("PTCONSTR_APPLY", 0);
   string filepath;
+  TFile* fptw;
+
   if(m_doPtConstraint) {
     
     m_ptConstraintType   = m_config->getStringParam("PTCONSTR_TYPE", "1D");
@@ -50,21 +53,33 @@ PDFReweighter::PDFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
     else if(m_ptConstraintType=="1D")
       filepath = m_path+"/"+m_tag+"/"+m_ptConstraint1D;
 
-    TFile* fptw = TFile::Open(filepath.c_str());
+    fptw = TFile::Open(filepath.c_str());
+    if(!fptw) {
+      std::cout << "PDFReweighter : pT constraints requested but file " << filepath << " not found. Exiting!!" << std::endl;
+      exit(10);
+    }
     m_ptw = new ptweight(fptw);
 
   }
 
-  // spam
+  // for any arbitrary user weight
+  
+  m_doUserWeight = m_config->getIntParam("USRWGT_APPLY", 0);
+  if(m_doUserWeight) {
 
-  if(m_DEBUG){
-    std::cout << std::endl << "PDFReweighter initialization" << std::endl;
-    if(m_doPtConstraint)
-      std::cout << " - pT constraints from file : " << filepath << std::endl;
-    std::cout << " - list of PDF variations..." << std::endl;
-    for(auto const& var : m_weightNames) std::cout << "   * " << var << std::endl;
+    string func = m_config->getStringParam("USRWGT_FUNC","1.");
+    m_usrwgt = new TF1("usrwgt", func.c_str(), 0., 100000.);
+
   }
-
+  
+  std::cout << std::endl << "PDFReweighter initialization" << std::endl;
+  std::cout << " - list of PDF variations..." << std::endl;
+  for(auto const& var : m_weightNames) std::cout << "   * " << var << std::endl;
+  if(m_doPtConstraint) {
+    std::cout << " - pT constraints from file : " << filepath << std::endl;
+    fptw->ls();
+  }
+  
 }
 
 
@@ -75,17 +90,18 @@ void PDFReweighter::calculateWeights() {
   int pos = 0;
 
   for(auto const& var : *m_Weights) {
-    
+
     // we only care about PDF weights
-    if(var.first.find("PDF")==string::npos)  
+    if(var.first.find("PDF")==string::npos && var.first.find("lhapdf")==string::npos)  
       continue;
 
     double ptweight = 1.;
+
     if(m_doPtConstraint && m_treeOut->truthFilled)
-      ptweight = m_ptw->getWeight(m_weightNames[pos], m_treeOut->genBoson_tlv.Pt(), m_treeOut->genBoson_tlv.Rapidity());
+      ptweight *= m_ptw->getWeight(m_weightNames[pos], m_treeOut->genBoson_tlv.Pt(), m_treeOut->genBoson_tlv.Rapidity());
 
-
-    //    std::cout << m_weightNames[pos] << " " << var.first << " " << var.second << " " << ptweight << " " << m_treeOut->genBoson_tlv.Pt() << " " << m_treeOut->genBoson_tlv.Rapidity() << std::endl;
+    if(m_doUserWeight && m_treeOut->truthFilled)
+      ptweight *= m_usrwgt->Eval(m_treeOut->genBoson_tlv.Pt());
 
     m_weightValues[pos] = var.second/ptweight - 1.;
     pos++;

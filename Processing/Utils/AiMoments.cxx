@@ -35,17 +35,26 @@ bool AiMoments::Execute(TLorentzVector lep1, int type1,
     m_etam->Fill(lep1.Eta(), weight);
   }
 
-  //Collins Soper frame (CS)
+  // Collins Soper frame (CS)
 
   double costhcs, phics; vector<double> aimomcs;  
   TLVUtils::getCSFAngles(lep1, ((type1>0) ? -1 : 1), lep2, ebeam, costhcs, phics);
   TLVUtils::getAiPolynoms(costhcs, phics, aimomcs);
 
-  //Z Direction (ZD)
+  // Z Direction (ZD)
 
   double costhzd, phizd;; vector<double> aimomzd;
   TLVUtils::getVHFAngles(lep1, ((type1>0) ? -1 : 1), lep2, costhzd, phizd);  
   TLVUtils::getAiPolynoms(costhzd, phizd, aimomzd);
+
+  // fill 
+
+  m_costhcs_vs_pt->Fill(boson.Pt(), costhcs, weight);
+  m_costhcs_vs_y->Fill(boson.Rapidity(), costhcs, weight);
+  m_costhcs_vs_pty->Fill(boson.Pt(), boson.Rapidity(), costhcs, weight);
+  m_phics_vs_pt->Fill(boson.Pt(), phics, weight);
+  m_phics_vs_y->Fill(boson.Rapidity(), phics, weight);
+  m_phics_vs_pty->Fill(boson.Pt(), boson.Rapidity(), phics, weight);
 
   for(int ii=0; ii<8; ii++) {
 
@@ -54,28 +63,28 @@ bool AiMoments::Execute(TLorentzVector lep1, int type1,
     aimomTruthCS_vs_pt.at(ii)->Fill(boson.Pt(), m_Corr.at(ii)*aimomcs[ii]+A0shift, weight);
     aimomTruthZD_vs_pt.at(ii)->Fill(boson.Pt(), m_Corr.at(ii)*aimomzd[ii]+A0shift, weight);
 
-    aimomTruthCS_vs_y.at(ii)->Fill(fabs(boson.Rapidity()), m_Corr.at(ii)*aimomcs[ii]+A0shift, weight);
-    aimomTruthZD_vs_y.at(ii)->Fill(fabs(boson.Rapidity()), m_Corr.at(ii)*aimomzd[ii]+A0shift, weight);
+    aimomTruthCS_vs_y.at(ii)->Fill(boson.Rapidity(), m_Corr.at(ii)*aimomcs[ii]+A0shift, weight);
+    aimomTruthZD_vs_y.at(ii)->Fill(boson.Rapidity(), m_Corr.at(ii)*aimomzd[ii]+A0shift, weight);
     
-    aimomTruthCS_vs_pty.at(ii)->Fill(fabs(boson.Rapidity()), boson.Pt(), m_Corr.at(ii)*aimomcs[ii]+A0shift, weight);
-    aimomTruthZD_vs_pty.at(ii)->Fill(fabs(boson.Rapidity()), boson.Pt(), m_Corr.at(ii)*aimomzd[ii]+A0shift, weight);
+    aimomTruthCS_vs_pty.at(ii)->Fill(boson.Rapidity(), boson.Pt(), m_Corr.at(ii)*aimomcs[ii]+A0shift, weight);
+    aimomTruthZD_vs_pty.at(ii)->Fill(boson.Rapidity(), boson.Pt(), m_Corr.at(ii)*aimomzd[ii]+A0shift, weight);
     
   }
   
   m_weight->Fill(weight);
   m_mass->Fill(boson.M(), weight);
   m_pt->Fill(boson.Pt(), weight);
-  m_yvspt->Fill(boson.Pt(), fabs(boson.Rapidity()), weight);
-  m_yvsptvsm->Fill(boson.M(), boson.Pt(), fabs(boson.Rapidity()), weight);
-  m_yint->Fill(fabs(boson.Rapidity()), weight);
+  m_yvspt->Fill(boson.Pt(), boson.Rapidity(), weight);
+  m_yvsm->Fill(boson.M(), boson.Rapidity(), weight);
+  m_yint->Fill(boson.Rapidity(), weight);
   if(boson.Pt()<100. && boson.M()>50. && boson.M()<1000.)
-    m_ycut1->Fill(fabs(boson.Rapidity()), weight);
+    m_ycut1->Fill(boson.Rapidity(), weight);
   if(boson.Pt()<100. && boson.M()>40. && boson.M()<200.)
-    m_ycut2->Fill(fabs(boson.Rapidity()), weight);
+    m_ycut2->Fill(boson.Rapidity(), weight);
   if(boson.Pt()<50. && boson.M()>50. && boson.M()<1000.)
-    m_ycut3->Fill(fabs(boson.Rapidity()), weight);
+    m_ycut3->Fill(boson.Rapidity(), weight);
   if(boson.Pt()<50. && boson.M()>40. && boson.M()<200.)
-    m_ycut4->Fill(fabs(boson.Rapidity()), weight);
+    m_ycut4->Fill(boson.Rapidity(), weight);
 
   m_itype->Fill(qtype1);
   m_itype->Fill(qtype2);
@@ -114,19 +123,19 @@ bool AiMoments::Execute(TLorentzVector lep1, int type1,
   }
 
 
-  if( type1+type2==0 && lep1.Pt()>20. && lep2.Pt()>20. && fabs(lep1.Eta())<2.4 && fabs(lep2.Eta())<2.4 && boson.M()>66. && boson.M()<116. ) {
+  // if( type1+type2==0 && lep1.Pt()>20. && lep2.Pt()>20. && fabs(lep1.Eta())<2.4 && fabs(lep2.Eta())<2.4 && boson.M()>66. && boson.M()<116. ) {
 
-    if(fabs(boson.Rapidity())<2.4)
-      m_ptfid_inc->Fill(boson.Pt(), weight);
+  //   if(fabs(boson.Rapidity())<2.4)
+  //     m_ptfid_inc->Fill(boson.Pt(), weight);
 
-    if(fabs(boson.Rapidity())<1.0)
-      m_ptfid_yb1->Fill(boson.Pt(), weight);
-    else if(fabs(boson.Rapidity())<2.0)
-      m_ptfid_yb2->Fill(boson.Pt(), weight);
-    else if(fabs(boson.Rapidity())<2.4)
-      m_ptfid_yb3->Fill(boson.Pt(), weight);
+  //   if(fabs(boson.Rapidity())<1.0)
+  //     m_ptfid_yb1->Fill(boson.Pt(), weight);
+  //   else if(fabs(boson.Rapidity())<2.0)
+  //     m_ptfid_yb2->Fill(boson.Pt(), weight);
+  //   else if(fabs(boson.Rapidity())<2.4)
+  //     m_ptfid_yb3->Fill(boson.Pt(), weight);
 
-  }
+  // }
 
   return true;
 }
@@ -142,79 +151,88 @@ bool AiMoments::Initialize() {
   for(unsigned int ii=0; ii<8; ii++) 
     m_Corr.push_back(corr[ii]);
 
+  double qt_bins[] = {0, 2.5, 5.0, 8.0, 11.4, 14.9, 18.5, 22.0, 25.5, 29.0, 32.6, 36.4, 40.4, 44.9, 50.2, 56.4, 63.9, 73.4, 85.4, 100.0};
+
   // Initializing truth plots
   stringstream sstr, tit; 
+
+  m_costhcs_vs_pt   = new TH2D("m_costhcs_vs_pt","m_costhcs_vs_pt",    100,  0., 100., 100, -1., 1.);
+  m_costhcs_vs_y    = new TH2D("m_costhcs_vs_y","m_costhcs_vs_y",      100, -5.,   5., 100, -1., 1.);
+  m_costhcs_vs_pty  = new TH3D("m_costhcs_vs_pty","m_costhcs_vs_pty",   50,  0., 100.,  50, -5., 5., 50, -1., 1.);
+  m_phics_vs_pt     = new TH2D("m_phics_vs_pt","m_phics_vs_pt",        100,  0., 100., 100, -TMath::Pi(), TMath::Pi());
+  m_phics_vs_y      = new TH2D("m_phics_vs_y","m_phics_vs_y",          100, -5.,   5., 100, -TMath::Pi(), TMath::Pi());
+  m_phics_vs_pty    = new TH3D("m_phics_vs_pty","m_phics_vs_pty",       50,  0., 100.,  50, -5., 5., 50, -TMath::Pi(), TMath::Pi());
 
   for(unsigned int ii=0; ii<8; ii++) {
 
     sstr.str(""); tit.str(""); 
     sstr << "a" << ii << "TruthCS_vs_pt"; 
     tit << "; p_{T}^{W,Z} [GeV]; A_{" << ii << "}";
-    aimomTruthCS_vs_pt.push_back( new TProfile( sstr.str().c_str(), tit.str().c_str(), 20, 0., 100.) ); 
+    aimomTruthCS_vs_pt.push_back( new TProfile( sstr.str().c_str(), tit.str().c_str(), 100, 0., 100.) ); 
     aimomTruthCS_vs_pt.back()->Sumw2();
 
     sstr.str(""); tit.str(""); 
     sstr << "a" << ii << "TruthCS_vs_y"; 
     tit << "; y_{W,Z}; A_{" << ii << "}" ;
-    aimomTruthCS_vs_y.push_back( new TProfile( sstr.str().c_str(), tit.str().c_str(), 20, 0., 5.) ); 
+    aimomTruthCS_vs_y.push_back( new TProfile( sstr.str().c_str(), tit.str().c_str(), 50, -5., 5.) ); 
     aimomTruthCS_vs_y.back()->Sumw2();
 
     sstr.str(""); tit.str(""); 
     sstr << "a" << ii << "TruthCS_vs_pty"; 
     tit << "; y_{W,Z}; p_{T}^{W,Z} [GeV]; A_{" << ii << "}" ;
-    aimomTruthCS_vs_pty.push_back( new TProfile2D( sstr.str().c_str(), tit.str().c_str(), 20, 0., 5., 20, 0., 100.) ); 
+    aimomTruthCS_vs_pty.push_back( new TProfile2D( sstr.str().c_str(), tit.str().c_str(), 50, -5., 5., 19, qt_bins) ); 
     aimomTruthCS_vs_pty.back()->Sumw2();
     aimomTruthCS_vs_pty.back()->SetOption("colZ");
 
     sstr.str(""); tit.str(""); 
     sstr << "a" << ii << "TruthZD_vs_pt"; 
     tit << "; p_{T}^{W,Z} [GeV]; A_{" << ii << "}" ;
-    aimomTruthZD_vs_pt.push_back( new TProfile( sstr.str().c_str(), tit.str().c_str(), 20, 0., 100.) ); 
+    aimomTruthZD_vs_pt.push_back( new TProfile( sstr.str().c_str(), tit.str().c_str(), 100, 0., 100.) ); 
     aimomTruthZD_vs_pt.back()->Sumw2();
 
     sstr.str(""); tit.str(""); 
     sstr << "a" << ii << "TruthZD_vs_y"; 
     tit << "; y_{W,Z}; A_{" << ii << "}" ;
-    aimomTruthZD_vs_y.push_back( new TProfile( sstr.str().c_str(), tit.str().c_str(), 20, 0., 5.) ); 
+    aimomTruthZD_vs_y.push_back( new TProfile( sstr.str().c_str(), tit.str().c_str(), 50, -5., 5.) ); 
     aimomTruthZD_vs_y.back()->Sumw2();
     
     sstr.str(""); tit.str(""); 
     sstr << "a" << ii << "TruthZD_vs_pty"; 
     tit << "; y_{W,Z}; p_{T}^{W,Z} [GeV]; A_{" << ii << "}" ;
-    aimomTruthZD_vs_pty.push_back( new TProfile2D( sstr.str().c_str(), tit.str().c_str(), 20, 0., 5., 20, 0., 100.) ); 
+    aimomTruthZD_vs_pty.push_back( new TProfile2D( sstr.str().c_str(), tit.str().c_str(), 50, -5., 5., 19, qt_bins) ); 
     aimomTruthZD_vs_pty.back()->Sumw2();
     aimomTruthZD_vs_pty.back()->SetOption("colZ");
     
   }
 
-  double Mass[9] = {0.,40.,60.,75.,85.,100.,120.,160.,1000.};
+  // double Mass[9] = {0.,40.,60.,75.,85.,100.,120.,160.,1000.};
 
-  double Pt[92] = {0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0,12.5,13.0,13.5,14.0,14.5,15.0,15.5,16.0,
-		   16.5,17.0,17.5,18.0,18.5,19.0,19.5,20.0,20.5,21.0,21.5,22.0,22.5,23.0,23.5,24.0,24.5,25.0,25.5,26.0,26.5,27.0,27.5,28.0,28.5,29.0,29.5,30.0,31.,32.,
-		   33.,34.,35.,36.,37.,38.,39.,40.,41.,42.,43.,44.,45.,47.,49.,51.,53.,55.,58.,61.,64.,67.,70.,75.,80.,85.,90.,95.,100.};  
+  // double Pt[92] = {0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0,12.5,13.0,13.5,14.0,14.5,15.0,15.5,16.0,
+  // 		   16.5,17.0,17.5,18.0,18.5,19.0,19.5,20.0,20.5,21.0,21.5,22.0,22.5,23.0,23.5,24.0,24.5,25.0,25.5,26.0,26.5,27.0,27.5,28.0,28.5,29.0,29.5,30.0,31.,32.,
+  // 		   33.,34.,35.,36.,37.,38.,39.,40.,41.,42.,43.,44.,45.,47.,49.,51.,53.,55.,58.,61.,64.,67.,70.,75.,80.,85.,90.,95.,100.};  
+  
+  // double Yv[20] = {0.0,0.2,0.4,0.6,0.8,1.0,1.2,1.4,1.6,1.8,2.0,2.2,2.4,2.7,3.0,3.3,3.6,4.0,4.5,5.0};
 
-  double Yv[20] = {0.0,0.2,0.4,0.6,0.8,1.0,1.2,1.4,1.6,1.8,2.0,2.2,2.4,2.7,3.0,3.3,3.6,4.0,4.5,5.0};
-
-  double PtFid[27] = {0., 2., 4., 6., 8., 10., 12., 14., 16., 18., 22., 26., 30., 34., 38., 42., 46., 50., 54., 60., 70., 80., 100., 150., 200., 300., 800.};  
+  // //  double PtFid[27] = {0., 2., 4., 6., 8., 10., 12., 14., 16., 18., 22., 26., 30., 34., 38., 42., 46., 50., 54., 60., 70., 80., 100., 150., 200., 300., 800.};  
 
   m_itype    = new TH1D("itype",      "itype; PDG code", 41, -20.5, 20.5);
 
   m_weight       = new TH1D("weight",  "weight ; weight", 40, -2., 2.);   m_weight->Sumw2();
 
-  m_yint         = new TH1D("yint",    "yint;  y_{W,Z}",                                        25, 0, 5);                m_yint->Sumw2();
-  m_ycut1        = new TH1D("ycut1",   "ycut1;  y_{W,Z}",                                       25, 0, 5);                m_ycut1->Sumw2();
-  m_ycut2        = new TH1D("ycut2",   "ycut2;  y_{W,Z}",                                       25, 0, 5);                m_ycut2->Sumw2();
-  m_ycut3        = new TH1D("ycut3",   "ycut3;  y_{W,Z}",                                       25, 0, 5);                m_ycut3->Sumw2();
-  m_ycut4        = new TH1D("ycut4",   "ycut4;  y_{W,Z}",                                       25, 0, 5);                m_ycut4->Sumw2();
-  m_mass         = new TH1D("mass",    "mass; m_{W,Z} [GeV]",                               1000, 50, 150);               m_mass->Sumw2();
-  m_pt           = new TH1D("pt",      "pt; p_{T}^{W,Z} [GeV]",                              200,  0, 100);               m_pt->Sumw2();
-  m_yvspt        = new TH2D("yvspt",   "yvspt; p_{T}^{W,Z} [GeV]; y_{W,Z}",                  200,  0, 100, 25, 0, 5);     m_yvspt->SetOption("colZ"); m_yvspt->Sumw2();
-  m_yvsptvsm     = new TH3D("yvsptvsm","yvsptvsm; m_{W,Z}[GeV]; p_{T}^{W,Z} [GeV]; y_{W,Z}",   8, Mass, 91, Pt, 19, Yv);  m_yvsptvsm->SetOption("colZ"); m_yvsptvsm->Sumw2();
+  m_yint         = new TH1D("yint",    "yint;  y_{W,Z}",                                        50, -5, 5);                m_yint->Sumw2();
+  m_ycut1        = new TH1D("ycut1",   "ycut1;  y_{W,Z}",                                       50, -5, 5);                m_ycut1->Sumw2();
+  m_ycut2        = new TH1D("ycut2",   "ycut2;  y_{W,Z}",                                       50, -5, 5);                m_ycut2->Sumw2();
+  m_ycut3        = new TH1D("ycut3",   "ycut3;  y_{W,Z}",                                       50, -5, 5);                m_ycut3->Sumw2();
+  m_ycut4        = new TH1D("ycut4",   "ycut4;  y_{W,Z}",                                       50, -5, 5);                m_ycut4->Sumw2();
+  m_mass         = new TH1D("mass",    "mass; m_{W,Z} [GeV]",                               1000, 50, 150);                m_mass->Sumw2();
+  m_pt           = new TH1D("pt",      "pt; p_{T}^{W,Z} [GeV]",                              200,  0, 100);                m_pt->Sumw2();
+  m_yvspt        = new TH2D("yvspt",   "yvspt; p_{T}^{W,Z} [GeV]; y_{W,Z}",                  200,  0, 100, 50, -5, 5);     m_yvspt->SetOption("colZ"); m_yvspt->Sumw2();
+  m_yvsm         = new TH2D("yvsm",    "yvsm; m_{W,Z} [GeV]; y_{W,Z}",                       200,  0, 200, 50, -5, 5);     m_yvsm->SetOption("colZ"); m_yvsm->Sumw2();
 
-  m_ptfid_inc    = new TH1D("ptfid_inc", "ptfid_inc; p_{T}^{Z} [GeV]", 26, PtFid);                                        m_ptfid_inc->Sumw2();
-  m_ptfid_yb1    = new TH1D("ptfid_yb1", "ptfid_yb1; p_{T}^{Z} [GeV]", 26, PtFid);                                        m_ptfid_yb1->Sumw2();
-  m_ptfid_yb2    = new TH1D("ptfid_yb2", "ptfid_yb2; p_{T}^{Z} [GeV]", 26, PtFid);                                        m_ptfid_yb2->Sumw2();
-  m_ptfid_yb3    = new TH1D("ptfid_yb3", "ptfid_yb3; p_{T}^{Z} [GeV]", 26, PtFid);                                        m_ptfid_yb3->Sumw2();
+  // m_ptfid_inc    = new TH1D("ptfid_inc", "ptfid_inc; p_{T}^{Z} [GeV]", 26, PtFid);                                        m_ptfid_inc->Sumw2();
+  // m_ptfid_yb1    = new TH1D("ptfid_yb1", "ptfid_yb1; p_{T}^{Z} [GeV]", 26, PtFid);                                        m_ptfid_yb1->Sumw2();
+  // m_ptfid_yb2    = new TH1D("ptfid_yb2", "ptfid_yb2; p_{T}^{Z} [GeV]", 26, PtFid);                                        m_ptfid_yb2->Sumw2();
+  // m_ptfid_yb3    = new TH1D("ptfid_yb3", "ptfid_yb3; p_{T}^{Z} [GeV]", 26, PtFid);                                        m_ptfid_yb3->Sumw2();
 
   m_ptlp     = new TH1D("ptlp",    "ptlp",    200, 0.,  100.);     m_ptlp->Sumw2();
   m_ptlm     = new TH1D("ptlm",    "ptlm",    200, 0.,  100.);     m_ptlm->Sumw2();
@@ -293,12 +311,19 @@ bool AiMoments::Finalize()
   m_mass->Write();
   m_pt->Write();
   m_yvspt->Write();
-  m_yvsptvsm->Write();
+  m_yvsm->Write();
 
-  m_ptfid_inc->Write();
-  m_ptfid_yb1->Write();
-  m_ptfid_yb2->Write();
-  m_ptfid_yb3->Write();
+  // m_ptfid_inc->Write();
+  // m_ptfid_yb1->Write();
+  // m_ptfid_yb2->Write();
+  // m_ptfid_yb3->Write();
+
+  m_costhcs_vs_pt->Write();
+  m_costhcs_vs_y->Write();
+  m_costhcs_vs_pty->Write();
+  m_phics_vs_pt->Write();
+  m_phics_vs_y->Write();
+  m_phics_vs_pty->Write();
 
   for(int ii=0; ii<8; ii++) {
 

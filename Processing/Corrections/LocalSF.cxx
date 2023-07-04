@@ -511,13 +511,15 @@ double LocalSF::CalculateMuVetoSF(TLorentzVector *lep){
     if ( muttva_mceff ) ttva_mceff = GetMuonMCEff ( lep, "ttva"  ) ;
     if ( muttva_sf    ) ttva_sf    = GetMuonSF    ( lep, "ttva"  ) ;
 
-    if(reco_mceff * iso_mceff * ttva_mceff == 1.){
+    //if(reco_mceff * iso_mceff * ttva_mceff == 1.){
+    if(reco_mceff * ttva_mceff == 1.){
         return 1.;
     } 
 
     //std::cout << "getting veto SF for this truthlepton...." << lep->Pt() << " " << lep->Eta() <<" "<< lep->Phi() << std::endl;
 
-    double sf = ( 1 - reco_sf*iso_sf*reco_mceff*iso_mceff*ttva_sf*ttva_mceff)/(1-reco_mceff*iso_mceff*ttva_mceff );
+    //double sf = ( 1 - reco_sf*iso_sf*reco_mceff*iso_mceff*ttva_sf*ttva_mceff)/(1-reco_mceff*iso_mceff*ttva_mceff );
+    double sf = ( 1 - reco_sf*reco_mceff*ttva_sf*ttva_mceff)/(1-reco_mceff*ttva_mceff );
     return sf; 
 } 
 
@@ -531,8 +533,10 @@ double LocalSF::CalculateElVetoSF(TLorentzVector *lep){
     if ( eliso_sf     ) iso_sf     = GetElecSF    ( lep, "iso"  ) ;
     if ( elid_mceff   ) id_mceff   = GetElecMCEff ( lep, "id"   ) ;
     if ( elid_sf      ) id_sf      = GetElecSF    ( lep, "id"   ) ;
-    if(reco_mceff * iso_mceff * id_mceff == 1.) return 1.;
-    double sf = ( 1 - reco_sf*iso_sf*id_sf*reco_mceff*iso_mceff*id_mceff)/(1-reco_mceff*iso_mceff*id_mceff );
+    //if(reco_mceff * iso_mceff * id_mceff == 1.) return 1.;
+    if(reco_mceff * id_mceff == 1.) return 1.;
+    //double sf = ( 1 - reco_sf*iso_sf*id_sf*reco_mceff*iso_mceff*id_mceff)/(1-reco_mceff*iso_mceff*id_mceff );
+    double sf = ( 1 - reco_sf*id_sf*reco_mceff*id_mceff)/(1-reco_mceff*id_mceff );
     return sf;
 } 
 

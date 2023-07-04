@@ -33,7 +33,8 @@ for sub in `ls -d ${SOURCE}/*`; do
 	echo
 	echo -e "${BLUE}Sample: $sample${NC}"
 	samplebase=`basename $sample`
-	hadd -j -f ${TARGET}/${subbase}/${samplebase}.root ${sub}/${samplebase}_[0-9]*.root
+##	hadd -j -f ${TARGET}/${subbase}/${samplebase}.root ${sub}/${samplebase}_[0-9]*.root
+	hadd -f ${TARGET}/${subbase}/${samplebase}.root ${sub}/${samplebase}_[0-9]*.root
 	if [[ ${TARGET} == ${SOURCE} ]]; then
 	    mkdir -p ${sub}_unmerged
 	    mv ${sub}/${samplebase}_[0-9]*.root ${sub}_unmerged

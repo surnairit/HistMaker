@@ -13,6 +13,7 @@ CutManager::CutManager(TString cutname, TString filename, string type) {
   TCut tcut = "1>0";
   if (type=="Electron") tcut="el_pt>0";
   if (type=="Muon")     tcut="mu_pt>0";
+  if (type=="Jet")      tcut="jet_pt>0";
   m_cutList.push_back( tcut );
   m_cutDescription.push_back( "No cut" );
   m_isActive.push_back( true );

@@ -49,7 +49,16 @@ double ptweight::getWeight(string setname, double pt, double y) {
   //  cout << "y  " << y << " " << ay << endl;
 
   int ibin = m_Weights[setname]->FindBin(apt,ay);
-  return m_Weights[setname]->GetBinContent(ibin);
+
+  double weight = m_Weights[setname]->GetBinContent(ibin);
+  if(weight<0.05)
+    weight = 0.05;
+  if(weight>20.)
+    weight = 20.;
+  //  if(pt>40000.)
+  //    weight = 1.;
+
+  return weight;
 
 }
 

@@ -35,10 +35,12 @@ Selector::Selector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string c
 
   m_calibPath = m_config->getStringParam("CALIBCORRPATH","/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/corrections/");
   m_calibTag  = m_config->getStringParam("CALIBCORRTAG","2018_v00/");
-  char buf[200];
-  std::cout << "CALIBCORRPATH/CALIBCORRTAG = " << realpath((m_calibPath+"/"+m_calibTag).c_str(), buf) << std::endl; 
+  std::cout << "CALIBCORRPATH/CALIBCORRTAG = " << (m_calibPath+"/"+m_calibTag).c_str() << std::endl; 
+  m_drawVariations  = m_config->getBoolParam("DRAW_WEIGHTS", false); //plot variations weights
+  m_VarWeightAbsCut  = m_config->getFloatParam("VARWEIGHT_ABSCUT", 1e6 ); //cut on the variation weights in the replicas only
+
   // ... spam
-  
+
   m_DEBUG = (bool) m_config->getIntParam("DEBUG");
 
 }
@@ -118,8 +120,11 @@ void Selector::WriteHists(string substr, float scale, string dirsuffix, string h
   
   if( doWeights && m_weightVariations.size()>0 ) {    
     dirname += "_WeightVariations";
-    for(unsigned int ihist=0; ihist<m_histmgr.size(); ihist++) 
+    for(unsigned int ihist=0; ihist<m_histmgr.size(); ihist++){ 
       m_histmgr[ihist]->WriteReplicas(dirname, substr, scale);
+      if(m_drawVariations)
+        m_histmgr[ihist]->WriteWeightHists(dirname, substr, scale);
+    } 
   }
 
 }
@@ -152,14 +157,19 @@ void Selector::setHistograms(string path, string name, string type, int nlevels)
 }
 
 
-void Selector::addHistogramVariations(vector<string> names) {
-
+void Selector::addHistogramVariations(vector<string> names, vector<string> wildcards, vector<string> veto) {
+  
   // for now, add variations only for last cut level
   int ilast = (int)m_histmgr.size()-1;
-
-  if(ilast>=0)
+  
+  if(ilast>=0) {
+    m_histmgr[ilast]->setReweightFlags(wildcards,veto);
     m_histmgr[ilast]->BookReplicas(names, m_DEBUG);
+  }
 
+  if(m_drawVariations)
+    m_histmgr[ilast]->BookWeightHists(names, m_DEBUG);
+  
 }
 
 
@@ -259,8 +269,11 @@ bool Selector::selectionLoop() {
 	  if(partmax==1) {
 
 	    m_histmgr[ihist]->Fill(weight, false); // 1 object -> one weighted entry
-	    if( icut==cutsize-1 && m_weightVariations.size()>0)
-	      m_histmgr[ihist]->FillReplicas(weight, m_weightVariations, false); // 1 object -> one weighted entry	      
+	    if( icut==cutsize-1 && m_weightVariations.size()>0){
+	      m_histmgr[ihist]->FillReplicas(weight, m_weightVariations, m_VarWeightAbsCut, false); // 1 object -> one weighted entry	     
+              if(m_drawVariations) 
+	        m_histmgr[ihist]->FillWeightHists(weight, m_weightVariations, false);
+            }  
 
 	  } else
 

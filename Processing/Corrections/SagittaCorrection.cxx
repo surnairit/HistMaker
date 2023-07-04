@@ -14,7 +14,7 @@ SagittaCorrection::~SagittaCorrection() {
 }
 
 
-void SagittaCorrection::initialize(TString File) {
+void SagittaCorrection::initialize(TString File, bool applyOnData) {
   
   m_file = TFile::Open(File);
   if(m_file==NULL){
@@ -23,11 +23,19 @@ void SagittaCorrection::initialize(TString File) {
   }
   
   m_sagittaBias = (TH1D *)m_file->Get("sagitta_bias");
-  if(m_file==NULL){
+  if(m_sagittaBias==NULL){
     std::cout << "Sagitta correction histogram not found!" << std::endl;
     exit(10); 
   }
 
+  m_uncOffset = (TH1D *)m_file->Get("uncOffset");
+  if(m_uncOffset==NULL){
+    std::cout << "Sagitta correction uncertainty histogram not found!" << std::endl;
+    exit(10); 
+  }
+
+  m_applyOnData = applyOnData;
+  
   return;
   
 }
@@ -48,11 +56,53 @@ double SagittaCorrection::getSagittaBias(float eta) {
 }
 
 
-float SagittaCorrection::getSagittaCorrection(float pt, float eta, float charge) {
-
-  float deltaS = m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta)) / 1000000.;  // unit TeV-1 to MeV -1 
+float SagittaCorrection::getSagittaCorrection(float pt, float eta, float charge, bool isMC, VariationType var, int binsyst) {
   
-  return pt*(1.- deltaS * charge * pt);		
+  int bin = m_sagittaBias->FindBin(eta);
+  float deltaS = m_sagittaBias->GetBinContent(bin) / 1000000.;  // unit TeV-1 to MeV -1 
+
+  if(!isMC && m_applyOnData)
+    return pt*(1.- deltaS * charge * pt);
+  else if(isMC && !m_applyOnData){
+    if(var == Nominal)
+      return pt/(1.- deltaS * charge * pt);
+    else if(var==OffsetUp){
+      deltaS += m_uncOffset->GetBinContent(bin) / 1000000.;
+      return pt/(1.- deltaS * charge * pt);
+    }
+    else if(var==OffsetDown){
+      deltaS -= m_uncOffset->GetBinContent(bin) / 1000000.;
+      return pt/(1.- deltaS * charge * pt);
+    }
+    else if( var > Nominal && binsyst>0 && bin==binsyst ){
+      if(var == statUp)
+        deltaS += m_sagittaBias->GetBinError(bin) / 1000000.;
+      if(var == statDown)
+        deltaS -= m_sagittaBias->GetBinError(bin) / 1000000.;
+      return pt/(1.- deltaS * charge * pt);
+      }
+    }
+  else if(isMC && m_applyOnData){
+    if(var == Nominal)
+      return pt;
+    else if(var==OffsetUp){
+      deltaS = m_uncOffset->GetBinContent(bin) / 1000000.;
+      return pt/(1.- deltaS * charge * pt);
+    }
+    else if(var==OffsetDown){
+      deltaS = -1. * m_uncOffset->GetBinContent(bin) / 1000000.;
+      return pt/(1.- deltaS * charge * pt);
+    }
+    else if( var > Nominal && binsyst>0 && bin==binsyst ){
+      if(var == statUp)
+        deltaS = m_sagittaBias->GetBinError(bin) / 1000000.;
+      if(var == statDown)
+        deltaS = -1. * m_sagittaBias->GetBinError(bin) / 1000000.;
+      return pt/(1.- deltaS * charge * pt);
+      }
+    }
+  //case !isMC and !m_applyOnData
+  return pt;
 
 }
 
@@ -67,6 +117,36 @@ void SagittaCorrection::applySagittaCorrection(std::vector<float> * mu_pt, std::
   }
   
   return;
+
+}
+int SagittaCorrection::getDeltaBin(double eta) {
+
+  int bin = -1;
+  if(m_sagittaBias) bin = m_sagittaBias->FindBin(eta);
+  return bin;
+
+}
+
+SagittaCorrection::VariationType SagittaCorrection::toEnum(std::string mode) {
+  
+  if(mode=="Nominal")                return Nominal;
+  if(mode=="statUp")                 return statUp;
+  if(mode=="statDown")               return statDown;
+  if(mode=="OffsetUp")               return OffsetUp;
+  if(mode=="OffsetDown")               return OffsetDown;
+  return None;
+
+}
+
+
+std::string SagittaCorrection::toString(SagittaCorrection::VariationType var) {
+  
+  if(var==Nominal)                    return "Nominal";
+  if(var==statUp)                     return "statUp";
+  if(var==statDown)                   return "statDown";
+  if(var==OffsetUp)                   return "OffsetUp";
+  if(var==OffsetDown)                   return "OffsetDown";
+  return "None";
 
 }
 

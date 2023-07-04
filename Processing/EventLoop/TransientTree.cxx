@@ -29,13 +29,17 @@ void TransientTree::branchElectrons() {
   m_tree->Branch("elcut_n",                &elcut_n);
   m_tree->Branch("elcut_index",            &elcut_index); 
   m_tree->Branch("elcut_charge",           &elcut_charge);
-  m_tree->Branch("elcut_passID",           &elcut_passID);   
+  m_tree->Branch("elcut_MediumID",          &elcut_MediumID);   
+  m_tree->Branch("elcut_TightID",          &elcut_TightID);   
   m_tree->Branch("elcut_offlineWeight",    &elcut_offlineWeight); 
   m_tree->Branch("elcut_offlineMCEff",     &elcut_offlineMCEff); 
   m_tree->Branch("elcut_triggerWeight",    &elcut_triggerWeight); 
   m_tree->Branch("elcut_triggerMCEff",     &elcut_triggerMCEff); 
   m_tree->Branch("elcut_triggerMatched",   &elcut_triggerMatched); 
-  m_tree->Branch("elcut_isIsolated",       &elcut_isIsolated); 
+  m_tree->Branch("elcut_isIsolated",       &elcut_isIsolated);
+  m_tree->Branch("elcut_ptcone20",       &elcut_ptcone20);
+  m_tree->Branch("elcut_topoetcone20",       &elcut_topoetcone20); 
+  m_tree->Branch("elcut_ptvarcone20topT",       &elcut_ptvarcone20topT); 
 
   elcut_tlv_branch = &elcut_tlv;
   m_tree->Branch("elcut_tlv",    "vector<TLorentzVector>", &elcut_tlv_branch, 32000, 0);
@@ -49,13 +53,17 @@ void TransientTree::clearElectrons() {
   elcut_n = 0;
   elcut_index.clear();
   elcut_charge.clear();
-  elcut_passID.clear(); 
+  elcut_MediumID.clear(); 
+  elcut_TightID.clear(); 
   elcut_offlineWeight.clear();
   elcut_offlineMCEff.clear();
   elcut_triggerWeight.clear();
   elcut_triggerMCEff.clear();
   elcut_triggerMatched.clear();
   elcut_isIsolated.clear();
+  elcut_ptcone20.clear();
+  elcut_topoetcone20.clear();
+  elcut_ptvarcone20topT.clear();
   elcut_tlv.clear();
 
 }
@@ -68,13 +76,16 @@ void TransientTree::branchMuons() {
   m_tree->Branch("mucut_n",                &mucut_n);
   m_tree->Branch("mucut_index",            &mucut_index);
   m_tree->Branch("mucut_charge",           &mucut_charge); 
-  m_tree->Branch("mucut_passID",           &mucut_passID); 
+  m_tree->Branch("mucut_TightID",          &mucut_TightID);   
   m_tree->Branch("mucut_offlineWeight",    &mucut_offlineWeight); 
   m_tree->Branch("mucut_offlineMCEff",     &mucut_offlineMCEff); 
   m_tree->Branch("mucut_triggerWeight",    &mucut_triggerWeight); 
   m_tree->Branch("mucut_triggerMCEff",     &mucut_triggerMCEff); 
   m_tree->Branch("mucut_triggerMatched",   &mucut_triggerMatched); 
-  m_tree->Branch("mucut_isIsolated",       &mucut_isIsolated); 
+  m_tree->Branch("mucut_isIsolated",       &mucut_isIsolated);
+  m_tree->Branch("mucut_ptcone20",       &mucut_ptcone20);
+  m_tree->Branch("mucut_topoetcone20",       &mucut_topoetcone20); 
+  m_tree->Branch("mucut_ptvarcone20topT",       &mucut_ptvarcone20topT); 
 
   mucut_tlv_branch = &mucut_tlv;
   m_tree->Branch("mucut_tlv",    "vector<TLorentzVector>", &mucut_tlv_branch, 32000, 0);
@@ -91,12 +102,16 @@ void TransientTree::clearMuons() {
   mucut_n = 0;
   mucut_index.clear();
   mucut_charge.clear();
+  mucut_TightID.clear(); 
   mucut_offlineWeight.clear();
   mucut_offlineMCEff.clear();
   mucut_triggerWeight.clear();
   mucut_triggerMCEff.clear();
   mucut_triggerMatched.clear();
   mucut_isIsolated.clear();
+  mucut_ptcone20.clear();
+  mucut_topoetcone20.clear();
+  mucut_ptvarcone20topT.clear();
   mucut_tlv.clear();
 
   murem_n = 0;
@@ -112,6 +127,8 @@ void TransientTree::branchJets() {
   m_tree->Branch("jetcut_n",          &jetcut_n);
   m_tree->Branch("jetcut_index",      &jetcut_index);
   m_tree->Branch("jetcut_weight",     &jetcut_weight); 
+  m_tree->Branch("jetcut_drmu",       &jetcut_drmu); 
+  m_tree->Branch("jetcut_drel",       &jetcut_drel); 
 
   jetcut_tlv_branch = &jetcut_tlv;
   m_tree->Branch("jetcut_tlv",    "vector<TLorentzVector>", &jetcut_tlv_branch, 32000, 0);
@@ -124,6 +141,8 @@ void TransientTree::clearJets() {
   jetcut_n = 0;
   jetcut_index.clear();
   jetcut_weight.clear();
+  jetcut_drmu.clear();
+  jetcut_drel.clear();
   jetcut_tlv.clear();
 
 }
@@ -137,13 +156,14 @@ void TransientTree::branchEvent() {
   m_tree->Branch("pileupWeight",         &pileupWeight);
   m_tree->Branch("sumetWeight",          &sumetWeight);
   m_tree->Branch("vertexWeight",         &vertexWeight);
+  m_tree->Branch("pvlepWeight",          &pvlepWeight);
   m_tree->Branch("objectWeight",         &objectWeight);
 
   m_tree->Branch("sumEt",                &sumEt);
   m_tree->Branch("sumEtUE",              &sumEtUE);
 
   ut_tlv_branch = &ut_tlv;
-  m_tree->Branch("ut_tlv",              "TLorentzVector", &ut_tlv_branch, 32000, -1);
+  m_tree->Branch("ut_tlv",               "TLorentzVector", &ut_tlv_branch, 32000, -1);
 
   met_tlv_branch = &met_tlv;
   m_tree->Branch("met_tlv",              "TLorentzVector", &met_tlv_branch, 32000, -1);
@@ -163,7 +183,7 @@ void TransientTree::branchEvent() {
 
   m_tree->Branch("recoCosThetaCS",       &recoCosThetaCS);
   m_tree->Branch("recoPhiCS",            &recoPhiCS);
-  m_tree->Branch("recoPhiStar",            &recoPhiStar);
+  m_tree->Branch("recoPhiStar",          &recoPhiStar);
 
   m_tree->Branch("uParBoson",            &uParBoson);
   m_tree->Branch("uPerpBoson",           &uPerpBoson);
@@ -171,9 +191,6 @@ void TransientTree::branchEvent() {
   m_tree->Branch("uPerpGenBoson",        &uPerpGenBoson);
   m_tree->Branch("uParLepton",           &uParLepton);
   m_tree->Branch("uPerpLepton",          &uPerpLepton);
-
-  m_tree->Branch("el_quality",          &el_quality);
-  m_tree->Branch("mu_quality",          &mu_quality);
 
 }
 
@@ -186,6 +203,7 @@ void TransientTree::clearEvent() {
   pileupWeight = 1.;
   sumetWeight = 1.;
   vertexWeight = 1.;
+  pvlepWeight = 1.;
   objectWeight = 1.;
 
   sumEt = 0.;
@@ -224,6 +242,8 @@ void TransientTree::clearEvent() {
 void TransientTree::branchTruth() {
 
   m_tree->Branch("genWeight",           &genWeight);
+  m_tree->Branch("kinWeight",           &kinWeight);
+  m_tree->Branch("truthWeight",         &truthWeight);
 
   genBoson_tlv_branch = &genBoson_tlv;
   m_tree->Branch("genBoson_type",       &genBoson_type);
@@ -256,6 +276,8 @@ void TransientTree::clearTruth() {
   truthFilled = false;
 
   genWeight = 1.;
+  kinWeight = 1.;
+  truthWeight = 1.;
 
   genBoson_type = 0;
   genBoson_tlv.SetPxPyPzE(0.,0.,0.,0.);

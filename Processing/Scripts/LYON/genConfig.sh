@@ -19,6 +19,7 @@ outsuff=""
 nperjob=2500000
 cmdlist=commands.list
 hmopts=""
+init=""
 
 usage() {
     echo
@@ -57,7 +58,7 @@ hmpath=${WZDIR}/..
 while getopts "hia:s:r:t:o:v:n:c:f:m:" option; do
     case "$option" in
         h) usage;;
-	i) rm -f ${cmdlist};;
+	i) init="yes";;
         a) analysis=${OPTARG};;
 	s) samples=${OPTARG};;
 	r) reconf=${OPTARG};;
@@ -68,6 +69,7 @@ while getopts "hia:s:r:t:o:v:n:c:f:m:" option; do
 	c) cmdlist=${OPTARG};;
 	f) outsuff=${OPTARG};;
 	m) hmopts=${OPTARG};;
+
     esac
 done
 
@@ -79,6 +81,13 @@ fi
 if [ ! -f ${samples} ]; then
   echo "File ${samples} not found!! Exiting"
   exit 10
+fi
+
+if [ ${cmdlist} ]; then
+    echo "inizialize file lisT ?"
+    if [ ${#init} -ne 0 ]; then  
+	rm -f ${cmdlist}
+    fi    
 fi
 
 #output directory

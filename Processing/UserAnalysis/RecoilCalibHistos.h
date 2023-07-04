@@ -46,13 +46,20 @@ class RecoilCalibHistos : public UserBase {
 
   TProfile* p_ux_phi, *p_uy_phi, *p_ux_set, *p_uy_set;
   TProfile *p_ptOverUpar_set;
-  TProfile *p_ptOverUparCorr_set;
-  TH2F *h_ptOverUparCorr_set;
+  TProfile *p_ptOverUparCorr_set, *p_biasOverPt_pttruth;
+  TProfile *p_DphiUtPt_pttruth, *p_CosDphiUtPt_pttruth, *p_UparOverPtCosDphi_pttruth;
+  TProfile *p_utOverPt_pttruth;
+  TH2F *h_ptOverUparCorr_set, *h_biasOverPt_pttruth;
+  TH2F *h_utOverPt_pttruth;
+  TH2F *h_utMinusPt_pttruth;
+  TH2F *h_DphiUtPt_pttruth;
+  TH2F *h_CosDphiUtPt_pttruth;
   TH2F *h_alphaUpar_set;
-  TProfile2D* p_uperp_vs_set_vs_ptvtrue, *p_upar_vs_set_vs_ptvtrue, *p_uperp_vs_set_vs_ptv, *p_upar_vs_set_vs_ptv;
+  TProfile2D* p_uperp_vs_set_vs_ptvtrue, *p_upar_vs_set_vs_ptvtrue, *p_uperp_vs_set_vs_ptv, *p_upar_vs_set_vs_ptv, *p_upar_vs_set_vs_ptv_highpt, *p_upar_vs_y_vs_ptv_highpt;
   //TH3 if you do not know how to handle TProfile2D like me...
   TH3F* respcorr_vs_set_vs_ptv, *resolcorr_vs_set_vs_ptv, *ut_vs_set_vs_ptvtrue;
   TH3F* respcorr_vs_set_vs_ptvtrue, *resolcorr_vs_set_vs_ptvtrue;
+  TH3F* respcorr_vs_y_vs_ptv, *resolcorr_vs_y_vs_ptv;
   //recoil calibration : applied
   TFile *fSET;
   TH2F* hweight;
@@ -74,7 +81,7 @@ class RecoilCalibHistos : public UserBase {
   TH1F *hweight1D, *hweightSys;
   TH2F * hweight1DSumet;
   TH1D * hweight_smoothing;
-  TH2F * h_ptvtrue_setue_orig, * h_ptvtrue_setue_w;
+  TH2F * h_ptvtrue_setue_orig, * h_ptvtrue_setue_orig_fid, * h_ptvtrue_setue_w;
   
    
    TFile* fHad_iter1;
@@ -99,6 +106,13 @@ class RecoilCalibHistos : public UserBase {
    const double threshold = 18991.1;
    TF1 *f_mykola;
    bool doMykolaSETUE;
+   
+   //rapidity dependence
+   std::vector < TH2F* > h_SumetUE_vs_pT_Yslice;
+   std::vector < TH2F* > h_SumetUE_vs_pT_etaLslice;
+   
+   
+   
    
 };
 

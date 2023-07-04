@@ -11,6 +11,9 @@
 #include "Constants.h"
 #include "LocalSF.h"
 #include "ZvtxWeight.h"
+#include "PvLepWeight.h"
+#include "ONNXWrapper.h"
+#include "genericweight.h"
 
 #include "TString.h"
 
@@ -18,6 +21,9 @@
 #include <vector>
 #include <string>
 #include <exception>
+
+
+//#include <../../onnxruntime-linux-x64-1.15.0/include/onnxruntime_cxx_api.h>
 
 class EventSelector : public Selector {
 
@@ -40,6 +46,12 @@ class EventSelector : public Selector {
 
   static int m_counter;
 
+  bool m_isMultiJet;  // this flag changs the defini of uT, as uT+lepcone20
+  //float m_MJIsolationScale = 1.0;  // Only work when m_isMultiJet=1; scale the "lepcone20"
+  float m_MJIsolationScale_maxcone = 0;  // Only work when m_isMultiJet=1; scale the "lepcone20"
+  float m_MJIsolationScale_ptcone = 1.0;  // Only work when m_isMultiJet=1; scale the "lepcone20"
+  float m_MJIsolationScale_topoetcone = 1.0;  // Only work when m_isMultiJet=1; scale the "lepcone20"
+
   bool m_firstevt;
   bool m_weightsFilled;
 
@@ -48,6 +60,16 @@ class EventSelector : public Selector {
   bool m_userVtxWeight;
   ZvtxWeight* m_VtxReweightingTool = 0;
 
+  bool m_userPvLepWeight;
+  string m_PvLepWeightFile;
+  string m_PvLepWeightSource;
+  string m_PvLepWeightTarget;
+  PvLepWeight* m_PvLepReweightingTool = 0;
+
+  bool m_doGenericWeight;
+  string m_genWeightFile, m_genWeightHist, m_genWeightVar;
+  genericweight* m_genericWeightTool = 0;
+  
   bool m_mWReweight = false, m_blindMass = false, m_blindWidth = false;
   double m_massOffset = 0., m_widthOffset = 0.;
   LineShapeTool* m_lst = 0;
@@ -63,18 +85,27 @@ class EventSelector : public Selector {
   LocalSF* m_SF = 0;
 
   bool                      m_userRecoilCalib;
+  bool                      m_userRecoilCalib_onnx;
   string                    m_userRecoilCalibCh;
   RecoilCalibration*        m_recoilCalibTool = 0;
   RecoilCalibration::SysVar m_recoilCalibSysVar;
   int                       m_recoilCalibSysBinNb;
   string                    m_recoilCorrectionFile;
+  string	            m_recoilCalibFile_AfterBurner;
+  string                    m_recoilCalibFile_HighpT;
+  bool                      m_recoilCalib_AfterBurner;
   bool			    m_RecoilCalibAltReweighting;
   bool			    m_RecoilCalibExpertMode;
   bool 			    m_RecoilCalibRew2D;
   bool 			    m_RecoilCalibRew1D;
   bool 			    m_RecoilCalibInSitu;
-  GeneratorSysRC*           m_SherpaCalibTool = 0;
-  bool 			    m_RecoilCalibSherpa;
+  bool			    m_applySetSys;
+  GeneratorSysRC*           m_GenSysCalibTool = 0;
+  bool 			    m_RecoilCalibGenSys;
+  string                    m_recoilCalibFileGenSys;
+  string                    m_recoilCalibFileGenSys_AfterBurner;
+  bool			    m_recoilCalibGenSys_AfterBurner;
+  ONNXWrapper               *m_OnnxWrapperTool;
 
   string m_recoilAlg;
   bool   m_recoilRmLooseElectrons;

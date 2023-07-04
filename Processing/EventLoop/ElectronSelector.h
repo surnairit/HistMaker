@@ -32,10 +32,11 @@ class ElectronSelector : public Selector {
 
   bool m_userElecSFs;
   LocalSF *m_SF;
-  bool m_isMedium, m_isTight, m_isIsolated, m_isTriggerMatched;
+  bool m_isReqMedium, m_isReqTight, m_isIsolated, m_isTriggerMatched;
   bool m_weightsSet;
   
   bool m_userElecCalib;
+  long m_eleccounter;
   MomentumCorrection* m_momcorr;
   MomentumCorrection::VariationType m_elecCalibSysVar;
   int m_elecCalibSysBinNb;

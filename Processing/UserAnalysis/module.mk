@@ -6,6 +6,6 @@ FILES := UserBase UserAnalysis Example RecoilCalibHistos MicroTreeMaker TruthAna
 DICTFILES :=
 DICT_AUXFILES :=
 # Executable files                                                                                                                                                                                                   
-PROGRAMS := testMJmodules
+PROGRAMS := runMJ
 
 NEEDS_ROOT := yes

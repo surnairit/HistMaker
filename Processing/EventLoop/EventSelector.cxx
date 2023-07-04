@@ -65,6 +65,8 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
   if(m_ptymReweight && m_isMC) {
     cout << endl << "EventSelector : Initializing (pT,y,m) reweighting" << endl;
     m_ptymReweightingTool = new PtYMReweightingTool(source, target, correctionFile, rwtmode);
+    bool useabsy = m_config->getIntParam("PTYM_USEABSY",1);
+    m_ptymReweightingTool->setUseAbsY(useabsy);
   }
 
   // ... Ai reweighting
@@ -76,6 +78,8 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
   if(m_aiReweight && m_isMC) {
     cout << endl << "EventSelector : Initializing (A0...A7) reweighting" << endl;
     m_aiReweightingTool = new AiReweightingTool(source, target, correctionFile /*, aiList*/);
+    bool useabsy = m_config->getIntParam("AI_USEABSY",1);
+    m_aiReweightingTool->setUseAbsY(useabsy);
   }
 
   // ... user efficiency SFs
@@ -89,8 +93,13 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
   // ... recoil corrections
 
   m_userRecoilCalib = m_config->getIntParam("RECOILCALIB_USR",0);
+  m_userRecoilCalib_onnx = m_config->getIntParam("RECOILCALIB_ONNX",0);
+  if(m_userRecoilCalib_onnx)
+    m_userRecoilCalib = false;
   m_userRecoilCalibCh = m_config->getStringParam("RECOILCALIB_Channel","z");
   m_recoilCorrectionFile = m_config->getStringParam("RECOILCALIBDATA","HRcalib13TeV_Z.root");
+  m_recoilCalib_AfterBurner = m_config->getBoolParam("RECOILCALIB_AFTERBURNER", true); //Raimund's afterburner 
+  m_recoilCalibFile_AfterBurner = m_config->getStringParam("RECOILCALIBFILE_AFTERBURNER", "toto"); //Raimund's afterburner 
   if(m_userRecoilCalib && correctionFile!="" && m_isMC) {
     cout << endl << "EventSelector : Initializing Recoil corrections" << endl;
     cout << endl << " - correction data : " << m_calibPath+m_calibTag+correctionFile << endl;
@@ -105,24 +114,44 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
   m_RecoilCalibRew2D = m_config->getBoolParam("RECOILCALIB_REW2D", true); // 2D-reweighting in (pT, SETUE)
   m_RecoilCalibRew1D = m_config->getBoolParam("RECOILCALIB_REW1D", true); // 1D-reweighting in pT (has to be used jointly with 2D)
   m_RecoilCalibInSitu = m_config->getBoolParam("RECOILCALIB_INSITU", true); // 1D-reweighting in pT (has to be used jointly with 2D)
-  m_RecoilCalibSherpa = m_config->getBoolParam("RECOILCALIB_SHERPA", false); // Sherpa to Powheg calibration
-  string recoilCalibFileSherpa = m_config->getStringParam("RECOILCALIBFILE_SHERPA", ""); // Sherpa to Powheg calibration
-  if(m_RecoilCalibSherpa){
+  m_RecoilCalibGenSys = m_config->getBoolParam("RECOILCALIB_GENSYS", false); // Sherpa to Powheg calibration
+  GeneratorSysRC::Generator g = GeneratorSysRC::toEnum( m_config->getStringParam("RECOILCALIB_GENERATOR", "Unknown") ); // Which generator
+  m_recoilCalibFileGenSys = m_config->getStringParam("RECOILCALIBFILE_GENSYS", ""); // Sherpa to Powheg calibration
+  m_recoilCalibGenSys_AfterBurner = m_config->getBoolParam("RECOILCALIB_GENSYS_AFTERBURNER", true); //Raimund's afterburner 
+  m_recoilCalibFile_HighpT = m_config->getStringParam("RECOILCALIBFILE_HIGHPT", "toto"); //Sumet for uT > 100 GeV 
+  m_recoilCalibFileGenSys_AfterBurner = m_config->getStringParam("RECOILCALIBFILE_GENSYS_AFTERBURNER", "toto"); //Raimund's afterburner 
+  if(m_RecoilCalibGenSys){
     m_RecoilCalibRew2D = false;
     m_RecoilCalibRew1D = false;
     m_RecoilCalibInSitu = false;
-    m_SherpaCalibTool = new GeneratorSysRC();
-    m_SherpaCalibTool ->initialize(m_calibPath+m_calibTag+recoilCalibFileSherpa);
+    m_GenSysCalibTool = new GeneratorSysRC(g);
   }
 
+  // Add removed lepton cone20 energy back to recoil for Multijet
+  m_isMultiJet = m_config->getIntParam("ISMULTIJET", 0);
+  //m_MJIsolationScale = m_config->getDoubleParam("MULTIJETSCALE", 1.0);
+  m_MJIsolationScale_maxcone = m_config->getDoubleParam("MJMAXCONESCALE", 0);//correct the maximum of ptcone20 and topoetcone20
+  m_MJIsolationScale_ptcone = m_config->getDoubleParam("MJPTCONESCALE", 1.0);
+  m_MJIsolationScale_topoetcone = m_config->getDoubleParam("MJTOPOETCONESCALE", 1.0);
+  
   // ... user weights or minitree weights
-
   m_userPUWeight = m_config->getIntParam("PUWEIGHT_USR",0);
 
   m_userVtxWeight = m_config->getIntParam("VTXWEIGHT_USR",0);
   if(m_userVtxWeight && m_isMC)
     m_VtxReweightingTool = new ZvtxWeight();
 
+  m_userPvLepWeight = m_config->getIntParam("PVLEPWEIGHT_USR",0);
+  m_PvLepWeightFile = m_config->getStringParam("PVLEPWEIGHT_FILE","");
+  m_PvLepWeightSource = m_config->getStringParam("PVLEPWEIGHT_SOURCE","");
+  m_PvLepWeightTarget = m_config->getStringParam("PVLEPWEIGHT_TARGET","");
+
+  m_doGenericWeight = m_config->getIntParam("GENERICWEIGHT",0);
+  m_genWeightFile   = m_config->getStringParam("GENERICWEIGHT_FILE","SETinput_datamc_Wenu_2017.root");
+  m_genWeightHist   = m_config->getStringParam("GENERICWEIGHT_HIST","datamc_plus");
+  m_genWeightVar    = m_config->getStringParam("GENERICWEIGHT_VAR","sumEtUE");
+
+  
   // recoil response scale factors
 
   m_recoilScaleMET =  m_config->getDoubleParam("RECOIL_SCALE_MET",1.); 
@@ -164,33 +193,60 @@ bool EventSelector::fillAll() {
       m_proctype = m_mcpar->getProcessTypeByMCID(m_treeIn->mcChannelNumber);
       m_McGen = m_mcpar->getGeneratorTypeByMCID(m_treeIn->mcChannelNumber);
 
+      if(m_doGenericWeight)
+	m_genericWeightTool = new genericweight(m_genWeightFile, m_genWeightHist, m_genWeightVar);
+
       if (m_proctype.find("Wminus") != std::string::npos) {
 
 	m_isMCWm = true;
 	if(m_ptymReweightingTool)
 	  m_ptymReweightingTool->initialize("W-", m_sqrts);
+        if(m_userRecoilCalib_onnx)
+          m_OnnxWrapperTool = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/cvx_potential_gradient.onnx");
         if(m_recoilCalibTool)
-          m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting);
+          m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
+        if(m_GenSysCalibTool)
+    	  m_GenSysCalibTool ->initialize(m_calibPath+m_calibTag+m_recoilCalibFileGenSys,m_calibPath+m_calibTag+m_recoilCalibFileGenSys_AfterBurner, GeneratorSysRC::Proc::WMINUS, m_recoilCalibGenSys_AfterBurner);
+        if(m_userPvLepWeight && m_isMC && m_proctype.find("taunu") == std::string::npos)
+          m_PvLepReweightingTool = new PvLepWeight((TString)(m_calibPath+m_calibTag+m_PvLepWeightFile), (TString)m_PvLepWeightSource, 
+						   (TString)m_PvLepWeightTarget, (TString)m_proctype );
 	m_lst = new LineShapeTool( constants::Mw(), constants::Gw(), false, m_DEBUG);
-
+	
       } else if(m_proctype.find("Wplus") != std::string::npos) {
 
 	m_isMCWp = true;
 	if(m_ptymReweightingTool)
 	  m_ptymReweightingTool->initialize("W+", m_sqrts);
+        if(m_userRecoilCalib_onnx)
+          m_OnnxWrapperTool = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/cvx_potential_gradient.onnx");
         if(m_recoilCalibTool)
-          m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting);
+          m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
+        if(m_GenSysCalibTool)
+    	  m_GenSysCalibTool ->initialize(m_calibPath+m_calibTag+m_recoilCalibFileGenSys,m_calibPath+m_calibTag+m_recoilCalibFileGenSys_AfterBurner, GeneratorSysRC::Proc::WPLUS, m_recoilCalibGenSys_AfterBurner);
+        if(m_userPvLepWeight && m_isMC && m_proctype.find("taunu") == std::string::npos)
+          m_PvLepReweightingTool = new PvLepWeight((TString)(m_calibPath+m_calibTag+m_PvLepWeightFile), (TString)m_PvLepWeightSource, 
+						   (TString)m_PvLepWeightTarget, (TString)m_proctype );
 	m_lst = new LineShapeTool( constants::Mw(), constants::Gw(), false, m_DEBUG);
-
+	
       } else if(m_proctype=="Zee" || m_proctype=="Zmumu" || m_proctype=="Ztautau") { 
-
+	
 	m_isMCZ = true;
 	if(m_ptymReweightingTool)
 	  m_ptymReweightingTool->initialize("Z", m_sqrts);
+        if(m_userRecoilCalib_onnx)
+          m_OnnxWrapperTool = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/cvx_potential_gradient.onnx");
         if(m_recoilCalibTool)
-          m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype, m_RecoilCalibAltReweighting);
+          m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
+        if(m_GenSysCalibTool)
+    	  m_GenSysCalibTool ->initialize(m_calibPath+m_calibTag+m_recoilCalibFileGenSys,m_calibPath+m_calibTag+m_recoilCalibFileGenSys_AfterBurner, GeneratorSysRC::Proc::Z, m_recoilCalibGenSys_AfterBurner);
+        if(m_userPvLepWeight && m_isMC){
+	  cout << "you are using pv lep weight tool with Z MC" << endl;
+	  cout << "The tool will not be initialized" << endl;
+	}
+	//m_PvLepReweightingTool = new PvLepWeight((TString)(m_calibPath+m_calibTag+m_PvLepWeightFile), (TString)m_PvLepWeightSource, 
+	//                                         (TString)m_PvLepWeightTarget, (TString)m_proctype );
 	m_lst = new LineShapeTool( constants::Mz(), constants::Gz(), true, m_DEBUG);
-
+ 
       } else
 
         m_userRecoilCalib = false;
@@ -214,7 +270,21 @@ bool EventSelector::fillAll() {
 	cout << "  " << it->first << endl;
       cout << endl;
     }
-    
+    if(m_userRecoilCalib_onnx){	
+    //if(m_DEBUG && m_userRecoilCalib_onnx){	
+      std::map<std::string, std::vector<int64_t>>model_inputs = m_OnnxWrapperTool->GetModelInputs();
+      for ( const auto &p : model_inputs ){
+        std::cout <<"Inputs: "<< p.first << '\t' << p.second.at(0)<<","<< p.second.at(1) << std::endl;
+      } 
+      std::map<std::string, std::vector<int64_t>>model_output = m_OnnxWrapperTool->GetModelOutputs();
+      for ( const auto &p : model_output ){
+        std::cout <<"Outputs: " << p.first << '\t' << p.second.at(0)<<","<< p.second.at(1) << std::endl;
+      } 
+      //std::map<std::string, std::string>meta_data = m_OnnxWrapperTool->GetMETAData();
+      //for ( const auto &p : meta_data ){
+      //  std::cout <<"META data: "<< p.first << '\t' << p.second.at(0) << std::endl;
+      //} 
+    }
     m_firstevt = false;
 
   }
@@ -244,7 +314,7 @@ bool EventSelector::fillAll() {
       else if(m_recoilCalibSysVar>RecoilCalibration::RESOLUTION_EXTSYS_DOWN && m_recoilCalibSysVar<RecoilCalibration::RESPONSE_SYS_UP)
 	m_recoilCalibTool->getBinResponse(genBos, m_treeOut->sumEtUE, binnb);
 
-      if(binnb==m_recoilCalibSysBinNb && m_recoilCalibSysBinNb>0)
+      if(binnb==m_recoilCalibSysBinNb && m_recoilCalibSysBinNb >0 && m_recoilCalibSysVar <  RecoilCalibration::RESPONSE_SYS_UP)
 	m_recoilCalibTool->getCalibratedRecoil(genBos, m_treeOut->sumEtUE, m_treeOut->ut_tlv, m_recoilCalibSysVar);
       else if(binnb ==-1 && m_recoilCalibSysVar>RecoilCalibration::NOMINAL)
 	m_recoilCalibTool->getCalibratedRecoil(genBos, m_treeOut->sumEtUE, m_treeOut->ut_tlv, m_recoilCalibSysVar);
@@ -256,18 +326,96 @@ bool EventSelector::fillAll() {
     if(m_RecoilCalibExpertMode && !m_RecoilCalibInSitu && m_isMC) //non-calibrated case
       m_treeOut->ut_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_recoilAlg], 0., (*m_treeIn->u_phi)[m_recoilAlg], 0.);
     
-    if(m_RecoilCalibExpertMode && m_RecoilCalibSherpa && m_isMC){
-      TLorentzVector genBos;
-      genBos.SetPtEtaPhiE(m_treeIn->tboson_pt, m_treeIn->tboson_eta, m_treeIn->tboson_phi, m_treeIn->tboson_e);
-      m_SherpaCalibTool->getCalibratedRecoil(genBos, m_treeOut->ut_tlv);
+    if(m_RecoilCalibExpertMode && m_RecoilCalibGenSys && m_isMC){
+      m_GenSysCalibTool->getCalibratedRecoil(m_treeOut->genBoson_tlv, m_treeOut->ut_tlv);
+      //m_treeOut->ut_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_recoilAlg], 0., (*m_treeIn->u_phi)[m_recoilAlg], 0.);
     }
-    
+   
+    ///////// ONNX calibration
+
+    if(m_userRecoilCalib_onnx && m_isMC) {
+      //for (unsigned int i=0 ; i<m_OnnxWrapperTool->getNumInputs(); i++)
+      //std::vector<const char*> getOutputNames();
+      //int getNumOutputs();
+      
+      map<string, vector<float>> onnx_in;
+      //log_squash = sign(x) * Log (|x| +1)
+      vector<float>pt(1,(float) TMath::Log( (m_treeOut->genBoson_tlv.Pt()/1000.) + 1));
+      vector<float>setue(1,(float) (m_treeOut->sumEtUE / fabs(m_treeOut->sumEtUE)) * TMath::Log( fabs(m_treeOut->sumEtUE/1000.) + 1));
+      onnx_in["pT_ll"] = pt;
+      onnx_in["sumEtUE"] =setue;
+      auto onnx_out = m_OnnxWrapperTool->Run(onnx_in, 1);	 
+      //cout << "log_squash sumetUE in = " <<onnx_in["sumEtUE"][0] << endl;
+      //cout << "log_squash sumetUE out = " <<onnx_out["sumEtUE_grad"][0] << endl;
+      //undo log_squash
+      //cout << "sumetUE in = " <<m_treeOut->sumEtUE<< endl;
+      m_treeOut->sumEtUE = onnx_out["sumEtUE_grad"][0]/fabs(onnx_out["sumEtUE_grad"][0]) * 1000. * (TMath::Exp(fabs(onnx_out["sumEtUE_grad"][0])) -1); 
+      //cout << "sumetUE out = " <<m_treeOut->sumEtUE<< endl;
+
+    }
+ 
     // ... add inclusive muons, if any
     
     if( m_recoilAddIncMuons )
       for(int i=0; i<m_treeOut->murem_n; i++)
 	m_treeOut->ut_tlv += m_treeOut->murem_tlv[i];
     
+    // ... is go multijet, add the mis-removed lepton ptcone20 energies back to recoil
+    if(m_isMultiJet){
+      TLorentzVector tcone20;//ptcone20
+      TLorentzVector topo20;//topoetcone20
+      for(int i=0; i<m_treeOut->elcut_n; i++)                                                             // loop over selected electrons
+        if( (*m_treeIn->el_inrecoil)[m_treeOut->elcut_index[i]] ) {                                                     //   if inRecoil,
+          tcone20 = m_treeOut->elcut_tlv[i];
+          topo20 = m_treeOut->elcut_tlv[i];
+	  if(m_MJIsolationScale_maxcone){// use the maximum cone
+	    double recoil_maxcone=max(m_treeOut->elcut_ptcone20[i], m_treeOut->elcut_topoetcone20[i]);
+            tcone20.SetPtEtaPhiM(recoil_maxcone * m_MJIsolationScale_maxcone, tcone20.Eta(), tcone20.Phi(), 0.);         // recoil correction, same direction of lepton, "0" mass->bias?
+            m_treeOut->ut_tlv += tcone20;                                                                //     add to uT
+	  }
+	  else{
+            tcone20.SetPtEtaPhiM(m_treeOut->elcut_ptcone20[i] * m_MJIsolationScale_ptcone, tcone20.Eta(), tcone20.Phi(), 0.);         // recoil correction, same direction of lepton, "0" mass->bias?
+            m_treeOut->ut_tlv += tcone20;                                                                //     add to uT
+            topo20.SetPtEtaPhiM(m_treeOut->elcut_topoetcone20[i] * m_MJIsolationScale_topoetcone, topo20.Eta(), topo20.Phi(), 0.);         // recoil correction, same direction of lepton, "0" mass->bias?
+            m_treeOut->ut_tlv += topo20;                                                                //     add to uT
+	  }
+        }
+      for(int i=0; i<m_treeOut->mucut_n; i++)                                                             // loop over selected Muons
+        if( (*m_treeIn->mu_inrecoil)[m_treeOut->mucut_index[i]] ) { 
+          tcone20 = m_treeOut->mucut_tlv[i];
+          topo20 = m_treeOut->mucut_tlv[i];
+	  if(m_MJIsolationScale_maxcone){
+	    double recoil_maxcone=max(m_treeOut->mucut_ptcone20[i], m_treeOut->mucut_topoetcone20[i]);
+            tcone20.SetPtEtaPhiM(recoil_maxcone * m_MJIsolationScale_maxcone, tcone20.Eta(), tcone20.Phi(), 0.);         // recoil correction, same direction of lepton, "0" mass->bias?
+            m_treeOut->ut_tlv += tcone20;                                                                //     add to uT
+	  }
+	  else{
+            tcone20.SetPtEtaPhiM(m_treeOut->mucut_ptcone20[i] * m_MJIsolationScale_ptcone, tcone20.Eta(), tcone20.Phi(), 0.);         // recoil correction, same direction of lepton, "0" mass->bias?
+            m_treeOut->ut_tlv += tcone20;                                                                //     add to uT
+            topo20.SetPtEtaPhiM(m_treeOut->mucut_topoetcone20[i] * m_MJIsolationScale_topoetcone, topo20.Eta(), topo20.Phi(), 0.);         // recoil correction, same direction of lepton, "0" mass->bias?
+            m_treeOut->ut_tlv += topo20;                                                                //     add to uT
+	  }
+        }
+      }
+
+    //MJ corr only applied to recoil, but impacts all following terms
+    
+    //Recalculate SumET
+    m_treeOut->sumEt   = m_treeOut->sumEtUE + m_treeOut->ut_tlv.Pt();
+        //Determine whether to apply or not the uncertainty
+      
+    if (m_userRecoilCalib && m_isMC &&  (m_recoilCalibSysVar == RecoilCalibration::SET_STAT_UP || m_recoilCalibSysVar == RecoilCalibration::SET_STAT_DOWN) ){
+      TLorentzVector genBos;
+      genBos.SetPtEtaPhiE(m_treeIn->tboson_pt, m_treeIn->tboson_eta, m_treeIn->tboson_phi, m_treeIn->tboson_e);
+      std::vector<int> binnb;
+      m_applySetSys = false ;
+      m_recoilCalibTool->getBinSumetSysStat(genBos, m_treeOut->sumEtUE, binnb);
+      for(auto b : binnb) 
+        if( b > 0  &&  b == m_recoilCalibSysBinNb )
+          m_applySetSys = true;
+    }
+
+
     // ... MET
     
     if( m_DEBUG ) {
@@ -346,7 +494,7 @@ bool EventSelector::fillAll() {
       
       cout << endl << "Muons in input tree" << endl;
       for(unsigned int i=0; i<m_treeIn->mu_pt->size(); i++)
-	cout << (*m_treeIn->mu_pt)[i] << " Is in recoil:  "  << elInRecoil[i] << endl;
+	cout << (*m_treeIn->mu_pt)[i] << " Is in recoil:  "  << (*m_treeIn->mu_inrecoil)[i] << endl;
       cout << "      in transient tree" << endl;
       for(int i=0; i<m_treeOut->mucut_n; i++)
 	cout << m_treeOut->mucut_tlv[i].Pt() << " Mu index in transient: " << m_treeOut->mucut_index[i] << endl;
@@ -382,6 +530,8 @@ bool EventSelector::fillAll() {
       m_treeOut->recoW_mT     = sqrt( 2.*m_treeOut->elcut_tlv[0].Pt()*m_treeOut->met_tlv.Pt() *
 				      ( 1-cos(m_treeOut->elcut_tlv[0].DeltaPhi(m_treeOut->met_tlv))) );
       
+      TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->elcut_tlv[0], m_treeOut->uParLepton, m_treeOut->uPerpLepton);
+
     }
     
     if( m_treeOut->mucut_n>=1 /*&& m_treeOut->elcut_n==0*/ ) {
@@ -391,6 +541,8 @@ bool EventSelector::fillAll() {
       m_treeOut->recoW_mT     = sqrt( 2.*m_treeOut->mucut_tlv[0].Pt()*m_treeOut->met_tlv.Pt() *
 				      ( 1-cos(m_treeOut->mucut_tlv[0].DeltaPhi(m_treeOut->met_tlv))) );
       
+      TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->mucut_tlv[0], m_treeOut->uParLepton, m_treeOut->uPerpLepton);
+
     }
   
     // ... Z variables 
@@ -433,6 +585,7 @@ bool EventSelector::fillAll() {
     m_treeOut->pileupWeight = (m_isMC) ? getWeight(Selector::PileUp) : 1.;
     m_treeOut->sumetWeight  = (m_isMC) ? getWeight(Selector::SumET) : 1.;
     m_treeOut->vertexWeight = (m_isMC) ? getWeight(Selector::Zvtx) : 1.;
+    m_treeOut->pvlepWeight = (m_isMC) ? getWeight(Selector::PvLep) : 1.;
     m_treeOut->objectWeight = (m_isMC) ? getWeight(Selector::Leptons) : 1.;
     m_treeOut->eventWeight  = (m_isMC) ? getWeight(Selector::Total) : 1.;
 
@@ -465,13 +618,20 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
   // SumET
   //together with an additional small correction on uT
   float weight_sumet = 1., weight_utcorr = 1.;
-  if(m_userRecoilCalib && (!m_RecoilCalibExpertMode || m_RecoilCalibRew2D) ){
+  if(m_applySetSys == true){
     m_recoilCalibTool->getSETWeight (m_CalUt, m_treeOut->genBoson_tlv.Pt(), m_treeOut->sumEtUE, weight_sumet, m_recoilCalibSysVar,(m_RecoilCalibExpertMode && !m_RecoilCalibRew1D) ? false : true );  
-    m_recoilCalibTool->getUtCorrWeight(m_CalUt, weight_utcorr );  
+    m_recoilCalibTool->getUtCorrWeight(m_CalUt, weight_utcorr );
   }
-  
+  else if(m_userRecoilCalib){
+    m_recoilCalibTool->getSETWeight (m_CalUt, m_treeOut->genBoson_tlv.Pt(), m_treeOut->sumEtUE, weight_sumet, RecoilCalibration::NOMINAL ,(m_RecoilCalibExpertMode && !m_RecoilCalibRew1D) ? false : true );  
+    m_recoilCalibTool->getUtCorrWeight(m_CalUt, weight_utcorr );
+  }
+  else if(m_RecoilCalibExpertMode && m_RecoilCalibGenSys && m_isMC){
+    m_GenSysCalibTool->getWeight (m_treeOut->sumEtUE, m_treeOut->genBoson_tlv.Pt(), weight_sumet);
+  }
+  weight_sumet *= weight_utcorr;  
   if(wtype==Selector::SumET)
-    return weight_sumet * weight_utcorr;
+    return weight_sumet;
 
   // vertex Z distribution
 
@@ -480,6 +640,19 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     weight_vertex = m_VtxReweightingTool->getZvtxWeight(m_sqrts, m_treeIn->vxp_z0);
   if(wtype==Selector::Zvtx)
     return weight_vertex;
+    
+  // PvLep scale factor
+
+  double weight_pvlep = 1.;
+  if(m_userPvLepWeight && m_isMC && m_PvLepReweightingTool )
+    weight_pvlep = m_PvLepReweightingTool->getPvLepWeight(m_treeOut->genBoson_tlv.Pt());
+  if(wtype==Selector::PvLep)
+    return weight_pvlep;
+
+  // Generic weight, if any
+  double weight_generic = 1.;
+  if(m_doGenericWeight && m_isMC && m_genericWeightTool)
+    weight_generic = m_genericWeightTool->getWeight(m_treeOut->sumEtUE);
 
   // generator weight
 
@@ -526,7 +699,7 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     }
 
   }
-  
+
   if(wtype==Selector::Truth)
     return weight_truth;
 
@@ -612,7 +785,7 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
 
   // total event weight
   
-  double weight_total = weight_pileup * weight_sumet * weight_vertex * weight_gen * weight_truth * weight_object;  
+  double weight_total = weight_pileup * weight_sumet * weight_vertex * weight_pvlep * weight_gen * weight_truth * weight_object * weight_generic;
   if(wtype==Selector::Total)
     return weight_total;
   

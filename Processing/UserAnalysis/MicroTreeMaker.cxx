@@ -261,12 +261,12 @@ bool MicroTreeMaker::FillTreeZ(bool reco) {
     tree_lep2_pt_reco = (reco) ? (m_treeOut->elcut_tlv)[1].Pt() : 0.;
     tree_lep1_charge_reco = (reco) ? (m_treeOut->elcut_charge)[0] : 0.;
     tree_lep2_charge_reco = (reco) ? (m_treeOut->elcut_charge)[1] : 0.;
-    tree_lep1_quality_reco = (reco) ? (m_treeOut->elcut_passID)[0] : 0.; 
-    tree_lep2_quality_reco = (reco) ? (m_treeOut->elcut_passID)[1] : 0.; 
-    tree_lep1_ptvarcone20  = (reco) ? (*m_treeIn->el_isolation)[0]["ptvarcone20"] : 0 ;
-    tree_lep2_ptvarcone20  = (reco) ? (*m_treeIn->el_isolation)[1]["ptvarcone20"] : 0 ;
-    tree_lep1_topoetcone20 = (reco) ? (*m_treeIn->el_isolation)[0]["topoetcone20"] : 0 ;
-    tree_lep2_topoetcone20 = (reco) ? (*m_treeIn->el_isolation)[1]["topoetcone20"] : 0 ;
+    tree_lep1_quality_reco = (reco) ? (m_treeOut->elcut_MediumID)[0] : 0.; 
+    tree_lep2_quality_reco = (reco) ? (m_treeOut->elcut_MediumID)[1] : 0.; 
+    tree_lep1_ptvarcone20  = (reco) ? (*m_treeIn->el_isolation)[m_treeOut->elcut_index[0]]["ptvarcone20"] : 0 ;
+    tree_lep2_ptvarcone20  = (reco) ? (*m_treeIn->el_isolation)[m_treeOut->elcut_index[1]]["ptvarcone20"] : 0 ;
+    tree_lep1_topoetcone20 = (reco) ? (*m_treeIn->el_isolation)[m_treeOut->elcut_index[0]]["topoetcone20"] : 0 ;
+    tree_lep2_topoetcone20 = (reco) ? (*m_treeIn->el_isolation)[m_treeOut->elcut_index[1]]["topoetcone20"] : 0 ;
     tree_dilep_pT = (reco) ? (m_treeOut->recoZ_tlv).Pt() : 0.;
     tree_dilep_pTx =(reco) ? (m_treeOut->recoZ_tlv).Px() : 0.;
     tree_dilep_pTy =(reco) ? (m_treeOut->recoZ_tlv).Py() : 0.;
@@ -281,17 +281,17 @@ bool MicroTreeMaker::FillTreeZ(bool reco) {
     tree_lep2_charge_reco = (reco) ? (m_treeOut->mucut_charge)[1] : 0.;
     tree_lep1_quality_reco =  0.; 
     tree_lep2_quality_reco = 0.; 
-    tree_lep1_ptvarcone20  = (reco) ? (*m_treeIn->mu_isolation)[0]["ptvarcone20"] : 0 ;
-    tree_lep2_ptvarcone20  = (reco) ? (*m_treeIn->mu_isolation)[1]["ptvarcone20"] : 0 ;
-    tree_lep1_topoetcone20 = (reco) ? (*m_treeIn->mu_isolation)[0]["topoetcone20"] : 0 ;
-    tree_lep2_topoetcone20 = (reco) ? (*m_treeIn->mu_isolation)[1]["topoetcone20"] : 0 ;
+    tree_lep1_ptvarcone20  = (reco) ? (*m_treeIn->mu_isolation)[m_treeOut->mucut_index[0]]["ptvarcone20"] : 0 ;
+    tree_lep2_ptvarcone20  = (reco) ? (*m_treeIn->mu_isolation)[m_treeOut->mucut_index[1]]["ptvarcone20"] : 0 ;
+    tree_lep1_topoetcone20 = (reco) ? (*m_treeIn->mu_isolation)[m_treeOut->mucut_index[0]]["topoetcone20"] : 0 ;
+    tree_lep2_topoetcone20 = (reco) ? (*m_treeIn->mu_isolation)[m_treeOut->mucut_index[1]]["topoetcone20"] : 0 ;
     tree_dilep_pT = (reco) ? (m_treeOut->recoZ_tlv).Pt() : 0.;
     tree_dilep_pTx =(reco) ? (m_treeOut->recoZ_tlv).Px() : 0.;
     tree_dilep_pTy =(reco) ? (m_treeOut->recoZ_tlv).Py() : 0.;
   }
 
-  tree_boson_rapidity_reco = (m_isSignal) ? (m_treeOut->recoZ_tlv).Rapidity() : 0.;  
-  tree_boson_m_reco = (m_isSignal) ? (m_treeOut->recoZ_tlv).M() : 0.;  
+  tree_boson_rapidity_reco = (reco) ? (m_treeOut->recoZ_tlv).Rapidity() : 0.;  
+  tree_boson_m_reco = (reco) ? (m_treeOut->recoZ_tlv).M() : 0.;  
   
 
   return true;

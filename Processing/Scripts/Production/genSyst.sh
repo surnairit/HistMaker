@@ -27,33 +27,31 @@ done
 
 NPERJOB=10000000
 
-# Nominal
+Sherpa_calib=""
 if [[ "$channel" == *"plus"* ]]; then
-
-  genConfig.sh -c commands_${analysis}_gensys_sherpa_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_sherpa_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB} -t GenSyst \
-    -r "AI_REWEIGHT : 0 ; PTYM_RWTMODE : Dim2_pTY ; RECOILCALIB_EXPERT : true ; RECOILCALIB_SHERPA : true ; RECOILCALIBFILE_SHERPA : HRCalib_Sherpa_to_Powheg_wplus_${sqrts}TeV.root ; PTYM_REWEIGHT : 1 ; PTYM_TARGET :  Powheg_${sqrts}TeV ; PTYM_SOURCE : Sherpa_${sqrts}TeV"
-
+  Sherpa_calib="wplus"
 elif [[ "$channel" == *"minus"* ]]; then
-
-  genConfig.sh -c commands_${analysis}_gensys_sherpa_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_sherpa_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB} -t GenSyst \
-    -r "AI_REWEIGHT : 0 ; PTYM_RWTMODE : Dim2_pTY ; RECOILCALIB_EXPERT : true ; RECOILCALIB_SHERPA : true ; RECOILCALIBFILE_SHERPA : HRCalib_Sherpa_to_Powheg_wminus_${sqrts}TeV.root ; PTYM_REWEIGHT : 1 ; PTYM_TARGET :  Powheg_${sqrts}TeV ; PTYM_SOURCE : Sherpa_${sqrts}TeV"
-
+  Sherpa_calib="wminus"
 elif [[ "$channel" == *"z"* ]]; then
-
-  genConfig.sh -c commands_${analysis}_gensys_sherpa_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_sherpa_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB} -t GenSyst \
-    -r "AI_REWEIGHT : 0 ; PTYM_RWTMODE : Dim2_pTY ; RECOILCALIB_EXPERT : true ; RECOILCALIB_SHERPA : true ; RECOILCALIBFILE_SHERPA : HRCalib_Sherpa_to_Powheg_zmumu_${sqrts}TeV.root ; PTYM_REWEIGHT : 1 ; PTYM_TARGET :  Powheg_${sqrts}TeV ; PTYM_SOURCE : Sherpa_${sqrts}TeV"
-
+  Sherpa_calib="zmumu"
 fi
 
-genConfig.sh -c commands_${analysis}_gensys_sig_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB} -t GenSyst \
-    -r "AI_REWEIGHT : 0 ; RECOILCALIB_USR : 0"
+##Will need to modify PVLEPWEIGHT_FILE : PvLepCorrection_13TeV.root when electron and 5 TeV are available
 
+genConfig.sh -c commands_${analysis}_gensys_sherpa_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+  -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_sherpa_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB} -t GenSyst \
+  -r "RECOILCALIB_EXPERT : true ; RECOILCALIB_GENSYS : true ; RECOILCALIB_GENERATOR : SHERPA ;  RECOILCALIBFILE_GENSYS : HRCalib_genSys_${sqrts}TeV.root ; PTYM_REWEIGHT : 1 ; PTYM_RWTMODE : Dim2_pTY ; PTYM_TARGET :  Powheg_${sqrts}TeV ; PTYM_SOURCE : Sherpa_${sqrts}TeV ; PVLEPWEIGHT_USR : 1 ; PVLEPWEIGHT_FILE : PvLepCorrection_${sqrts}TeV.root ; PVLEPWEIGHT_SOURCE : sherpa ; PVLEPWEIGHT_TARGET : powheg ; AI_SOURCE : Sherpa"
+
+genConfig.sh -c commands_${analysis}_gensys_ph7_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+  -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_PhH7_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB} -t GenSyst \
+  -r "RECOILCALIB_EXPERT : true ; RECOILCALIB_GENSYS : true ; RECOILCALIB_GENERATOR : POWHEGHERWIG7 ;  RECOILCALIBFILE_GENSYS : HRCalib_genSys_${sqrts}TeV.root ; PTYM_REWEIGHT : 1 ; PTYM_RWTMODE : Dim2_pTY ; PTYM_TARGET :  Powheg_${sqrts}TeV ; PTYM_SOURCE : PowhegHerwig7_${sqrts}TeV ; PVLEPWEIGHT_USR : 1 ; PVLEPWEIGHT_FILE : PvLepCorrection_${sqrts}TeV.root ; PVLEPWEIGHT_SOURCE : herwig ; PVLEPWEIGHT_TARGET : powheg ; AI_SOURCE : Herwig"
+
+genConfig.sh -c commands_${analysis}_gensys_powheg_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+  -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB} -t GenSyst \
+  -r " PVLEPWEIGHT_USR : 0 ; PTYM_REWEIGHT : 0 ; RECOILCALIB_USR : 0"
 
 # Submit
 
 launchConfig.sh -c commands_${analysis}_gensys_sherpa_${channel}_${sqrts}TeV.list
-launchConfig.sh -c commands_${analysis}_gensys_sig_${channel}_${sqrts}TeV.list
+launchConfig.sh -c commands_${analysis}_gensys_ph7_${channel}_${sqrts}TeV.list
+launchConfig.sh -c commands_${analysis}_gensys_powheg_${channel}_${sqrts}TeV.list

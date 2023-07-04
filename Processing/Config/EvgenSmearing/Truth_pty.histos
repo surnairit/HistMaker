@@ -1,5 +1,5 @@
 Truth:
-- ["bmass;    m_{V} [MeV]",                          "1>0",               "genBoson_tlv.M()",  100, 50000, 150000 ]
+- ["bmass;    m_{V} [MeV]",                          "1>0",               "genBoson_tlv.M()",  150, 0, 150000 ]
 - ["bmT;      m_{T}^{W} [MeV]",                      "1>0",               "genBoson_mT",  200, 0, 200000 ]
 - ["bpt;      p_{T}^{V} [MeV]",                      "1>0",               "genBoson_tlv.Pt()",  50, 0, 50000 ]
 - ["brap;     y_{V}",                                "1>0",               "genBoson_tlv.Rapidity()", 100, -5, 5 ]

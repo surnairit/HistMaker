@@ -19,8 +19,8 @@ AiReweightingTool::AiReweightingTool(std::string source, std::string target, std
   
   TFile *weightsFile = TFile::Open(weightsFileName.c_str());
   if ( !weightsFile ) {
-    std::cout << std::endl << "ERROR: could not open file with weights: " << weightsFileName << std::endl;
-    return;
+    std::cout << std::endl << "ERROR: could not open file with weights: " << weightsFileName << " -> Exiting!!" << std::endl;
+    exit(10);
   } else {
     std::cout << std::endl << "AiReweightingTool" << std::endl;
     std::cout << "Successfully opened file: " << weightsFileName << std::endl;
@@ -40,6 +40,7 @@ AiReweightingTool::AiReweightingTool(std::string source, std::string target, std
 
   // Polarization coefficients
 
+  m_useAbsY = true;
   m_interpolateAi = false;
   m_impose_physical_pol_constraint = false;
 
@@ -68,6 +69,9 @@ AiReweightingTool::AiReweightingTool(std::string source, std::string target, std
 	buffersource = (TH1*) weightsFile->Get((source+"/a"+ss.str()+varnames.at(ivariable)+polnames[ibosons]).c_str());
 	buffertarget = (TH1*) weightsFile->Get((target+"/a"+ss.str()+varnames.at(ivariable)+polnames[ibosons]).c_str());
 	
+	//	cout << source+"/a"+ss.str()+varnames.at(ivariable)+polnames[ibosons] << " " << buffersource << endl;
+	//	cout << target+"/a"+ss.str()+varnames.at(ivariable)+polnames[ibosons] << " " << buffertarget << endl;
+
 	//Test the histo presence
 	if ( (buffersource == 0 || buffertarget == 0) ) {
 	  if( imom <= 4 ) {
@@ -86,6 +90,8 @@ AiReweightingTool::AiReweightingTool(std::string source, std::string target, std
 
     }
     
+    //    cout << isok << " " << ivariable << " " << m_ipolvar << endl;
+
     if (isok && m_ipolvar==-99) {
       m_ipolvar=ivariable;
       if ( NoNLOTerms ) m_runoverai=5;
@@ -94,8 +100,14 @@ AiReweightingTool::AiReweightingTool(std::string source, std::string target, std
     
   }  
   
-  cout << "Available polarization maps: "<< ((m_ipolvar==0)?"_vs_pty":((m_ipolvar==1)?"_vs_pt":((m_ipolvar==2)?"_vs_y":"no"))) 
-       <<" with " << m_runoverai << " coefficients" << endl;
+  cout << "  Available polarization maps: "<< ((m_ipolvar==0)?"_vs_pty":((m_ipolvar==1)?"_vs_pt":((m_ipolvar==2)?"_vs_y":"no"))) 
+       << "    with " << m_runoverai << " coefficients" << endl;
+  cout << "  Use Abs(y):        " << m_useAbsY << endl;
+  cout << "  Use Interpolation: " << m_interpolateAi << endl;
+  if(m_ipolvar==-99) {
+    cout << "No polarization maps found (or not found for all bosons). Exiting!!";
+    exit(10);
+  }
 
 }
 
@@ -133,14 +145,19 @@ double AiReweightingTool::GetPolarisationWeight (double ptGen, double yGen, doub
   }
 
   int bin_source=0, bin_target=0, binx=0, biny=0;
+
+  double ayGen = yGen;
+  if(m_useAbsY)
+    ayGen = fabs(yGen);
+
   switch(m_ipolvar) {
 
   case 0 : // abs(y) vs Pt
     
-    binx =  TMath::Range( 1, m_h_aimom_source[0]->GetXaxis()->GetNbins(), m_h_aimom_source[0]->GetXaxis()->FindBin(fabs(yGen)) );
+    binx =  TMath::Range( 1, m_h_aimom_source[0]->GetXaxis()->GetNbins(), m_h_aimom_source[0]->GetXaxis()->FindBin(ayGen) );
     biny =  TMath::Range( 1, m_h_aimom_source[0]->GetYaxis()->GetNbins(), m_h_aimom_source[0]->GetYaxis()->FindBin(ptGen/1000.) );
     bin_source = m_h_aimom_source[0]->GetBin(binx, biny); 
-    binx =  TMath::Range( 1, m_h_aimom_target[0]->GetXaxis()->GetNbins(), m_h_aimom_target[0]->GetXaxis()->FindBin(fabs(yGen)) );
+    binx =  TMath::Range( 1, m_h_aimom_target[0]->GetXaxis()->GetNbins(), m_h_aimom_target[0]->GetXaxis()->FindBin(ayGen) );
     biny =  TMath::Range( 1, m_h_aimom_target[0]->GetYaxis()->GetNbins(), m_h_aimom_target[0]->GetYaxis()->FindBin(ptGen/1000.) );
     bin_target = m_h_aimom_target[0]->GetBin(binx, biny); 
     break;
@@ -153,8 +170,8 @@ double AiReweightingTool::GetPolarisationWeight (double ptGen, double yGen, doub
 
   case 2 :// abs(y) 
 
-    bin_source = TMath::Range( 1, m_h_aimom_source[0]->GetNbinsX(), m_h_aimom_source[0]->FindBin(fabs(yGen)) );
-    bin_target = TMath::Range( 1, m_h_aimom_target[0]->GetNbinsX(), m_h_aimom_target[0]->FindBin(fabs(yGen)) );
+    bin_source = TMath::Range( 1, m_h_aimom_source[0]->GetNbinsX(), m_h_aimom_source[0]->FindBin(ayGen) );
+    bin_target = TMath::Range( 1, m_h_aimom_target[0]->GetNbinsX(), m_h_aimom_target[0]->FindBin(ayGen) );
     break;
     
   }
@@ -186,8 +203,8 @@ double AiReweightingTool::GetPolarisationWeight (double ptGen, double yGen, doub
 	ai_source[imom] = m_h_aimom_source[boson*m_runoverai+imom]->GetBinContent(bin_source);
 	ai_target[imom] = m_h_aimom_target[boson*m_runoverai+imom]->GetBinContent(bin_target);
       } else {
-	ai_source[imom] = m_h_aimom_source[boson*m_runoverai+imom]->Interpolate( fabs(yGen), ptGen/1000. );
-	ai_target[imom] = m_h_aimom_target[boson*m_runoverai+imom]->Interpolate( fabs(yGen), ptGen/1000. );
+	ai_source[imom] = m_h_aimom_source[boson*m_runoverai+imom]->Interpolate( ayGen, ptGen/1000. );
+	ai_target[imom] = m_h_aimom_target[boson*m_runoverai+imom]->Interpolate( ayGen, ptGen/1000. );
       }
 
     }
@@ -197,6 +214,16 @@ double AiReweightingTool::GetPolarisationWeight (double ptGen, double yGen, doub
   double source = TLVUtils::AiPolSum(ai_source, aimom);
   double target = TLVUtils::AiPolSum(ai_target, aimom);
   bool debug = false;
+
+  // cout << endl << "AiRew debug" << endl;
+  // cout << " - pT,y : " << ptGen/1000. << " " << ayGen << endl;
+  // cout << " - Ai : " << endl;
+  // for(unsigned int imom = 0; imom < m_ainb; imom++)
+  //   cout << "   " << imom << " " << ai_source[imom] << " / " << ai_target[imom] << endl;
+  // cout << " - polynoms : " << endl;
+  // for(unsigned int imom = 0; imom < m_ainb; imom++)
+  //   cout << "   " << imom << " " << aimom[imom] << endl;
+  // cout << " - weight : " << target/source << " = " << target << " / " << source << endl;
 
   // calculated cross section should in principle be positive!
   if (source < 0.)
@@ -214,7 +241,7 @@ double AiReweightingTool::GetPolarisationWeight (double ptGen, double yGen, doub
   //  sometimes negative weights appear, which we leave intact, though
   //  this seems unreasonable and may need further debugging/understanding?!
   if (TMath::Abs(weight) < 0.1) {
-    std::cout << "Small pol weight " << weight << std::endl;
+    std::cout << std::endl << "Small pol weight " << weight << std::endl;
     weight = 0.1*(weight>0 ? +1.0 : -1.0);
     debug = true;
   } else if (TMath::Abs(weight) > 10.) {
@@ -222,9 +249,10 @@ double AiReweightingTool::GetPolarisationWeight (double ptGen, double yGen, doub
     weight = 10.*(weight>0 ? +1.0 : -1.0);
     debug = true;
   }
-  
+
+  //  debug=true;
   if (debug) {
-    std::cout << "boson pt, y, m " << ptGen << " " << yGen << " " << mGen << std::endl;
+    std::cout << "boson pt, y, ay, m : " << ptGen << " " << yGen << " " << ayGen << " " << mGen << std::endl;
     std::cout << "Ai source ";
     for (unsigned int imom = 0; imom < m_runoverai; imom++)
       std::cout << ai_source[imom] << " ";    

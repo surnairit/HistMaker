@@ -6,6 +6,8 @@
 #include "ParamMC.h"            
 #include "PtYMReweightingTool.h"
 #include "AiReweightingTool.h"  
+#include "LineShapeTool.h"  
+#include "Constants.h"
 #include "TLVUtils.h"
 
 #include <vector>
@@ -18,7 +20,7 @@ class TruthSelector : public Selector {
   TruthSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config, double sqrts);
   ~TruthSelector() {}
 
-  void clear() { m_treeOut->clearTruth(); m_treeOut->clearTruthSmeared(); m_weightVariations.clear(); }
+  void clear() { m_treeOut->clearTruth(); m_treeOut->clearTruthSmeared(); m_weightVariations.clear(); m_weightsFilled = false; }
   bool fillAll();
   double getWeight(Selector::WeightType wtype=Selector::Total, unsigned int idx=0);
   string getProcessType() { return m_proctype; }
@@ -31,14 +33,21 @@ class TruthSelector : public Selector {
   int    m_kinType;
   double m_sqrts;
   bool   m_applySmearing;
-  int    m_smearingMode;
+  int    m_smearingMode, m_smearingType;
   SmearingTool* m_smearing;
 
-  // Variables for PtY reweighting
   bool m_firstevt;
+  bool m_weightsFilled;
+
+  // Variables for PtY reweighting
   ParamsMC* m_mcpar = 0;
   bool m_isMCWm, m_isMCWp, m_isMCZ;
   string m_proctype;
+
+  bool m_mWReweight = false;
+  double m_massOffset = 0., m_widthOffset = 0.;
+  double m_massNominal = constants::Mw()*1000., m_widthNominal = constants::Gw()*1000.;
+  LineShapeTool* m_lst = 0;
 
   // PtY reweighting 
   bool m_ptymReweight;

@@ -60,7 +60,7 @@ void LineShape::addBoson(GaugeBoson* b) {
   double wfac = 1;
   if( m_useRunningWidth && b->getMass()>0. )
     wfac = 1./sqrt( 1. + b->getWidth()*b->getWidth()/b->getMass()/b->getMass() );
-  
+
   m_M.push_back( b->getMass()*wfac );
   m_M2.push_back( b->getMass()*b->getMass()*wfac*wfac );
   m_G.push_back( b->getWidth()*wfac );
@@ -185,34 +185,54 @@ double LineShape::getCharge()
 
 void LineShape::setMass(int iBoson, double mass) 
 {
+  
+  if( (unsigned int)iBoson>=m_boson.size() )
+    return;
+  
+  m_boson[iBoson]->setMass( mass );
+  double width = m_boson[iBoson]->getWidth();
+  
+  double wfac = 1;
+  if( m_useRunningWidth && mass>0. )
+    wfac = 1./sqrt( 1. + width*width/mass/mass );
+  
+  m_M[iBoson] = mass*wfac;
+  m_M2[iBoson] = mass*mass*wfac*wfac;
+  
+}
+
+void LineShape::setWidth(int iBoson, double width) {
+  
+  if( (unsigned int)iBoson>=m_boson.size() )
+    return;
+  
+  m_boson[iBoson]->setWidth( width );
+  double mass = m_boson[iBoson]->getMass();
+  
+  double wfac = 1;
+  if( m_useRunningWidth && mass>0. )
+    wfac = 1./sqrt( 1. + width*width/mass/mass );
+  
+  m_G[iBoson] = width*wfac;
+  m_G2[iBoson] = width*width*wfac*wfac;
+  
+}
+
+void LineShape::setMassWidth(int iBoson, double mass, double width) 
+{
 
   if( (unsigned int)iBoson>=m_boson.size() )
     return;
-
+  
   m_boson[iBoson]->setMass( mass );
-  double width = m_boson[iBoson]->getWidth();
-
+  m_boson[iBoson]->setWidth( width );
+  
   double wfac = 1;
   if( m_useRunningWidth && mass>0. )
     wfac = 1./sqrt( 1. + width*width/mass/mass );
 
   m_M[iBoson] = mass*wfac;
   m_M2[iBoson] = mass*mass*wfac*wfac;
-
-}
-
-void LineShape::setWidth(int iBoson, double width) {
-
-  if( (unsigned int)iBoson>=m_boson.size() )
-    return;
-
-  m_boson[iBoson]->setWidth( width );
-  double mass = m_boson[iBoson]->getMass();
-
-  double wfac = 1;
-  if( m_useRunningWidth && mass>0. )
-    wfac = 1./sqrt( 1. + width*width/mass/mass );
-
   m_G[iBoson] = width*wfac;
   m_G2[iBoson] = width*width*wfac*wfac;
 
@@ -393,7 +413,7 @@ void LineShape::print() {
   cout << endl;
   cout << "LineShape properties : " << endl;
   cout << "Nb of bosons : " << m_nBoson << endl;
-
+  cout << "Resonance parameters (in CONSTANT WIDTH!):" << endl;
   for(int i = 0; i<m_nBoson; i++) {
 
     cout << "  " << i << "  - mass / width : " << m_M[i] << " / " << m_G[i] << endl;

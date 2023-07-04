@@ -6,6 +6,8 @@
 #include "ConfigTool.h"
 
 #include <iostream>
+#include <string>
+#include <vector>
 
 #include "TH1F.h"
 #include "TH2F.h"
@@ -36,6 +38,13 @@ class UserBase {
 
   double m_normFactor=1.;
   inline void setNormFactor(double norm) { m_normFactor = norm; }
+
+  // for weights
+  vector<double> m_weights;
+  vector<string> m_weightnames;
+  inline void addWeightNames(vector<string> weightNames) { for (auto s : weightNames) m_weightnames.push_back(s); }
+  inline void addWeightVariations(vector<double> weights) { for (auto w : weights) m_weights.push_back(w); }
+  inline void resetWeights() { m_weights.clear(); }
 
 };
 

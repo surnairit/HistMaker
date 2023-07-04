@@ -25,16 +25,20 @@ class TransientTree {
     int                          elcut_n;
     vector<int>                  elcut_index;
     vector<double>               elcut_charge;
-    vector<double>               elcut_passID;
+    vector<double>               elcut_LooseID;
+    vector<double>               elcut_MediumID;
+    vector<double>               elcut_TightID;
     vector<double>               elcut_offlineWeight;
     vector<double>               elcut_offlineMCEff;
     vector<double>               elcut_triggerWeight;
     vector<double>               elcut_triggerMCEff;
     vector<double>               elcut_triggerMatched;
     vector<double>               elcut_isIsolated;
+    vector<double>               elcut_ptcone20;
+    vector<double>               elcut_topoetcone20;
+    vector<double>               elcut_ptvarcone20topT;
     vector<TLorentzVector>       elcut_tlv;
     vector<TLorentzVector>*      elcut_tlv_branch;
-    int                          el_quality;
 
     void branchElectrons();    
     void clearElectrons();    
@@ -44,17 +48,19 @@ class TransientTree {
     int                          mucut_n;
     vector<int>                  mucut_index;
     vector<double>               mucut_charge;
-    vector<double>               mucut_passID; 
+    vector<double>               mucut_TightID;
     vector<double>               mucut_offlineWeight;
     vector<double>               mucut_offlineMCEff;
     vector<double>               mucut_triggerWeight;
     vector<double>               mucut_triggerMCEff;
     vector<double>               mucut_triggerMatched;
     vector<double>               mucut_isIsolated;
+    vector<double>               mucut_ptcone20;
+    vector<double>               mucut_topoetcone20;
+    vector<double>               mucut_ptvarcone20topT;
     vector<TLorentzVector>       mucut_tlv;
     vector<TLorentzVector>*      mucut_tlv_branch;
-    int                          mu_quality;
-
+ 
     int                          murem_n;
     vector<TLorentzVector>       murem_tlv;
     vector<TLorentzVector>*      murem_tlv_branch;
@@ -67,6 +73,8 @@ class TransientTree {
     int                          jetcut_n;
     vector<int>                  jetcut_index;
     vector<double>               jetcut_weight;
+    vector<double>               jetcut_drmu;
+    vector<double>               jetcut_drel;
     vector<TLorentzVector>       jetcut_tlv;
     vector<TLorentzVector>*      jetcut_tlv_branch;
 
@@ -81,6 +89,7 @@ class TransientTree {
     double                       pileupWeight;
     double                       sumetWeight;
     double                       vertexWeight;
+    double                       pvlepWeight;
     double                       objectWeight;
     double                       vxp_z0Rew;
 
@@ -123,6 +132,8 @@ class TransientTree {
     bool                         truthFilled;
 
     double                       genWeight;
+    double                       kinWeight;
+    double                       truthWeight;
 
     int                          genBoson_type;
     double                       genBoson_mT;

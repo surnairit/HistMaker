@@ -11,6 +11,7 @@
 #include "TTreeFormula.h"
 #include "TH1D.h"
 #include "TH1F.h"
+#include "TF1.h"
 
 #include "DBGUtils.h"
 #include "ConfigTool.h"

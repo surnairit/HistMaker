@@ -57,6 +57,10 @@ LineShapeTool::LineShapeTool( double massIni, double widthIni, bool isNC, bool d
     
   }
 
+  cout << endl << "LineShapeTool initialization" << endl;
+  m_lineshape->print();
+  cout << endl;
+
 }
 
 
@@ -118,16 +122,14 @@ double LineShapeTool::reweightMassWidthTo( int i1, int i2, double m, double mass
   double massIni  = m_lineshape->getBoson( 0 )->getMass();
   double widthIni = m_lineshape->getBoson( 0 )->getWidth();
 
-  m_lineshape->setMass( 0, massNew );
-  m_lineshape->setWidth( 0, widthNew );
+  m_lineshape->setMassWidth( 0, massNew, widthNew );
   double num = m_lineshape->dSdM( m, i1, i2, m_iOut1, m_iOut2 );
 
-  m_lineshape->setMass( 0, massIni );
-  m_lineshape->setWidth( 0, widthIni );
+  m_lineshape->setMassWidth( 0, massIni, widthIni );
   double den = m_lineshape->dSdM( m, i1, i2, m_iOut1, m_iOut2 );
 
   if( m_debug ) {
-    cout << endl;
+    cout << endl << "DEBUG : " << endl;
     cout << "initial mass = " << massIni << " / " << widthIni << endl;
     cout << "target mass  = " << massNew << " / " << widthNew << " / " << massNew-massIni << " / " << (massNew-massIni)/massIni << endl;
     cout << "mass evt     = " << m << endl;
@@ -355,6 +357,13 @@ void LineShapeTool::checkIncoming(int& i1, int& i2)
 	i2 = abs(i1)+1;
     }
     
+  } else if ( !m_isNC && (i1-i2)%2==0 ) { // W but Z-like incoming partons (happens at NNLO)
+
+    i1 = 2;
+    i2 = 1;
+    //    i1 = 1;   was checked not to matter!
+    //    i2 = 2;
+
   }
 
 }

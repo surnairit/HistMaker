@@ -283,6 +283,7 @@ std::string SFReweighter::configToSys(std::string leptype, std::string source){
 
 void SFReweighter::updateSFMaps(){
 
+    // _quality this variable do not exist any more, in the transient tree we save the ID output from the treeIn 
     //0 is medium, 1 is tight
     //el_recoWP = m_treeOut->el_quality ? "tight" : "medium";
     //mu_recoWP = m_treeOut->mu_quality ? "tight" : "medium";

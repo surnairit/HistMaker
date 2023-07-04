@@ -47,6 +47,7 @@ class LineShape
   // (re)set some properties
   void setMass(int iBoson, double mass);
   void setWidth(int iBoson, double width);
+  void setMassWidth(int iBoson, double mass, double width);
   void setCoupling(int iBoson, double coupling);
   double getCoupling(int iBoson);
 

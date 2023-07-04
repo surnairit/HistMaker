@@ -17,7 +17,9 @@ TruthAnalysis::TruthAnalysis(MiniTreeMakerCommon* treeIn,
 
 bool TruthAnalysis::ExecuteBeforeSelection() {
 
-  double weight = m_treeOut->genWeight;
+  //  cout << "TruthAnalysis " << m_treeOut->genWeight << " " << m_treeOut->truthWeight << endl;
+
+  double weight = m_treeOut->kinWeight;
   double ebeam  = 6500.; // TODO : this shouldn't matter, remove
   TLorentzVector lv1, lv2; // TODO : convert AiMoments to MeV (switchable)
 
@@ -27,20 +29,20 @@ bool TruthAnalysis::ExecuteBeforeSelection() {
     lv2.SetPtEtaPhiM(m_treeOut->genNeutrinos_tlv[0].Pt()/1000., m_treeOut->genNeutrinos_tlv[0].Eta(), m_treeOut->genNeutrinos_tlv[0].Phi(), m_treeOut->genNeutrinos_tlv[0].M()/1000.);
 
     m_aimom->Execute(lv1, m_treeOut->genLeptons_type[0],
-	    lv2, m_treeOut->genNeutrinos_type[0],
-	    m_treeIn->tparton_pdgId1, m_treeIn->tparton_pdgId2,
-	    ebeam, weight);
-
+		     lv2, m_treeOut->genNeutrinos_type[0],
+		     m_treeIn->tparton_pdgId1, m_treeIn->tparton_pdgId2,
+		     ebeam, weight);
+    
   } else if(m_treeOut->genLeptons_n==2) {
-
+    
     lv1.SetPtEtaPhiM(m_treeOut->genLeptons_tlv[0].Pt()/1000., m_treeOut->genLeptons_tlv[0].Eta(), m_treeOut->genLeptons_tlv[0].Phi(), m_treeOut->genLeptons_tlv[0].M()/1000.);
     lv2.SetPtEtaPhiM(m_treeOut->genLeptons_tlv[1].Pt()/1000., m_treeOut->genLeptons_tlv[1].Eta(), m_treeOut->genLeptons_tlv[1].Phi(), m_treeOut->genLeptons_tlv[1].M()/1000.);
-
+    
     m_aimom->Execute(lv1, m_treeOut->genLeptons_type[0],
-	    lv2, m_treeOut->genLeptons_type[1],
-	    m_treeIn->tparton_pdgId1, m_treeIn->tparton_pdgId2,
-	    ebeam, weight);
-
+		     lv2, m_treeOut->genLeptons_type[1],
+		     m_treeIn->tparton_pdgId1, m_treeIn->tparton_pdgId2,
+		     ebeam, weight);
+    
   }
 
   return true;

@@ -5,6 +5,7 @@
 #include <sstream>
 #include <iostream>
 
+#include "TMath.h"
 #include "TH2D.h"
 #include "TH3D.h"
 #include "TH1D.h"
@@ -37,9 +38,17 @@ class AiMoments {
   
   vector<TProfile*>   aimomTruthCS_vs_pt, aimomTruthCS_vs_y, aimomTruthZD_vs_pt, aimomTruthZD_vs_y;  
   vector<TProfile2D*> aimomTruthCS_vs_pty, aimomTruthZD_vs_pty;  
-  TH2D *m_yvspt;
+
+  TH2D *m_yvspt, *m_yvsm;
   TH1D *m_mass, *m_pt, *m_yint, *m_ycut1, *m_ycut2, *m_ycut3, *m_ycut4;
   TH1D *m_ptlp, *m_ptlm, *m_etap, *m_etam;
+
+  TH2D* m_costhcs_vs_pt;
+  TH2D* m_costhcs_vs_y;
+  TH3D* m_costhcs_vs_pty;
+  TH2D* m_phics_vs_pt;
+  TH2D* m_phics_vs_y;
+  TH3D* m_phics_vs_pty;
 
   TH1D* m_itype;
   TH1D* m_weight;

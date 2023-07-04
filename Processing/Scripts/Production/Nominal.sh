@@ -45,10 +45,10 @@ genConfig.sh -c commands_${analysis}_nom_bkg_${channel}_${sqrts}TeV.list -a ${an
 
 # Submit
 
-launchConfig.sh -c commands_${analysis}_nom_data_${channel}_${sqrts}TeV.list
-launchConfig.sh -c commands_${analysis}_nom_sig_${channel}_${sqrts}TeV.list
-launchConfig.sh -c commands_${analysis}_nom_bkg_${channel}_${sqrts}TeV.list
-if [ $sqrts -eq 13 ]; then
-  launchConfig.sh -c commands_${analysis}_nom_data18_${channel}_${sqrts}TeV.list
-fi
+#launchConfig.sh -c commands_${analysis}_nom_data_${channel}_${sqrts}TeV.list
+#launchConfig.sh -c commands_${analysis}_nom_sig_${channel}_${sqrts}TeV.list
+#launchConfig.sh -c commands_${analysis}_nom_bkg_${channel}_${sqrts}TeV.list
+#if [ $sqrts -eq 13 ]; then
+#  launchConfig.sh -c commands_${analysis}_nom_data18_${channel}_${sqrts}TeV.list
+#fi
 

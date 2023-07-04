@@ -33,12 +33,25 @@ class MuonSelector : public Selector {
 
  private:
   
-  bool m_isMedium, m_isTight, m_isIsolated, m_isTriggerMatched;
+  bool m_isReqMedium, m_isReqTight, m_isIsolated, m_isTriggerMatched;
   bool m_weightsSet;
 
+  enum KinType { CMB,
+		 MS,
+		 ID,
+		 CMB_uncalib,
+		 MS_uncalib,
+		 ID_uncalib,
+		 Unknown };
+  KinType toEnum(std::string kintype);
+  KinType m_kinType;
+  
   string m_muonPtSystCP;
 
   bool   m_userMuonSFs, m_userMuonCalib, m_storeSoftMuons;
+
+  SagittaCorrection::VariationType m_muonSagittaBiasSysVar;
+  int m_muonSagittaBiasSysBinNb;
 
   static int m_counter;
   bool m_DEBUG;

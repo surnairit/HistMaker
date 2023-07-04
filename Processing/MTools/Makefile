@@ -26,6 +26,7 @@ ADDITIONAL_TARGETS :=
 PROG_INSTALL :=
 EXTRA :=
 PACKAGENAME :=
+LIBS       :=
 
 all: lib prog additional
 
@@ -68,7 +69,6 @@ ifndef OPTFLAGS
 endif
 CXXFLAGS   := $(OPTFLAGS) $(CXXSPECIFIC)
 LDFLAGS    := $(OPTLDFLAGS) -shared -Wl,-soname,$(SOLIBNAME)
-LIBS       :=
 DEPGENF90  := ${WZDIR}/MTools/depgen_f90.pl
 GENMAKSH   := ${WZDIR}/MTools/genmak.sh
 ifndef OPT90FLAGS

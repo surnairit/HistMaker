@@ -119,6 +119,14 @@ bool RecoilCalibHistos::ExecuteBeforeSelection() {
     h_ptvtrue_orig->Fill(genBos.Pt()/GeV, wgen);
     h_ptvtrue_w->Fill(genBos.Pt()/GeV, weight);
     h_ptvtrue_setue_orig->Fill(genBos.Pt()/GeV, sumEtUE/GeV, wgen);
+    //cout << m_treeOut->genLeptons_tlv[0].Pt() << endl;
+    if(fabs(m_treeOut->genBoson_type) == 24 && m_treeOut->genLeptons_tlv[0].Pt()>25000 && fabs(m_treeOut->genLeptons_tlv[0].Eta())<2.5 && m_treeOut->genNeutrinos_tlv[0].Pt()>25000 && m_treeOut->genBoson_mT>50000){ //W+/W-
+      h_ptvtrue_setue_orig_fid->Fill(genBos.Pt()/GeV, sumEtUE/GeV, wgen);
+    }
+    if(fabs(m_treeOut->genBoson_type) == 23 && m_treeOut->genLeptons_tlv[0].Pt()>25000 && m_treeOut->genLeptons_tlv[1].Pt()>25000 && fabs(m_treeOut->genLeptons_tlv[0].Eta())<2.5 && fabs(m_treeOut->genLeptons_tlv[1].Eta())<2.5 && 66e3<m_treeOut->genBoson_tlv.M() && m_treeOut->genBoson_tlv.M()<116e3){ //W+/W-
+      h_ptvtrue_setue_orig_fid->Fill(genBos.Pt()/GeV, sumEtUE/GeV, wgen);
+    }
+
     h_ptvtrue_setue_w->Fill(genBos.Pt()/GeV, sumEtUE/GeV, weight);
     /*
     if(m_eventCount < 30 ){
@@ -186,8 +194,8 @@ m_eventCount_f++;
       cout << "weight treeOut =  " << recoWeight << endl;
       cout << endl;
     }*/
-  if(CalibActivatedInMainCode) //remove SET weight
-    recoWeight /= m_treeOut->sumetWeight;
+ // if(CalibActivatedInMainCode) //remove SET weight
+ //   recoWeight /= m_treeOut->sumetWeight;
     /*
     if(m_eventCount < 30 ){
       cout << "event number " <<m_eventCount << endl;
@@ -492,7 +500,7 @@ m_eventCount_f++;
     
     } // end if apply_set
   } //end if MC
-  //upfo.SetPtEtaPhiM((m_treeOut->ut_tlv).Pt(), 0., (m_treeOut->ut_tlv).Phi(), 0.);  
+  upfo.SetPtEtaPhiM((m_treeOut->ut_tlv).Pt(), 0., (m_treeOut->ut_tlv).Phi(), 0.);  
 
   TVector2 upfoT = TVector2( upfo.Px(), upfo.Py() );
   TVector2 bosonT = TVector2( boson.Px(), boson.Py() );
@@ -558,7 +566,7 @@ m_eventCount_f++;
   //if(Zselection)
   //cout << "lep1_eta = "<< recoLeptons.at(0).Eta() <<"  lep2_eta = " <<recoLeptons.at(1).Eta() <<"  ut = " <<upfo.Pt() << "  uperp = " << upfo_perp << endl;
 
-
+  float dPhiUtPt = TVector2::Phi_mpi_pi ( tboson.DeltaPhi( upfo ) +TMath::Pi() );
 
   h_mu->Fill(mu, recoWeight);
   //std::cout << "sumet = " <<sumet/GeV << std::endl;
@@ -597,16 +605,40 @@ m_eventCount_f++;
   p_upar_vs_set_vs_ptvtrue->Fill(sumet/GeV, tboson.Pt()/GeV, upfo_par_t/GeV, recoWeight);
   p_uperp_vs_set_vs_ptv->Fill(sumet/GeV, boson.Pt()/GeV, upfo_perp/GeV, recoWeight);
   p_upar_vs_set_vs_ptv->Fill(sumet/GeV, boson.Pt()/GeV, upfo_par/GeV, recoWeight);
+  p_upar_vs_set_vs_ptv_highpt->Fill(sumet/GeV, boson.Pt()/GeV, upfo_par/GeV, recoWeight);
+  p_upar_vs_y_vs_ptv_highpt->Fill(fabs(boson.Rapidity()), boson.Pt()/GeV, upfo_par/GeV, recoWeight);
 
   respcorr_vs_set_vs_ptv->Fill( -1.*bias_pfo/GeV, sumet/GeV, boson.Pt()/GeV , recoWeight);
   resolcorr_vs_set_vs_ptv->Fill( upfo_perp/GeV, sumet/GeV, boson.Pt()/GeV , recoWeight);
+  
+  respcorr_vs_y_vs_ptv->Fill( -1.*bias_pfo/GeV, fabs(boson.Rapidity() ), boson.Pt()/GeV , recoWeight);
+  resolcorr_vs_y_vs_ptv->Fill( upfo_perp/GeV, fabs(boson.Rapidity() ), boson.Pt()/GeV , recoWeight);
+  
   respcorr_vs_set_vs_ptvtrue->Fill( -1.*bias_pfo_t/GeV, sumet/GeV, tboson.Pt()/GeV , recoWeight);
   resolcorr_vs_set_vs_ptvtrue->Fill( upfo_perp_t/GeV, sumet/GeV, tboson.Pt()/GeV , recoWeight);
   ut_vs_set_vs_ptvtrue->Fill( upfo.Pt()/GeV, sumet/GeV, tboson.Pt()/GeV , recoWeight);
   p_ptOverUpar_set -> Fill(sumet/GeV, boson.Pt()/upfo_par, recoWeight);
   p_ptOverUparCorr_set -> Fill(sumet/GeV, boson.Pt()/upar_corr, recoWeight);
   h_ptOverUparCorr_set -> Fill( boson.Pt()/upar_corr, sumet/GeV, recoWeight);
+  h_biasOverPt_pttruth -> Fill( -1.*bias_pfo_t / tboson.Pt(), tboson.Pt()/GeV, recoWeight);
+  p_biasOverPt_pttruth -> Fill(tboson.Pt()/GeV,  -1.*bias_pfo_t / tboson.Pt(), recoWeight);
+  h_DphiUtPt_pttruth -> Fill( dPhiUtPt, tboson.Pt()/GeV, recoWeight);
+  p_DphiUtPt_pttruth -> Fill(tboson.Pt()/GeV,  dPhiUtPt, recoWeight);
+  h_CosDphiUtPt_pttruth -> Fill( TMath::Cos( dPhiUtPt ), tboson.Pt()/GeV, recoWeight);
+  p_CosDphiUtPt_pttruth -> Fill(tboson.Pt()/GeV, TMath::Cos( dPhiUtPt ), recoWeight);
+  p_UparOverPtCosDphi_pttruth -> Fill(tboson.Pt()/GeV, upfo_par_t / (TMath::Cos( dPhiUtPt ) * tboson.Pt()), recoWeight);
+  h_utOverPt_pttruth -> Fill(upfo.Pt() / tboson.Pt(), tboson.Pt()/GeV, recoWeight);
+  h_utMinusPt_pttruth -> Fill((upfo.Pt() - tboson.Pt())/GeV, tboson.Pt()/GeV, recoWeight);
+  p_utOverPt_pttruth -> Fill(tboson.Pt()/GeV, upfo.Pt() / tboson.Pt(), recoWeight);
+  
   h_alphaUpar_set -> Fill( alphaUpar, sumet/GeV, recoWeight);
+
+  int AbsYSlice =(int) floor( fabs(boson.Rapidity())* 10 )/2;
+  int AbsEtaLSlice =(int) floor( fabs(recoLeptons.at(0).Eta())* 10 )/2;
+
+  h_SumetUE_vs_pT_Yslice[AbsYSlice]->Fill(sumet/GeV, boson.Pt()/GeV, recoWeight);
+  h_SumetUE_vs_pT_etaLslice[AbsEtaLSlice]->Fill(sumet/GeV, boson.Pt()/GeV, recoWeight);
+
   return true;
 
 }
@@ -772,6 +804,7 @@ bool RecoilCalibHistos::Initialize() {
   h_ptvtrue_orig=new TH1F("h_ptvtrue_orig",";p_{T}^{V, true} [GeV];Entries",200,0.,200.);
   h_ptvtrue_w=new TH1F("h_ptvtrue_w",";p_{T}^{V, true} [GeV];Entries",200,0.,200.);
   h_ptvtrue_setue_orig = new TH2F("h_ptvtrue_setue_orig",";p_{T}^{V, true} [GeV];#sum E_{T}^{PFO} [GeV];Entries",200,0.,200.,2000,-2000.,2000.);
+  h_ptvtrue_setue_orig_fid = new TH2F("h_ptvtrue_setue_orig_fid",";p_{T}^{V, true} [GeV];#sum E_{T}^{PFO} [GeV];Entries",200,0.,200.,2000,-2000.,2000.);
   h_ptvtrue_setue_w = new TH2F("h_ptvtrue_setue_w",";p_{T}^{V, true} [GeV];#sum E_{T}^{PFO} [GeV];Entries",200,0.,200.,2000,-2000.,2000.);
 
   h_mu = new TH1F("h_mu",";#LT#mu#GT;Events",50,0,50);  
@@ -807,6 +840,17 @@ bool RecoilCalibHistos::Initialize() {
   p_ptOverUpar_set = new TProfile("p_ptOverUpar_set", ";#sum E_{T}^{PFO} [GeV];#frac{p_{T}^{ll}}{u_{#parallel}}",2000,-2000.,2000.);
   p_ptOverUparCorr_set = new TProfile("p_ptOverUparCorr_set", ";#sum E_{T}^{PFO} [GeV];#frac{p_{T}^{ll}}{u_{#parallel}}",2000,-2000.,2000.);
   h_ptOverUparCorr_set = new TH2F("h_ptOverUparCorr_set", ";pT/u_{#parallel};#sum E_{T}^{PFO} [GeV]",400,-3,1,1000,-2000.,2000.);
+  h_biasOverPt_pttruth = new TH2F("h_biasOverPt_pttruth", ";bias/p_{T}^{truth};p_{T}^{truth} [GeV]",200,-10,10,200,0.,200.);
+  p_biasOverPt_pttruth = new TProfile("p_biasOverPt_pttruth", ";p_{T}^{truth} [GeV];bias/p_{T}^{truth}",200,0.,200.);
+  h_DphiUtPt_pttruth = new TH2F("h_DphiUtPt_pttruth", ";dPhi(u_{T}-p_{T});p_{T}^{truth} [GeV]",1000,-5,5,200,0.,200.);
+  p_DphiUtPt_pttruth = new TProfile("p_DphiUtPt_pttruth", ";p_{T}^{truth} [GeV];dPhi(u_{T}-p_{T})",200,0.,200.);
+  h_CosDphiUtPt_pttruth = new TH2F("h_CosDphiUtPt_pttruth", ";Cos dPhi(u_{T}-p_{T});p_{T}^{truth} [GeV]",200,-1,1,200,0.,200.);
+  p_CosDphiUtPt_pttruth = new TProfile("p_CosDphiUtPt_pttruth", ";p_{T}^{truth} [GeV];Cos dPhi(u_{T}-p_{T})",200,0.,200.);
+  p_UparOverPtCosDphi_pttruth = new TProfile("p_UparOverPtCosDphi_pttruth", ";p_{T}^{truth} [GeV];upar/(Cos dPhi(u_{T}-p_{T}) * pT)",200,0.,200.);
+  h_utOverPt_pttruth  = new TH2F("h_utOverPt_pttruth", ";u_{T}/p_{T}^{truth};p_{T}^{truth} [GeV]",500,0,50,200,0.,200.);
+  p_utOverPt_pttruth  = new TProfile("p_utOverPt_pttruth", ";p_{T}^{truth} [GeV]; <u_{T}/p_{T}^{truth}>",200,0.,200.);
+  h_utMinusPt_pttruth  = new TH2F("h_utMinusPt_pttruth", ";u_{T}-p_{T}^{truth} [GeV];p_{T}^{truth} [GeV]",1000,-50,50,200,0.,200.);
+
   h_alphaUpar_set = new TH2F("h_alphaUpar_set", ";#alpha(u_{#parallel});#sum E_{T}^{PFO} [GeV]",400,-3,1,1000,-2000.,2000.);
 
   p_uperp_vs_set_vs_ptvtrue = new TProfile2D("p_uperp_vs_set_vs_ptvtrue",
@@ -818,13 +862,31 @@ bool RecoilCalibHistos::Initialize() {
   p_upar_vs_set_vs_ptv = new TProfile2D("p_upar_vs_set_vs_ptv",
       ";#sum E_{T}^{PFO} [GeV];p_{T}^{V, reco} [GeV];u_{par}^{V, reco} [GeV]", 2000,-2000.,2000.,200,0.,200.);
 
+  Double_t xbins[97]={0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500, 520, 540, 560, 580, 600, 1000};
+
+  p_upar_vs_set_vs_ptv_highpt = new TProfile2D("p_upar_vs_set_vs_ptv_highpt",
+      ";#sum E_{T}^{PFO} [GeV];p_{T}^{V, reco} [GeV];u_{par}^{V, reco} [GeV]", 25,0,2.5,96, xbins);
+  p_upar_vs_y_vs_ptv_highpt = new TProfile2D("p_upar_vs_y_vs_ptv_highpt",
+      ";|y|;p_{T}^{V, reco} [GeV];u_{par}^{V, reco} [GeV]", 25,0,2.5,96, xbins);
+
   respcorr_vs_set_vs_ptv = new TH3F("respcorr_vs_set_vs_ptv",";bias [GeV];#sum E_{T}^{PFO} [GeV];p_{T}^{V, reco} [GeV]",200,-100.,100.,2000,-2000.,2000.,200,0.,200.);
   resolcorr_vs_set_vs_ptv = new TH3F("resolcorr_vs_set_vs_ptv",";uperp [GeV];#sum E_{T}^{PFO} [GeV];p_{T}^{V, reco} [GeV]",200,-100.,100.,2000,-2000.,2000.,200,0.,200.);
+  
+  respcorr_vs_y_vs_ptv = new TH3F("respcorr_vs_y_vs_ptv",";bias [GeV];|y|;p_{T}^{V, reco} [GeV]",200,-100.,100.,25,0,2.5,200,0.,200.);
+  resolcorr_vs_y_vs_ptv = new TH3F("resolcorr_vs_y_vs_ptv",";uperp [GeV];|y|;p_{T}^{V, reco} [GeV]",200,-100.,100.,25,0,2.5,200,0.,200.);
+  
   respcorr_vs_set_vs_ptvtrue = new TH3F("respcorr_vs_set_vs_ptvtrue",";bias [GeV];#sum E_{T}^{PFO} [GeV];p_{T}^{V, true} [GeV]",200,-100.,100.,2000,-2000.,2000.,200,0.,200.);
   ut_vs_set_vs_ptvtrue = new TH3F("ut_vs_set_vs_ptvtrue",";u_{T} [GeV];#sum E_{T}^{PFO} [GeV];p_{T}^{V, true} [GeV]",200,0.,200.,2000,-2000.,2000.,200,0.,200.);
   resolcorr_vs_set_vs_ptvtrue = new TH3F("resolcorr_vs_set_vs_ptvtrue",";uperp [GeV];#sum E_{T}^{PFO} [GeV];p_{T}^{V, true} [GeV]",200,-100.,100.,2000,-2000.,2000.,200,0.,200.);
 
   //Initialize your own histos.
+  
+  for(unsigned int iy = 0; iy <13; iy++){
+    TString ystring = TString(Form("%.1f_%.1f", iy*0.2,(iy+1) *0.2));
+    h_SumetUE_vs_pT_Yslice.push_back(new TH2F("h_SumetUE_vs_pT_Y_"+ystring, ";#sum E_{T}^{PFO} [GeV];p_{T}^{V, reco} [GeV]",2000,-2000.,2000.,200,0.,200.));
+    h_SumetUE_vs_pT_etaLslice.push_back(new TH2F("h_SumetUE_vs_pT_etaL_"+ystring, ";#sum E_{T}^{PFO} [GeV];p_{T}^{V, reco} [GeV]",2000,-2000.,2000.,200,0.,200.));
+  }
+  
   return true;
 
 }
@@ -840,6 +902,7 @@ bool RecoilCalibHistos::Finalize() {
   h_ptvtrue_orig->Scale(m_normFactor);
   h_ptvtrue_w->Scale(m_normFactor);
   h_ptvtrue_setue_orig->Scale(m_normFactor);
+  h_ptvtrue_setue_orig_fid->Scale(m_normFactor);
   h_ptvtrue_setue_w->Scale(m_normFactor);
 
   h_mu->Scale(m_normFactor);
@@ -876,17 +939,33 @@ bool RecoilCalibHistos::Finalize() {
    */
   respcorr_vs_set_vs_ptv->Scale(m_normFactor);
   resolcorr_vs_set_vs_ptv->Scale(m_normFactor);
+  respcorr_vs_y_vs_ptv->Scale(m_normFactor);
+  resolcorr_vs_y_vs_ptv->Scale(m_normFactor);
   respcorr_vs_set_vs_ptvtrue->Scale(m_normFactor);
   resolcorr_vs_set_vs_ptvtrue->Scale(m_normFactor);
   ut_vs_set_vs_ptvtrue->Scale(m_normFactor);
-  p_ptOverUpar_set->Scale(m_normFactor);
-  p_ptOverUparCorr_set->Scale(m_normFactor);
-  h_ptOverUparCorr_set->Scale(m_normFactor);
+  //p_ptOverUpar_set->Scale(m_normFactor);
+  //p_ptOverUparCorr_set->Scale(m_normFactor);
+  h_ptOverUparCorr_set->Scale(m_normFactor); 
+  h_biasOverPt_pttruth->Scale(m_normFactor); 
+  h_DphiUtPt_pttruth->Scale(m_normFactor); 
+  h_CosDphiUtPt_pttruth->Scale(m_normFactor); 
   h_alphaUpar_set->Scale(m_normFactor);
-
+  h_utOverPt_pttruth->Scale(m_normFactor);
+  h_utMinusPt_pttruth->Scale(m_normFactor);
+  
+  for(unsigned int iy = 0; iy <13; iy++){
+    h_SumetUE_vs_pT_Yslice[iy]->Scale(m_normFactor);
+    h_SumetUE_vs_pT_etaLslice[iy]->Scale(m_normFactor);
+    h_SumetUE_vs_pT_Yslice[iy]->Write();
+    h_SumetUE_vs_pT_etaLslice[iy]->Write();
+    delete h_SumetUE_vs_pT_Yslice[iy];
+    delete h_SumetUE_vs_pT_etaLslice[iy];
+  } 
   h_ptvtrue_orig->Write();
   h_ptvtrue_w->Write();
   h_ptvtrue_setue_orig->Write();
+  h_ptvtrue_setue_orig_fid->Write();
   h_ptvtrue_setue_w->Write();
 
   h_mu->Write();
@@ -909,6 +988,15 @@ bool RecoilCalibHistos::Finalize() {
   h_bias_vs_ptv->Write();
   h_bias_vs_set->Write();
   h_bias_scaled_vs_set->Write();
+  h_biasOverPt_pttruth->Write();
+  p_biasOverPt_pttruth->Write();
+  h_DphiUtPt_pttruth->Write();
+  p_DphiUtPt_pttruth->Write();
+  h_CosDphiUtPt_pttruth->Write();
+  p_CosDphiUtPt_pttruth->Write();
+  h_utOverPt_pttruth->Write();
+  h_utMinusPt_pttruth->Write();
+  p_utOverPt_pttruth->Write();
   h_set_vs_ut->Write();
   p_ux_phi->Write();
   p_uy_phi->Write();
@@ -918,13 +1006,18 @@ bool RecoilCalibHistos::Finalize() {
   p_upar_vs_set_vs_ptvtrue->Write();
   p_uperp_vs_set_vs_ptv->Write();
   p_upar_vs_set_vs_ptv->Write();
+  p_upar_vs_set_vs_ptv_highpt->Write();
+  p_upar_vs_y_vs_ptv_highpt->Write();
   respcorr_vs_set_vs_ptv->Write();
   resolcorr_vs_set_vs_ptv->Write();
+  respcorr_vs_y_vs_ptv->Write();
+  resolcorr_vs_y_vs_ptv->Write();
   respcorr_vs_set_vs_ptvtrue->Write();
   resolcorr_vs_set_vs_ptvtrue->Write();
   ut_vs_set_vs_ptvtrue->Write();
   p_ptOverUpar_set->Write();
   p_ptOverUparCorr_set->Write();
+  p_UparOverPtCosDphi_pttruth->Write();
   h_ptOverUparCorr_set->Write();
   h_alphaUpar_set->Write();
 
@@ -932,6 +1025,7 @@ bool RecoilCalibHistos::Finalize() {
   delete h_ptvtrue_orig;
   delete h_ptvtrue_w;
   delete h_ptvtrue_setue_orig;
+  delete h_ptvtrue_setue_orig_fid;
   delete h_ptvtrue_setue_w;
 
   delete h_mu;
@@ -961,15 +1055,29 @@ bool RecoilCalibHistos::Finalize() {
   delete p_upar_vs_set_vs_ptvtrue;
   delete p_uperp_vs_set_vs_ptv;
   delete p_upar_vs_set_vs_ptv;
+  delete p_upar_vs_set_vs_ptv_highpt;
+  delete p_upar_vs_y_vs_ptv_highpt;
   delete respcorr_vs_set_vs_ptv;
   delete resolcorr_vs_set_vs_ptv;
+  delete respcorr_vs_y_vs_ptv;
+  delete resolcorr_vs_y_vs_ptv;
   delete respcorr_vs_set_vs_ptvtrue;
   delete resolcorr_vs_set_vs_ptvtrue;
   delete ut_vs_set_vs_ptvtrue;
   delete p_ptOverUpar_set;
   delete p_ptOverUparCorr_set;
   delete h_ptOverUparCorr_set;
+  delete h_biasOverPt_pttruth;
+  delete p_biasOverPt_pttruth;
+  delete h_DphiUtPt_pttruth;
+  delete p_DphiUtPt_pttruth;
+  delete h_CosDphiUtPt_pttruth;
+  delete p_CosDphiUtPt_pttruth;
   delete h_alphaUpar_set;
+  delete p_UparOverPtCosDphi_pttruth;
+  delete h_utOverPt_pttruth;
+  delete h_utMinusPt_pttruth;
+  delete p_utOverPt_pttruth;
 
   fSET->Close();
   delete fSET;

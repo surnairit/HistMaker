@@ -147,7 +147,7 @@ void EventLoop::Finalise(string outfile) {
 }
 
 
-void EventLoop::Process(int firstEvt, int lastEvt) {
+void EventLoop::Process(long long int firstEvt, long long int lastEvt) {
 
   int ifirst = 0;
   if( firstEvt>0)
@@ -203,7 +203,7 @@ void EventLoop::Process(int firstEvt, int lastEvt) {
   
     for(unsigned int isel=0; isel<m_selectors.size();isel++) {
 
-      if(m_selectors[isel]->getType()==m_reweightSelectorType) {
+      if (std::find(m_reweightSelTypes.begin(), m_reweightSelTypes.end(), m_selectors[isel]->getType()) != m_reweightSelTypes.end()) {
 	m_selectors[isel]->fillAll();
 	for(unsigned int irwt=0; irwt<m_reweighters.size(); irwt++) {
 	  m_reweighters[irwt]->calculateWeights();
@@ -212,8 +212,15 @@ void EventLoop::Process(int firstEvt, int lastEvt) {
       }
 
       bool result = m_selectors[isel]->selectionLoop();
-      if(m_selectors[isel]->getName()==m_userAnaSelector)
-	execAfter = result;
+      if(m_selectors[isel]->getName()==m_userAnaSelector) {
+         execAfter = result;
+         for(unsigned int irwt=0; irwt<m_reweighters.size(); irwt++) {
+            for(unsigned int ialg=0; ialg<m_userAnalyses.size(); ialg++) {
+               if (irwt==0) m_userAnalyses[ialg]->resetWeights();
+               m_userAnalyses[ialg]->addWeightVariations(m_reweighters[irwt]->getWeightValues());
+            }
+         }
+      }
     
     }
     
@@ -277,6 +284,13 @@ void EventLoop::setupSelectors() {
 	if( histfile.length()>=1 )
 	  m_selectors[m_selectors.size()-1]->setHistograms(m_confpath, histfile, seltype, nlevels);
 	
+      } else if(seltype=="Jet") {
+	
+	m_treeOut->branchJets();      
+	m_selectors.push_back(new JetSelector(m_treeIn, m_treeOut, selname, m_confpath+cutfile, m_config, m_isMC));
+	if( histfile.length()>=1 )
+	  m_selectors[m_selectors.size()-1]->setHistograms(m_confpath, histfile, seltype, nlevels);
+	
       } else if(seltype=="Truth" && m_isMC) {
 	
        	m_treeOut->branchTruth();
@@ -284,9 +298,9 @@ void EventLoop::setupSelectors() {
        	m_selectors.push_back(new TruthSelector(m_treeIn, m_treeOut, selname, m_confpath+cutfile, m_config, m_sqrts));
 	if( histfile.length()>=1 ) {
 	  m_selectors[m_selectors.size()-1]->setHistograms(m_confpath, histfile,seltype,nlevels);
-	  if(seltype==m_reweightSelectorType)
+	  if (std::find(m_reweightSelTypes.begin(), m_reweightSelTypes.end(), seltype) != m_reweightSelTypes.end())
 	    for(unsigned int j=0; j<m_reweighters.size(); j++)
-	      m_selectors[m_selectors.size()-1]->addHistogramVariations(m_reweighters[j]->getWeightNames());
+	      m_selectors[m_selectors.size()-1]->addHistogramVariations(m_reweighters[j]->getWeightNames(), m_reweightStore, m_reweightVeto);
 	}
 
       } else if(seltype=="Event") {
@@ -295,9 +309,9 @@ void EventLoop::setupSelectors() {
        	m_selectors.push_back(new EventSelector(m_treeIn, m_treeOut, selname, m_confpath+cutfile, m_config, m_isMC, m_sqrts, m_localSF));
 	if( histfile.length()>=1 ) {
 	  m_selectors[m_selectors.size()-1]->setHistograms(m_confpath, histfile,seltype,nlevels);
-	  if(seltype==m_reweightSelectorType)
+	  if (std::find(m_reweightSelTypes.begin(), m_reweightSelTypes.end(), seltype) != m_reweightSelTypes.end())
 	    for(unsigned int j=0; j<m_reweighters.size(); j++)
-	      m_selectors[m_selectors.size()-1]->addHistogramVariations(m_reweighters[j]->getWeightNames());
+	      m_selectors[m_selectors.size()-1]->addHistogramVariations(m_reweighters[j]->getWeightNames(), m_reweightStore, m_reweightVeto);
 	}
 	
       } else
@@ -369,6 +383,10 @@ void EventLoop::setupAnalyses() {
   cout << endl << "Initializing algos:" << endl;
   for(unsigned int ialg=0; ialg<m_userAnalyses.size(); ialg++) {
     cout << " - " << m_userAnalyses[ialg]->GetName() << endl;
+
+    // weight variations
+    for(unsigned int j=0; j<m_reweighters.size(); j++) m_userAnalyses[ialg]->addWeightNames(m_reweighters[j]->getWeightNames());
+
     m_userAnalyses[ialg]->Initialize();
   }
   cout << endl;
@@ -382,12 +400,20 @@ void EventLoop::setupReweighters() {
   
   // Read reweighters to be applied
 
-  m_reweightSelectorType = m_config->getStringParam("REWEIGHTERS_SEL","Event");
-  if(m_reweightSelectorType!="Event" && m_reweightSelectorType!="Truth") {
+  vector<string> seltypes = m_config->getStringParamVec("REWEIGHTERS_SEL");
+  if (find(seltypes.begin(), seltypes.end(), "Event") != seltypes.end() || find(seltypes.begin(), seltypes.end(), "Truth") != seltypes.end() )
+    m_reweightSelTypes = seltypes;
+  else if(seltypes.size()==0)
+    m_reweightSelTypes = {"Event"};
+  else {
     WHEREAMI();
-    cout << "  -> REWEIGHTERS_SEL should be Event or Truth (" << m_reweightSelectorType << " given). Will use Event (default)" << endl << endl;
+    cout << "  -> no valid Reweighting selectors found" << endl << endl;
     return;
   }
+  cout << "  -> Reweighting selectors: " << endl;
+  for(unsigned int i=0; i<m_reweightSelTypes.size(); i++)
+    cout << "       " << m_reweightSelTypes[i] << endl;
+  cout << endl;
 
   vector<string> names = m_config->getStringParamVec("REWEIGHTERS");
   if(names.size()==0) {
@@ -395,6 +421,9 @@ void EventLoop::setupReweighters() {
     cout << "  -> no Reweightings found" << endl << endl;
     return;
   }
+
+  m_reweightStore  = m_config->getStringParamVec("REWEIGHTERS_STORE");
+  m_reweightVeto   = m_config->getStringParamVec("REWEIGHTERS_VETO");
 
   // Initialise them
 
@@ -412,9 +441,9 @@ void EventLoop::setupReweighters() {
       m_reweighters.push_back(new SFReweighter(m_treeIn, m_treeOut, *iname, m_config, m_localSF));
     else if(*iname=="RecoilCalib")
       m_reweighters.push_back(new RecoilCalibReweighter(m_treeIn, m_treeOut, *iname, m_config));
-     else if(*iname=="ElecCalib")
+    else if(*iname=="ElecCalib")
       m_reweighters.push_back(new ElecCalibReweighter(m_treeIn, m_treeOut, *iname, m_config));
-   else
+    else
       std::cout << *iname << "[31m  is an unrecognised Reweighter type. Skipping[0m" << std::endl;
     
     if( m_DEBUG )

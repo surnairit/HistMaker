@@ -24,6 +24,9 @@ class Example : public UserBase {
   //Define your histograms here
   TH1F* m_histAll;
   TH1F* m_histSel;
+  // weighted histos
+  vector<TH1F*> m_histAll_wt;
+  vector<TH1F*> m_histSel_wt;
 
 };
 

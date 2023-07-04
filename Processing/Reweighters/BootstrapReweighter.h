@@ -20,7 +20,7 @@ class BootstrapReweighter : public Reweighter {
   void calculateWeights();
 
  private:
-
+  long m_counter;
   int m_nToys;
   int m_seed;
   TRandom3* m_random;

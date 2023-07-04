@@ -11,6 +11,12 @@
 
 #include <string>
 #include <vector>
+//#include <pair>
+#include <map>
+
+#include <onnx/include/onnxruntime_cxx_api.h>
+//#include <toto.h>
+
 
 /*
 //
@@ -38,7 +44,7 @@ class RecoilCalibration {
     NOMINAL,
     RESOLUTION_STAT0_UP, RESOLUTION_STAT0_DOWN, RESOLUTION_STAT1_UP, RESOLUTION_STAT1_DOWN, RESOLUTION_SYS_UP, RESOLUTION_SYS_DOWN, RESOLUTION_EXTSYS_UP, RESOLUTION_EXTSYS_DOWN,
     RESPONSE_STAT0_UP, RESPONSE_STAT0_DOWN, RESPONSE_STAT1_UP, RESPONSE_STAT1_DOWN, RESPONSE_SYS_UP, RESPONSE_SYS_DOWN, RESPONSE_EXTSYS_UP, RESPONSE_EXTSYS_DOWN, 
-    SET_SYS, HADRONISATION,
+    SET_SYS, SET_STAT_UP, SET_STAT_DOWN, HADRONISATION,
     Unknown
   };
   
@@ -48,9 +54,9 @@ class RecoilCalibration {
   RecoilCalibration();
   virtual ~RecoilCalibration();
 
-  virtual void  initialize(TString calibFile, TString chan, bool altSET = false, bool debug = false);
+  virtual void  initialize(TString calibFile, TString chan, bool altSET = false, TString abFile="", bool doAfterBurneri=false, TString highpTfile = "", bool debug = false);
   virtual void  getCalibratedRecoil( TLorentzVector trueboson, double sumet, TLorentzVector& u, RecoilCalibration::SysVar var = RecoilCalibration::NOMINAL);
-  virtual void  getSETWeight (double UtCalib, double truebosonPt, double sumet,  float& weight, RecoilCalibration::SysVar var = RecoilCalibration::NOMINAL, bool do1D = true); // last bool is to switch on/off the additional 1D pT-reweighting
+  virtual void  getSETWeight (double UtCalib, double truebosonPt, double sumet,  float& weight, RecoilCalibration::SysVar var = RecoilCalibration::NOMINAL, bool do1D = true, int np = -1); // last bool is to switch on/off the additional 1D pT-reweighting
   virtual void  getUtCorrWeight (double UtCalib, float& weight);
   virtual void  getBinResolution(TLorentzVector trueboson, double sumet, int& bin);
   virtual void  getBinResponse(TLorentzVector trueboson, double sumet, int& bin);
@@ -60,27 +66,38 @@ class RecoilCalibration {
   virtual void  getUperpWeight(TLorentzVector u,TLorentzVector trueboson, double sumet, float& weight, RecoilCalibration::SysVar var = RecoilCalibration::NOMINAL);
   virtual void  finalize();
   
+  virtual void getBinSumetSysStat(TLorentzVector trueboson, double sumet, std::vector< int> & bin);
+
  private: 
 
   TString m_chan;
   bool m_DEBUG;
   bool m_altSET = true;
-  void applySumetReweighting(double ut_calib, double ptv, double sumet, float& weight, RecoilCalibration::SysVar var, bool do1D = true); // last bool is to switch on/off the additional 1D pT-reweighting
+  bool m_doAfterBurner;
+  void applySumetReweighting(double ut_calib, double ptv, double sumet, float& weight, RecoilCalibration::SysVar var, bool do1D = true, int np = -1); // last bool is to switch on/off the additional 1D pT-reweighting
   void applyUX(double sumet, TLorentzVector& u, RecoilCalibration::SysVar var);
   void applyUY(double sumet, TLorentzVector& u, RecoilCalibration::SysVar var);
   void applyResponseAndResolCorr(TLorentzVector trueboson, double sumet, TLorentzVector& u, RecoilCalibration::SysVar var);
   void applyResponseAndResolCorr1D(TLorentzVector trueboson, double sumet, TLorentzVector& u, RecoilCalibration::SysVar var);
   void apply_ptTruth_corr(double ut_calib, float& weight);
-  
+  void applyResponseAndResolRapidity(TLorentzVector trueboson, TLorentzVector& u, RecoilCalibration::SysVar var);
+  void applyTailAfterburner(TLorentzVector trueboson, TLorentzVector &u); 
   
   void getbinc(float valx, float valy, TH2* h, float& c);
   double GeV = 1000.;
   TFile *calibfile;
+  TFile *calibfile_alt;
+  TFile *f_afterBurner;
+
   TProfile *hux, *huy;
-  TH2F *h, *hsys, *hNo1D, *hSetUt; //histo for SET reweighting and related systematic
+  TH2F *h, *hsys, *hNo1D, *hSetUt, *hSetUt_highUt;
+  std::vector< TH2F * > hSetUt_highUt_uncUp,  hSetUt_highUt_uncDn; //histo for SET reweighting and related systematic
   TH2D *h2_resol, *h2_resol_stat0_up , *h2_resol_stat0_down , *h2_resol_stat1_up , *h2_resol_stat1_down, *h2_resol_sys, *h2_resol_binned; //histo for resolution correction
   TH2D *h2_resol_bias, *h2_resol_bias_stat0_up , *h2_resol_bias_stat0_down , *h2_resol_bias_stat1_up , *h2_resol_bias_stat1_down; //histo for resolution correction
   TF1 *fux, *fuy; //uX, uY corrections
+  TF1 *fpar, *fper ; //afterburner functions
+  int kpar0, kper0;
+  TH2D *HCorPer, *HCorPar;
   
   TF1* f_extSysResolBias, *f_extSysResol, * f_extSysResp; //extrapolation systematic
   TH2D* h2_resp;
@@ -110,6 +127,20 @@ class RecoilCalibration {
   //alternative SET reweighting
   TH1F *h_pt_1d;
   void getbinc(float valx, TH1* h, float& c, bool freeze=true);
+  
+  //Rapidity dependent residual term
+  TH2D *h_bias_corr_vs_y, *h_resol_corr_vs_y, *h_upar_corr_vs_y;
+
+  //Systematice unc on SET (stat term)
+
+  std::map< int, std::vector< int > > sysBinMap ;
+  
+  
 }; 
+
+
+
+
+
 
 #endif //> !RECOILCALIBRATION_H

@@ -31,5 +31,12 @@ otherSyst_muons.sh -a ${analysis} -c wplusmunu -s $sqrts
 recoilSyst.sh -a ${analysis} -c wminusmunu -s $sqrts
 recoilSyst.sh -a ${analysis} -c wplusmunu -s $sqrts
 
+mucalibSyst.sh -a ${analysis} -c wminusmunu -s $sqrts
+mucalibSyst.sh -a ${analysis} -c wplusmunu -s $sqrts
+
+
+#genSyst.sh -a ${analysis} -c wminusmunu -s $sqrts
+#genSyst.sh -a ${analysis} -c wplusmunu -s $sqrts
+
 #recoilSyst.sh -a ${analysis} -c wminusmunu -s $sqrts -b
 #recoilSyst.sh -a ${analysis} -c wplusmunu -s $sqrts -b

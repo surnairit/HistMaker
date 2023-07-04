@@ -380,14 +380,79 @@ bool HistManager::Book(string suffix, bool DEBUG) {
   TH1::AddDirectory(addDir);
   TH1::SetDefaultSumw2(defSw2);
 
+  // counters
+
   m_nTH1  = m_histArray1D.size();
   m_nTH2  = m_histArray2D.size();
   m_nProf = m_profArray.size();
+
+  // reweighting applies to all histograms by default
+  
+  m_nReweight1D = m_nTH1;
+  m_nReweight2D = m_nTH2;
+  m_nReweightProf = m_nProf;
+  for(unsigned int i=0; i<m_nTH1; i++)
+    m_reweightFlag1D.push_back(true);
+  for(unsigned int i=0; i<m_nTH2; i++)
+    m_reweightFlag2D.push_back(true);
+  for(unsigned int i=0; i<m_nProf; i++)
+    m_reweightFlagProf.push_back(true);
+
+  // spam
 
   if( DEBUG )
     print();
 
   return true;
+}
+
+
+// reset reweighting flags if requested
+
+void HistManager::setReweightFlags(vector<string> wildcards, vector<string> veto){
+
+  if(wildcards.size()==0 && veto.size()==0) 
+    return;
+
+  for(unsigned int i=0; i<m_nTH1; i++) {
+    if(wildcards.size()>0) {
+      m_reweightFlag1D[i] = false;
+      for(unsigned int j=0; j<wildcards.size(); j++)
+	if( ((string)m_histArray1D[i]->GetName()).find(wildcards[j]) != std::string::npos )
+	  m_reweightFlag1D[i] = true;
+    }
+    for(unsigned int j=0; j<veto.size(); j++)
+      if( ((string)m_histArray1D[i]->GetName()).find(veto[j]) != std::string::npos )
+	m_reweightFlag1D[i] = false;
+  }
+  m_nReweight1D = count(m_reweightFlag1D.begin(), m_reweightFlag1D.end(), true);
+
+  for(unsigned int i=0; i<m_nTH2; i++) {
+    if(wildcards.size()>0) {
+      m_reweightFlag2D[i] = false;
+      for(unsigned int j=0; j<wildcards.size(); j++)
+	if( ((string)m_histArray2D[i]->GetName()).find(wildcards[j]) != std::string::npos )
+	  m_reweightFlag2D[i] = true;
+    }
+    for(unsigned int j=0; j<veto.size(); j++)
+      if( ((string)m_histArray2D[i]->GetName()).find(veto[j]) != std::string::npos )
+	m_reweightFlag2D[i] = false;
+  }
+  m_nReweight2D = count(m_reweightFlag2D.begin(), m_reweightFlag2D.end(), true);
+
+  for(unsigned int i=0; i<m_nProf; i++) {
+    if(wildcards.size()>0) {
+      m_reweightFlagProf[i] = false;
+      for(unsigned int j=0; j<wildcards.size(); j++)
+	if( ((string)m_profArray[i]->GetName()).find(wildcards[j]) != std::string::npos )
+	  m_reweightFlagProf[i] = true;
+    }
+    for(unsigned int j=0; j<veto.size(); j++)
+      if( ((string)m_profArray[i]->GetName()).find(veto[j]) != std::string::npos )
+	m_reweightFlagProf[i] = false;
+  }
+  m_nReweightProf = count(m_reweightFlagProf.begin(), m_reweightFlagProf.end(), true);
+
 }
 
 
@@ -397,27 +462,48 @@ bool HistManager::BookReplicas(vector<string> suffixes, bool DEBUG) {
   
   for(unsigned int j=0; j<suffixes.size(); j++) {
 
-    for(unsigned int i=0; i<m_nTH1; i++) {
-      string name = (string)m_histArray1D[i]->GetName() + "_" + suffixes[j];
-      m_histArray1D.push_back( (TH1D*) m_histArray1D[i]->Clone(name.c_str()) );
-    }
+    for(unsigned int i=0; i<m_nTH1; i++)
+      if(m_reweightFlag1D[i]) {
+	string name = (string)m_histArray1D[i]->GetName() + "_" + suffixes[j];
+	m_histArray1D.push_back( (TH1D*) m_histArray1D[i]->Clone(name.c_str()) );
+      }
     
-    for(unsigned int i=0; i<m_nTH2; i++) {
-      string name = (string)m_histArray2D[i]->GetName() + "_" + suffixes[j];
-      m_histArray2D.push_back( (TH2D*) m_histArray2D[i]->Clone(name.c_str()) );
+    for(unsigned int i=0; i<m_nTH2; i++)
+      if(m_reweightFlag2D[i]) {
+	string name = (string)m_histArray2D[i]->GetName() + "_" + suffixes[j];
+	m_histArray2D.push_back( (TH2D*) m_histArray2D[i]->Clone(name.c_str()) );
+      }
+    
+    for(unsigned int i=0; i<m_nProf; i++)
+      if(m_reweightFlagProf[i]) {
+	string name = (string)m_profArray[i]->GetName() + "_" + suffixes[j];
+	m_profArray.push_back( (TProfile*) m_profArray[i]->Clone(name.c_str()) );
+      }
+    
+  }
+  
+  if( DEBUG )
+    print();
+  
+  return true;
+
+}
+
+
+// Replicate histograms (to draw the weights)
+
+bool HistManager::BookWeightHists(vector<string> suffixes, bool DEBUG) {
+  
+  for(unsigned int j=0; j<suffixes.size(); j++) {
+      string name = "Weight_" + suffixes[j];
+      m_histWeightArray1D.push_back( new TH1D(name.c_str(),(";"+suffixes[j]).c_str(), 20000, -100, 100 ) );
     }
   
-    for(unsigned int i=0; i<m_nProf; i++) {
-      string name = (string)m_profArray[i]->GetName() + "_" + suffixes[j];
-      m_profArray.push_back( (TProfile*) m_profArray[i]->Clone(name.c_str()) );
-    }
-
-  }
-
   if( DEBUG )
     print();
 
   return true;
+
 }
 
 
@@ -494,21 +580,30 @@ void HistManager::Fill(double weight, bool DEBUG) {
 
 // Fill replicas, looping over array variables
 
-void HistManager::FillReplicas(double weight, vector<double> reweights, bool DEBUG) {
+void HistManager::FillReplicas(double weight, vector<double> reweights, float wCut, bool DEBUG) {
 
   for(unsigned int iwt=0; iwt<reweights.size(); iwt++) {
 
     // just skip instead of filling with 0  
     if(reweights[iwt] == 0) continue;
 
+    // cut large weights
+    if(fabs(reweights[iwt]) > wCut) continue;
+
     // 1D histograms
+    int iweight = -1;
     for(unsigned int i=0; i<m_nTH1; i++) {
+
+      if(!m_reweightFlag1D[i])
+	continue;
       
-      unsigned int hidx = m_nTH1*(1+iwt) + i;
+      iweight++;
+      unsigned int hidx = m_nTH1 + m_nReweight1D*iwt + iweight;
+      
       if(hidx>=m_histArray1D.size()) {
 	WHEREAMI();
 	cout << "  1D histograms : hidx out of range" << endl;
-	cout << "     hidx = " << hidx << "  nTH1  = " << m_nTH1 << " iwt / reweights.size() = " << iwt << " / " << reweights.size() << endl;
+	cout << "     hidx = " << hidx << " ; nTH1  = " << m_nTH1 << " iwt / reweights.size() = " << iwt << " / " << reweights.size() << endl;
       }
 
       if( (TString)m_varArray1D[i]->GetName()=="mult" ) {
@@ -539,9 +634,15 @@ void HistManager::FillReplicas(double weight, vector<double> reweights, bool DEB
     }
     
     // 2D histograms
+    iweight = -1;
     for(unsigned int i=0; i<m_nTH2; i++) {
       
-      unsigned int hidx = m_nTH2*(1+iwt) + i;
+      if(!m_reweightFlag2D[i])
+        continue;
+      
+      iweight++;
+      unsigned int hidx = m_nTH2 + m_nReweight2D*iwt + iweight;
+
       if(hidx>=m_histArray2D.size()) {
 	WHEREAMI();
         cout <<"  2D histograms : hidx out of range" << endl;
@@ -562,9 +663,15 @@ void HistManager::FillReplicas(double weight, vector<double> reweights, bool DEB
     }
 
     // Profiles
+    iweight = -1;
     for(unsigned int i=0; i<m_nProf; i++) {
       
-      unsigned int hidx = m_nProf*(1+iwt) + i;
+      if(!m_reweightFlag2D[i])
+        continue;
+      
+      iweight++;
+      unsigned int hidx = m_nProf + m_nReweightProf*iwt + iweight;
+
       if(hidx>=m_profArray.size()) {
 	WHEREAMI();
         cout <<"  TProfiles : hidx out of range" << endl;
@@ -588,6 +695,12 @@ void HistManager::FillReplicas(double weight, vector<double> reweights, bool DEB
 
 }
 
+void HistManager::FillWeightHists(double weight, vector<double> reweights, bool DEBUG) {
+  
+  for(unsigned int iwt=0; iwt<reweights.size(); iwt++)
+    m_histWeightArray1D[iwt]->Fill(reweights[iwt]);
+  return;	
+}
 
 // Fill histograms, for given array entry
 
@@ -788,9 +901,10 @@ void HistManager::WriteReplicas(string dirname, string substr, float scale) {
   
   if( dirname!="" && !gFile->GetDirectory(dirname.c_str()) ) {
     gFile->mkdir( dirname.c_str() );
+    gFile->cd(dirname.c_str());
     gDirectory->pwd();
-  }
-  gFile->cd(dirname.c_str());
+  } else
+    gFile->cd(dirname.c_str());
   
   for(unsigned int i=m_nTH1; i<m_histArray1D.size(); i++)
     if( ((TString)(m_histArray1D[i]->GetName())).Contains(substr) ) {
@@ -811,6 +925,26 @@ void HistManager::WriteReplicas(string dirname, string substr, float scale) {
       m_profArray[i]->Write();
 
 }
+
+void HistManager::WriteWeightHists(string dirname, string substr, float scale) {
+
+  if( dirname!="" && !gFile->GetDirectory(dirname.c_str()) ) {
+    gFile->mkdir( dirname.c_str() );
+    gFile->cd(dirname.c_str());
+    gDirectory->pwd();
+  } else
+    gFile->cd(dirname.c_str());
+
+  for(unsigned int i=0; i<m_histWeightArray1D.size(); i++)
+    if( ((TString)(m_histWeightArray1D[i]->GetName())).Contains(substr) ) {
+      m_histWeightArray1D[i]->Scale(scale);
+      m_histWeightArray1D[i]->Write();
+      m_histWeightArray1D[i]->Scale(1./scale);
+    }
+
+  return;	
+}
+
 
 
 // Write histograms, except those containing "substr"

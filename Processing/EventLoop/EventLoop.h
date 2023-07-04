@@ -9,6 +9,7 @@
 #include "Selector.h"
 #include "MuonSelector.h"
 #include "ElectronSelector.h"
+#include "JetSelector.h"
 #include "EventSelector.h"
 #include "TruthSelector.h"
 
@@ -64,15 +65,17 @@ class EventLoop {
   void getMCInfo();
 
   vector<Reweighter*> m_reweighters;
-  string m_reweightSelectorType;
+  vector<string> m_reweightSelTypes;
   void setupReweighters();
+  vector<string> m_reweightStore;
+  vector<string> m_reweightVeto;
 
   MiniTreeSysNameGetter *m_sysNameGetter;
 
   // data type, energy, ...
-  bool m_isMC;
-  bool m_isSherpaMC;
-  double m_sqrts;
+  bool    m_isMC;
+  bool    m_isSherpaMC;
+  double  m_sqrts;
 
   
 
@@ -84,7 +87,7 @@ class EventLoop {
   ~EventLoop();
 
   void Initialise(string configfile, string reconf, string confpath, bool isMC, double sqrts);
-  void Process(int firstEvt=0, int lastEvt=-1);
+  void Process(long long int firstEvt=0, long long int lastEvt=-1);
   void Finalise(string outfile);
 
   LocalSF* m_localSF=NULL;

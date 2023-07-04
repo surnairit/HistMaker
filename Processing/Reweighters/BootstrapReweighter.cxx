@@ -6,6 +6,7 @@
 BootstrapReweighter::BootstrapReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string name, ConfigTool* config):
   Reweighter(treeIn,treeOut,name,config) {
 
+  m_counter = 0;
   m_nToys = m_config->getIntParam("BOOTSTRAP_NTOY",100);
   m_seed = m_config->getIntParam("BOOTSTRAP_SEED", -1);
 
@@ -27,7 +28,8 @@ BootstrapReweighter::BootstrapReweighter(MiniTreeMakerCommon* treeIn, TransientT
 
 void BootstrapReweighter::calculateWeights() {
 
-  if(m_seed == -1)
+  // Reseed every 1000th event.  
+  if(m_seed == -1 && m_counter % 1000 == 0)
     m_random->SetSeed(ULong_t(m_treeIn->EvtNumber)+(ULong_t(m_treeIn->mcChannelNumber)-300000)*10000000);
   
   for(int i=0; i<m_nToys; i++)
@@ -40,6 +42,8 @@ void BootstrapReweighter::calculateWeights() {
     std::cout << std::endl;
   }
   
+  m_counter++;
+
 }
 
 #endif

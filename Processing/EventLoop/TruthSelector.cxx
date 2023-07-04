@@ -28,24 +28,37 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
   // ... store smeared variables
   m_sqrts = sqrts;
   m_applySmearing = (bool) m_config->getIntParam("TRUTHSMEARING",0);
-  m_smearingMode = m_config->getIntParam("SMEARINGMODE",0); // 0 = uX,uY (ATLAS); 1 = uPar,uPerp (ATLAS); 2 = CDF; 3 = D0
+  m_smearingMode = m_config->getIntParam("SMEARINGMODE",0); // 0 = uX,uY (ATLAS); 1 = uPar,uPerp (ATLAS); 2 = CDF; 5 = D0
+  m_smearingType = m_config->getIntParam("SMEARINGTYPE",-1); // -1 = use truth lepton type; 11/13 = override truth and use electron/muon smearing
   if(m_applySmearing) {
     m_smearing = new SmearingTool(123456,m_calibPath+m_calibTag, m_sqrts);
+    m_smearing->setElResolScaling( m_config->getDoubleParam("SMEARING_ELRESFAC",1.) );
+    m_smearing->setMuResolScaling( m_config->getDoubleParam("SMEARING_MURESFAC",1.) );
+    m_smearing->setUtResolScaling( m_config->getDoubleParam("SMEARING_UTRESFAC",1.) );
+    m_smearing->Print();
   }
 
   // to determine sample type
   string filepath = getenv("WZDIR"); 
   filepath += "/Utils/list_data.txt";
-  cout << filepath << endl;
   m_mcpar = new ParamsMC(filepath);
   m_isMCWm = m_isMCWp = m_isMCZ = false;
 
   // specific settings for this selector
   string correctionFile, source, target, boson;
 
-  // ... pT,y,M reweighting 
+  // ... mW reweighting                                                                                                                                                                                             
+  m_mWReweight = m_config->getIntParam("MW_REWEIGHT",0);
+  if(m_mWReweight) {
+    m_massOffset  += m_config->getDoubleParam("MW_SHIFTMASS",0.);
+    m_widthOffset += m_config->getDoubleParam("MW_SHIFTWIDTH",0.);
+    m_massNominal  = m_config->getDoubleParam("MW_NOMINALMASS",constants::Mw()*1000.);
+    m_widthNominal = m_config->getDoubleParam("MW_NOMINALWIDTH",constants::Gw()*1000.);
+  }
+
+// ... pT,y,M reweighting 
+
   m_ptymReweight = m_config->getIntParam("PTYM_REWEIGHT",0);
-  std::cout << "TruthSelector::TruthSelector: m_ptymReweight = " << m_ptymReweight << std::endl;
   correctionFile = m_calibPath + m_calibTag + m_config->getStringParam("PTYM_CORRFILE", "");
   source = m_config->getStringParam("PTYM_SOURCE", "");
   target = m_config->getStringParam("PTYM_TARGET", "");
@@ -53,16 +66,21 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
   if(m_ptymReweight && m_isMC) {
     cout << endl << "TruthSelector::TruthSelector: Initializing (pT,y,m) reweighting" << endl;
     m_ptymReweightingTool = new PtYMReweightingTool(source, target, correctionFile, rwtmode);
+    bool useabsy = m_config->getIntParam("PTYM_USEABSY",1);
+    m_ptymReweightingTool->setUseAbsY(useabsy);
   }
-
+  
   // ... Ai reweighting
+
   m_aiReweight = m_config->getIntParam("AI_REWEIGHT",0);
   correctionFile = m_calibPath + m_calibTag + m_config->getStringParam("AI_CORRFILE", "");
   source = m_config->getStringParam("AI_SOURCE", "");
   target = m_config->getStringParam("AI_TARGET", "");
   if(m_aiReweight && m_isMC) {
-    cout << endl << "EventSelector : Initializing (A0...A7) reweighting" << endl;
+    cout << endl << "TruthSelector : Initializing (A0...A7) reweighting" << endl;
     m_aiReweightingTool = new AiReweightingTool(source, target, correctionFile /*, aiList*/);
+    bool useabsy = m_config->getIntParam("AI_USEABSY",1);
+    m_aiReweightingTool->setUseAbsY(useabsy);
   }
 
   
@@ -85,27 +103,33 @@ bool TruthSelector::fillAll() {
   m_treeOut->genWeight = (*m_treeIn->EventWeight)["gen"];
 
   // initialize pT Y reweighting
+
   if(m_firstevt) {
-    if(m_isMC){
+    if(m_isMC) {
       m_proctype = m_mcpar->getProcessTypeByMCID(m_treeIn->mcChannelNumber);
+      if(m_proctype=="NotFound")
+	m_proctype = m_config->getStringParam("PTYM_PROCTYPE", "");
 
       if (m_proctype.find("Wminus") != std::string::npos) {
         m_isMCWm = true;
         if(m_ptymReweightingTool)
           m_ptymReweightingTool->initialize("W-", m_sqrts);
-      }
-      else if(m_proctype.find("Wplus") != std::string::npos) {
+        m_lst = new LineShapeTool( m_massNominal/1000., m_widthNominal/1000., false, m_DEBUG);
+      } else if(m_proctype.find("Wplus") != std::string::npos) {
         m_isMCWp = true;
         if(m_ptymReweightingTool)
           m_ptymReweightingTool->initialize("W+", m_sqrts);
-      }
-      else if(m_proctype=="Zee" || m_proctype=="Zmumu") {
+        m_lst = new LineShapeTool( m_massNominal/1000., m_widthNominal/1000., false, m_DEBUG);
+      } else if(m_proctype=="Zee" || m_proctype=="Zmumu") {
         m_isMCZ = true;
         if(m_ptymReweightingTool)
           m_ptymReweightingTool->initialize("Z", m_sqrts);
+        m_lst = new LineShapeTool( constants::Mz(), constants::Gz(), true, m_DEBUG);
       }
     }
+
     m_firstevt = false;
+
   }  
 
 
@@ -153,11 +177,11 @@ bool TruthSelector::fillAll() {
 
   // neutral leptons
 
-  for(unsigned int i=0; i<m_treeIn->tneutrino_pt->size(); i++) {
+  for(unsigned int i=0; i<m_treeIn->tbornneutrino_pt->size(); i++) {
     TLorentzVector tlv;
-    tlv.SetPtEtaPhiE((*m_treeIn->tneutrino_pt)[i], (*m_treeIn->tneutrino_eta)[i], (*m_treeIn->tneutrino_phi)[i], (*m_treeIn->tneutrino_e)[i]);
+    tlv.SetPtEtaPhiE((*m_treeIn->tbornneutrino_pt)[i], (*m_treeIn->tbornneutrino_eta)[i], (*m_treeIn->tbornneutrino_phi)[i], (*m_treeIn->tbornneutrino_e)[i]);
     m_treeOut->genNeutrinos_tlv.push_back(tlv);
-    m_treeOut->genNeutrinos_type.push_back( (*m_treeIn->tneutrino_pdgId)[i] );
+    m_treeOut->genNeutrinos_type.push_back( (*m_treeIn->tbornneutrino_pdgId)[i] );
     m_treeOut->genNeutrinos_n++;
   }
 
@@ -191,17 +215,27 @@ bool TruthSelector::fillAll() {
   // fill smeared variables, if requested
 
   if( m_applySmearing ) {
-    
+
+    int seed = m_treeIn->EvtNumber+123456;    
+    m_smearing->setRandomSeed(seed);
+
     for(unsigned int i=0; i<m_treeOut->genLeptons_tlv.size(); i++) {
 
       TLorentzVector tlv;
       float offlineWeight = 1.; 
       float triggerWeight = 1.; 
 
-      if(fabs(m_treeOut->genLeptons_type[i])==11)
-	m_smearing->getElectronSmearing(m_treeOut->genLeptons_tlv[i], tlv, m_smearingMode); 
-      else if(fabs(m_treeOut->genLeptons_type[i])==13)
-	m_smearing->getMuonSmearing(m_treeOut->genLeptons_tlv[i], tlv, offlineWeight, triggerWeight); 
+      if((m_smearingType==-1 && fabs(m_treeOut->genLeptons_type[i])==11) || m_smearingType==11) {
+
+	//	cout << "TruthSelection : applying electron smearing" << endl;
+	m_smearing->getElectronSmearing(m_treeOut->genLeptons_tlv[i], tlv, offlineWeight, triggerWeight, m_smearingMode); 
+
+      } else if((m_smearingType==-1 && fabs(m_treeOut->genLeptons_type[i])==13) || m_smearingType==13) {
+
+	//	cout << "TruthSelection : applying muon smearing" << endl;
+	m_smearing->getMuonSmearing(m_treeOut->genLeptons_tlv[i], tlv, offlineWeight, triggerWeight, m_smearingMode); 
+
+      }
 
       m_treeOut->smearedLeptons_tlv.push_back(tlv);
       m_treeOut->smearedLeptons_type.push_back(m_treeOut->genLeptons_type[i]);
@@ -215,11 +249,15 @@ bool TruthSelector::fillAll() {
 
       // NB : here, smearedBoson_tlv is really the recoil (ie opposite in phi)
       
-      m_smearing->getPtVSmearing(m_treeOut->genBoson_tlv, m_treeOut->smearedRecoil_tlv, m_smearingMode);
+      m_smearing->getPtVSmearing(m_treeOut->genBoson_tlv, m_treeOut->smearedLeptons_tlv[0], m_treeOut->smearedRecoil_tlv, m_smearingMode);
 
       m_treeOut->smearedBoson_tlv = m_treeOut->smearedRecoil_tlv;
       TLorentzVector tlv = - (m_treeOut->smearedBoson_tlv + m_treeOut->smearedLeptons_tlv[0]);
       m_treeOut->smearedNeutrinos_tlv.push_back(tlv);
+      if(m_treeOut->genNeutrinos_n==1)
+	m_treeOut->smearedNeutrinos_type.push_back(m_treeOut->genNeutrinos_type[0]);
+      else
+	m_treeOut->smearedNeutrinos_type.push_back(-99);
       m_treeOut->smearedNeutrinos_n++;
       m_treeOut->smearedBoson_type = m_treeOut->genBoson_type;
       m_treeOut->smearedBoson_mT = sqrt(2*m_treeOut->smearedLeptons_tlv[0].Pt()*m_treeOut->smearedNeutrinos_tlv[0].Pt()*
@@ -230,7 +268,7 @@ bool TruthSelector::fillAll() {
       
     } else if(m_treeOut->smearedLeptons_n==2) {
 
-      m_smearing->getPtVSmearing(m_treeOut->genBoson_tlv, m_treeOut->smearedRecoil_tlv, m_smearingMode);
+      m_smearing->getPtVSmearing(m_treeOut->genBoson_tlv, m_treeOut->smearedLeptons_tlv[0], m_treeOut->smearedRecoil_tlv, m_smearingMode);
 
       m_treeOut->smearedBoson_tlv = m_treeOut->smearedLeptons_tlv[0] + m_treeOut->smearedLeptons_tlv[1];
       m_treeOut->smearedBoson_type = m_treeOut->genBoson_type;
@@ -306,6 +344,16 @@ bool TruthSelector::fillAll() {
 
   m_treeOut->truthFilled = true;
 
+  // Event weights : calculate once for every selector instance (will depend on event selection)                                                                                                                    
+  if( !m_weightsFilled ) {
+
+    m_treeOut->kinWeight    = (m_isMC) ? getWeight(Selector::Gen)*getWeight(Selector::Truth) : 1.;
+    m_treeOut->truthWeight  = (m_isMC) ? getWeight(Selector::Total) : 1.;
+
+    m_weightsFilled = true;
+
+  }
+
   return true;
 
 }
@@ -336,6 +384,7 @@ double TruthSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
   if((m_isMCZ || m_isMCWp || m_isMCWm) && m_ptymReweightingTool && m_treeOut->truthFilled){
     weight_truth = m_ptymReweightingTool->GetWeight(m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(), m_treeOut->genBoson_tlv.Rapidity());
   }
+
   // Ai weight
   if(m_aiReweightingTool && m_treeOut->truthFilled) {
 
@@ -358,6 +407,21 @@ double TruthSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     }
   }
 
+  // mW weight
+  if( m_massOffset!=0 || m_widthOffset!=0) {
+
+    double targetMass = m_lst->getLineShape()->getBoson( 0 )->getMass() + m_massOffset/1000.;
+    double targetWidth = m_lst->getLineShape()->getBoson( 0 )->getWidth() + m_widthOffset/1000.;
+    weight_truth *= m_lst->reweightMassWidthTo(m_treeIn->tparton_pdgId1, m_treeIn->tparton_pdgId2, m_treeOut->genBoson_tlv.M()/1000., targetMass, targetWidth);
+
+    // cout << endl;
+    // cout << "Weights : " << weight_gen << " " << m_lst->reweightMassWidthTo(m_treeIn->tparton_pdgId1, m_treeIn->tparton_pdgId2, m_treeOut->genBoson_tlv.M()/1000., targetMass, targetWidth) << endl;
+    // cout << "Mass :    " << m_treeOut->genBoson_tlv.M()/1000. << endl;
+    // cout << "Start :   " << m_lst->getLineShape()->getBoson( 0 )->getMass() << " / " << m_lst->getLineShape()->getBoson( 0 )->getWidth() << endl;
+    // cout << "End :     " << targetMass << " / " << targetWidth << endl;
+
+  }
+
   if(wtype==Selector::Truth)
     return weight_truth;
 
@@ -373,9 +437,11 @@ double TruthSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
   if(wtype==Selector::Leptons)
     return weight_object;
 
+
   // total 
 
   double weight_total = weight_gen * weight_truth * weight_object;
+  //  cout << "weights " << weight_gen << " " << weight_truth << " " << weight_object << " " << weight_total << endl;
   if(wtype==Selector::Total)
     return weight_total;
 

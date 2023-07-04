@@ -45,6 +45,9 @@ ParamsMC::ParamsMC (const std::string& input_file) {
       else if( (fileContents[j].fileName.find("PowhegPythia") != std::string::npos) || (fileContents[j].fileName.find("PhPy") != std::string::npos) ) {	
         mcIDGeneratorType[fileContents[j].mcID] = "PowhegPythia";
       }
+      else if (fileContents[j].fileName.find("PhH7") != std::string::npos) {
+        mcIDGeneratorType[fileContents[j].mcID] = "PowhegHerwig7";
+      }
       if (fileContents[j].fileName.find("5TeV") != std::string::npos) {
 	mcIDCS_5TeV[fileContents[j].mcID] = fileContents[j].crossSection;
     mcIDUncertainty_5TeV[fileContents[j].mcID] = fileContents[j].uncertainty;
@@ -137,6 +140,11 @@ std::string ParamsMC::getGeneratorTypeByFileName(const std::string& fileName) {
     if ( (fileName.find("PowhegPythia") != std::string::npos) || (fileName.find("PhPy") != std::string::npos) )
     {
         return "PowhegPythia";
+    }
+
+    if ( fileName.find("PhH7") != std::string::npos )
+    {
+        return "PowhegHerwig7";
     }
 
     else

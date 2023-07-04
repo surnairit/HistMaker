@@ -12,7 +12,9 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn, TransientTree* t
   ss << "electron" << m_counter;
   string selectorName = ss.str();
   m_counter++;
- 
+
+  m_eleccounter = 0;
+
   UpdateTTFNames(selectorName);
 
   // specific settings for this selector
@@ -48,13 +50,14 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn, TransientTree* t
 
   // ... default electron quality cuts (updated during first call to getWeight())
 
-  m_isMedium = true;
-  m_isTight = false;
+  m_isReqMedium = true;
+  m_isReqTight = false;
   m_isIsolated = false;
   m_isTriggerMatched = false;
   m_weightsSet = false;
   
-  //iso settings 
+  // ... iso settings 
+
   iso_topoetcone            = m_config->getStringParam ( "ELECISO_TOPOETCONE"                , ""       );
   iso_topoet_minval         = m_config->getFloatParam  ( "ELECISO_TOPOETCONE_MINVAL"         , -99999999. );
   iso_topoet_maxval         = m_config->getFloatParam  ( "ELECISO_TOPOETCONE_MAXVAL"         , 99999999.  );
@@ -90,19 +93,35 @@ bool ElectronSelector::fillSelected() {
     bool   triggerMatched = (*m_treeIn->el_trigMatch)[*it];
 
     double pt = 0.;
-
+    map<string,float>::iterator it_var;
     // CP-calibrated pT (nominal or syst variation)
 
     if(!m_userElecCalib) { 
+      if(m_DEBUG){
+        cout<<"start Debugging :: Mengran"<<endl;
+        cout<<"m_userElecCalib = 0"<<endl;
+        cout<<"m_elecPtSystCP.size() = "<<m_elecPtSystCP.size()<<endl;
+        cout<<m_elecPtSystCP<<endl;
+      }
 
       pt = (*m_treeIn->el_pt)[*it];
-      if(m_elecPtSystCP.size()>0)
-	pt = (*m_treeIn->el_syspt_vec)[*it][m_elecPtSystCP];
-
+      if(m_elecPtSystCP.size()>0){
+        it_var = (*m_treeIn->el_syspt_vec)[*it].find(m_elecPtSystCP);
+        if(it_var != (*m_treeIn->el_syspt_vec)[*it].end()){
+	        pt = (*m_treeIn->el_syspt_vec)[*it][m_elecPtSystCP];
+        }
+      }
+      if(m_DEBUG){
+        cout<<"CP-calibrated pT:"<<endl;
+        cout<<"pT "<<" = "<< pt<<endl;
+      }
     // User-calibrated pT
 
     } else  {
-
+      if(m_DEBUG){
+        cout<<"User-calibrated pT:"<<endl;
+      }
+      
       if(!m_isMC && m_elecCalibSysVar==MomentumCorrection::Nominal) {
 
 	//	cout << "Data1 "<< (*m_treeIn->el_uncalib_pt)[*it] << " " << pt << " " << m_elecCalibSysVar << " " << m_elecCalibSysBinNb << endl;
@@ -114,8 +133,12 @@ bool ElectronSelector::fillSelected() {
       } else if(m_isMC) {
 
 	//	cout << "MC1 "<< (*m_treeIn->el_uncalib_pt)[*it] << " " << pt << " " << m_elecCalibSysVar << " " << m_elecCalibSysBinNb << " "  << selObjects.size() << endl;
-
-	int seed = ULong_t(m_treeIn->EvtNumber)+(ULong_t(m_treeIn->mcChannelNumber)-299999)*10000001 + ULong_t(selObjects.size())*123456;
+	
+	
+	// when seed=-1, seed increments normally in m_momcorr. Reseed every 1000th electron.
+	int seed = -1;
+	if(m_eleccounter % 1000 == 0 )
+	  seed = ULong_t(m_treeIn->EvtNumber)+(ULong_t(m_treeIn->mcChannelNumber)-299999)*10000001 + ULong_t(selObjects.size())*123456;
 	pt = m_momcorr->getResolutionCorrection((*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it], m_elecCalibSysVar, m_elecCalibSysBinNb, seed);
 
 	//	cout << "MC2 - after resol " << (*m_treeIn->el_uncalib_pt)[*it] << " -> " << pt << endl;
@@ -131,15 +154,28 @@ bool ElectronSelector::fillSelected() {
 
     }
 
+          if(m_DEBUG){
+                cout<<"Reading Electron Pt from NTuple:"<<endl;
+                cout<<"Electron Pt= "<<pt<<endl;
+        }
+
     bool passtopoetIso = passTopoEtConeIso(iso_topoetcone, iso_topoet_minval, iso_topoet_maxval, (*m_treeIn->el_isolation)[*it], pt, iso_topoet_dontdividebypt);
     bool passptvarIso  = passPtVarConeIso (iso_ptvarcone,  iso_ptvar_minval,  iso_ptvar_maxval,  (*m_treeIn->el_isolation)[*it], pt, iso_ptvar_dontdividebypt );
     bool isIsolated = passtopoetIso && passptvarIso;
-    bool ispassID =  (*m_treeIn->el_isMedium)[*it]; 
-
+    
+    //isolation for MJ estimation 1/3
+    double ptcone20 = ((*m_treeIn->el_isolation)[*it])["ptcone20"];
+    double topoetcone20 = ((*m_treeIn->el_isolation)[*it])["topoetcone20"];
+    double ptvarcone20topT = ((*m_treeIn->el_isolation)[*it])["ptvarcone20"] / pt;
+    //end: isolation for MJ estimation
+  
     TLorentzVector tlv;
     tlv.SetPtEtaPhiM(pt, (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it], 0.511);
     
-    selObject sel = { (*it), charge, offlineWeight, offlineMCEff, triggerWeight, triggerMCEff, triggerMatched, isIsolated, ispassID, tlv };
+    //isolation for MJ estimation 2/3
+    //selObject sel = { (*it), charge, offlineWeight, offlineMCEff, triggerWeight, triggerMCEff, triggerMatched, isIsolated, tlv };
+    selObject sel = { (*it), charge, offlineWeight, offlineMCEff, triggerWeight, triggerMCEff, triggerMatched, isIsolated, ptcone20, ptvarcone20topT, topoetcone20, tlv };
+    //end: isolation for MJ estimation
     selObjects.push_back(sel);
   
   }    
@@ -156,10 +192,21 @@ bool ElectronSelector::fillSelected() {
     m_treeOut->elcut_triggerMCEff.push_back( selObjects[i].triggerMCEff );
     m_treeOut->elcut_triggerMatched.push_back( selObjects[i].triggerMatched );
     m_treeOut->elcut_isIsolated.push_back(selObjects[i].isIsolated );
-    m_treeOut->elcut_passID.push_back( selObjects[i].ispassID );     
+    //isolation for MJ estimation 3/3
+    m_treeOut->elcut_ptcone20.push_back(selObjects[i].ptcone20 );
+    m_treeOut->elcut_topoetcone20.push_back(selObjects[i].topoetcone20 );
+    m_treeOut->elcut_ptvarcone20topT.push_back(selObjects[i].ptvarcone20topT );
+    //end: isolation for MJ estimation
     m_treeOut->elcut_tlv.push_back( selObjects[i].tlv );
 
   }  
+
+  // store the ID of the slected electrons:
+  for(unsigned int i=0; i<m_treeOut->elcut_tlv.size(); i++) {
+    m_treeOut->elcut_TightID.push_back((*m_treeIn->el_isTight)[m_treeOut->elcut_index[i]]) ;
+    m_treeOut->elcut_MediumID.push_back((*m_treeIn->el_isMedium)[m_treeOut->elcut_index[i]]) ;
+  }
+
 
   // ... spam
 
@@ -185,6 +232,7 @@ bool ElectronSelector::fillSelected() {
 
   // done  
 
+  m_eleccounter++;
   return true;
   
 }
@@ -204,8 +252,8 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
 
      string cut = getCutMgr()->finalCut().GetTitle();
     if( cut.find("el_isTight")!=std::string::npos ) {
-      m_isTight = true;
-      m_isMedium = false;
+      m_isReqTight = true;
+      m_isReqMedium = false;
     }
     if( cut.find("el_isolation")!=std::string::npos )
       m_isIsolated = true;
@@ -213,11 +261,11 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
       m_isTriggerMatched = true;
 
     //just to have the information about which selection we apply available in the treeOut
-    m_treeOut->el_quality = m_isMedium ? 0 : 1;
+    //    m_treeOut->el_quality = m_isReqMedium ? 0 : 1;
 
     WHEREAMI_INFO();
     cout << "  Electron quality requirements: " << endl;
-    cout << "    - Medium / Tight :  " << m_isMedium << " / " << m_isTight << endl;
+    cout << "    - Medium / Tight :  " << m_isReqMedium << " / " << m_isReqTight << endl;
     cout << "    - Isolation :       " << m_isIsolated << endl;
     cout << "    - Trigger matched : " << m_isTriggerMatched << endl;
     cout << "  Applying corresponding scale factors." << endl;
@@ -233,7 +281,7 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
   double weightReco = (*m_treeIn->el_recosf)[idx]; 
   double weightID, weightIso, weightTrig;
 
-  if(m_isMedium) {
+  if(m_isReqMedium) {
 
     if(!m_userElecSFs) {
 
@@ -258,7 +306,7 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
       
     }
     
-  } else if(m_isTight) {
+  } else if(m_isReqTight) {
     
     if(!m_userElecSFs) {
 
@@ -314,7 +362,7 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
 
     cout << "  Electron index " << idx << endl;
     cout << "  Quality requirements: " << endl;
-    cout << "    - Medium / Tight :  " << m_isMedium << " / " << m_isTight << endl;
+    cout << "    - Medium / Tight :  " << m_isReqMedium << " / " << m_isReqTight << endl;
     cout << "    - Isolation :       " << m_isIsolated << endl;
     cout << "    - Trigger matched : " << m_isTriggerMatched << endl;
     cout << "  Scale factors: " << endl;
