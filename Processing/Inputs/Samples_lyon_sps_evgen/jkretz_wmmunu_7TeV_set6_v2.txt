@@ -1,0 +1,1 @@
+/sps/atlas/groups/WMass/minitree_evgen/ntuple2_wmmunu_7TeV_set6_v2.root
