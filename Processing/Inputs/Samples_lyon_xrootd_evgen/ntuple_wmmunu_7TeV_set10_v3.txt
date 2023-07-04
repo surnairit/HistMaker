@@ -1,0 +1,10 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/54/8c/ntuple_wmmunu_7TeV_set10_v3_0.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/23/db/ntuple_wmmunu_7TeV_set10_v3_1.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/45/d4/ntuple_wmmunu_7TeV_set10_v3_2.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/32/a3/ntuple_wmmunu_7TeV_set10_v3_3.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/09/57/ntuple_wmmunu_7TeV_set10_v3_4.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/fc/2d/ntuple_wmmunu_7TeV_set10_v3_5.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/92/cf/ntuple_wmmunu_7TeV_set10_v3_6.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/92/3b/ntuple_wmmunu_7TeV_set10_v3_7.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/1d/b6/ntuple_wmmunu_7TeV_set10_v3_8.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/e8/a6/ntuple_wmmunu_7TeV_set10_v3_9.root

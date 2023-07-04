@@ -1,0 +1,1 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/jkretz/94/b5/ntuple_wpmunu_minnlo_2TeV_v3_0.root

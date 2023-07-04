@@ -1,0 +1,5 @@
+/sps/atlas/groups/WMass/minitrees/April2019/mc/signal_sherpa_merged/mc16_13TeV.464100.Sherpa_221_NNPDF30NNLO_Zmumu.e5271_s3126_r10244_r10210_p3654_0.root
+/sps/atlas/groups/WMass/minitrees/April2019/mc/signal_sherpa_merged/mc16_13TeV.464100.Sherpa_221_NNPDF30NNLO_Zmumu.e5271_s3126_r10244_r10210_p3654_1.root
+/sps/atlas/groups/WMass/minitrees/April2019/mc/signal_sherpa_merged/mc16_13TeV.464100.Sherpa_221_NNPDF30NNLO_Zmumu.e5271_s3126_r10244_r10210_p3654_2.root
+/sps/atlas/groups/WMass/minitrees/April2019/mc/signal_sherpa_merged/mc16_13TeV.464100.Sherpa_221_NNPDF30NNLO_Zmumu.e5271_s3126_r10244_r10210_p3654_3.root
+/sps/atlas/groups/WMass/minitrees/April2019/mc/signal_sherpa_merged/mc16_13TeV.464100.Sherpa_221_NNPDF30NNLO_Zmumu.e5271_s3126_r10244_r10210_p3654_4.root

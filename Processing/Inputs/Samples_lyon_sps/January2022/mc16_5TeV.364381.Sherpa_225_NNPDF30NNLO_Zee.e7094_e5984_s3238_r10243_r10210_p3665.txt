@@ -1,0 +1,1 @@
+/sps/atlas/groups/WMass/minitrees/April2019/mc/signal_sherpa/mc16_5TeV.364381.Sherpa_225_NNPDF30NNLO_Zee.e7094_e5984_s3238_r10243_r10210_p3665.root
