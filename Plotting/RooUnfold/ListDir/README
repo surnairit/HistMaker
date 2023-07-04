@@ -1,4 +1,0 @@
-2019.9.30 note, we found a bug in syst. file: /eos/user/m/meli/LowMuWZAnalysis/histograms_WZ/v20190815_pTZvariations/pTZanalysis_zmumu_MC_5TeV/RecoilVar/mc16_5TeV.361107.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Zmumu.e4916_s3238_r10243_r10210_p3665_varRESPONSE_STAT1_UPbin3.root
-replacing this file with the corresponding down.
-
-2019.10.3 note, new runs for 5TeV Zee finished, to test them. change the date in 5TeV zee list from 0815 to 0930

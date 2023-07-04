@@ -1,6 +1,0 @@
-Zmumu 13TeV Cross-Section for L = 339.8 pb-1
-Number of data events = 206960
-Acceptance factor = 0.396348
-Correction factor = 0.815701
-Total Cross-Section = 1883.89 in pb
-Fiducial Cross-Section = 746.675 in pb

@@ -1,8 +1,0 @@
-minusenu_5TeV /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v201905_official_pTWvariations/
-plusenu_5TeV /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v201905_official_pTWvariations/
-minusenu_13TeV /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v201905_official_pTWvariations/
-plusenu_13TeV /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v201905_official_pTWvariations/
-minusmunu_5TeV /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v201905_official_pTWvariations/
-plusmunu_5TeV /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v201905_official_pTWvariations/
-minusmunu_13TeV /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v201905_official_pTWvariations/
-plusmunu_13TeV /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v201905_official_pTWvariations/

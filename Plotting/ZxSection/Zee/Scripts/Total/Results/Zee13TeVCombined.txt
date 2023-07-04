@@ -1,6 +1,0 @@
-Zee 13TeV Cross-Section for L = 339.8 pb-1
-Number of data events = 159220
-Acceptance factor = 0.396274
-Correction factor = 0.621166
-Total Cross-Section = 1903.58 in pb
-Fiducial Cross-Section = 754.34 in pb

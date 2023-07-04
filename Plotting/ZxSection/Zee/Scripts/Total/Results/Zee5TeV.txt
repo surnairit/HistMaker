@@ -1,6 +1,0 @@
-Zee 5TeV Cross-Section for L = 258.4 pb-1
-Number of data events = 51555
-Acceptance factor = 0.496619
-Correction factor = 0.60983
-Total Cross-Section = 658.789 in pb
-Fiducial Cross-Section = 327.167 in pb
