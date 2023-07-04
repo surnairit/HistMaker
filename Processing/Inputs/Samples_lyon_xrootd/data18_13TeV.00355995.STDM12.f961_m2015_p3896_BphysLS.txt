@@ -1,0 +1,8 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/9f/be/user.fballi.20881776._000001.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/01/15/user.fballi.20881776._000002.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/95/30/user.fballi.20881776._000003.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/ee/80/user.fballi.20881776._000004.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/22/be/user.fballi.20881776._000005.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/ab/45/user.fballi.20881776._000006.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/02/eb/user.fballi.20881776._000007.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/c8/07/user.fballi.20881776._000008.outTree.root

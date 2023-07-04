@@ -1,0 +1,71 @@
+Fit             : Zee  # Zee, Zmumu, JPisee, JPsimumu
+SmoothValue	: 0
+SKIP		: []
+NeighbourNB	: -1
+OnlyOneConf	: []
+Output_noORyes	: 0
+OutNameFromPlot	: 0
+Outputfile	: 2011_TwoSampleLinearity_mat.root
+NoResolUse0	: 1
+
+## Fit type is Scale... it will change in the net future....
+Nmin            : 850
+debug_flag	: 0
+
+PsD		: /sps/atlas/b/blanchar/2011_TwoSample/tuple/listData11v19_2_09042014_data11_4D_data11_ref.root
+
+Ref		: /sps/atlas/b/blanchar/2011_TwoSample/tuple/ConcatenatedDiLepAndOneLep_09042014_mc11_4D_mc11_ref.root
+Ref_sum		: /sps/atlas/b/blanchar/2011_TwoSample/tuple/ConcatenatedDiLepAndOneLep_09042014_mc11_Sum_mc11_sum.root
+
+doplots		: 2 #0 = no; 1 = Only major one; 2=All
+CmpPlotName	: 2011_TwoSample_ptetamat_replot
+Fluctuate	: 0
+FluctuateCMP	: DataScaleTest
+
+RebinSteps	: 0
+2DCorrection	: 0
+UseChi2lim	: 1
+NMinPoints	: 9
+SingleFit	: 2 # 0 == double fit as usual; 1 == fit on scale for resol step; 2 == fit on resol for scale steps
+CorrelRange	: 4 #One sided number of points to be use for correlation measurements
+Rebin		: 1
+Chi2Sup         : 20000000
+Chi2_Opt	: 
+FIRSTbin        : 1
+LASTbin         : 40
+dynRange        : 0 # 0 means "no"
+nRMS            : 2
+
+BkgSubtr_noORyes: 0
+
+# histo names
+data_name       : hd;1
+ref_prefixe     : h
+
+## Dimension kind NONE for nothing
+  ## Electrons and Muons : SCAL for momentum Scale
+  ##  Electrons : Sampling term (SAMP in %), Noise (NOIS in GeV) or constant term (CONS in %)
+  ##  Muons     : Multiple scattering (MULT), Energy Loss (LOSS) or Curvature (CURV)
+
+#scale definition
+alf_kind	: SCAL
+alf_HalfRange   : 0.004
+alf_Chi2lim	: 10
+alf_refval	: 1.003 
+
+#Beta parametrisation (for resolution in % directly)
+bet_kind	: NONE
+bet_HalfRange   : 0.4 #CONS
+#bet_HalfRange   : 1.2  #SAMP
+bet_Chi2lim	: 80
+bet_refval	: 0.013
+
+#Variable 1 definitions
+va1_noORyes 	: 1
+va1_name	: eta
+
+#Variable 2 definitions (if 2VAR fit)
+va2_noORyes 	: 1
+va2_name	: pt
+
+2Var_Mat	: 1

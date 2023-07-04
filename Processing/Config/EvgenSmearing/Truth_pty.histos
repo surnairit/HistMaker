@@ -1,0 +1,12 @@
+Truth:
+- ["bmass;    m_{V} [MeV]",                          "1>0",               "genBoson_tlv.M()",  100, 50000, 150000 ]
+- ["bmT;      m_{T}^{W} [MeV]",                      "1>0",               "genBoson_mT",  200, 0, 200000 ]
+- ["bpt;      p_{T}^{V} [MeV]",                      "1>0",               "genBoson_tlv.Pt()",  50, 0, 50000 ]
+- ["brap;     y_{V}",                                "1>0",               "genBoson_tlv.Rapidity()", 100, -5, 5 ]
+- ["Vborn_y_vs_PtV;   P_{T}^{V} [MeV]; y_{W,Z}",     "1>0",               "genBoson_tlv.Pt()",   100,  0,    100000, abs(genBoson_tlv.Rapidity()),  50,  0, 5]
+- ["lprap;     y_{l+}",                              "genLeptons_type<0", "genLeptons_tlv.Rapidity()", 100, -5, 5 ]
+- ["lmrap;     y_{l-}",                              "genLeptons_type>0", "genLeptons_tlv.Rapidity()", 100, -5, 5 ]
+- ["nrap;      y_{#nu}",                             "genNeutrinos_n==1", "genNeutrinos_tlv.Rapidity()", 100, -5, 5 ]
+- ["lppt;      pT_{l+}",                             "genLeptons_type<0", "genLeptons_tlv.Pt()",   100, 0, 100000 ]
+- ["lmpt;      pT_{l-}",                             "genLeptons_type>0", "genLeptons_tlv.Pt()",   100, 0, 100000 ]
+- ["npt;       pT_{#nu}",                            "genNeutrinos_n==1", "genNeutrinos_tlv.Pt()", 100, 0, 100000 ]

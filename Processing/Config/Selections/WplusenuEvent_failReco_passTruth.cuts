@@ -1,0 +1,4 @@
+# reco Wenu selection + truth fiducial
+WplusenuEvent_failReco_passTruth:
+- [ "(genLeptons_tlv[0].Pt()>25000 && abs(genLeptons_tlv[0].Eta())<2.5 && genNeutrinos_tlv[0].Pt()>25000 && genBoson_mT>50000)", "pass truth cuts"]
+include: Selections/WplusenuEventFail.cuts 2

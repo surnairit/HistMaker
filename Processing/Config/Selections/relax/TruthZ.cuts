@@ -1,0 +1,4 @@
+TruthSelection: 
+- [ "genLeptons_tlv[0].Pt()>25000 && genLeptons_tlv[0].Pt()", "p_{T}^{l}>25 GeV"]
+- [ "abs(genLeptons_tlv[0].Eta())<2.5 && abs(genLeptons_tlv[1].Eta())<2.5", "|#eta^{l}|<2.5"]
+- [ "66e3<genBoson_tlv.M() && genBoson_tlv.M()<116e3", "66<m^{ll}<116 GeV"]

@@ -1,0 +1,1 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/42/c4/user.fballi.20929497._000001.outTree.root

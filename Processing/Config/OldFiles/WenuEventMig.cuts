@@ -1,0 +1,9 @@
+WenuSelection: 
+- [ "genLeptons_tlv[0].Pt()>25000",                     "p_{T}^{gen}>25 GeV"]
+- [ "abs(genLeptons_tlv[0].Eta())<2.5",                 "|#eta|^{gen}<2.5"]
+- [ "genNeutrinos_tlv[0].Pt()>25000",                   "p_{T}^{#nu}>25 GeV"]
+- [ "genBoson_mT>50000",                                "m_{T}^{W,gen}>50 GeV"]
+- [ "elcut_n==1",				"One electron"]
+- [ "elcut_tlv[0].Pt() > 25000",		"p_{T}^{e}>25 GeV"]
+- [ "met_tlv.Pt() > 25000",			"E_{T}^{miss}>25 GeV"]
+- [ "recoW_mT > 50000.",        	       	"m_{T}>50 GeV"]

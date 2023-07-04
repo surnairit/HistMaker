@@ -1,0 +1,7 @@
+WmunuSelection: 
+- [ "mucut_n==1",				"One muon"]
+- [ "mucut_triggerMatched[0]==1",               "Muon trig mathced"]
+- [ "mucut_isIsolated[0]",			"Isolation"]
+- [ "mucut_tlv[0].Pt() > 20000",		"p_{T}^{#mu}>20 GeV"]
+- [ "met_tlv.Pt() > 20000",			"E_{T}^{miss}>20 GeV"]
+- [ "recoW_mT > 40000.",        	       	"m_{T}>40 GeV"]

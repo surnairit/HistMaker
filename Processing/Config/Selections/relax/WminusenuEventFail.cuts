@@ -1,0 +1,4 @@
+# select on charge, then include rest of Wenu selection
+WminusenuSelection: 
+- [ "elcut_charge[0]>0", 			"Fail Electron charge"]
+include: Selections/relax/WenuEventFail.cuts 1

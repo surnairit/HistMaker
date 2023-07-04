@@ -1,0 +1,8 @@
+Event:
+- ["muEtaL;     #eta_{#mu}",                      "1>0",               "mucut_tlv[0].Eta()", 100, -3, 3 ]
+- ["muEtaSL;     #eta_{#mu}",                      "1>0",               "mucut_tlv[1].Eta()", 100, -3, 3 ]
+- ["muPtL;      p_{T}^{#mu} [MeV]",                     "1>0",               "mucut_tlv[0].Pt()/1000.", 100, 0, 100 ]
+- ["muPtSL;      p_{T}^{#mu} [MeV]",                     "1>0",               "mucut_tlv[1].Pt()/1000.", 100, 0, 100 ]
+- ["muPhiL;     #phi_{#mu}",                      "1>0",               "mucut_tlv[0].Phi()", 70, -3.5, 3.5 ]
+- ["muPhiSL;     #phi_{#mu}",                      "1>0",               "mucut_tlv[1].Phi()", 70, -3.5, 3.5 ]
+include: ControlPlots/AllZControl.histos 1

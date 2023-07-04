@@ -1,0 +1,6 @@
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/data/data17_13TeV.00341294.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/data/data17_13TeV.00341312.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/data/data17_13TeV.00341419.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/data/data17_13TeV.00341534.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/data/data17_13TeV.00341615.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/data/data17_13TeV.00341649.root

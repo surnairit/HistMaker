@@ -1,0 +1,152 @@
+cuts:
+  - name: wzt
+    type: WZTruth
+    priority: 0
+    file: $WZDIR/TwoSamplesReprA/CalibZee.cuts
+  - name: Preselection
+    type: Event
+    priority: 1
+    file: $WZDIR/TwoSamplesReprA/CalibZee.cuts
+  - name: Elec1
+    type: Electron  
+    priority: 3
+    file: $WZDIR/TwoSamplesReprA/CalibElec1.cuts
+  - name: EvtWithElectron
+    type: Event
+    priority: 5
+    file: $WZDIR/TwoSamplesReprA/CalibZee.cuts
+  - name: FinalCuts
+    type: Event
+    priority: 8
+    file: $WZDIR/TwoSamplesReprA/CalibZee.cuts
+    hist: $WZDIR/TwoSamplesReprA/Zee.histos
+    
+#General job flags
+OutPlots         :	Selector.root
+OutFile          :	InternalTree.root
+OutFlag          :	0
+Channel		 :	"Wenu"
+DoPreSelPlots    :      0
+
+WeightConfig     :      [pileup, 1, mc, 1, zvertex, 1]
+
+Scale_on_Data	 : 	1
+ElectronConfig   :      [smearing, 2, energyscale, 0, efficiencysf, 1, triggersf, 1, trigmatch, 0]
+ElVariationMode  :      [smearvm, "nom", scalevm, "nom", effsfvm, "nom", trigsfvm, "nom"]
+SpecificVariation:      [scalvm, "nom", consvm, "nom", sampvm, "0", noisvm, "0", multvm, "nom", curvvm, "nom", elosvm, "nom"]
+MwRespCorrList   :      ["$WZDIR/TwoSamplesReprAMatrix.root", "Zee_SCAL_CONS_eta"]
+Recalibration	 :	0
+RecalTune	 :	["2012"]
+PhiHVCorr	 :	1
+InterModule	 :	1
+GainCorr	 :	1
+MVACalibration	 :	1
+UseCalibWeight	 :	1
+
+AlgoList         :      ["Templates"]
+
+LineShapeTool    :	1
+
+MwReweight       :      0
+MwLineshape      :      $WZDIR/AnalysisBaseline/WReweightingTools/Wweights_Pythia6.root
+WWidthSteps      :      [0]
+WMassSteps       :      [-1, -0.4, -0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3, 0.4, 1]
+MwCutLevels      :      ["wzt", "FinalCuts"]
+
+PDFReweight      :  	0
+PDFTargets	 : 	["CT10.LHgrid","MSTW2008lo90cl.LHgrid"]
+PDFUseMembers    :	0
+PDFCutLevels     :      ["wzt","FinalCuts"]
+
+PtVReweight      :      0
+PtVTargets       :      ["Z","PythiaMC10"]
+
+VrapReweight     :      0
+VrapTargets      :      ["Z","PowhegPythia8MC11"]
+
+VpolReweight     :      0
+VpolTargets      :      ["Z","PowhegPythia8MC11"]
+
+JPsiReweight     :      0
+JPsiReweightType :      "mctomc"
+
+HadronicRecoil   : 	1
+HadronicRecoilDR : 	0.15
+
+DEBUG            :      0
+DEBUGLINE        :      0
+
+McBranches	 :	1
+EgammaTruth	 :	1
+
+##################################################
+## in the upcoming lines, noORyes means no==0 and yes==1
+
+EgammaGRL 	: 1
+#Specific to Templates generation
+TEMP_method	: eta    #(glob, eta, pt)
+TEMP_dim	: 1VAR   #(1VAR, 2VAR)
+dim_meth        : both   #(lepton, antilepton, both) 
+etafold_noORyes : 0      #Option for 2D measurement: fold or not eta (keep in mind to change eta limit vector accordingly if so)
+TEMP_data	: Data	 #(Ref, Data, PsD) if PsD is chosen make sure that you have only one alf and/or bet step !!!
+TEMP_ptcut	: 27.
+NEvent		: -1	 # -1 == all stat
+Nsmear          : 1      #n smear
+
+elec_noORyes    : 1
+muon_p          : 0
+
+OFile	        : $WZDIR/outfile/mc12_ref.root
+OSumFile	: $WZDIR/outfile/mc12_sum.root
+
+Mll_Diag_Bin	: [-2.47, -2., -1.55, -1.37, -1., -0.6, -0.2, 0.2, 0.6, 1., 1.37, 1.55, 2., 2.47]
+Mll_Diag_Bin2	: [-2.47, -1.82, -1.55, -1.37, -1., -0.6, 0, 0.6, 1., 1.37, 1.55, 1.82, 2.47]
+Mll_Diag_Bin3	: [0, 0.6, 1., 1.37, 1.55, 1.82, 2.47]
+
+## Dimension kind NONE for nothing
+  ## Electrons and Muons : SCAL for momentum Scale
+  ##  Electrons : Sampling term (SAMP in %), Noise (NOIS in GeV) or constant term (CONS in %)
+  ##  Muons     : Multiple scattering (MULT), Energy Loss (LOSS) or Curvature (CURV)
+
+UseAutoFiles	: 0
+
+#Alpha parametrisation (for scale)
+alf_kind	 : SCAL
+alf_autofile	 : $WZDIR/Scale_NS_NomFC.dat
+alf_stepORvec	 : 0
+alf_nstep        : 61
+alf_min          : 0.985
+alf_step         : 0.0005
+ALF		 : [ 1.003 ]
+
+#Beta parametrisation (for resolution in % directly)
+bet_kind        : NONE
+bet_autofile	: $WZDIR/Resol_NS_NomFC.dat
+bet_stepORvec	: 1
+BET		: [ 0.013 ]
+#BET		: [0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5,6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14, 14.5, 15]
+
+# Dimension 1 variable definition
+va1_stepORvec	: 1
+va1_nstep       : 25
+va1_min         : -2.5
+va1_step        : 0.2
+VA1		: [-2.47, -2.4, -2.3, -2.1, -2, -1.82, -1.74, -1.63, -1.55, -1.47, -1.37, -1.2, -1, -0.8, -0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.37, 1.47, 1.55, 1.63, 1.74, 1.82, 2, 2.1, 2.3, 2.4, 2.47]
+
+# Dimension 2 variable definition 
+va2_stepORvec	: 1
+va2_nstep       : 10
+va2_min         : 25
+va2_step        : 5
+VA2             : [25, 35, 45, 55, 65, 80]
+
+# correction
+corr_noORyes    : 0
+corr_list	: [$WZDIR/AnalysisBaseline/OnePercentResol.root, OnePercent]
+
+# definition histo
+Nbins	        : 40
+BinfH	        : 80
+BsupH	        : 100
+
+

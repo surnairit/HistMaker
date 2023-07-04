@@ -1,0 +1,5 @@
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/mc/mc16_13TeV.464114.Sherpa_221_NNPDF30NNLO_Zee.e5299_s3126_r10244_r10210_p3654_0.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/mc/mc16_13TeV.464114.Sherpa_221_NNPDF30NNLO_Zee.e5299_s3126_r10244_r10210_p3654_1.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/mc/mc16_13TeV.464114.Sherpa_221_NNPDF30NNLO_Zee.e5299_s3126_r10244_r10210_p3654_2.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/mc/mc16_13TeV.464114.Sherpa_221_NNPDF30NNLO_Zee.e5299_s3126_r10244_r10210_p3654_3.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/mc/mc16_13TeV.464114.Sherpa_221_NNPDF30NNLO_Zee.e5299_s3126_r10244_r10210_p3654_4.root

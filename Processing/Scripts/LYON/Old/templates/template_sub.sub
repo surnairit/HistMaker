@@ -1,0 +1,7 @@
+executable            = HMSCRIPT
+arguments             = $(ProcId) SELECTION OUTDIR CFGDIR VARTAG
+output                = output/runHM.$(ClusterId).$(ProcId).out
+error                 = error/runHM.$(ClusterId).$(ProcId).err
+log                   = log/runHM.$(ClusterId).log
++JobFlavour           = "JOBFLAVOUR"
+queue 18

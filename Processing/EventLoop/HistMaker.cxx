@@ -1,0 +1,91 @@
+#include "EventLoop.h"
+#include "StdArg.hpp"
+           
+int main(int argc, char **argv) {
+
+  // default options
+
+  string config   = "wenuanalysis.config", reconf="none";
+  string confpath = "default";
+  string inputs   = "input.txt";
+  int    first    = 0;
+  int    last     = -1;
+  bool   isMC     = false;
+  double sqrts    = 5.; // TeV!
+  string outfile  = "output.root";
+
+  // parse the command line                                                                                                                                                                                          
+  StdArg arg(argc,argv);
+  arg.keys << "--config" << "--reconf" << "--confpath" << "--inputs" 
+	   << "--first" << "--last" << "--outfile"
+	   << "--isMC" << "--sqrts";;
+  arg.Process();
+
+  if ( arg.Key("--config") )    config                   = arg.Get<string>("--config");
+  if ( arg.Key("--reconf") )    reconf                   = arg.Get<string>("--reconf");
+  if ( arg.Key("--confpath") )  confpath                 = arg.Get<string>("--confpath");
+  if ( arg.Key("--inputs") )    inputs                   = arg.Get<string>("--inputs");
+  if ( arg.Key("--first") )     first                    = arg.Get<int>("--first");
+  if ( arg.Key("--last") )      last                     = arg.Get<int>("--last");
+  if ( arg.Key("--outfile") )   outfile                  = arg.Get<string>("--outfile");
+
+  // set path to configuration files
+
+  if(confpath=="default") {
+    confpath = getenv("WZDIR"); confpath += "/Config/";
+  }
+  confpath += "/";
+  setenv("CONFPATH", confpath.c_str(), 1);
+  
+  // setup data type and roots
+
+  if ( arg.Key("--isMC") && arg.Key("--sqrts") ) {
+    isMC = arg.Get<bool>("--isMC");
+    sqrts = arg.Get<double>("--sqrts");
+  } else if (inputs.find("mc16_5TeV") != string::npos) {
+    isMC = true;
+    sqrts = 5.;
+  } else if (inputs.find("mc16_13TeV") != string::npos) {
+    isMC = true;
+    sqrts = 13.;
+  } else if (inputs.find("data") != string::npos) {
+    isMC = false;
+    if (inputs.find("13TeV") != string::npos) {
+      sqrts = 13.;
+    } if (inputs.find("5TeV") != string::npos) {
+      sqrts = 5.;
+    }
+  } else {
+    cout << "Warning: cannot detect data/MC and sqrt(s) from input name " << inputs << endl;
+    cout << "Consider using explicit --isMC and --sqrts options." << endl;
+  }
+
+  // summarize 
+
+  cout << endl;
+  cout << "HistMaker : run parameters" << endl;
+  cout << " - Main config file :        " << config << endl;
+  if(reconf!="none")
+    cout << "      ( Modifier(s) :        " << reconf << " )" << endl;
+  cout << " - Path to included files :  " << confpath << endl;
+  cout << " - Input files :             " << inputs << endl;
+  cout << " - First event :             " << first << endl;
+  cout << " - Last event :              " << last << endl;
+  cout << " - isMC :                    " << isMC << endl;
+  cout << " - sqrts :                   " << sqrts << " (in TeV!)" << endl;
+  cout << " - Output file :             " << outfile << endl;
+  cout << endl;
+	
+  // process
+  TH1::AddDirectory(false);
+
+  EventLoop hm(inputs);
+  
+  hm.Initialise(config, reconf, confpath, isMC, sqrts);
+  hm.Process(first, last);
+  hm.Finalise(outfile);
+  
+  return 0;
+
+}
+

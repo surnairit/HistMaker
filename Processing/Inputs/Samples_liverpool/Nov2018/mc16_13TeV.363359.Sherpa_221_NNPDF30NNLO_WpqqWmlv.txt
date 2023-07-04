@@ -1,0 +1,1 @@
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.363359.Sherpa_221_NNPDF30NNLO_WpqqWmlv.root

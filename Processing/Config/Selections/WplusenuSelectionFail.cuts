@@ -1,0 +1,3 @@
+# # fail all electeon plus reco checks
+WplusenuSelectionFail: 
+- [ "(elcut_n!=1 || elcut_triggerMatched[0]!=1 || elcut_isIsolated[0]!=1 || elcut_tlv[0].Pt() < 25000 || met_tlv.Pt() < 25000 || recoW_mT < 50000. || elcut_charge[0]<0)",   "Fail Wenu Reco"]

@@ -1,0 +1,58 @@
+# Collection of scripts for batch submission and further processing
+
+## Batch running with systematics at CERN
+
+See runHTCondorAtCern
+
+## First-stage merging of sys output jobs
+
+The files produced by runHTCondorAtCern will be split into several
+slices for processing reasons. It relies on a directory structure such as:
+```
+$base/Bootstrap/data17_WZ_lowMu_13TeV_0.root
+$base/Bootstrap/data17_WZ_lowMu_13TeV_1.root
+...
+$base/Bootstrap/data17_WZ_lowMu_13TeV_NN.root
+$base/Bootstrap/data18_WZ_lowMu_13TeV_0.root
+$base/Bootstrap/data18_WZ_lowMu_13TeV_1.root
+...
+$base/Bootstrap/mc16_13TeV.361103.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Wminusenu_0.root
+$base/Bootstrap/mc16_13TeV.361103.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Wminusenu_1.root
+...
+$base/Nominal/data17_WZ_lowMu_13TeV_0.root
+...
+$base/Nominal/mc16_13TeV.361103.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Wminusenu_0.root
+```
+which will be merged to
+```
+$target/Bootstrap/data17_WZ_lowMu_13TeV.root
+$target/Bootstrap/data18_WZ_lowMu_13TeV.root
+...
+$target/Bootstrap/mc16_13TeV.361103.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Wminusenu.root
+...
+$target/Nominal/data17_WZ_lowMu_13TeV.root
+...
+$target/Nominal/mc16_13TeV.361103.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Wminusenu.root
+```
+
+
+ The script (haddall.sh) will traverse
+the directory structure and perform the appropriate **hadd** actions.
+
+Example usages:
+```
+./haddall.sh /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20190131_boonekam_pTWvariations/ptwminusenu /tmp/jkretz/ptwminusen
+```
+This will write the output to `/tmp/jkretz/ptwminusenu`.
+If you have write permission to eos and want to write the output directly there, just do
+```
+./haddall.sh /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20190131_boonekam_pTWvariations/ptwminusenu
+```
+This processing can easily take a hour or so, so better grab a cup of
+coffee and do something else in between :-) Note that we may need
+another loop one level above to process multiple selections.
+
+
+## Batch running at Liverpool
+
+Look at runBatch_Liverpool.py and carefully adjust options as necessary

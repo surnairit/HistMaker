@@ -1,0 +1,4 @@
+JpsiSelection: 
+- [ "mucut_n==2",						"Two muons"]
+- [ "mucut_charge[0]*mucut_charge[1]<0",	     	     	"Opposite charge"]
+- [ "recoZ_tlv.M()>2000 && recoZ_tlv.M()<4000",	 		"2<m_{#mu#mu}<4 GeV"]

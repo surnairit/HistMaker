@@ -1,0 +1,36 @@
+Electron:
+- ["Electron_Pt; p_{T} [GeV]",		1>0,    el_cl_E / cosh( el_tracketa ), 		100,  0,  100000 ]
+- ["Electron_Etacl; #eta^{cl}_{l}",	1>0, 	el_cl_eta, 	100,  -3,  3 ]
+
+PV:
+- ["x_{PV}",		1>0, 	vxp_x, 	200,  -2,  2 ]
+- ["y_{PV}",		1>0, 	vxp_y, 	200,  -2,  2 ]
+- ["z_{PV}",		1>0, 	vxp_z, 	200, -200, 200 ]
+
+Event:
+- ["selElec0_Pt; p_{T}^{l} [GeV]",	1>0, 	"selElec_tlv[0].Pt()", 	1000,  	0,  	100 ]
+- ["selElec1_Pt; p_{T}^{l} [GeV]",	1>0, 	"selElec_tlv[1].Pt()", 	1000,  	0,  	100 ]
+- ["selElec1_fbrem; fbrem",		1>0, 	"selElec_fbrem", 	300,  	-1.5,  	1.5 ]
+- ["selElec0_Eta; p_{T}^{l} [GeV]",	1>0, 	"selElec_tlv[0].Eta()", 1000,  	-3,  	3 ]
+- ["selElec1_Eta; p_{T}^{l} [GeV]",	1>0, 	"selElec_tlv[1].Eta()", 1000,  	-3,  	3 ]
+- ["MeanMllVsDEta; |#Delta#eta_{l}|; <m_{ll}> [GeV]",		1>0, 	"fabs(selElec_tlv[0].Eta() - selElec_tlv[1].Eta())", 200,  	0,  	5, recoZ_tlv.M()]
+- ["Zreco_M; m_{ee} [GeV]",		1>0, 	recoZ_tlv.M(), 		1500,  	0,  	150 ]
+- ["Zreco_Y; y_{ee} ",			1>0, 	recoZ_tlv.Rapidity(),	1000,  	-5,  	5 ]
+- ["Zreco_Pt; p_{T}^{Z} [GeV]",		1>0, 	recoZ_tlv.Pt(), 	1000,  	0,  	100 ]
+
+WZTruth:
+- ["bornBoson_M; M_{W,Z} [GeV]",	1>0, 			bornBoson_tlv.M(),        	100, 0,  200 ]
+- ["bornBoson_Pt; Pt_{W,Z} [GeV]",      1>0,                    bornBoson_tlv.Pt(),             100, 0,  200 ]
+- ["bornBWpl_Y; y_{W+}",		bornBoson_type==24, 	bornBoson_tlv.Rapidity(),       100, -5,  5 ]
+- ["bornBWmi_Y; y_{W-}",		bornBoson_type==-24, 	bornBoson_tlv.Rapidity(),       100, -5,  5 ]
+- ["bornBZ_Y; y_{Z}",			bornBoson_type==23, 	bornBoson_tlv.Rapidity(),       100, -5,  5 ]
+- ["Quark1_ID; ID_{q0}",		1>0, 			"trueQuark_type[0]",      	42, -21.5,  21.5 ]
+- ["Quark2_ID; ID_{q1}",		1>0, 			"trueQuark_type[1]",      	42, -21.5,  21.5 ]
+- ["bornLpl_Pt; p_{T,l+} [GeV]",	bornLepton_type==-11, 	bornLepton_tlv.Pt(),	 	100, 0,  100 ]
+- ["bornLmi_Pt; p_{T,l-} [GeV]",	bornLepton_type==11, 	bornLepton_tlv.Pt(), 		100, 0,  100 ]
+- ["bornNu_Pt; p_{T,#nu} [GeV]",	bornLepton_type==12, 	bornLepton_tlv.Pt(),	 	100, 0,  100 ]
+- ["bornANu_Pt; p_{T,#bar{#nu}} [GeV]",	bornLepton_type==-12, 	bornLepton_tlv.Pt(), 		100, 0,  100 ]
+- ["bornLpl_Eta; #eta_{l+}",		bornLepton_type==-11, 	bornLepton_tlv.Eta(), 		100, -5,  5 ]
+- ["bornLmi_Eta; #eta_{l-}",		bornLepton_type==11, 	bornLepton_tlv.Eta(), 		100, -5,  5 ]
+- ["bornNu_Eta; #eta_{nu}",		bornLepton_type==12, 	bornLepton_tlv.Eta(), 		100, -5,  5 ]
+- ["bornANu_Eta}; #eta_{#bar{#nu}}", 	bornLepton_type==-12, 	bornLepton_tlv.Eta(), 		100, -5,  5 ]

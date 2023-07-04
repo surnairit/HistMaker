@@ -1,0 +1,7 @@
+executable            = runHM_sys_mod.sh
+arguments             = INPUT $(ProcId) SELECTION OUTDIR SYST SYSLIST CAT NEVTS
+output                = output/runHM.$(ClusterId).$(ProcId).out
+error                 = error/runHM.$(ClusterId).$(ProcId).err
+log                   = log/runHM.$(ClusterId).log
++JobFlavour           = "JOBFLAVOUR"
+queue 2

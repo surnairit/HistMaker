@@ -1,0 +1,80 @@
+#ifndef PTYMREWEIGHTINGTOOL_H
+#define PTYMREWEIGHTINGTOOL_H
+
+#include <TH1.h>
+#include <TH2.h>
+#include <TH3.h>
+#include <TF1.h>
+
+#include <TVector3.h>
+#include <TLorentzVector.h>
+#include "TLVUtils.h"
+
+#include <string>
+#include <vector>
+
+/*  Successor of BosonPtReweightingTool originally written for W,Z 2010 analysis by Jochen Hartert
+    Major extensions by Jan Kretzschmar
+    Further updates by J-B.Blanchard, M.Boonekamp
+    
+    Purpose : reweighting of W and Z boson pT/y/M distributions.
+    
+    Important: all energies, momenta and four vectors are to be given in MeV. */
+
+class PtYMReweightingTool {
+  
+ public:
+
+  enum RwtMode { Dim1_pT,
+		 Dim1_Y,
+		 Dim1_M,
+		 Dim1_pTvsY,
+		 Dim2_pTY,
+		 Dim2_YM,
+		 Dim2_pTM,
+		 Dim3_pTYM,
+		 Unknown };
+
+  static RwtMode toEnum(std::string mode);
+
+  PtYMReweightingTool(std::string source, std::string target, std::string filename, RwtMode mode);
+  ~PtYMReweightingTool();
+
+  bool initialize(string btype, double sqrts = 0.);
+
+  double GetPtWeight( double ptGen ) const;
+  double GetPtYWeight( double mGen, double ptGen, double yGen );
+  double GetRapidityWeight( double mGen, double yGen );
+  
+  // most general function. Remove the others, ultimately
+  double GetWeight( double mGen, double ptGen, double yGen );
+  
+ private:
+
+  // initialization parameters
+  RwtMode m_mode;
+  std::string m_source;
+  std::string m_target;
+  std::string m_weightsFileName;
+
+  // 1D weights
+
+  TH1* m_h_Ptweights;
+  TH1* m_h_Yweights;
+  TH1* m_h_Mweights;
+
+  // 2D and 3D weights
+
+  std::vector<TH1*> m_h_PtYweights;
+  TH2* m_h_PtY_source;
+  TH2* m_h_PtY_target;
+
+  TH2* m_h_YM_source;
+  TH2* m_h_YM_target;
+
+  TH3* m_h_PtYM_source; 
+  TH3* m_h_PtYM_target;
+  
+};
+
+#endif // BOSONPTREWEIGHTINGTOOL_H

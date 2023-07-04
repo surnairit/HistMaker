@@ -1,0 +1,13 @@
+Event:
+- ["nmu;       n_{cand}",		       "1>0",               "mucut_n", 5, 0, 5 ]
+- ["muEta;     #eta_{#mu}",                    "1>0",               "mucut_tlv.Eta()", "-2.5, -2.18, -1.95, -1.74, -1.52, -1.37, -1.05, -0.84, -0.63, -0.42, -0.21, 0.0, 0.21, 0.42, 0.63, 0.84, 1.05, 1.37, 1.52, 1.74, 1.95, 2.18, 2.5"]
+- ["muPt;      p_{T}^{#mu} [GeV]",             "1>0",               "mucut_tlv.Pt()/1000", 100, 0, 100 ]
+- ["uT;        u_{T} [GeV]",                   "1>0",               "ut_tlv.Pt()/1000",  100, 0, 100 ]
+- ["met;       E_{T}^{miss} [GeV]",            "1>0",               "met_tlv.Pt()/1000", 100, 0, 100 ]
+- ["mT;        m_{T}^{W} [GeV]",               "1>0",               "recoW_mT/1000", 100, 0, 200 ]
+- ["SET;       #Sum E_{T} [GeV]",              "1>0",               "sumEt/1000",  100, 0, 1000 ]
+- ["SETUE;     #Sum E_{T} - u_{T} [GeV]",      "1>0",               "sumEtUE/1000",  100, 0, 1000 ]	
+- ["truthpT;   p_{T}^{W} [GeV]",               "1>0",               "genBoson_tlv.Pt()/1000.",  100, 0, 100 ]
+- ["boson_pT_reco_truth; p_{T,W}^{Reco} vs p_{T,W}^{Truth}", "1>0", "recoW_tlv.Pt()/1000.",  100, 0, 500, "genBoson_tlv.Pt()/1000.",  100, 0, 500 ]
+- ["h_pTtruth_uPerp; p_{T}^{Truth} [GeV]; u_{#perp} [GeV]", "1>0", "genBoson_tlv.Pt()/1000.",  200, 0, 200, "uPerpGenBoson/1000.",  200, -100, 100 ]
+- ["h_pTtruth_bias; p_{T}^{Truth} [GeV]; bias [GeV]", "1>0", "genBoson_tlv.Pt()/1000.",  200, 0, 200, "(uParGenBoson+genBoson_tlv.Pt())/1000.",  200, -100, 100 ]

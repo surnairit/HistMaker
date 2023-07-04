@@ -1,0 +1,57 @@
+
+# files
+#######
+
+# ... Generic scripts, not to be edited. Should be left here (they are in $PATH)
+
+  genConfig.sh
+
+    --> generates a list of HistMaker commands to be submitted, looping over and 
+      	slicing inputs, for a given HistMaker configuration
+
+  launchConfig.sh, runHM.sh, template.sub
+
+    --> to generate the Condor submission scripts and files for the list above
+
+# ... Concrete job submission scripts, using the above. These should be moved to a working directory (eg Processing/run), and can be editied.
+
+  ecalibSyst_pTW_wmenu.sh
+  recoilSyst_pTW_wmenu.sh
+  otherSyst_pTW_wmenu.sh
+
+    --> to repeat all this for different HistMaker configurations (eg different
+        analyses, systematic variations, etc).
+
+    TODO : existing scripts are for W-enu only. Should be generalized to W+enu and the muon channel.
+
+
+# Workflow
+##########
+
+# 1- generate files including the nb of events present in each list (once)
+# output for MC   : files named [channel]_[signal/backgrounds]_[roots].list
+# output for Data : files named data*.list
+
+  cd ~/Atlas/HistMaker/Processing/Inputs
+  source ./makeEosLists.sh
+
+# 2- generate list of HistMaker commands to be submitted (example)
+# default output : commands.list; can be changed with option "-c"
+# for a list of options : ./genConfig.sh -h
+# Example : 
+
+  genConfig.sh -s ${WZDIR}/Inputs/wminusenu_signal_5TeV.list -a pTWanalysis/ptwminusenu_MC_5TeV.config -r "REWEIGHTERS : [Bootstrap] ; BOOTSTRAP_NTOY : 100" -t Bootstrap -v test
+
+# 3- submit
+# default input : commands.list; can be changed with option "-c"
+# for a list of options : ./launchConfig.sh -h
+# Example : 
+
+  launchConfig.sh
+
+# 4- multiple jobs and variations in one step (example)
+  
+  cd ${WZDIR}/Processing/run
+  cp ${WZDIR}/Scripts/CERN/recoilSyst_pTW_wmenu.sh .
+     [modify at will...]
+  ./recoilSyst_pTW_wmenu.sh

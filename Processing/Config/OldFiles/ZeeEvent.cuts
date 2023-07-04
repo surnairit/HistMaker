@@ -1,0 +1,4 @@
+ZeeSelection: 
+- [ "elcut_n==2",				"Two electrons"]
+- [ "elcut_charge[0]*elcut_charge[1]<0",	"Opposite charge"]
+- [ "recoZ_tlv.M()>66000 && recoZ_tlv.M()<116000",	"66<m_{ee}<116 GeV"]

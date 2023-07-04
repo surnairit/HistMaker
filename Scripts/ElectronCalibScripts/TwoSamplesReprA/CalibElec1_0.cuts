@@ -1,0 +1,6 @@
+Elec1: 
+- [ " ( el_author ==1 || el_author == 3 )",	                    el_author ]
+- [ " el_mediumPP ==1 ",					    quality   ]
+- [ " fabs( el_cl_eta ) < 1 ", 					    central   ]
+- [ " ( el_OQ & 1446 ) == 0 ",                                      OQ	      ]
+- [ " el_cl_E / cosh( el_tracketa ) > 25000 ",  		    pt cut    ]	

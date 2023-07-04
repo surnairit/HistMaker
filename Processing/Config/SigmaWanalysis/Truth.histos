@@ -1,0 +1,13 @@
+Truth:
+- ["truthm;    m_{W} [GeV]",                         "1>0",               "genBoson_tlv.M()/1000.",  200, 0, 200 ]
+- ["truthmT;      m_{T}^{W} [GeV]",                     "1>0",               "genBoson_mT/1000.",  200, 0, 200 ]
+- ["truthpT;      p_{T}^{W} [GeV]",                     "1>0",               "genBoson_tlv.Pt()/1000.",  100, 0, 100 ]
+- ["truthpTlog;   log_{10} p_{T}^{W} [GeV]",          "1>0",               "TMath::Log10(genBoson_tlv.Pt()/1000.)",  100, -1., 4.]
+- ["truthy;     y_{W}",                               "1>0",               "genBoson_tlv.Rapidity()", 100, -5, 5 ]
+- ["truthptl;      p_{T}^{l} [GeV]",                     "1>0",               "genLeptons_tlv[0].Pt()/1000.", 100, 0, 100 ]
+- ["truthetal;     |#eta|_{l}",                          "1>0",               "genLeptons_tlv[0].Rapidity()", 100, -5, 5 ]
+- ["truthptnu;      p_{T}^{#nu}",                         "1>0",               "genNeutrinos_tlv[0].Pt()/1000.", 100, 0, 100 ]
+- ["truthetanu;     |#eta|_{#nu}",                        "1>0",               "genNeutrinos_tlv[0].Rapidity()", 100, -5, 5 ]
+- ["truthpT_ptym;      p_{T}^{W} [GeV]",                     "1>0",               "genBoson_tlv.Pt()/1000.",  200, 0, 100 ]
+- ["truthy_ptym;     |y_{W}|",                               "1>0",               "abs(genBoson_tlv.Rapidity())", 25, 0, 5 ]
+- ["truthpTy_ptym;      p_{T}^{W} [GeV]; |y_{Z}|",           "1>0",       "genBoson_tlv.Pt()/1000.", 200, 0, 100 ,"abs(genBoson_tlv.Rapidity())", 25, 0, 5 ]

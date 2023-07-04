@@ -1,0 +1,8 @@
+Event:
+- ["elEtaL;     #eta_{e}",                      "1>0",               "elcut_tlv[0].Eta()", 100, -3, 3 ]
+- ["elEtaSL;     #eta_{e}",                      "1>0",               "elcut_tlv[1].Eta()", 100, -3, 3 ]
+- ["elPtL;      p_{T}^{e} [MeV]",                     "1>0",               "elcut_tlv[0].Pt()/1000.", 100, 0, 100 ]
+- ["elPtSL;      p_{T}^{e} [MeV]",                     "1>0",               "elcut_tlv[1].Pt()/1000.", 100, 0, 100 ]
+- ["elPhiL;     #phi_{e}",                      "1>0",               "elcut_tlv[0].Phi()", 70, -3.5, 3.5 ]
+- ["elPhiSL;     #phi_{e}",                      "1>0",               "elcut_tlv[1].Phi()", 70, -3.5, 3.5 ]
+include: ControlPlots/AllZControl.histos 1

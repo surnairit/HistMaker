@@ -1,0 +1,2 @@
+WenuEventFail: 
+- [ "(elcut_n!=1 || elcut_triggerMatched[0]!=1 || elcut_isIsolated[0]!=1 || elcut_tlv[0].Pt() < 20000 || met_tlv.Pt() < 20000 || recoW_mT < 40000.)",	"Fail Wenu Reco"]

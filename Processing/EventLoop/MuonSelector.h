@@ -1,0 +1,48 @@
+#ifndef MUONSELECTOR_H
+#define MUONSELECTOR_H
+
+#include <map>
+#include <vector>
+#include <string>
+
+#include "Selector.h"
+#include "LocalSF.h"
+#include "SagittaCorrection.h"
+
+class MuonSelector : public Selector {
+
+ public:
+ 
+  MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config, bool isMC, LocalSF *m_localSF);
+  ~MuonSelector() {}
+
+  void clear() { m_treeOut->clearMuons(); }
+
+  // calculate object weights
+  // - idx : electron index
+  // - wtype : type of weight; see Selector.h
+  // - mode : 0 = scale factor; 1 = MC efficiency
+  double getWeight(Selector::WeightType wtype=Selector::Total, unsigned int idx=0, int mode=0);
+
+  // fill transient tree with selected electrons
+  bool fillSelected();
+
+  LocalSF *m_SF;
+
+  SagittaCorrection* m_sagcorr;
+
+ private:
+  
+  bool m_isMedium, m_isTight, m_isIsolated, m_isTriggerMatched;
+  bool m_weightsSet;
+
+  string m_muonPtSystCP;
+
+  bool   m_userMuonSFs, m_userMuonCalib, m_storeSoftMuons;
+
+  static int m_counter;
+  bool m_DEBUG;
+
+};
+
+#endif //MUONSELECTOR_H

@@ -1,0 +1,123 @@
+#ifndef HISTMANAGER_h
+#define HISTMANAGER_h
+
+#include <vector>
+#include <sstream>
+#include <fstream>
+#include <iostream>
+#include <stdlib.h>
+#include <assert.h>
+#include <getopt.h>
+#include <utility>
+
+#include "TFile.h"
+#include "TDirectory.h"
+#include "TH1D.h"
+#include "TH2D.h"
+#include "TSelectorList.h"
+#include "TProfile.h"
+#include "TLorentzVector.h"
+#include "TTree.h"
+#include "TTreeFormula.h"
+#include "TString.h"
+
+#include "DBGUtils.h"
+
+using namespace std;
+
+class HistManager
+{
+ public:
+
+  // CONSTRUCTORS
+  ///////////////
+
+  // default constructor
+  HistManager();
+
+  // default constructor with ntuple pointer
+  HistManager(TTree* ptr);
+
+  // default constructor with ntuple pointer and file name; booking done
+  HistManager(TTree* ptr, TString filename, bool DEBUG=false);
+
+  // default constructor with ntuple pointer, file name, type name
+  HistManager(TTree* ptr, TString path, TString filename, TString type, string suffix, bool DEBUG=false);
+
+  // destructor - nothing special
+  ~HistManager();
+
+
+  // PROPERTIES
+  /////////////
+
+  // set ntuple pointer
+  void setNtuplePointer(TTree* ptr);
+  inline TTree* getNtuplePointer(){return m_ntuplePointer;};
+
+  // set file name
+  void setFileName(string name);
+
+  // set node name
+  void setNodeName(string name);
+
+  // print contents
+  void print();
+
+
+  // TOOLS
+  ////////
+
+  // book histograms, read from file
+  bool Book(string suffix, bool DEBUG=false);
+
+  // replicate histograms (weight variations)
+  bool BookReplicas(vector<string> suffixes, bool DEBUG=false);
+
+  // fill histograms
+  void Fill(double weight=1, bool DEBUG=false);
+  void Fill(int ivar, double weight=1, bool DEBUG=false);
+  void FillReplicas(double weight, vector<double> reweights, bool DEBUG=false);
+  void FillReplicas(int ivar, double weight, vector<double> reweights, bool DEBUG=false);
+
+  // write histograms to file
+  void Write(string dirname="", string substr="", float scale=1., string suffix="");
+  void WriteReplicas(string dirname="", string substr="", float scale=1.);
+  void WriteVeto(string dirname="", string substr="", float scale=1.);
+  void WriteReplicasVeto(string dirname="", string substr="", float scale=1.);
+
+  // update formulas
+  void UpdateFormulaLeaves();
+  void StringSplit(string str, string delim, vector<double> &res);
+  
+ protected:
+
+  static int counter;
+  int m_instanceCounter;
+
+ private:
+
+  int m_ncounts;
+  TTree* m_ntuplePointer;
+  string m_path;
+  string m_fileName;
+  string m_nodeName;
+
+  unsigned int m_nTH1, m_nTH2, m_nProf;
+
+  vector<TH1D*> m_histArray1D;
+  vector<TTreeFormula*> m_varArray1D;
+  vector<TTreeFormula*> m_cutArray1D;
+
+  vector<TProfile*> m_profArray;
+  vector<TTreeFormula*> m_varArrayProfX;
+  vector<TTreeFormula*> m_varArrayProfY;
+  vector<TTreeFormula*> m_cutArrayProf;
+
+  vector<TH2D*> m_histArray2D;
+  vector<TTreeFormula*> m_varArray2DX;
+  vector<TTreeFormula*> m_varArray2DY;
+  vector<TTreeFormula*> m_cutArray2D;
+};
+
+#endif

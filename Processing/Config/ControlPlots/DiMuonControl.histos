@@ -1,0 +1,8 @@
+Event:
+- ["mllGeV;      m_{ll} [GeV]",                  "1>0",                                            "recoZ_tlv.M()/1e3", 1000, 0, 200 ]
+- ["mllGeV_phi;  m_{ll} [GeV]",                  "recoZ_tlv.M()/1e3>0.2 && recoZ_tlv.M()/1e3<1.2", "recoZ_tlv.M()/1e3", 400, 0.2, 1.2 ]
+- ["mllGeV_jpsi; m_{ll} [GeV]",                  "recoZ_tlv.M()/1e3>2 && recoZ_tlv.M()/1e3<4",     "recoZ_tlv.M()/1e3", 400, 2, 4 ]
+- ["mllGeV_upsilon; m_{ll} [GeV]",               "recoZ_tlv.M()/1e3>8 && recoZ_tlv.M()/1e3<12",    "recoZ_tlv.M()/1e3", 400, 8, 12 ]
+- ["mllGeV_z;    m_{ll} [GeV]",                  "recoZ_tlv.M()/1e3>60 && recoZ_tlv.M()/1e3<140",  "recoZ_tlv.M()/1e3", 400, 60, 140 ]
+- ["yll;         y_{ll}",                        "1>0",                                            "recoZ_tlv.Rapidity()", 50, -2.5, 2.5 ]
+- ["pTll;        p_{T,ll} [GeV]",                "1>0",                                            "recoZ_tlv.Pt()/1e3", 100, 0, 100]

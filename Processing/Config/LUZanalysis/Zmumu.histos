@@ -1,0 +1,33 @@
+Event:
+- ["nmu;      n_{cand}",                      "1>0", "mucut_n", 5, 0, 5 ]
+- ["muEta;     #eta_{#mu}",                    "1>0", "mucut_tlv.Eta()", "-2.5, -2.18, -1.95, -1.74, -1.52, -1.37, -1.05, -0.84, -0.63, -0.42, -0.21, 0.0, 0.21, 0.42, 0.63, 0.84, 1.05, 1.37, 1.52, 1.74, 1.95, 2.18, 2.5"]
+- ["muEtaSF;     #eta_{#mu}",                    "1>0",               "mucut_tlv.Eta()", "-2.4, -1.918, -1.348, -1.1479, -1.05,  -0.908, -0.476, 0, 0.476, 0.908, 1.05, 1.1479, 1.348, 1.918, 2.4" ]
+- ["pTmu;      p_{T}^{#mu} [GeV]",                   "1>0", "mucut_tlv.Pt()/1e3", 100, 0, 100 ]
+- ["pTmumu;    p_{T}^{#mu#mu} [GeV]",                "1>0", "recoZ_tlv.Pt()/1e3", 100, 0, 200 ]
+- ["pTmumu_5TeV;    p_{T}^{#mu#mu} [GeV]",                "1>0", "recoZ_tlv.Pt()/1e3", "0, 5, 10, 15, 21, 29, 40, 52, 64, 77, 92, 115, 145, 175, 220, 400" ]
+- ["pTmumu_13TeV;    p_{T}^{#mu#mu} [GeV]",                "1>0", "recoZ_tlv.Pt()/1e3", "0, 6, 17, 28, 40, 55, 75, 95, 120, 145, 175, 220, 600" ]
+- ["mmumu;     m_{#mu#mu} [GeV]",                    "1>0", "recoZ_tlv.M()/1e3", 200, 0, 200 ]
+- ["mmumuGeV;     m_{#mu#mu} [GeV]",                    "1>0", "recoZ_tlv.M()/1e3", 50, 66, 116 ]
+- ["ymumu;     y_{#mu#mu}",                    "1>0", "recoZ_tlv.Rapidity()", 5, 0, 2.5 ]
+- ["ymumu_fineBins;     y_{#mu#mu}",                    "1>0", "recoZ_tlv.Rapidity()", 12, 0, 2.4 ]
+- ["uParZ;     u_{||}^{Z} [GeV]",                    "1>0", "uParBoson/1e3",  100, -50, 50 ]
+- ["uPerpZ;  u_{#perp}^{Z} [GeV]",                   "1>0", "uPerpBoson/1e3", 100, -50, 50 ]
+- ["uT;        u_{T} [GeV]",                   "1>0",               "ut_tlv.Pt()/1000",  100, 0, 100 ]
+- ["SETUE;     #Sum E_{T} - u_{T} [GeV]",      "1>0",               "sumEtUE/1000",  100, 0, 1000 ]
+- ["mud0;      d_{0}^{#mu}",                   "1>0",               "mu_d0",       100,  -0.5,  0.5 ]
+- ["mud0Study;  d_{0}^{#mu}",                  "1>0",               "mu_d0",       200,  -0.2,  0.2 ]
+- ["mud0Fabs;  |d_{0}^{#mu}|",                 "1>0",               "fabs(mu_d0)",       "0, 0.01, 0.02, 0.03, 0.04, 0.06, 0.09, 0.15, 0.5" ]
+
+# VERTEXING CUTS STUDY
+- ["mu_delta_z0; #Delta z_{0} * sin(#theta)",   "1>0",               "fabs(mu_delta_z0)",  	5000, 0, 50 ]	
+- ["mu_d0sig;    d_{0} sig",      				"1>0",               "fabs(mu_d0sig)",  	5000, 0, 500 ]	
+# - ["mu_delta_z0_d0sig; #Delta z_{0} * sin(#theta) vs d_{0} sig", "1>0", "fabs(mu_delta_z0)", 5000, 0, 50, "fabs(mu_d0sig)", 5000, 0, 500 ]
+
+# D0 bias
+- ["mu_d0_pt_etaBin0; d_{0}^{#mu} vs p_{T}^{#mu} [GeV] for etaBin0", "fabs(mucut_tlv.Eta())<0.8", "mu_d0", 200, -0.2, 0.2, "mucut_tlv.Pt()/1e3", 200, 0, 200 ]
+- ["mu_d0_pt_etaBin1; d_{0}^{#mu} vs p_{T}^{#mu} [GeV] for etaBin1", "fabs(mucut_tlv.Eta())>=0.8&&fabs(mucut_tlv.Eta())<1.5", "mu_d0", 200, -0.2, 0.2, "mucut_tlv.Pt()/1e3", 200, 0, 200 ]
+- ["mu_d0_pt_etaBin2; d_{0}^{#mu} vs p_{T}^{#mu} [GeV] for etaBin2", "fabs(mucut_tlv.Eta())>=1.5&&fabs(mucut_tlv.Eta())<2.5", "mu_d0", 200, -0.2, 0.2, "mucut_tlv.Pt()/1e3", 200, 0, 200 ]
+
+
+
+

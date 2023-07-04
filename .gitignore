@@ -1,0 +1,18 @@
+# file to exclude 
+Processing/run/*
+!Processing/run/EXAMPLE
+Processing/.*
+Processing/Corrections/.*
+Processing/EventLoop/.*
+Processing/bin/*
+Processing/lib/*
+Correction_PathTag.config
+*.mk
+*root
+*.pcm
+*.cc
+*~
+*.o
+*.d
+*.so
+Plotting/RooUnfold/tmp/*

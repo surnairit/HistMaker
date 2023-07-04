@@ -1,0 +1,3 @@
+include: SigmaWanalysis/Wmunu.histos
+# truth histos after selection
+include: SigmaWanalysis/Truth.histos 1

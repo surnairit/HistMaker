@@ -1,0 +1,5 @@
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/Nov2018/data/data18_13TeV.00354396.root
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/Nov2018/data/data18_13TeV.00355331.root
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/Nov2018/data/data18_13TeV.00355389.root
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/Nov2018/data/data18_13TeV.00355416.root
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/Nov2018/data/data18_13TeV.00355468.root

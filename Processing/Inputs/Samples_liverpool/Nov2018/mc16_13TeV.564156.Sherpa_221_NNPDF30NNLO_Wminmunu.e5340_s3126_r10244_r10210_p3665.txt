@@ -1,0 +1,10 @@
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_0.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_1.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_2.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_3.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_4.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_0.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_1.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_2.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_3.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_13TeV.564156.Sherpa_221_NNPDF30NNLO_Wminmunu.e5340_s3126_r10244_r10210_p3665_4.root

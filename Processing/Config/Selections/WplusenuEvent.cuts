@@ -1,0 +1,4 @@
+# select on charge, then include rest of Wenu selection
+WplusenuSelection: 
+include: Selections/WenuEvent.cuts 1
+- [ "elcut_charge[0]>0", 			"Electron charge"]

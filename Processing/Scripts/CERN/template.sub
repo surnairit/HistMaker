@@ -1,0 +1,10 @@
+executable	= $ENV(WZDIR)/Scripts/CERN/runHM.sh
+arguments       = $(ProcId) COMMANDLIST SETUPDIR
+output          = output/runHM.$(ClusterId).$(ProcId).out
+error           = error/runHM.$(ClusterId).$(ProcId).err
+log             = log/runHM.$(ClusterId).$(ProcId).log
+requirements	= (OpSysAndVer =?= "CentOS7")
+max_retries 	= 5
+requirements 	= (OpSysAndVer =?= "CentOS7")
++JobFlavour     = JOBFLAVOUR
+queue 		QUEUE

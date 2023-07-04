@@ -1,0 +1,15 @@
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340634.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340644.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340683.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340697.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340718.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340814.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340849.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340850.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340910.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340918.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340925.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00340973.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00341027.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00341123.physics_Main.r10803_p3630_p3653.root
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/April2019/data_repro/data17_5TeV.00341184.physics_Main.r10803_p3630_p3653.root

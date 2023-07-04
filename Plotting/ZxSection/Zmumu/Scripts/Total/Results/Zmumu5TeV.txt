@@ -1,0 +1,6 @@
+Zmumu 5TeV Cross-Section for L = 258.4 pb-1
+Number of data events = 70196
+Acceptance factor = 0.496744
+Correction factor = 0.827096
+Total Cross-Section = 661.197 in pb
+Fiducial Cross-Section = 328.446 in pb

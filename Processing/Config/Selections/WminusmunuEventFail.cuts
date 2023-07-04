@@ -1,0 +1,3 @@
+# fail wminus munu selection
+WminusmunuFail:
+- [ "!(mucut_n==1 && mucut_triggerMatched[0]==1 && mucut_isIsolated[0] && mucut_tlv[0].Pt() > 25000 && met_tlv.Pt() > 25000 && recoW_mT > 50000. || mucut_charge[0]>0)",     "fail Wmunu Reco"]

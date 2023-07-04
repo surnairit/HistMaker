@@ -1,0 +1,3 @@
+make clean && ./configure --enable-pdfsets=mstw,cteq,hera --prefix=/sps/atlas/groups/WMass/Externals/REDUCED/lhapdf-5.8.7-install/ --datadir=/sps/atlas/groups/WMass/Externals/lhapdf-5.8.7-install/share/ --disable-pyext && make && make install
+make clean && ./configure --prefix=/sps/atlas/groups/WMass/Externals/COMPLETE/lhapdf-5.8.7-install/ --disable-pyext --datadir=/sps/atlas/groups/WMass/Externals/lhapdf-5.8.7-install/share/  && make && make install
+make clean && ./configure --enable-low-memory --prefix=/sps/atlas/groups/WMass/Externals/LOW/lhapdf-5.8.7-install/ --datadir=/sps/atlas/groups/WMass/Externals/lhapdf-5.8.7-install/share/ --disable-pyext && make && make install

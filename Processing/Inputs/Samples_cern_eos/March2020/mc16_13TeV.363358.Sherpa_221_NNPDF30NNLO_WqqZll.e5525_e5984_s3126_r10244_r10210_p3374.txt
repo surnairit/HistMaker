@@ -1,0 +1,1 @@
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/March2020/mc/background/mc16_13TeV.363358.Sherpa_221_NNPDF30NNLO_WqqZll.e5525_e5984_s3126_r10244_r10210_p3374.root

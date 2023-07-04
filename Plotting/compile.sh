@@ -1,0 +1,1 @@
+g++  rootlogon.C ChannelHistos.cxx  GetPlots.cxx -v -o GetPlots -I $ROOTSYS/include -L `root-config  --cflags --libs` -L $ROOTSYS/lib 

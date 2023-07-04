@@ -1,0 +1,28 @@
+#ifndef RECOILCALIBREWEIGHTER_H
+#define RECOILCALIBREWEIGHTER_H
+
+#include "Reweighter.h"
+#include "RecoilCalibration.h"
+
+#include <vector>
+#include <string>
+
+class RecoilCalibReweighter : public Reweighter {
+  
+ public:
+  
+  RecoilCalibReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string name, ConfigTool* config);
+  ~RecoilCalibReweighter() {}
+  
+  void calculateWeights();
+
+ private:
+  
+  bool m_debug;
+
+  RecoilCalibration* m_recoilCalibTool = 0;
+  int m_nBinsResol, m_nBinsResponse;
+
+};
+
+#endif

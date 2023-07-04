@@ -1,0 +1,14 @@
+Preselection:
+- [ " larError ==0",						 LAr quality ]
+- [ " abs(vxp_z[0])<150",					 vxp ]
+- [ " pass_GRL == 1",						 GRL ]
+
+EvtWithElectron: 
+- [ " selElec_n == 2",						 at least 2 electrons ]
+- [ " selElec_charge[1] * selElec_charge[0] < 0",		 charge ]
+
+FinalCuts:
+- [ " recoZ_tlv.M() >60 ",		                         M range ]
+
+
+     

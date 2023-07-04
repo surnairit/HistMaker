@@ -1,0 +1,1 @@
+root://hepgrid11.ph.liv.ac.uk//dpm/ph.liv.ac.uk/home/atlas/atlasliverpooldisk/jankretzschmar.wmass_lowmu/Nov2018/mc/mc16_5TeV.410000.PowhegPythiaEvtGen_P2012_ttbar_hdamp172p5_nonallhad.root

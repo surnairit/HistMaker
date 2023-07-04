@@ -1,0 +1,20 @@
+
+Contains file lists for submitting jobs at different sites.
+
+To generate data lists for processing : 
+
+1) update minitree lists on EOS at CERN : 
+
+   	  update_eos.sh VERSION
+
+   where VERSION=April2019 (latest); others can be found under $EOSDIR/minitree.
+   This will update the minitree lists under $WZDIR/Inputs/cern_eos/current.
+
+2) update file lists for batch processing : 
+
+   	  makeEosLists.sh
+
+   This will create the *.list files under $WZDIR/Inputs, which are used in the batch processing scripts.
+   At the moment, this only selects r10243 MC at 5 TeV, and r10244 MC at 13 TeV.
+   When more/other r-tags become available, this script needs to be updated.
+   

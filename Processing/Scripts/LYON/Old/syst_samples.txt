@@ -1,0 +1,3 @@
+100000 mc16_13TeV.361100.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Wplusenu.txt
+100000 mc16_13TeV.361103.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Wminusenu.txt
+100000 mc16_13TeV.361106.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Zee.txt

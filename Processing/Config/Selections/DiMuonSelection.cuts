@@ -1,0 +1,6 @@
+DiMuonSelection: 
+- [ "mucut_n==2",							"Two muons"]
+- [ "mucut_charge[0]*mucut_charge[1]<0",	     			"Opposite charge"]
+- [ "mucut_tlv[0].Pt() > 1000 && mucut_tlv[1].Pt() > 1000 ",            "Both p_{T}^{#mu}>1 GeV"]
+- [ "abs(mucut_tlv[0].Eta())<1. && abs(mucut_tlv[1].Eta())<1. ",        "Both |#eta|<1."]
+- [ "abs(mucut_tlv[0].Eta())<.6 && abs(mucut_tlv[1].Eta())<.6 ",        "Both |#eta|<.6"]

@@ -1,0 +1,3 @@
+# select on charge, then include rest of Wenu selection
+WenuSelection: 
+include: Selections/relax/WenuEvent.cuts 1

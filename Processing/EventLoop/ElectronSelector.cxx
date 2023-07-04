@@ -1,0 +1,342 @@
+#ifndef ELECTRONSELECTOR_CXX
+#define ELECTRONSELECTOR_CXX
+
+#include "ElectronSelector.h"
+
+int ElectronSelector::m_counter=0;
+
+ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config, bool isMC, LocalSF *m_localSF):
+  Selector(treeIn, treeOut, cutname, cutfile, "Electron", config, isMC) {
+
+  stringstream ss;
+  ss << "electron" << m_counter;
+  string selectorName = ss.str();
+  m_counter++;
+ 
+  UpdateTTFNames(selectorName);
+
+  // specific settings for this selector
+
+  // ... pT systematic variations from CP tools                                                                                                                                                                      
+  m_elecPtSystCP = m_config->getStringParam("ELECPT_SYST_CP", "");
+
+  // ... user electron SF corrections
+
+  string correctionFile;
+
+  m_userElecSFs   = m_config->getIntParam("ELECSF_USR",0);
+  if(m_userElecSFs && m_isMC) {
+    cout << endl << "ElectronSelector : Initializing Electron SF corrections" << endl;
+    m_SF = m_localSF;
+  }
+
+  // ... user electron calibration corrections
+
+  m_userElecCalib = m_config->getIntParam("ELECCALIB_USR",0);
+  if(m_userElecCalib) {
+    cout << endl << "Initializing Electron momentum corrections" << endl;
+    m_momcorr = new MomentumCorrection();
+    correctionFile = m_config->getStringParam("ELECCALIB_MOMCORR", "");
+    if(correctionFile != "") {
+      cout << endl << " - correction data : " << m_calibPath+m_calibTag+correctionFile << endl;
+      m_momcorr->initialize(m_calibPath+m_calibTag+correctionFile, MomentumCorrection::DataRel, MomentumCorrection::Calo, m_isMC);
+    }
+  }
+  
+  m_elecCalibSysVar   = MomentumCorrection::toEnum(m_config->getStringParam("ELECCALIB_USR_SYSVAR","Nominal"));
+  m_elecCalibSysBinNb = m_config->getIntParam("ELECCALIB_USR_SYSBIN",-1);
+
+  // ... default electron quality cuts (updated during first call to getWeight())
+
+  m_isMedium = true;
+  m_isTight = false;
+  m_isIsolated = false;
+  m_isTriggerMatched = false;
+  m_weightsSet = false;
+  
+  //iso settings 
+  iso_topoetcone            = m_config->getStringParam ( "ELECISO_TOPOETCONE"                , ""       );
+  iso_topoet_minval         = m_config->getFloatParam  ( "ELECISO_TOPOETCONE_MINVAL"         , -99999999. );
+  iso_topoet_maxval         = m_config->getFloatParam  ( "ELECISO_TOPOETCONE_MAXVAL"         , 99999999.  );
+  iso_topoet_dontdividebypt = m_config->getBoolParam   ( "ELECISO_TOPOETCONE_DONTDIVIDEBYPT" , false    );
+
+  iso_ptvarcone             = m_config->getStringParam ( "ELECISO_PTVARCONE"                 , ""       );
+  iso_ptvar_minval          = m_config->getFloatParam  ( "ELECISO_PTVARCONE_MINVAL"          , -99999999. );
+  iso_ptvar_maxval          = m_config->getFloatParam  ( "ELECISO_PTVARCONE_MAXVAL"          , 99999999.  );
+  iso_ptvar_dontdividebypt  = m_config->getBoolParam   ( "ELECISO_PTVARCONE_DONTDIVIDEBYPT"  , false    );
+
+
+  // ... spam
+
+  m_DEBUG = (bool) m_config->getIntParam("DEBUGELEC",0);
+ 
+}
+
+
+bool ElectronSelector::fillSelected() {
+  
+  m_treeOut->clearElectrons();
+
+  // ... sort and fill selected electrons
+
+  vector<selObject> selObjects;
+  for(vector<unsigned int>::iterator it = m_indexPass.begin(); it!=m_indexPass.end(); ++it) { 
+
+    double charge         = (*m_treeIn->el_charge)[*it];
+    double offlineWeight  = (m_isMC) ? getWeight(Selector::Offline, *it, 0) : 1.;
+    double offlineMCEff   = (m_isMC) ? getWeight(Selector::Offline, *it, 1) : 1.;
+    double triggerWeight  = (m_isMC) ? getWeight(Selector::Trigger, *it, 0) : 1.;
+    double triggerMCEff   = (m_isMC) ? getWeight(Selector::Trigger, *it, 1) : 1.;
+    bool   triggerMatched = (*m_treeIn->el_trigMatch)[*it];
+
+    double pt = 0.;
+
+    // CP-calibrated pT (nominal or syst variation)
+
+    if(!m_userElecCalib) { 
+
+      pt = (*m_treeIn->el_pt)[*it];
+      if(m_elecPtSystCP.size()>0)
+	pt = (*m_treeIn->el_syspt_vec)[*it][m_elecPtSystCP];
+
+    // User-calibrated pT
+
+    } else  {
+
+      if(!m_isMC && m_elecCalibSysVar==MomentumCorrection::Nominal) {
+
+	//	cout << "Data1 "<< (*m_treeIn->el_uncalib_pt)[*it] << " " << pt << " " << m_elecCalibSysVar << " " << m_elecCalibSysBinNb << endl;
+
+    	pt = m_momcorr->getScaleCorrection((*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it]);
+
+	//	cout << "Data2 "<< (*m_treeIn->el_uncalib_pt)[*it] << " " << pt << " " << m_elecCalibSysVar << " " << m_elecCalibSysBinNb << endl;
+
+      } else if(m_isMC) {
+
+	//	cout << "MC1 "<< (*m_treeIn->el_uncalib_pt)[*it] << " " << pt << " " << m_elecCalibSysVar << " " << m_elecCalibSysBinNb << " "  << selObjects.size() << endl;
+
+	int seed = ULong_t(m_treeIn->EvtNumber)+(ULong_t(m_treeIn->mcChannelNumber)-299999)*10000001 + ULong_t(selObjects.size())*123456;
+	pt = m_momcorr->getResolutionCorrection((*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it], m_elecCalibSysVar, m_elecCalibSysBinNb, seed);
+
+	//	cout << "MC2 - after resol " << (*m_treeIn->el_uncalib_pt)[*it] << " -> " << pt << endl;
+
+	if(m_elecCalibSysVar>MomentumCorrection::Nominal && m_elecCalibSysVar<MomentumCorrection::aUp) {
+	  //	  cout << "applying syst " << m_elecCalibSysVar << " -> " << pt << endl;
+	  pt = m_momcorr->getScaleCorrection(pt, (*m_treeIn->el_eta)[*it], m_elecCalibSysVar, m_elecCalibSysBinNb);
+	}
+
+	//	cout << "after syst " << pt << endl;
+	
+      }
+
+    }
+
+    bool passtopoetIso = passTopoEtConeIso(iso_topoetcone, iso_topoet_minval, iso_topoet_maxval, (*m_treeIn->el_isolation)[*it], pt, iso_topoet_dontdividebypt);
+    bool passptvarIso  = passPtVarConeIso (iso_ptvarcone,  iso_ptvar_minval,  iso_ptvar_maxval,  (*m_treeIn->el_isolation)[*it], pt, iso_ptvar_dontdividebypt );
+    bool isIsolated = passtopoetIso && passptvarIso;
+    bool ispassID =  (*m_treeIn->el_isMedium)[*it]; 
+
+    TLorentzVector tlv;
+    tlv.SetPtEtaPhiM(pt, (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it], 0.511);
+    
+    selObject sel = { (*it), charge, offlineWeight, offlineMCEff, triggerWeight, triggerMCEff, triggerMatched, isIsolated, ispassID, tlv };
+    selObjects.push_back(sel);
+  
+  }    
+  sort(selObjects.begin(),selObjects.end());
+
+  m_treeOut->elcut_n = selObjects.size();
+  for(unsigned int i=0; i<selObjects.size(); i++) {    
+
+    m_treeOut->elcut_index.push_back( selObjects[i].index );
+    m_treeOut->elcut_charge.push_back( selObjects[i].charge );
+    m_treeOut->elcut_offlineWeight.push_back( selObjects[i].offlineWeight );
+    m_treeOut->elcut_offlineMCEff.push_back( selObjects[i].offlineMCEff );
+    m_treeOut->elcut_triggerWeight.push_back( selObjects[i].triggerWeight );
+    m_treeOut->elcut_triggerMCEff.push_back( selObjects[i].triggerMCEff );
+    m_treeOut->elcut_triggerMatched.push_back( selObjects[i].triggerMatched );
+    m_treeOut->elcut_isIsolated.push_back(selObjects[i].isIsolated );
+    m_treeOut->elcut_passID.push_back( selObjects[i].ispassID );     
+    m_treeOut->elcut_tlv.push_back( selObjects[i].tlv );
+
+  }  
+
+  // ... spam
+
+  if( m_DEBUG ) {
+    
+    WHEREAMI();
+
+    std::cout << " - Preselected electron candidates (el_*):" << std::endl;
+    for(unsigned int i=0; i<m_treeIn->el_pt->size(); i++) {
+      std::cout << "  " << i << "  pT = " << (*m_treeIn->el_pt)[i] << "  eta = " << (*m_treeIn->el_eta)[i] << "  phi = " << (*m_treeIn->el_phi)[i]
+		<< "  removed/replaced : " << (*m_treeIn->el_inrecoil)[i] << "  ID : " << (*m_treeIn->el_isTight)[i] << std::endl;
+      std::cout << "     Isolation : " << std::endl;
+      std::map<std::string, float>::iterator it;
+      for (it = (*m_treeIn->el_isolation)[i].begin(); it != (*m_treeIn->el_isolation)[i].end(); it++)
+	std::cout << "       " << it->first << " " << it->second << std::endl;
+    }
+    std::cout << " - Selected candidates (elcut_*):" << std::endl;
+    for(unsigned int i=0; i<m_treeOut->elcut_tlv.size(); i++) 
+      std::cout << "  " << i << "  pT = " << m_treeOut->elcut_tlv[i].Pt() << "  eta = " << m_treeOut->elcut_tlv[i].Eta() << "  index : " << m_treeOut->elcut_index[i]
+		<< "  inRecoil : " << (*m_treeIn->el_inrecoil)[m_treeOut->elcut_index[i]] << std::endl;
+    
+  }
+
+  // done  
+
+  return true;
+  
+}
+
+
+double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx, int mode) {
+
+  if(!m_isMC)
+    return 1.;
+
+  if(!m_weightsSet) {
+
+    // define here the electron quality cuts, and set scale factors accordingly
+    // re-think about this sometime. Guess this analyzing the applied cuts, or via a switch?
+
+    // TODO Remove this : set required quality via a switch; load cuts and read SFs accordingly.                                                                                                                    
+
+     string cut = getCutMgr()->finalCut().GetTitle();
+    if( cut.find("el_isTight")!=std::string::npos ) {
+      m_isTight = true;
+      m_isMedium = false;
+    }
+    if( cut.find("el_isolation")!=std::string::npos )
+      m_isIsolated = true;
+    if( cut.find("el_trigMatch")!=std::string::npos )
+      m_isTriggerMatched = true;
+
+    //just to have the information about which selection we apply available in the treeOut
+    m_treeOut->el_quality = m_isMedium ? 0 : 1;
+
+    WHEREAMI_INFO();
+    cout << "  Electron quality requirements: " << endl;
+    cout << "    - Medium / Tight :  " << m_isMedium << " / " << m_isTight << endl;
+    cout << "    - Isolation :       " << m_isIsolated << endl;
+    cout << "    - Trigger matched : " << m_isTriggerMatched << endl;
+    cout << "  Applying corresponding scale factors." << endl;
+    if( m_DEBUG )
+      cout << "Cut : " << cut << endl;
+
+    m_weightsSet = true;
+    
+  }
+
+    
+
+  double weightReco = (*m_treeIn->el_recosf)[idx]; 
+  double weightID, weightIso, weightTrig;
+
+  if(m_isMedium) {
+
+    if(!m_userElecSFs) {
+
+      if(mode==0) {
+	weightID   = (*m_treeIn->el_medium_idsf)[idx];
+	weightIso  = (*m_treeIn->el_medium_isosf)[idx];
+	weightTrig = (*m_treeIn->el_medium_trigsf)[idx];
+      } else if(mode==1) {
+	weightID   = 1.; // when available : (*m_treeIn->el_medium_idmceff)[idx];
+	weightIso  = 1.; // when available : (*m_treeIn->el_medium_isomceff)[idx];
+	weightTrig = (*m_treeIn->el_medium_trigmceff)[idx];
+      }
+      
+    } else {
+
+      TLorentzVector tlv;
+      tlv.SetPtEtaPhiM((*m_treeIn->el_pt)[idx], (*m_treeIn->el_eta)[idx], (*m_treeIn->el_phi)[idx], 0.511);
+      weightReco = m_SF->GetElecSF(&tlv ,"reco");
+      weightIso  = m_SF->GetElecSF(&tlv ,"iso");
+      weightID   = m_SF->GetElecSF(&tlv ,"id");
+      weightTrig = m_SF->GetElecSF(&tlv ,"trig");
+      
+    }
+    
+  } else if(m_isTight) {
+    
+    if(!m_userElecSFs) {
+
+      if(mode==0) {
+	weightID   = (*m_treeIn->el_tight_idsf)[idx];
+	weightIso  = (*m_treeIn->el_tight_isosf)[idx];
+	weightTrig = (*m_treeIn->el_tight_trigsf)[idx];
+      } else if(mode==1) {
+	weightID   = 1.; // when available : (*m_treeIn->el_medium_idmceff)[idx];
+	weightIso  = 1.; // when available : (*m_treeIn->el_medium_isomceff)[idx];
+	weightTrig = (*m_treeIn->el_tight_trigmceff)[idx];
+      }
+
+    } else {
+
+      TLorentzVector tlv;
+      tlv.SetPtEtaPhiM((*m_treeIn->el_pt)[idx], (*m_treeIn->el_eta)[idx], (*m_treeIn->el_phi)[idx], 0.511);
+      weightReco = m_SF->GetElecSF(&tlv ,"reco");
+      weightIso  = m_SF->GetElecSF(&tlv ,"iso");
+      weightID   = m_SF->GetElecSF(&tlv ,"id");
+      weightTrig = m_SF->GetElecSF(&tlv ,"trig");
+
+    }
+
+  }
+
+  if(wtype==Selector::Reco)
+    return weightReco;
+  
+  if(wtype==Selector::ID)
+    return weightID;
+  
+  if(wtype==Selector::Iso)
+    return weightIso;
+  
+  if(wtype==Selector::Trigger)
+    return weightTrig;
+  
+  double weight = weightReco*weightID;
+  
+  if(m_isIsolated)
+    weight *= weightIso;
+  
+  if(wtype==Selector::Offline)
+    return weight;
+  
+  if(m_isTriggerMatched)
+    weight *= weightTrig;
+  
+  if( m_DEBUG ) {
+
+    WHEREAMI();
+
+    cout << "  Electron index " << idx << endl;
+    cout << "  Quality requirements: " << endl;
+    cout << "    - Medium / Tight :  " << m_isMedium << " / " << m_isTight << endl;
+    cout << "    - Isolation :       " << m_isIsolated << endl;
+    cout << "    - Trigger matched : " << m_isTriggerMatched << endl;
+    cout << "  Scale factors: " << endl;
+    cout << "    - reco :           " << (*m_treeIn->el_recosf)[idx] << endl;
+    cout << "    - medium :         " << (*m_treeIn->el_medium_idsf)[idx] << endl;
+    cout << "    - tight :          " << (*m_treeIn->el_tight_idsf)[idx] << endl;
+    cout << "    - iso/medium :     " << (*m_treeIn->el_medium_isosf)[idx] << endl;
+    cout << "    - iso/tight :      " << (*m_treeIn->el_tight_isosf)[idx] << endl;
+    cout << "    - trigger/medium : " << (*m_treeIn->el_medium_trigsf)[idx] << endl;
+    cout << "    - trigger/tight :  " << (*m_treeIn->el_tight_trigsf)[idx] << endl;
+    cout << "  Weights: " << endl;
+    cout << "    - weight type :     " << wtype << endl;
+    cout << "    - Reco weight :     " << weightReco << endl;
+    cout << "    - ID weight :       " << weightID << endl;
+    cout << "    - Iso weight :      " << weightIso << endl;
+    cout << "    - Trigger weight :  " << weightTrig << endl;
+    cout << "    - final weight :    " << weight << endl;
+
+  }
+
+  return weight;
+
+}
+
+#endif //ELECTRONSELECTOR_CXX

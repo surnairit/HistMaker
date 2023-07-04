@@ -1,0 +1,4 @@
+# select on charge, then include rest of Wmunu selection
+WmunuSelection: 
+- [ "mucut_charge[0]<0", 			"Fail Muon charge"]
+include: Selections/relax/WmunuEventFail.cuts 1

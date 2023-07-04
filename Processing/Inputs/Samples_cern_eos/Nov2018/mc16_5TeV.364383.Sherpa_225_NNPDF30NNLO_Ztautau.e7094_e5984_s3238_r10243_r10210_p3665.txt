@@ -1,0 +1,1 @@
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/Nov2018/mc/signal_sherpa/mc16_5TeV.364383.Sherpa_225_NNPDF30NNLO_Ztautau.e7094_e5984_s3238_r10243_r10210_p3665.root

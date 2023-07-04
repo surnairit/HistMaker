@@ -1,0 +1,50 @@
+#if !(defined(__CINT__) || defined(__CLING__)) || defined(__ACLIC__)
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
+#include <stdio.h>
+using std::cout;
+using std::endl;
+
+#include "TRandom.h"
+#include "TH1F.h"
+#include "TH2F.h"
+#include "TPad.h"
+#include "TFormula.h"
+
+#include "RooUnfoldResponse.h"
+#include "RooUnfoldBayes.h"
+
+#endif
+
+void UnfoldpTW() {
+  string filename = "examples/WptPlots_13TeV_WenuM_bins_2010mod10.root";
+  TFile* fInput= TFile::Open(filename.c_str());
+  
+  TH2D* mig_hist = (TH2D*) fInput->Get("WpT_Reco_vs_Truth"); 
+  TH1F* reco_hist = (TH1F*) fInput->Get("WpT_Reco");
+  TH1F* truth_hist = (TH1F*) fInput->Get("WpT_Truth"); 
+  
+  cout <<   reco_hist->GetEntries() << endl; 
+  
+  
+  RooUnfoldResponse *responseM ; 
+  responseM = new RooUnfoldResponse(reco_hist,truth_hist,mig_hist,"WpT_UNFOLD","WpT_UNFOLD");
+  cout << " respponse " << endl; 
+  RooUnfoldBayes   unfoldF (responseM, reco_hist, 27);
+  TH1D* hRecoF= (TH1D*) unfoldF.Hreco();
+  unfoldF.PrintTable (cout, truth_hist);
+  hRecoF->SetLineColor(kRed); 
+  hRecoF->GetXaxis()->SetRangeUser(0,50);
+  hRecoF->Draw();
+  reco_hist->SetLineColor(kBlue); 
+  reco_hist->Draw("SAME");
+  truth_hist->SetLineStyle(2); 
+  truth_hist->SetLineColor(8);
+  truth_hist->Draw("SAME");
+  
+}
+#ifndef __CINT__
+int main () { UnfoldpTW(); return 0; }  // Main program when run stand-alone                                                                                                                                                         
+#endif

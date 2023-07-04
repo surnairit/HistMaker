@@ -1,0 +1,8 @@
+TruthSelection: 
+- [ "smearedLeptons_n==1",                              "One muon"]
+- [ "smearedNeutrinos_n==1",                            "One neutrino"]
+- [ "smearedLeptons_tlv[0].Pt() > 25000",               "25<p_{T}^{e} GeV"]
+- [ "smearedNeutrinos_tlv[0].Pt() > 25000",             "30<E_{T}^{miss}<55 GeV"]
+- [ "abs(smearedLeptons_tlv[0].Eta())<1.05",            "|#eta|<1.05" ]
+- [ "smearedBoson_mT > 50000",                          "50<m_{T} GeV"]
+- [ "(smearedBoson_tlv[0]).Pt() < 15000.",              "u_{T}<15 GeV"]

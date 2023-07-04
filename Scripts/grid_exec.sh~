@@ -1,0 +1,26 @@
+
+echo "%IN:" 
+echo $1
+
+echo $1 | sed "s/\,/\n/g" > file.list
+echo "List:"
+cat file.list
+
+echo
+echo "Setting up"
+source setup_slc6.sh
+
+echo
+echo PATH:
+echo $PATH
+
+echo
+echo LD_LIBRARY_PATH:
+echo $LD_LIBRARY_PATH
+
+echo
+echo "Running (or trying)":
+echo "./bin/main -path file.list -list true -yaml YAML -tree TREE"
+
+./bin/main -path file.list -list true -yaml YAML -tree TREE
+

@@ -1,0 +1,6 @@
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/April2019/mc/signal_sherpa_merged/mc16_13TeV.564170.Sherpa_221_NNPDF30NNLO_Wminenu.e5340_s3126_r10244_r10210_p3665_0.root
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/April2019/mc/signal_sherpa_merged/mc16_13TeV.564170.Sherpa_221_NNPDF30NNLO_Wminenu.e5340_s3126_r10244_r10210_p3665_1.root
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/April2019/mc/signal_sherpa_merged/mc16_13TeV.564170.Sherpa_221_NNPDF30NNLO_Wminenu.e5340_s3126_r10244_r10210_p3665_2.root
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/April2019/mc/signal_sherpa_merged/mc16_13TeV.564170.Sherpa_221_NNPDF30NNLO_Wminenu.e5340_s3126_r10244_r10210_p3665_3.root
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/April2019/mc/signal_sherpa_merged/mc16_13TeV.564170.Sherpa_221_NNPDF30NNLO_Wminenu.e5340_s3126_r10244_r10210_p3665_4.root
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/minitree/April2019/mc/signal_sherpa_merged/mc16_13TeV.564170.Sherpa_221_NNPDF30NNLO_Wminenu.e5340_s3126_r10244_r10210_p3665_5.root
