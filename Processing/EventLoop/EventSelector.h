@@ -105,7 +105,8 @@ class EventSelector : public Selector {
   string                    m_recoilCalibFileGenSys;
   string                    m_recoilCalibFileGenSys_AfterBurner;
   bool			    m_recoilCalibGenSys_AfterBurner;
-  ONNXWrapper               *m_OnnxWrapperTool;
+  ONNXWrapper               *m_OnnxWrapperTool_ut;
+  ONNXWrapper               *m_OnnxWrapperTool_setue;
 
   string m_recoilAlg;
   bool   m_recoilRmLooseElectrons;
@@ -123,6 +124,8 @@ class EventSelector : public Selector {
   float m_xsec, m_xsecUp, m_xsecDn, m_feff; // cross-section, filter effciciency;
   string m_proctype;
   string m_McGen; //Sherpa or PowhegPythia
+  double log_squash(double v, double scale = 1.); //needed for ONNX calibration
+  double undo_log_squash(double v, double scale = 1.); //needed for ONNX calibration
 };
 
 #endif //EVENTSELECTOR_H

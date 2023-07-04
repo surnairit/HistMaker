@@ -1,0 +1,4 @@
+Jet:
+- [ "jetPt;  p_{T}^{jet}",        "1>0",     "jet_pt",     100,   0,  100000 ]
+- [ "jetEta; #eta_{jet}",        "1>0",     "jet_eta",     100,  -5,  5 ]
+- [ "jetPhi; #phi_{jet}",        "1>0",     "jet_phi",     100,  -3.2,  3.2 ]

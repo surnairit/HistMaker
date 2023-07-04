@@ -1,0 +1,5 @@
+ElecID:
+- [ "el_pt>20000.",                                         "$p_T > 20$ GeV" ]
+- [ "(fabs(el_delta_z0)<0.5) && (fabs(el_d0sig)<5.)",	    "Vertexing cut" ]
+- [ "(abs(el_eta) <= 1.37 || abs(el_eta) >= 1.52)",         "Crack cut" ]
+- [ "abs(el_eta)<2.47",                                     "|#eta|<2.47" ]
