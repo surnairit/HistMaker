@@ -16,3 +16,8 @@ Correction_PathTag.config
 *.d
 *.so
 Plotting/RooUnfold/tmp/*
+!CalibCorr/*/*.root
+!CalibCorr/*/*/*.root
+!Processing/Inputs/Samples_CItests/*.root
+!Processing/Corrections/onnx/lib/libonnxruntime.so
+
