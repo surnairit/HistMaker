@@ -1,0 +1,82 @@
+#v04.13
+
+#v04.12
+-fix Ai names
+-add Sherpa_mu and Sherpa_el at 13 TeV in PTY
+
+#v04.11
+-add Herwig7 to : PTYM, PVlep, HRcalibGenSys, Ais
+-replace tneutrino by tbornneutrino in PTYM and Ai databases
+-big cleanup of HR gen sys files
+
+#v04.10
+-update electron Trigger SF files (rebinned systematic uncertainties)
+-add data/MC fit functions in PTYM database
+
+#v04.9
+-update polarisation reweighting : finer binning vs pT_truth for POwheg and Sherpa ; fix small blip in NNLO predictions (A4) in the first pT bin
+
+
+#v04.8
+-add/update  PvLep scale factors
+-update PTYM reweighting database to include the reweightng to NNPDF30
+
+
+#v04.7
+-add Polarisation coeafficients for Sherpa at 5 TeV
+-updated Sherpa to Powheg calibration files (Gen syst) at 5 and 13 TeV (*withAi.root)
+-add PvLepCorrection_13TeV.root file for NPV SF
+
+#v04.6
+-fix pTYM reweighting ROOT file for Sherpa
+-add Sherpa to Powheg calibration files (Gen syst)
+
+#v04.5
+-add smoothing for SET vs uT recoil correction
+
+##v04.4
+-add bias reweighting file
+
+
+###v04.3
+-addition of small correction pT_ll--pT_truth in recoil calibration
+-bugfix of recoilcalibration uncertainty for the bias resolution (extrapolation)
+-replace recoil calibration file at 5 TeV (was a duplicate of the 13 TeV file)
+
+## v04 update
+
+-change of electron SF naming scheme
+-upgrade of electron reco SFs, switching from low mu to high mu with an additional uncertainty
+-Ais NLO->NNLO
+
+
+## v03 update
+-updated recoil calibration (code + calibration files) :
+  -resolution correction for u_parallel now taken from the bias resolution
+  -improvement in the SET modeling(use of SET distribution in bins of uT) for the W
+
+
+## v02.1 update
+-updated PTYM reweighting file
+
+###  v02 update
+
+-Recoil calibration updates :
+  -Scaling of W- SETUE (but not SET)
+  -addition of SET_SYS for Z
+  -Coherent treatment of mc16d and mc16e signal samples
+  -tiny change in SETUE systematic (using Zmumu only)
+  -Small upodate in the Powheg to Sherpa calibration
+-Change of some muon systematic uncertainties
+
+
+
+###    v01 update
+27/08/2019
+
+-update of z vertex reweighting, now using 2018+2017 data (used to be 2017 only)
+-fix of SETUE reweighting at 5 TeV (fixes a small pT_truth non-closure)
+-update of electron isolation and trigger SFs : now use combined 5+13 TeV
+-update of muon reco SFs : now use small high-to-low mu extrapolation, and adapt relative 2018 and 2017 luminosities for 13 TeV
+
+
