@@ -202,8 +202,8 @@ bool EventSelector::fillAll() {
 	if(m_ptymReweightingTool)
 	  m_ptymReweightingTool->initialize("W-", m_sqrts);
         if(m_userRecoilCalib_onnx){
-          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/cvx_potential_gradient_a.onnx");
-          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/cvx_potential_gradient.onnx");
+          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient_a.onnx");
+          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient.onnx");
 	}
         if(m_recoilCalibTool)
           m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
@@ -220,8 +220,8 @@ bool EventSelector::fillAll() {
 	if(m_ptymReweightingTool)
 	  m_ptymReweightingTool->initialize("W+", m_sqrts);
         if(m_userRecoilCalib_onnx){
-          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/cvx_potential_gradient_a.onnx");
-          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/cvx_potential_gradient.onnx");
+          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient_a.onnx");
+          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient.onnx");
 	}
         if(m_recoilCalibTool)
           m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
