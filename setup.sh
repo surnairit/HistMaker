@@ -1,18 +1,16 @@
 # setup ATLAS software
 
 export ATLAS_LOCAL_ROOT_BASE=/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
-source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
+source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh || echo 'setupATLAS : ignore'
 
 # setup recent git version
 
-lsetup git
+lsetup git || echo 'git : ignore'
 
 # setup recent gcc version and boost libraries
 
-lsetup "gcc gcc620_x86_64_slc6"
-lsetup "root 6.12.06-x86_64-slc6-gcc62-opt"
-lsetup "boost boost-1.66.0-python2.7-x86_64-slc6-gcc62"
-export BOOST_ROOT=$ALRB_BOOST_ROOT
+###source /cvmfs/sft.cern.ch/lcg/views/LCG_92/x86_64-centos7-gcc62-opt/setup.sh
+localSetupROOT 6.18.04-x86_64-centos7-gcc8-opt || echo 'localSetupROOT : ignore'
 
 # LHAPDF data
 
@@ -27,6 +25,9 @@ if [[ ! -z "`uname -a | grep cca`" ]]; then
 elif [[ ! -z "`uname -a | grep lxplus`" ]]; then
     export HMSITE=CERN
     export HISTDIR=/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/
+elif [[ ! -z "`uname -a | grep 'Linux runner'`" ]]; then
+    export HMSITE=CERN
+    export HISTDIR=/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/
 elif [[ ! -z "`uname -a | grep ph.liv.ac.uk`" ]]; then
     export HMSITE=LIVERPOOL
     export HISTDIR=`pwd`/Processing/run/farmjobs/
@@ -36,13 +37,14 @@ else # default to CERN
 fi
 
 export WZDIR=`pwd`/Processing
-export LDADD=${WZDIR}/lib
+export LDADD=${WZDIR}/lib:${WZDIR}/Corrections/onnx/lib
 export LD_LIBRARY_PATH=${LDADD}:${LD_LIBRARY_PATH}
 export PATHADD=${WZDIR}/Inputs:${WZDIR}/Scripts:${WZDIR}/Scripts/${HMSITE}:${WZDIR}/Scripts/Production:${WZDIR}/bin
 export PATH=${PATHADD}:${PATH}
 export WZCONF=`pwd`/Config
 
-ln -sf ${WZDIR}/Config/Correction_PathTag_${HMSITE}.config ${WZDIR}/Config/Correction_PathTag.config
+echo "CALIBCORRPATH : `pwd`/" > ${WZDIR}/Config/Correction_PathTag.config
+echo "CALIBCORRTAG : CalibCorr/" >> ${WZDIR}/Config/Correction_PathTag.config
 
 echo
 echo "Site :                  " $HMSITE
@@ -51,6 +53,8 @@ echo "Configuration files :   " $WZCONF
 echo "Default output area :   " $HISTDIR
 echo
 echo "PATH added              " $PATHADD
+echo "Full PATH               " $PATH
 echo
 echo "LD_LIBRARY_PATH added   " $LDADD
+echo "Full LD_LIBRARY_PATH    " $LD_LIBRARY_PATH
 echo
