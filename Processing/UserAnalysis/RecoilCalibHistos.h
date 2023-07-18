@@ -2,14 +2,14 @@
 #ifndef RECOILCALIBHISTOS_H
 #define RECOILCALIBHISTOS_H
 
-#include "MiniTreeMakerCommon.h"
-#include "TransientTree.h"
-#include "ConfigTool.h"
+#include "Common/include/MiniTreeMakerCommon.h"
+#include "EventLoop/TransientTree.h"
+#include "EventLoop/ConfigTool.h"
 #include "UserBase.h"
 #include "TH3.h"
 #include "TF1.h"
 #include "TProfile2D.h"
-#include "ParamMC.h"
+#include "Utils/ParamMC.h"
 
 class RecoilCalibHistos : public UserBase {
 

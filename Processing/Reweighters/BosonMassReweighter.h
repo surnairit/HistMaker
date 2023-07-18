@@ -4,8 +4,8 @@
 #include "TRandom.h"
 
 #include "Reweighter.h"
-#include "LineShapeTool.h"
-#include "Constants.h"
+#include "ReweightingTools/LineShapeTool.h"
+#include "ReweightingTools/Constants.h"
 
 #include <vector>
 #include <string>

@@ -2,18 +2,18 @@
 #define EVENTSELECTOR_H
 
 #include "Selector.h"
-#include "ParamMC.h"
-#include "RecoilCalibration.h"
+#include "Utils/ParamMC.h"
+#include "Corrections/RecoilCalibration.h"
 #include "GeneratorSysRC.h"
-#include "PtYMReweightingTool.h"
-#include "AiReweightingTool.h"
-#include "LineShapeTool.h"
-#include "Constants.h"
-#include "LocalSF.h"
+#include "ReweightingTools/PtYMReweightingTool.h"
+#include "ReweightingTools/AiReweightingTool.h"
+#include "ReweightingTools/LineShapeTool.h"
+#include "ReweightingTools/Constants.h"
+#include "Corrections/LocalSF.h"
 #include "ZvtxWeight.h"
 #include "PvLepWeight.h"
 #include "ONNXWrapper.h"
-#include "genericweight.h"
+#include "ReweightingTools/genericweight.h"
 
 #include "TString.h"
 

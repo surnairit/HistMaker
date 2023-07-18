@@ -2,7 +2,7 @@
 #define RECOILCALIBREWEIGHTER_H
 
 #include "Reweighter.h"
-#include "RecoilCalibration.h"
+#include "Corrections/RecoilCalibration.h"
 
 #include <vector>
 #include <string>

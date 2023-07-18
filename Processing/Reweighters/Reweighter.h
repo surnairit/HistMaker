@@ -13,10 +13,10 @@
 #include "TH1F.h"
 #include "TF1.h"
 
-#include "DBGUtils.h"
-#include "ConfigTool.h"
-#include "MiniTreeMakerCommon.h"
-#include "TransientTree.h"
+#include "Utils/DBGUtils.h"
+#include "EventLoop/ConfigTool.h"
+#include "Common/include/MiniTreeMakerCommon.h"
+#include "EventLoop/TransientTree.h"
 
 using namespace std;
 

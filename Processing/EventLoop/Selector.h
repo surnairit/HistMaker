@@ -13,13 +13,13 @@
 #include "TH1D.h"
 #include "TH1F.h"
 
-#include "DBGUtils.h"
+#include "Utils/DBGUtils.h"
 #include "CutManager.h"
 #include "ConfigTool.h"
 #include "HistManager.h"
 #include "MiniTreeMakerCommon.h"
 #include "TransientTree.h"
-#include "Reweighter.h"
+#include "Reweighters/Reweighter.h"
 
 using namespace std;
 

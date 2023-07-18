@@ -7,6 +7,10 @@ source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh || echo 'setupATLAS : ig
 
 lsetup git || echo 'git : ignore'
 
+# setup recent cmake version
+
+lsetup cmake || echo 'cmake : ignore'
+
 # setup recent gcc version and boost libraries
 
 ###source /cvmfs/sft.cern.ch/lcg/views/LCG_92/x86_64-centos7-gcc62-opt/setup.sh

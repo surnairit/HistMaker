@@ -1,0 +1,6 @@
+include_directories(../Corrections)
+add_library(EventLoop EventLoop CutManager ConfigTool Selector ElectronSelector MuonSelector EventSelector HistManager TransientTree TruthSelector MultiJetModules MiniTreeSysNameGetter JetSelector)
+target_link_libraries(EventLoop PUBLIC ROOT::Core ROOT::Hist ROOT::Tree ROOT::TreePlayer Corrections Utils Yaml)
+
+# ROOT dictionary
+ROOT_GENERATE_DICTIONARY(EventLoop_dict TLorentzVector.h TCut.h MODULE EventLoop LINKDEF EventLoop/LinkDef.h)

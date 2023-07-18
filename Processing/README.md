@@ -6,7 +6,7 @@
 ```
 source setup.sh  
 cd Processing  
-make clean; make -j9
+source compile.sh
 ```
 
 - Run (example) :

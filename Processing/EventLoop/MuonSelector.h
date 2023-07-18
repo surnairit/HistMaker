@@ -6,8 +6,8 @@
 #include <string>
 
 #include "Selector.h"
-#include "LocalSF.h"
-#include "SagittaCorrection.h"
+#include "Corrections/LocalSF.h"
+#include "Corrections/SagittaCorrection.h"
 
 class MuonSelector : public Selector {
 

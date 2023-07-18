@@ -3,7 +3,7 @@
 #define PVLEPWEIGHT_CXX
 
 #include "PvLepWeight.h"
-#include "DBGUtils.h"
+#include "Utils/DBGUtils.h"
 
 #include <iostream>
 

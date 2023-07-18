@@ -2,9 +2,9 @@
 #ifndef MICROTREEMAKER_H
 #define MICROTREEMAKER_H
 
-#include "MiniTreeMakerCommon.h"
-#include "TransientTree.h"
-#include "ConfigTool.h"
+#include "Common/include/MiniTreeMakerCommon.h"
+#include "EventLoop/TransientTree.h"
+#include "EventLoop/ConfigTool.h"
 #include "UserBase.h"
 #include "TTree.h"
 #include "TFile.h"

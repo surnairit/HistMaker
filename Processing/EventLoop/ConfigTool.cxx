@@ -437,7 +437,7 @@ ConfigTool* ConfigTool::getConfigTool(string name) const {
 }
 
 
-void ConfigTool::appendNode(string name, auto_ptr<YAML::Node> node) {
+void ConfigTool::appendNode(string name, unique_ptr<YAML::Node> node) {
   try {
     // first write a new document
     // whether the key does not exist yet

@@ -5,8 +5,8 @@
 #include <string>
 
 #include "Selector.h"
-#include "LocalSF.h"
-#include "MomentumCorrection.h"
+#include "Corrections/LocalSF.h"
+#include "Corrections/MomentumCorrection.h"
 
 class ElectronSelector : public Selector {
 
