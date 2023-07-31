@@ -1,0 +1,14 @@
+## setup
+source $WZDIR/Scripts/setup_batch.sh
+
+## Produce Nominal
+$WZDIR/Scripts/Production/Nominal_zmass.sh -s 13 -a ZmassAnalysis -c zmumu
+
+## systs
+$WZDIR/Scripts/Production/mucalibSyst_zmass.sh -s 13 -a ZmassAnalysis -c zmumu
+
+# if needed, to resubmit something:
+launchConfig.sh -c commands_ZmassAnalysis_nom_data18_zmumu_13TeV.list
+launchConfig.sh -c commands_ZmassAnalysis_nom_data_zmumu_13TeV.list
+launchConfig.sh -c commands_ZmassAnalysis_nom_sig_zmumu_13TeV.list
+launchConfig.sh -c commands_ZmassAnalysis_nom_bkg_zmumu_13TeV.list 
