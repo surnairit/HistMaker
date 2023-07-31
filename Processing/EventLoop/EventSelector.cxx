@@ -810,52 +810,7 @@ bool EventSelector::fillAll() {
 
         // ... W variables
 
-<<<<<<< HEAD
         if (m_treeOut->elcut_n >= 1 /*&& m_treeOut->mucut_n==0*/) {
-=======
-    }
-  
-    // ... Z variables 
-  
-    if( m_treeOut->elcut_n>=2 ) {
-      
-      
-      m_treeOut->recoZ_tlv    = m_treeOut->elcut_tlv[0] + m_treeOut->elcut_tlv[1];
-      m_treeOut->recoZ_mT     = sqrt( 2.*m_treeOut->elcut_tlv[0].Pt()*m_treeOut->elcut_tlv[1].Pt() *
-				      ( 1-cos(m_treeOut->elcut_tlv[0].DeltaPhi(m_treeOut->elcut_tlv[1]))) );
-      
-      TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
-
-      m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->elcut_tlv[0], m_treeOut->elcut_tlv[1]); 
-
-      // Collins-Soper angles
-
-      double ebeam = 2500; // has no influence and should be removed from the functions below!
-      TLVUtils::getCSFAngles(m_treeOut->elcut_tlv[0], m_treeOut->elcut_charge[0], m_treeOut->elcut_tlv[1], 
-            ebeam, m_treeOut->recoCosThetaCS, m_treeOut->recoPhiCS);
-      
-    }
-    
-    if( m_treeOut->mucut_n>=2 ) {
-      
-      m_treeOut->recoZ_tlv    = m_treeOut->mucut_tlv[0] + m_treeOut->mucut_tlv[1];
-      m_treeOut->recoZ_mT     = sqrt( 2.*m_treeOut->mucut_tlv[0].Pt()*m_treeOut->mucut_tlv[1].Pt() *
-				      ( 1-cos(m_treeOut->mucut_tlv[0].DeltaPhi(m_treeOut->mucut_tlv[1]))) );
-      
-      TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
-
-      m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->mucut_tlv[0], m_treeOut->mucut_tlv[1]); 
-
-      // Collins-Soper angles
-
-      double ebeam = 2500; // has no influence and should be removed from the functions below!
-      TLVUtils::getCSFAngles(m_treeOut->mucut_tlv[0], m_treeOut->mucut_charge[0], m_treeOut->mucut_tlv[1], 
-            ebeam, m_treeOut->recoCosThetaCS, m_treeOut->recoPhiCS);
-            
-    }
-    
-    // ... done kinematics
->>>>>>> 3fbe6b7 (Initial commit of changes for Zmass)
 
             m_treeOut->recoW_charge = m_treeOut->elcut_charge[0];
             m_treeOut->recoW_tlv = m_treeOut->elcut_tlv[0] + m_treeOut->met_tlv;
