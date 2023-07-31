@@ -33,6 +33,7 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
   if(m_mWReweight) {
     m_blindMass  = m_config->getIntParam("MW_BLINDMASS",0);
     m_blindWidth = m_config->getIntParam("MW_BLINDWIDTH",0);
+    TString bosontype = m_config->getStringParam("BOSONTYPE","W");
     if( m_blindMass || m_blindWidth ) {      
       std::string fName = (std::string) getenv("WZDIR")+"/ReweightingTools/donteventhinkaboutit";
       ifstream fSeeds(fName.c_str());
@@ -44,11 +45,17 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
       fSeeds >> iSeed1 >> iSeed2;
       if( m_blindMass ) {
 	gRandom->SetSeed(iSeed1);
-	m_massOffset = gRandom->Uniform(-500., 500.);
+   if (bosontype != "Z")
+      m_massOffset = gRandom->Uniform(-500., 500.);
+   else
+      m_massOffset = gRandom->Uniform(-100., 100.);
       }
       if( m_blindWidth ) {
 	gRandom->SetSeed(iSeed2);
-	m_widthOffset = gRandom->Uniform(-200, 200.);
+   if (bosontype != "Z")
+      m_widthOffset = gRandom->Uniform(-200, 200.);
+   else
+      m_widthOffset = gRandom->Uniform(-40, 40.);
       }      
     }
     m_massOffset += m_config->getDoubleParam("MW_SHIFTMASS",0.);
@@ -595,6 +602,12 @@ bool EventSelector::fillAll() {
       TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
 
       m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->elcut_tlv[0], m_treeOut->elcut_tlv[1]); 
+
+      // Collins-Soper angles
+
+      double ebeam = 2500; // has no influence and should be removed from the functions below!
+      TLVUtils::getCSFAngles(m_treeOut->elcut_tlv[0], m_treeOut->elcut_charge[0], m_treeOut->elcut_tlv[1], 
+            ebeam, m_treeOut->recoCosThetaCS, m_treeOut->recoPhiCS);
       
     }
     
@@ -607,6 +620,12 @@ bool EventSelector::fillAll() {
       TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
 
       m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->mucut_tlv[0], m_treeOut->mucut_tlv[1]); 
+
+      // Collins-Soper angles
+
+      double ebeam = 2500; // has no influence and should be removed from the functions below!
+      TLVUtils::getCSFAngles(m_treeOut->mucut_tlv[0], m_treeOut->mucut_charge[0], m_treeOut->mucut_tlv[1], 
+            ebeam, m_treeOut->recoCosThetaCS, m_treeOut->recoPhiCS);
             
     }
     
