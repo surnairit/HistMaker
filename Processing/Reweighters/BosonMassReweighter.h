@@ -10,32 +10,16 @@
 #include <vector>
 #include <string>
 
-class BosonMassReweighter : public Reweighter {
-
- public:
-  
+class BosonMassReweighter: public Reweighter {
+public:
   BosonMassReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string name, ConfigTool* config);
   ~BosonMassReweighter() {}
 
   void calculateWeights();
-
- private:
-
+private:
   LineShapeTool* m_lst;
   vector<float> m_massSteps;
   vector<float> m_widthSteps;
-
 };
 
 #endif
-
-
-
-
-
-
-
-
-
-
-

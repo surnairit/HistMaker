@@ -18,13 +18,11 @@
 using namespace std;
 
 class ConfigTool {
-
- public:
-
+public:
   // Constructors
   ConfigTool() {}
-  ConfigTool(string inputFile, string inputModifier="none", string path="", bool debug=false);
-  ConfigTool(string name, const YAML::Node& node, bool debug=false);
+  ConfigTool(string inputFile, string inputModifier = "none", string path = "", bool debug = false);
+  ConfigTool(string name, const YAML::Node& node, bool debug = false);
 
   // Destructors
   virtual ~ConfigTool();
@@ -33,13 +31,14 @@ class ConfigTool {
 
   string getName() const;
 
-  int getIntParam(string name, int deflt=0) const;
+  int getIntParam(string name, int deflt = 0) const;
   int getIntParam_0(string name) const;
-  bool getBoolParam(string name, bool deflt=false) const;
-  float getFloatParam(string name, float deflt=-1) const;
-  double getDoubleParam(string name, double deflt=-1) const;
-  string getStringParam(string name, string deflt="") const;
-  string getPathParam(string name, string deflt="") const; // like previous one, but substitute environment variables by their value
+  bool getBoolParam(string name, bool deflt = false) const;
+  float getFloatParam(string name, float deflt = -1) const;
+  double getDoubleParam(string name, double deflt = -1) const;
+  string getStringParam(string name, string deflt = "") const;
+  string getPathParam(string name, string deflt = "") const; // like previous one, but substitute environment variables
+                                                             // by their value
 
   vector<int> getIntParamVec(string name) const;
   vector<float> getFloatParamVec(string name) const;
@@ -57,8 +56,8 @@ class ConfigTool {
   void setDoubleParamVec(string name, vector<double> val);
   void setStringParamVec(string name, vector<string> val);
 
-  const YAML::Node& getNode(string name) const;    
-  const YAML::Node& getNode(string name, bool* found) const;    
+  const YAML::Node& getNode(string name) const;
+  const YAML::Node& getNode(string name, bool* found) const;
   ConfigTool* getConfigTool(string name) const;
   void appendNode(string name, auto_ptr<YAML::Node> node);
 
@@ -67,17 +66,15 @@ class ConfigTool {
 
   template<class T>
   void setParam(string name, T val);
-
 private:
-  void includeYamlFile(const string &filename, string path="", int skiplines = 0);
-  
+  void includeYamlFile(const string& filename, string path = "", int skiplines = 0);
+
   stringstream m_stream;
   YAML::Node m_doc;
 
   string m_name;
 
   bool m_debug;
-
 };
 
 #endif

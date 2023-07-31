@@ -1,4 +1,3 @@
-
 #ifndef MICROTREEMAKER_H
 #define MICROTREEMAKER_H
 
@@ -10,17 +9,16 @@
 #include "TFile.h"
 #include "TLorentzVector.h"
 
-class MicroTreeMaker : public UserBase {
-
- public:
+class MicroTreeMaker: public UserBase {
+public:
   MicroTreeMaker(MiniTreeMakerCommon* treeIn,
-                  TransientTree* treeOut,
-                  ConfigTool* config);
+                 TransientTree* treeOut,
+                 ConfigTool* config);
 
-  bool ExecuteBeforeSelection();  
+  bool ExecuteBeforeSelection();
   bool ExecuteAfterSelection();
   bool ExecuteAfterSelectionFail();
-  bool Initialize(); 
+  bool Initialize();
   bool Finalize();
 
   bool FillTreeWandZ();
@@ -30,12 +28,10 @@ class MicroTreeMaker : public UserBase {
   bool InitializeTreeWandZ();
   bool InitializeTreeW();
   bool InitializeTreeZ();
-
-  
- private:
+private:
   //Define your histos here
 
-  TTree *microtree;
+  TTree* microtree;
 
   TLorentzVector UT_rotate;
   Bool_t m_isSignal;
@@ -51,11 +47,11 @@ class MicroTreeMaker : public UserBase {
   Float_t tree_boson_mT_truth, tree_boson_mT_reco;
   Float_t tree_boson_m_truth, tree_boson_m_reco;
   Float_t tree_boson_theta_truth;
-  
+
   Float_t tree_lep_pT_reco, tree_lep_eta_reco, tree_lep_charge_reco;
   Float_t tree_lep_pT_truth, tree_lep_eta_truth, tree_lep_charge_truth;
-  
-  Float_t tree_DeltaPhi_truth, tree_DeltaPhi_reco;  
+
+  Float_t tree_DeltaPhi_truth, tree_DeltaPhi_reco;
 
   Float_t tree_lep1_eta_truth, tree_lep2_eta_truth;
   Float_t tree_lep1_eta_reco, tree_lep2_eta_reco;
@@ -70,7 +66,6 @@ class MicroTreeMaker : public UserBase {
   Float_t tree_dilep_pT, tree_dilep_pTx, tree_dilep_pTy;
   Float_t tree_nu_pT;
   Float_t tree_met;
-
 };
 
 #endif

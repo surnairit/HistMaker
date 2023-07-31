@@ -9,53 +9,51 @@
 #include "LocalSF.h"
 #include "SagittaCorrection.h"
 
-class MuonSelector : public Selector {
-
- public:
- 
-  MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config, bool isMC, LocalSF *m_localSF);
+class MuonSelector: public Selector {
+public:
+  MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config,
+               bool isMC, LocalSF* m_localSF);
   ~MuonSelector() {}
 
-  void clear() { m_treeOut->clearMuons(); }
+  void clear() {m_treeOut->clearMuons();}
 
   // calculate object weights
   // - idx : electron index
   // - wtype : type of weight; see Selector.h
   // - mode : 0 = scale factor; 1 = MC efficiency
-  double getWeight(Selector::WeightType wtype=Selector::Total, unsigned int idx=0, int mode=0);
+  double getWeight(Selector::WeightType wtype = Selector::Total, unsigned int idx = 0, int mode = 0);
 
   // fill transient tree with selected electrons
   bool fillSelected();
 
-  LocalSF *m_SF;
+  LocalSF* m_SF;
 
   SagittaCorrection* m_sagcorr;
-
- private:
-  
+private:
   bool m_isReqMedium, m_isReqTight, m_isIsolated, m_isTriggerMatched;
   bool m_weightsSet;
 
-  enum KinType { CMB,
-		 MS,
-		 ID,
-		 CMB_uncalib,
-		 MS_uncalib,
-		 ID_uncalib,
-		 Unknown };
+  enum KinType {
+    CMB,
+    MS,
+    ID,
+    CMB_uncalib,
+    MS_uncalib,
+    ID_uncalib,
+    Unknown
+  };
   KinType toEnum(std::string kintype);
   KinType m_kinType;
-  
+
   string m_muonPtSystCP;
 
-  bool   m_userMuonSFs, m_userMuonCalib, m_storeSoftMuons;
+  bool m_userMuonSFs, m_userMuonCalib, m_storeSoftMuons;
 
   SagittaCorrection::VariationType m_muonSagittaBiasSysVar;
   int m_muonSagittaBiasSysBinNb;
 
   static int m_counter;
   bool m_DEBUG;
-
 };
 
 #endif //MUONSELECTOR_H

@@ -27,8 +27,7 @@ using namespace std;
 
 class HistManager
 {
- public:
-
+public:
   // CONSTRUCTORS
   ///////////////
 
@@ -39,10 +38,10 @@ class HistManager
   HistManager(TTree* ptr);
 
   // default constructor with ntuple pointer and file name; booking done
-  HistManager(TTree* ptr, TString filename, bool DEBUG=false);
+  HistManager(TTree* ptr, TString filename, bool DEBUG = false);
 
   // default constructor with ntuple pointer, file name, type name
-  HistManager(TTree* ptr, TString path, TString filename, TString type, string suffix, bool DEBUG=false);
+  HistManager(TTree* ptr, TString path, TString filename, TString type, string suffix, bool DEBUG = false);
 
   // destructor - nothing special
   ~HistManager();
@@ -53,7 +52,7 @@ class HistManager
 
   // set ntuple pointer
   void setNtuplePointer(TTree* ptr);
-  inline TTree* getNtuplePointer(){return m_ntuplePointer;};
+  inline TTree* getNtuplePointer() {return m_ntuplePointer;};
 
   // set file name
   void setFileName(string name);
@@ -72,39 +71,35 @@ class HistManager
   ////////
 
   // book histograms, read from file
-  bool Book(string suffix, bool DEBUG=false);
+  bool Book(string suffix, bool DEBUG = false);
 
   // replicate histograms (weight variations)
-  bool BookReplicas(vector<string> suffixes, bool DEBUG=false);
+  bool BookReplicas(vector<string> suffixes, bool DEBUG = false);
 
   // Plot weights and variation weights
-  bool BookWeightHists(vector<string> suffixes, bool DEBUG=false);
+  bool BookWeightHists(vector<string> suffixes, bool DEBUG = false);
 
   // fill histograms
-  void Fill(double weight=1, bool DEBUG=false);
-  void Fill(int ivar, double weight=1, bool DEBUG=false);
-  void FillReplicas(double weight, vector<double> reweights, float wCut, bool DEBUG=false);
-  void FillReplicas(int ivar, double weight, vector<double> reweights, bool DEBUG=false);
-  void FillWeightHists(double weight, vector<double> reweights, bool DEBUG=false);
+  void Fill(double weight = 1, bool DEBUG = false);
+  void Fill(int ivar, double weight = 1, bool DEBUG = false);
+  void FillReplicas(double weight, vector<double> reweights, float wCut, bool DEBUG = false);
+  void FillReplicas(int ivar, double weight, vector<double> reweights, bool DEBUG = false);
+  void FillWeightHists(double weight, vector<double> reweights, bool DEBUG = false);
 
   // write histograms to file
-  void Write(string dirname="", string substr="", float scale=1., string suffix="");
-  void WriteReplicas(string dirname="", string substr="", float scale=1.);
-  void WriteWeightHists(string dirname="", string substr="", float scale=1.);
-  void WriteVeto(string dirname="", string substr="", float scale=1.);
-  void WriteReplicasVeto(string dirname="", string substr="", float scale=1.);
+  void Write(string dirname = "", string substr = "", float scale = 1., string suffix = "");
+  void WriteReplicas(string dirname = "", string substr = "", float scale = 1.);
+  void WriteWeightHists(string dirname = "", string substr = "", float scale = 1.);
+  void WriteVeto(string dirname = "", string substr = "", float scale = 1.);
+  void WriteReplicasVeto(string dirname = "", string substr = "", float scale = 1.);
 
   // update formulas
   void UpdateFormulaLeaves();
-  void StringSplit(string str, string delim, vector<double> &res);
-  
- protected:
-
+  void StringSplit(string str, string delim, vector<double>& res);
+protected:
   static int counter;
   int m_instanceCounter;
-
- private:
-
+private:
   int m_ncounts;
   TTree* m_ntuplePointer;
   string m_path;

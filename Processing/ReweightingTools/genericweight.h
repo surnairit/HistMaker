@@ -14,19 +14,14 @@
 using namespace std;
 
 class genericweight {
-
- public:
-  
+public:
   genericweight(string file, string hist, string var);
   ~genericweight() {}
 
   double getWeight(double x);
-
- private:
-
+private:
   bool m_initialized = false;
   TH1* h_weight = NULL;
-
 };
 
 #endif

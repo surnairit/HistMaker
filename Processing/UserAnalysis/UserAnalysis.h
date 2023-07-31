@@ -8,16 +8,14 @@
 #include "UserBase.h"
 
 class UserAnalysis {
-  
- public:
-  UserAnalysis(){};
-  ~UserAnalysis(){};
+public:
+  UserAnalysis() {};
+  ~UserAnalysis() {};
 
-  static UserBase* load(string name, 
-			MiniTreeMakerCommon* treeIn,
-			TransientTree* treeOut,
-			ConfigTool* config);
-  
+  static UserBase* load(string name,
+                        MiniTreeMakerCommon* treeIn,
+                        TransientTree* treeOut,
+                        ConfigTool* config);
 };
 
 #endif

@@ -7,22 +7,17 @@
 #include <vector>
 #include <string>
 
-class ElecCalibReweighter : public Reweighter {
-  
- public:
-  
+class ElecCalibReweighter: public Reweighter {
+public:
   ElecCalibReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string name, ConfigTool* config);
   ~ElecCalibReweighter() {}
-  
-  void calculateWeights();
 
- private:
-  
+  void calculateWeights();
+private:
   bool m_debug;
 
   MomentumCorrection* m_momcorr = 0;
   int m_nBinsAlpha, m_nBinsCCalo;
-
 };
 
 #endif

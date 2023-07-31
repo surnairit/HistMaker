@@ -25,25 +25,22 @@
 
 //#include <../../onnxruntime-linux-x64-1.15.0/include/onnxruntime_cxx_api.h>
 
-class EventSelector : public Selector {
-
- public:
- 
-  EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config, bool isMC, double sqrts, LocalSF *m_localSF);
+class EventSelector: public Selector {
+public:
+  EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config,
+                bool isMC, double sqrts, LocalSF* m_localSF);
   ~EventSelector() {}
 
-  void clear() { m_treeOut->clearEvent(); m_weightVariations.clear(); m_weightsFilled = false; }
+  void clear() {m_treeOut->clearEvent(); m_weightVariations.clear(); m_weightsFilled = false;}
   bool fillAll();
-  double getWeight(Selector::WeightType wtype=Selector::Total, unsigned int idx=0);
+  double getWeight(Selector::WeightType wtype = Selector::Total, unsigned int idx = 0);
 
-  float getXsec() { return m_xsec; }
-  float getXsecUp() { return m_xsecUp; }
-  float getXsecDn() { return m_xsecDn; }
-  float getFilterEff() { return m_feff; }
-  string getProcessType() { return m_proctype; }
-
- private:
-
+  float getXsec() {return m_xsec;}
+  float getXsecUp() {return m_xsecUp;}
+  float getXsecDn() {return m_xsecDn;}
+  float getFilterEff() {return m_feff;}
+  string getProcessType() {return m_proctype;}
+private:
   static int m_counter;
 
   bool m_isMultiJet;  // this flag changs the defini of uT, as uT+lepcone20
@@ -69,7 +66,7 @@ class EventSelector : public Selector {
   bool m_doGenericWeight;
   string m_genWeightFile, m_genWeightHist, m_genWeightVar;
   genericweight* m_genericWeightTool = 0;
-  
+
   bool m_mWReweight = false, m_blindMass = false, m_blindWidth = false;
   double m_massOffset = 0., m_widthOffset = 0.;
   LineShapeTool* m_lst = 0;
@@ -84,40 +81,40 @@ class EventSelector : public Selector {
   bool m_userElecSFs;
   LocalSF* m_SF = 0;
 
-  bool                      m_userRecoilCalib;
-  bool                      m_userRecoilCalib_onnx;
-  string                    m_userRecoilCalibCh;
-  RecoilCalibration*        m_recoilCalibTool = 0;
+  bool m_userRecoilCalib;
+  bool m_userRecoilCalib_onnx;
+  string m_userRecoilCalibCh;
+  RecoilCalibration* m_recoilCalibTool = 0;
   RecoilCalibration::SysVar m_recoilCalibSysVar;
-  int                       m_recoilCalibSysBinNb;
-  string                    m_recoilCorrectionFile;
-  string	            m_recoilCalibFile_AfterBurner;
-  string                    m_recoilCalibFile_HighpT;
-  bool                      m_recoilCalib_AfterBurner;
-  bool			    m_RecoilCalibAltReweighting;
-  bool			    m_RecoilCalibExpertMode;
-  bool 			    m_RecoilCalibRew2D;
-  bool 			    m_RecoilCalibRew1D;
-  bool 			    m_RecoilCalibInSitu;
-  bool			    m_applySetSys;
-  GeneratorSysRC*           m_GenSysCalibTool = 0;
-  bool 			    m_RecoilCalibGenSys;
-  string                    m_recoilCalibFileGenSys;
-  string                    m_recoilCalibFileGenSys_AfterBurner;
-  bool			    m_recoilCalibGenSys_AfterBurner;
-  ONNXWrapper               *m_OnnxWrapperTool_ut;
-  ONNXWrapper               *m_OnnxWrapperTool_setue;
+  int m_recoilCalibSysBinNb;
+  string m_recoilCorrectionFile;
+  string m_recoilCalibFile_AfterBurner;
+  string m_recoilCalibFile_HighpT;
+  bool m_recoilCalib_AfterBurner;
+  bool m_RecoilCalibAltReweighting;
+  bool m_RecoilCalibExpertMode;
+  bool m_RecoilCalibRew2D;
+  bool m_RecoilCalibRew1D;
+  bool m_RecoilCalibInSitu;
+  bool m_applySetSys;
+  GeneratorSysRC* m_GenSysCalibTool = 0;
+  bool m_RecoilCalibGenSys;
+  string m_recoilCalibFileGenSys;
+  string m_recoilCalibFileGenSys_AfterBurner;
+  bool m_recoilCalibGenSys_AfterBurner;
+  ONNXWrapper* m_OnnxWrapperTool_ut;
+  ONNXWrapper* m_OnnxWrapperTool_setue;
 
   string m_recoilAlg;
-  bool   m_recoilRmLooseElectrons;
-  bool   m_recoilAddIncMuons;
+  bool m_recoilRmLooseElectrons;
+  bool m_recoilAddIncMuons;
   double m_recoilScaleMET;
   double m_recoilScaleSoftSumET;
   double m_sqrts;
 
   double m_CalUt; //used for the weight
 
-  bool   m_DEBUG;
+  bool m_DEBUG;
 
   ParamsMC* m_mcpar = 0;
   bool m_isMCWm, m_isMCWp, m_isMCZ;

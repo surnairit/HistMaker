@@ -12,13 +12,10 @@
 using namespace std;
 
 class MiniTreeSysNameGetter {
-
- protected : 
-  MiniTreeMakerCommon* m_treeIn; 
-
- public:
- 
-  MiniTreeSysNameGetter(MiniTreeMakerCommon* treeIn, ConfigTool *m_config);
+protected:
+  MiniTreeMakerCommon* m_treeIn;
+public:
+  MiniTreeSysNameGetter(MiniTreeMakerCommon* treeIn, ConfigTool* m_config);
   ~MiniTreeSysNameGetter() {}
   bool writeSysNameFiles;
   std::string filepath;
@@ -27,7 +24,6 @@ class MiniTreeSysNameGetter {
 
   void updateSysNames();
   void saveSysNames();
-
 };
 
 #endif

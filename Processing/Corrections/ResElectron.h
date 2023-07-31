@@ -13,14 +13,14 @@
 using namespace std;
 
 class ResElectron {
- public:
+public:
   ResElectron();
   virtual ~ResElectron();
-  virtual void getElectronResolution(TLorentzVector truth_electron , double& expE_res);
+  virtual void getElectronResolution(TLorentzVector truth_electron, double& expE_res);
   virtual void initialize(TString name);
-  TH1F* m_hSampling; 
+  TH1F* m_hSampling;
   TH1F* m_hNoise;
-  TH1F* m_hConst; 
+  TH1F* m_hConst;
   const TArrayD* m_etaBins;
 };
 

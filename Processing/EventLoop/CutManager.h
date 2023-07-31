@@ -17,8 +17,7 @@ using namespace std;
 
 class CutManager
 {
- public:
-
+public:
   // Constructors, destructors
   CutManager();
   CutManager(TString cutname, TString filename, string type);
@@ -35,14 +34,12 @@ class CutManager
   TString getTLatexDescription(int icut);
 
   // access
-  vector<TCut> cutList(int idx=-1);
-  vector<TCut> cutSequence(int idx=-1);
-  TCut cut(unsigned int icut, int idx=-1);
+  vector<TCut> cutList(int idx = -1);
+  vector<TCut> cutSequence(int idx = -1);
+  TCut cut(unsigned int icut, int idx = -1);
   TCut getSingleCut(unsigned int icut);
-  TCut finalCut(int idx=-1);
-
- private:
-
+  TCut finalCut(int idx = -1);
+private:
   TString m_cutName;
   TString m_fileName;
   vector<bool> m_isActive;
@@ -51,7 +48,6 @@ class CutManager
   vector<TCut> m_cutSequence;
   vector<TCut> m_cutListForIdx;
   vector<TCut> m_cutSequenceForIdx;
-
 };
 
 #endif

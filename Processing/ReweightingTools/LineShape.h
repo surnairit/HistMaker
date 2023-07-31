@@ -7,10 +7,9 @@
 
 #include "GaugeBoson.h"
 
-class LineShape 
+class LineShape
 {
- public:
-
+public:
   // default constructor
   LineShape();
   ~LineShape();
@@ -24,17 +23,17 @@ class LineShape
   // ... 0 : no interference
   // ... 1 : interference included
   // ... 2 : interference term only
-  void useInterference(int t=1);
-  
+  void useInterference(int t = 1);
+
   // use running or fixed width
   // ... 0 : fixed width
   // ... 1 : running width (default)
-  void useRunningWidth(bool t=true);
+  void useRunningWidth(bool t = true);
 
   // use running coupling
   // ... 0 : constant
   // ... 1 : running
-  void useRunningCoupling(bool t=true);
+  void useRunningCoupling(bool t = true);
 
   // set beam and final state particles
   // ... i1, i2 : PDG codes
@@ -54,21 +53,19 @@ class LineShape
   // return differential cross-sections
   // ... symmetric part ~ (1+costh)^2
   double dSdMdCosthSym(double m, double costh,
-		       int i1, int i2, int o1, int o2);
+                       int i1, int i2, int o1, int o2);
   // ... asymmetric part ~ costh
   double dSdMdCosthAsym(double m, double costh,
-			int i1, int i2, int o1, int o2);
+                        int i1, int i2, int o1, int o2);
   // ... integrated over theta
   double dSdM(double m, int i1, int i2, int o1, int o2);
 
   // print
   void print();
-
- private:
-
+private:
   int m_nBoson;                // nb of bosons in tower
   std::vector<GaugeBoson*> m_boson;
-  
+
   // charge
   double m_charge;
 
@@ -80,7 +77,7 @@ class LineShape
 
   // coupling strength
   std::vector<double> m_cpl;
-  typedef double (*fct_t)(double);
+  typedef double (* fct_t)(double);
   std::vector<fct_t> m_run;
 
   // CKM for charged current; analog for neutral current
@@ -97,9 +94,8 @@ class LineShape
   double m_ncIn;
   double m_ncOut;
 
-  int  m_useInterference;
+  int m_useInterference;
   bool m_useRunningWidth;
   bool m_useRunningCoupling;
-
 };
 #endif

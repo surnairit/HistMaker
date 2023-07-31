@@ -8,33 +8,30 @@
 #include "LocalSF.h"
 #include "MomentumCorrection.h"
 
-class ElectronSelector : public Selector {
-
- public:
- 
-  ElectronSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config, bool isMC, LocalSF *m_localSF);
+class ElectronSelector: public Selector {
+public:
+  ElectronSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile,
+                   ConfigTool* config, bool isMC, LocalSF* m_localSF);
   ~ElectronSelector() {}
 
-  void clear() { m_treeOut->clearElectrons(); }
+  void clear() {m_treeOut->clearElectrons();}
 
   // calculate object weights
   // - idx : electron index
   // - wtype : type of weight; see Selector.h
   // - mode : 0 = scale factor; 1 = MC efficiency
-  double getWeight(Selector::WeightType wtype=Selector::Total, unsigned int idx=0, int mode=0);
+  double getWeight(Selector::WeightType wtype = Selector::Total, unsigned int idx = 0, int mode = 0);
 
   // fill transient tree with selected electrons
   bool fillSelected();
-
- private:
-
+private:
   string m_elecPtSystCP;
 
   bool m_userElecSFs;
-  LocalSF *m_SF;
+  LocalSF* m_SF;
   bool m_isReqMedium, m_isReqTight, m_isIsolated, m_isTriggerMatched;
   bool m_weightsSet;
-  
+
   bool m_userElecCalib;
   long m_eleccounter;
   MomentumCorrection* m_momcorr;
@@ -43,7 +40,6 @@ class ElectronSelector : public Selector {
 
   static int m_counter;
   bool m_DEBUG;
-
 };
 
 #endif //ELECTRONSELECTOR_H

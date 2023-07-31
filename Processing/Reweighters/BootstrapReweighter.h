@@ -10,32 +10,17 @@
 #include <iostream>
 #include <iomanip>
 
-class BootstrapReweighter : public Reweighter {
-
- public:
-  
+class BootstrapReweighter: public Reweighter {
+public:
   BootstrapReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string name, ConfigTool* config);
   ~BootstrapReweighter() {}
 
   void calculateWeights();
-
- private:
+private:
   long m_counter;
   int m_nToys;
   int m_seed;
   TRandom3* m_random;
-
 };
 
 #endif
-
-
-
-
-
-
-
-
-
-
-

@@ -21,12 +21,10 @@
 using namespace std;
 
 class Reweighter {
-
- protected :
-
+protected:
   // input and output trees
 
-  MiniTreeMakerCommon* m_treeIn; 
+  MiniTreeMakerCommon* m_treeIn;
   TransientTree* m_treeOut;
 
   // name of this reweighter
@@ -46,17 +44,14 @@ class Reweighter {
   // other flags
 
   bool m_DEBUG;
-
- public:
-  
+public:
   Reweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string name, ConfigTool* config);
   virtual ~Reweighter();
 
-  virtual void calculateWeights()=0;
-  
+  virtual void calculateWeights() = 0;
+
   vector<string> getWeightNames();
   vector<double> getWeightValues();
-
 };
 
 

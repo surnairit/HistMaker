@@ -3,37 +3,39 @@
 
 #include "Selector.h"
 #include "SmearingTool.h"
-#include "ParamMC.h"            
+#include "ParamMC.h"
 #include "PtYMReweightingTool.h"
-#include "AiReweightingTool.h"  
-#include "LineShapeTool.h"  
+#include "AiReweightingTool.h"
+#include "LineShapeTool.h"
 #include "Constants.h"
 #include "TLVUtils.h"
 
 #include <vector>
 #include <string>
 
-class TruthSelector : public Selector {
-
- public:
- 
-  TruthSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config, double sqrts);
+class TruthSelector: public Selector {
+public:
+  TruthSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config,
+                double sqrts);
   ~TruthSelector() {}
 
-  void clear() { m_treeOut->clearTruth(); m_treeOut->clearTruthSmeared(); m_weightVariations.clear(); m_weightsFilled = false; }
+  void clear() {
+    m_treeOut->clearTruth();
+    m_treeOut->clearTruthSmeared();
+    m_weightVariations.clear();
+    m_weightsFilled = false;
+  }
   bool fillAll();
-  double getWeight(Selector::WeightType wtype=Selector::Total, unsigned int idx=0);
-  string getProcessType() { return m_proctype; }
-
- private:
-  
+  double getWeight(Selector::WeightType wtype = Selector::Total, unsigned int idx = 0);
+  string getProcessType() {return m_proctype;}
+private:
   static int m_counter;
 
-  bool   m_unitWeight;
-  int    m_kinType;
+  bool m_unitWeight;
+  int m_kinType;
   double m_sqrts;
-  bool   m_applySmearing;
-  int    m_smearingMode, m_smearingType;
+  bool m_applySmearing;
+  int m_smearingMode, m_smearingType;
   SmearingTool* m_smearing;
 
   bool m_firstevt;
@@ -46,10 +48,10 @@ class TruthSelector : public Selector {
 
   bool m_mWReweight = false;
   double m_massOffset = 0., m_widthOffset = 0.;
-  double m_massNominal = constants::Mw()*1000., m_widthNominal = constants::Gw()*1000.;
+  double m_massNominal = constants::Mw() * 1000., m_widthNominal = constants::Gw() * 1000.;
   LineShapeTool* m_lst = 0;
 
-  // PtY reweighting 
+  // PtY reweighting
   bool m_ptymReweight;
   PtYMReweightingTool* m_ptymReweightingTool = 0;
 
@@ -57,8 +59,7 @@ class TruthSelector : public Selector {
   bool m_aiReweight;
   AiReweightingTool* m_aiReweightingTool = 0;
 
-  bool   m_DEBUG;
-
+  bool m_DEBUG;
 };
 
 #endif //EVENTSELECTOR_H

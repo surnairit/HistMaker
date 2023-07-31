@@ -1,4 +1,3 @@
-
 #ifndef TRUTHANALYSIS_H
 #define TRUTHANALYSIS_H
 
@@ -8,24 +7,19 @@
 #include "UserBase.h"
 #include "AiMoments.h"
 
-class TruthAnalysis : public UserBase {
-
- public:
-
+class TruthAnalysis: public UserBase {
+public:
   TruthAnalysis(MiniTreeMakerCommon* treeIn,
-                  TransientTree* treeOut,
-                  ConfigTool* config);
+                TransientTree* treeOut,
+                ConfigTool* config);
 
-  bool ExecuteBeforeSelection();  
+  bool ExecuteBeforeSelection();
   bool ExecuteAfterSelection();
   bool ExecuteAfterSelectionFail();
-  bool Initialize(); 
+  bool Initialize();
   bool Finalize();
-
- private:
-
+private:
   AiMoments* m_aimom;
-
 };
 
 #endif

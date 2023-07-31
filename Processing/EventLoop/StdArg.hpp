@@ -3,7 +3,7 @@
 //  StdArg.hpp: main's command line parser
 //
 //  Created: 04/29/2003, Andriy Zatserklyaniy
-//  
+//
 /////////////////////////////////////////////////
 
 #ifndef StdArg_hpp
@@ -14,8 +14,11 @@
 #include <iostream>
 #include <cstring>
 
-using std::cout;    using std::cerr;    using std::endl;
-using std::string;  using std::map;
+using std::cout;
+using std::cerr;
+using std::endl;
+using std::string;
+using std::map;
 
 class StdArg {
 //
@@ -31,39 +34,40 @@ public:
   struct BadInput  // exception handler
   {
     BadInput(const string& mess, const string& key) {
-      cerr<< "*** ERROR StdArg: " << mess << key <<endl;
+      cerr << "*** ERROR StdArg: " << mess << key << endl;
     }
+
     BadInput(const string& mess, const string& key, const string& value) {
-      cerr<< "*** ERROR StdArg: " << mess << ". Key-value pair: " << key << " " << value <<endl;
+      cerr << "*** ERROR StdArg: " << mess << ". Key-value pair: " << key << " " << value << endl;
     }
   };
-  
+
   struct FlagMap: public std::map<string, int> {
     FlagMap& operator << (const string& flag) {
-      insert( std::pair<string, int>(flag,0) );
+      insert(std::pair<string, int>(flag, 0));
       return *this;
     }
   };
   struct KeyValueMap: public std::map<string, const char*> {
     KeyValueMap& operator << (const string& key) {
-      insert( std::pair<string, const char*>(key,0) );
+      insert(std::pair<string, const char*>(key, 0));
       return *this;
     }
   };
 
-  FlagMap&     flags;  // user interface for input flags
+  FlagMap& flags;  // user interface for input flags
   KeyValueMap& keys;   // user interface for input keys
 
-  StdArg(int argc, char** argv, bool check_minus=true):
+  StdArg(int argc, char** argv, bool check_minus = true) :
     flags(_i1), keys(_i2), _argc(argc), _argv(argv), _check_minus(check_minus)
   {}
   void Process() {
     int iarg = 0;
+
     while (++iarg < _argc) {
       string key(_argv[iarg]);
       // first look in defined flags
-      if (_i1.find(key) != _i1.end())
-      { // found
+      if (_i1.find(key) != _i1.end()) { // found
         if (_o1[key] != 0) throw BadInput("defined twice flag: ", key);
         else {
           _o1[key]++;
@@ -71,38 +75,40 @@ public:
         }
       }
       // not found in flags, look in defined keys for key-value
-      if (_i2.find(key) != _i2.end())
-      { // found
+      if (_i2.find(key) != _i2.end()) { // found
         if (_o2.find(key) != _o2.end()) throw BadInput("defined twice key: ", key);
-        if (iarg+1 < _argc) _o2[key] = _argv[++iarg];  // store value and point to next key
+        if (iarg + 1 < _argc) _o2[key] = _argv[++iarg]; // store value and point to next key
         else throw BadInput("no value for key ", key);
-      }
-      else throw BadInput("no such key: ", key);
+      } else throw BadInput("no such key: ", key);
     }
   }
+
   void ShowFlags() const {
     // flags were read from input
-    for (FlagMap::const_iterator p = _o1.begin(); p!=_o1.end(); p++) {
-      cout<< p->first <<endl;
+    for (FlagMap::const_iterator p = _o1.begin(); p != _o1.end(); p++) {
+      cout << p->first << endl;
     }
   }
+
   void ShowKeys() const {
     // key-value pairs were read from input
-    for (KeyValueMap::const_iterator p = _o2.begin(); p!=_o2.end(); p++) {
-      cout<< p->first <<" "<< p->second <<endl;
+    for (KeyValueMap::const_iterator p = _o2.begin(); p != _o2.end(); p++) {
+      cout << p->first << " " << p->second << endl;
     }
   }
+
   // flag for flags
   //bool Flag(const string& flag) { return _o1[flag]; } // NB: not const due to non-const operator []
-  bool Flag(const string& flag) const { return _o1.find(flag) != _o1.end(); }
+  bool Flag(const string& flag) const {return _o1.find(flag) != _o1.end();}
   // key for key-value pair
   bool Key(const string& key) const {
     return _o2.find(key) != _o2.end();
   }
+
   // doesn't throw exception
   const char* Value(const string& key) {
     if (!Key(key)) return 0;
-    else           return _o2[key];
+    else return _o2[key];
   }
 
   // template convertor for (almost) arbitrary type
@@ -112,11 +118,15 @@ public:
   template<class T> T Get(const string& key) {
     T val;
     char ch;
+
     if (!Key(key)) throw BadInput("no such key: ", key);
-    cout<<__PRETTY_FUNCTION__<<"   "<<key<<"  "<<_o2[key] <<endl;
+    cout << __PRETTY_FUNCTION__ << "   " << key << "  " << _o2[key] << endl;
     std::istringstream buf(_o2[key]);
-    if (!(buf >> val))  throw BadInput("conversation error", key, Value(key));
-    else if (buf >> ch) throw BadInput("conversation error", key, Value(key));  // ok if trailing '\0'
+    if (!(buf >> val)) throw BadInput("conversation error", key, Value(key));
+    else if (buf >> ch) throw BadInput("conversation error", key, Value(key));                                                                                   // ok
+                                                                                                                                                                 // if
+                                                                                                                                                                 // trailing
+                                                                                                                                                                 // '\0'
     return val;
   }
 
@@ -124,43 +134,46 @@ private:
   int _argc;
   char** _argv;
   // input, output map for flags ('1' means 'has only one field: key' )
-  FlagMap     _i1, _o1;
+  FlagMap _i1, _o1;
   // input, output map for pairs key-value ('2' means 'has two fields: key and value' )
   KeyValueMap _i2, _o2;
-  bool _check_minus;  
-
-
+  bool _check_minus;
 };
 //
 // Specializations: should be defined out of class declaration
 //
 template<>  // specialization for const char*
-const char* StdArg::Get<const char*>(const string& key) {    
-  cout<<__PRETTY_FUNCTION__<<"   "<<key<<endl;
+const char* StdArg::Get<const char*>(const string& key) {
+  cout << __PRETTY_FUNCTION__ << "   " << key << endl;
   if (!Key(key)) throw BadInput("no such key: ", key);
-  if (_check_minus && *Value(key) == '-')
-    throw BadInput("value should not start from '-'", key, Value(key));
+  if (_check_minus && *Value(key) == '-') throw BadInput("value should not start from '-'", key, Value(key));
   return Value(key);
 }
+
 template<>  // specialization for string: allows few words in string
-string StdArg::Get<string>(const string& key) { 
-  cout<<__PRETTY_FUNCTION__<<"   "<<key<<endl;
+string StdArg::Get<string>(const string& key) {
+  cout << __PRETTY_FUNCTION__ << "   " << key << endl;
   if (!Key(key)) throw BadInput("no such key: ", key);
-  if (_check_minus && *Value(key) == '-')
-    throw BadInput("value should not start from '-'", key, Value(key));
+  if (_check_minus && *Value(key) == '-') throw BadInput("value should not start from '-'", key, Value(key));
   return string(Value(key));
 }
+
 template<>  // specialization for bool
-bool StdArg::Get<bool>(const string& key) { 
-  cout<<__PRETTY_FUNCTION__<<"   "<<key<<endl;
+bool StdArg::Get<bool>(const string& key) {
+  cout << __PRETTY_FUNCTION__ << "   " << key << endl;
   bool val;
   char ch;
   if (!Key(key)) throw BadInput("no such key: ", key);
-  if (strcmp(_o2[key],"true") ==0) return true;
-  if (strcmp(_o2[key],"false")==0) return false;
+  if (strcmp(_o2[key], "true") == 0) return true;
+
+  if (strcmp(_o2[key], "false") == 0) return false;
+
   std::istringstream buf(_o2[key]);
-  if (!(buf >> val))  throw BadInput("conversation error", key, Value(key));
-  else if (buf >> ch) throw BadInput("conversation error", key, Value(key));  // ok if trailing '\0'
+  if (!(buf >> val)) throw BadInput("conversation error", key, Value(key));
+  else if (buf >> ch) throw BadInput("conversation error", key, Value(key));                                                                                 // ok
+                                                                                                                                                             // if
+                                                                                                                                                             // trailing
+                                                                                                                                                             // '\0'
   return val;
 }
 
@@ -175,15 +188,15 @@ bool StdArg::Get<bool>(const string& key) {
 //   StdArg arg(argc,argv);
 //   arg.flags << "-mc" << "-debug";
 //   arg.keys << "-in" << "-out" << "-num" << "-somebool";
-// 
+//
 //   const char* ifile  = 0;
 //   const char* ofile;
 //   int num = 0;
 //   bool isMC  = false;
 //   bool debug = false;
-//   
+//
 //   bool somebool = false;
-// 
+//
 //   try {
 //     arg.Process();
 //     // for required values
@@ -193,7 +206,7 @@ bool StdArg::Get<bool>(const string& key) {
 //     if (arg.Key("-num")) num = arg.Get<int>("-num");
 //     isMC  = arg.Flag("-mc")? true: false;
 //     debug = arg.Flag("-debug")? true: false;
-//     
+//
 //     if (arg.Key("-somebool")) somebool = arg.Get<bool>("-somebool");
 //   }
 //   catch (StdArg::BadInput)
@@ -210,7 +223,7 @@ bool StdArg::Get<bool>(const string& key) {
 //   if (num) cout<< "num = " << num <<endl;
 //   if (isMC)  cout<< "MC mode"    <<endl;
 //   if (debug) cout<< "debug mode" <<endl;
-//   
+//
 //   if (arg.Key("-somebool")) cout<< "somebool = " << somebool <<endl;
 // }
 

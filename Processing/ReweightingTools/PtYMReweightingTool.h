@@ -16,24 +16,24 @@
 /*  Successor of BosonPtReweightingTool originally written for W,Z 2010 analysis by Jochen Hartert
     Major extensions by Jan Kretzschmar
     Further updates by J-B.Blanchard, M.Boonekamp
-    
+
     Purpose : reweighting of W and Z boson pT/y/M distributions.
-    
+
     Important: all energies, momenta and four vectors are to be given in MeV. */
 
 class PtYMReweightingTool {
-  
- public:
-
-  enum RwtMode { Dim1_pT,
-		 Dim1_Y,
-		 Dim1_M,
-		 Dim1_pTvsY,
-		 Dim2_pTY,
-		 Dim2_YM,
-		 Dim2_pTM,
-		 Dim3_pTYM,
-		 Unknown };
+public:
+  enum RwtMode {
+    Dim1_pT,
+    Dim1_Y,
+    Dim1_M,
+    Dim1_pTvsY,
+    Dim2_pTY,
+    Dim2_YM,
+    Dim2_pTM,
+    Dim3_pTYM,
+    Unknown
+  };
 
   static RwtMode toEnum(std::string mode);
 
@@ -42,21 +42,19 @@ class PtYMReweightingTool {
 
   bool initialize(string btype, double sqrts = 0.);
 
-  double GetPtWeight( double ptGen ) const;
-  double GetPtYWeight( double mGen, double ptGen, double yGen );
-  double GetRapidityWeight( double mGen, double yGen );
-  
-  // most general function. Remove the others, ultimately
-  double GetWeight( double mGen, double ptGen, double yGen );
+  double GetPtWeight(double ptGen) const;
+  double GetPtYWeight(double mGen, double ptGen, double yGen);
+  double GetRapidityWeight(double mGen, double yGen);
 
-  void setUseAbsY(bool in) { 
+  // most general function. Remove the others, ultimately
+  double GetWeight(double mGen, double ptGen, double yGen);
+
+  void setUseAbsY(bool in) {
     m_useAbsY = in;
     cout << "PtYM Reweighting : m_useAbsY = " << m_useAbsY << endl;
   }
 
-  
- private:
-
+private:
   // initialization parameters
   bool m_useAbsY;
   RwtMode m_mode;
@@ -79,9 +77,8 @@ class PtYMReweightingTool {
   TH2* m_h_YM_source;
   TH2* m_h_YM_target;
 
-  TH3* m_h_PtYM_source; 
+  TH3* m_h_PtYM_source;
   TH3* m_h_PtYM_target;
-  
 };
 
 #endif // BOSONPTREWEIGHTINGTOOL_H

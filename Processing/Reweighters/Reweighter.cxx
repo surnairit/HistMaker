@@ -8,31 +8,20 @@ Reweighter::Reweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, stri
   m_treeOut(treeOut),
   m_name(name),
   m_config(config) {
-
   // settings and flags
 
   m_DEBUG = (bool) m_config->getIntParam("DEBUGWEIGHTS");
-
 }
-
 
 Reweighter::~Reweighter() {
-
 }
-
 
 vector<double> Reweighter::getWeightValues() {
-
   return m_weightValues;
-
 }
-
 
 vector<string> Reweighter::getWeightNames() {
-
   return m_weightNames;
-
 }
-
 
 #endif

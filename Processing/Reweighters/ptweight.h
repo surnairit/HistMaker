@@ -14,19 +14,14 @@
 using namespace std;
 
 class ptweight {
-
- public:
-  
-  ptweight(TFile* f, bool debug=false);
+public:
+  ptweight(TFile* f, bool debug = false);
   ~ptweight() {}
 
-  double getWeight(string setname, double pt, double y=0.);
-
- private:
-
+  double getWeight(string setname, double pt, double y = 0.);
+private:
   bool m_debug;
   std::map<std::string, TH1*> m_Weights;
-
 };
 
 #endif

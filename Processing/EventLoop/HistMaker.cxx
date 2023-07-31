@@ -1,45 +1,47 @@
 #include "EventLoop.h"
 #include "StdArg.hpp"
-           
-int main(int argc, char **argv) {
 
+int main(int argc, char** argv) {
   // default options
 
-  string config   = "wenuanalysis.config", reconf="none";
+  string config = "wenuanalysis.config", reconf = "none";
   string confpath = "default";
-  string inputs   = "input.txt";
-  long long int    first    = 0;
-  long long int    last     = -1;
-  bool   isMC     = false;
-  double sqrts    = 5.; // TeV!
-  string outfile  = "output.root";
+  string inputs = "input.txt";
+  long long int first = 0;
+  long long int last = -1;
+  bool isMC = false;
+  double sqrts = 5.; // TeV!
+  string outfile = "output.root";
 
-  // parse the command line                                                                                                                                                                                          
-  StdArg arg(argc,argv);
-  arg.keys << "--config" << "--reconf" << "--confpath" << "--inputs" 
-	   << "--first" << "--last" << "--outfile"
-	   << "--isMC" << "--sqrts";;
+  // parse the command line
+  StdArg arg(argc, argv);
+
+  arg.keys << "--config" << "--reconf" << "--confpath" << "--inputs"
+           << "--first" << "--last" << "--outfile"
+           << "--isMC" << "--sqrts";
+  ;
   arg.Process();
 
-  if ( arg.Key("--config") )    config                   = arg.Get<string>("--config");
-  if ( arg.Key("--reconf") )    reconf                   = arg.Get<string>("--reconf");
-  if ( arg.Key("--confpath") )  confpath                 = arg.Get<string>("--confpath");
-  if ( arg.Key("--inputs") )    inputs                   = arg.Get<string>("--inputs");
-  if ( arg.Key("--first") )     first                    = arg.Get<long long int>("--first");
-  if ( arg.Key("--last") )      last                     = arg.Get<long long int>("--last");
-  if ( arg.Key("--outfile") )   outfile                  = arg.Get<string>("--outfile");
+  if (arg.Key("--config")) config = arg.Get<string>("--config");
+  if (arg.Key("--reconf")) reconf = arg.Get<string>("--reconf");
+  if (arg.Key("--confpath")) confpath = arg.Get<string>("--confpath");
+  if (arg.Key("--inputs")) inputs = arg.Get<string>("--inputs");
+  if (arg.Key("--first")) first = arg.Get<long long int>("--first");
+  if (arg.Key("--last")) last = arg.Get<long long int>("--last");
+  if (arg.Key("--outfile")) outfile = arg.Get<string>("--outfile");
 
   // set path to configuration files
 
-  if(confpath=="default") {
-    confpath = getenv("WZDIR"); confpath += "/Config/";
+  if (confpath == "default") {
+    confpath = getenv("WZDIR");
+    confpath += "/Config/";
   }
   confpath += "/";
   setenv("CONFPATH", confpath.c_str(), 1);
-  
+
   // setup data type and roots
 
-  if ( arg.Key("--isMC") && arg.Key("--sqrts") ) {
+  if (arg.Key("--isMC") && arg.Key("--sqrts")) {
     isMC = arg.Get<bool>("--isMC");
     sqrts = arg.Get<double>("--sqrts");
   } else if (inputs.find("mc16_5TeV") != string::npos) {
@@ -52,7 +54,8 @@ int main(int argc, char **argv) {
     isMC = false;
     if (inputs.find("13TeV") != string::npos) {
       sqrts = 13.;
-    } if (inputs.find("5TeV") != string::npos) {
+    }
+    if (inputs.find("5TeV") != string::npos) {
       sqrts = 5.;
     }
   } else {
@@ -60,13 +63,12 @@ int main(int argc, char **argv) {
     cout << "Consider using explicit --isMC and --sqrts options." << endl;
   }
 
-  // summarize 
+  // summarize
 
   cout << endl;
   cout << "HistMaker : run parameters" << endl;
   cout << " - Main config file :        " << config << endl;
-  if(reconf!="none")
-    cout << "      ( Modifier(s) :        " << reconf << " )" << endl;
+  if (reconf != "none") cout << "      ( Modifier(s) :        " << reconf << " )" << endl;
   cout << " - Path to included files :  " << confpath << endl;
   cout << " - Input files :             " << inputs << endl;
   cout << " - First event :             " << first << endl;
@@ -75,17 +77,15 @@ int main(int argc, char **argv) {
   cout << " - sqrts :                   " << sqrts << " (in TeV!)" << endl;
   cout << " - Output file :             " << outfile << endl;
   cout << endl;
-	
+
   // process
   TH1::AddDirectory(false);
 
   EventLoop hm(inputs);
-  
+
   hm.Initialise(config, reconf, confpath, isMC, sqrts);
   hm.Process(first, last);
   hm.Finalise(outfile);
-  
+
   return 0;
-
 }
-

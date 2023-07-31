@@ -12,11 +12,9 @@
 #include <cmath>
 
 class ZvtxWeight {
- public:
- 	ZvtxWeight();
+public:
+  ZvtxWeight();
   virtual ~ZvtxWeight();
-  virtual double  getZvtxWeight (double sqrts, double vxp_z0); 
- 
-
+  virtual double getZvtxWeight(double sqrts, double vxp_z0);
 };
-#endif //> !ZVTXWEIGHT_H                                                                                                                                                                                       
+#endif //> !ZVTXWEIGHT_H

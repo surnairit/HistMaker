@@ -8,19 +8,15 @@
 #include <string>
 
 
-class PDFReweighter : public Reweighter {
-
- public:
-  
+class PDFReweighter: public Reweighter {
+public:
   PDFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string name, ConfigTool* config);
   ~PDFReweighter() {}
 
   void calculateWeights();
-
- private:
-
+private:
   std::string m_wildcard;
-  std::map<std::string, float> *m_Weights;
+  std::map<std::string, float>* m_Weights;
 
   bool m_doUserWeight;
   TF1* m_usrwgt;
@@ -29,7 +25,6 @@ class PDFReweighter : public Reweighter {
   ptweight* m_ptw;
   string m_ptConstraintType;
   string m_path, m_tag, m_ptConstraint1D, m_ptConstraint2D;
-
 };
 
 #endif

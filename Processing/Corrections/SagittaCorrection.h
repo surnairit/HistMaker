@@ -12,12 +12,10 @@
 #include <TFile.h>
 
 
-class SagittaCorrection { 
- 
- public: 
- 
+class SagittaCorrection {
+public:
   // variations
-  enum VariationType { 
+  enum VariationType {
     Nominal,
     statUp, statDown,
     OffsetUp, OffsetDown,
@@ -29,20 +27,20 @@ class SagittaCorrection {
   SagittaCorrection();
   virtual ~SagittaCorrection();
 
-  void  initialize(TString File, bool applyOnData=true);
-  void  finalize();
+  void initialize(TString File, bool applyOnData = true);
+  void finalize();
 
   double getSagittaBias(float eta);
-  float  getSagittaCorrection(float pt, float eta, float charge, bool isMC=false, VariationType var=Nominal, int binsyst=-1);
-  void   applySagittaCorrection(std::vector<float> * mu_pt, std::vector<float> * mu_eta, std::vector<float> * mu_charge,  std::vector<float> * mu_pt_corr);
-  int getDeltaBin(double eta) ;
- private:
-
-  TFile* m_file; 
-  TH1D*  m_sagittaBias;
-  TH1D*  m_uncOffset;
-  bool   m_applyOnData;
-
-}; 
+  float getSagittaCorrection(float pt, float eta, float charge, bool isMC = false, VariationType var = Nominal,
+                             int binsyst = -1);
+  void applySagittaCorrection(std::vector<float>* mu_pt, std::vector<float>* mu_eta, std::vector<float>* mu_charge,
+                              std::vector<float>* mu_pt_corr);
+  int getDeltaBin(double eta);
+private:
+  TFile* m_file;
+  TH1D* m_sagittaBias;
+  TH1D* m_uncOffset;
+  bool m_applyOnData;
+};
 
 #endif
