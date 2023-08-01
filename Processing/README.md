@@ -1,4 +1,6 @@
- HistMaker Processing
+# HistMaker Processing
+
+[TOC]
 
 ## Basic usage
 
@@ -278,4 +280,545 @@ To produce histograms with normalization varied within uncertainties (process cr
 ```
 APPLY_NORMSYST          :       1
 ```
+
+## List of all available configuration keywords
+
+### Calibration
+
+* **CALIBCORRPATH** (string):
+    * Description:
+    * Found in: EventLoop/Selector.cxx, Corrections/LocalSF.cxx, Reweighters/RecoilCalibReweighter.cxx, Reweighters/SFReweighter.cxx, Reweighters/ElecCalibReweighter.cxx
+* **CALIBCORRTAG** (string):
+    * Description:
+    * Found in: EventLoop/Selector.cxx, Corrections/LocalSF.cxx, Reweighters/RecoilCalibReweighter.cxx, Reweighters/SFReweighter.cxx, Reweighters/ElecCalibReweighter.cxx
+* **DEBUGSF** (int):
+    * Description:
+    * Found in: Reweighters/SFReweighter.cxx
+* **DEBUGLEPSFSYS** (int):
+    * Description:
+    * Found in: Reweighters/SFReweighter.cxx
+* **DEBUGWEIGHTS** (int):
+    * Description:
+    * Found in: Reweighters/Reweighter.cxx
+
+#### Recoil
+
+* **WHICHCALIB** (int):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **HRCALIBFILE** (string):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **HRCALIBFILE_ITER1** (string):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **ISMC** (bool):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **CALUPAR** (bool):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **CALPTUPAR** (bool):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **DOMYKOLASETUE** (bool):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **RECOILCALIB_USR** (int):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx, EventLoop/EventSelector.cxx
+* **RECOILCALIB_SYSVAR** (string):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx, EventLoop/EventSelector.cxx
+* **RECOILCALIB_Channel** (string):
+    * Description:
+    * Found in: Reweighters/RecoilCalibReweighter.cxx, UserAnalysis/RecoilCalibHistos.cxx, EventLoop/EventSelector.cxx
+* **HRRECOILCALIB_SHERPA** (int):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **DOZ2D** (bool):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **PT1D** (int):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **SUMET1D** (int):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx
+* **RECOILALG** (string):
+    * Description:
+    * Found in: UserAnalysis/RecoilCalibHistos.cxx, EventLoop/EventSelector.cxx
+* **DEBUGRECOIL** (int):
+    * Description:
+    * Found in: Reweighters/RecoilCalibReweighter.cxx
+* **RECOILCALIBDATA** (string):
+    * Description:
+    * Found in: Reweighters/RecoilCalibReweighter.cxx, EventLoop/EventSelector.cxx
+* **RECOILCALIB_AFTERBURNER** (bool):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIBFILE_AFTERBURNER** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIB_SYSBIN** (int):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIB_ALTREW** (bool):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIB_EXPERT** (bool):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIB_REW2D** (bool):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIB_REW1D** (bool):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIB_INSITU** (bool):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIB_GENSYS** (bool):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIB_GENERATOR** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIBFILE_GENSYS** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIB_GENSYS_AFTERBURNER** (bool):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOILCALIBFILE_GENSYS_AFTERBURNER** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+
+#### Electron
+
+* **ELECSF_USR_DOSYS** (string):
+    * Description:
+    * Found in: Reweighters/SFReweighter.cxx, Corrections/LocalSF.cxx
+* **ELECSF_USR_RECO** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **ELECSF_USR_RECO_WP** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **ELECSF_USR_ISO** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **ELECSF_USR_ISO_WP** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **ELECSF_USR_ID** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **ELECSF_USR_ID_WP** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **ELECSF_USR_TRIG** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **ELECSF_USR_TRIG_WP** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **ELECSF_USR** (int):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx, Reweighters/SFReweighter.cxx, EventLoop/EventSelector.cxx, EventLoop/EventLoop.cxx
+* **ELEC_RECO_WP** (string):
+    * Description:
+    * Found in: Reweighters/SFReweighter.cxx
+* **DEBUGELEC** (int):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx, Reweighters/ElecCalibReweighter.cxx
+* **ELECCALIB_MOMCORR** (string):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx, Reweighters/ElecCalibReweighter.cxx
+
+#### Muon
+
+* **MUONSF_USR_DOSYS** (string):
+    * Description:
+    * Found in: Reweighters/SFReweighter.cxx, Corrections/LocalSF.cxx
+* **MUONSF_USR_TRIG_DOETAPHI** (int):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **MUONSF_USR_RECO** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **MUONSF_USR_RECO_WP** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **MUONSF_USR_ISO** (string):
+    * Description:
+    * Found in: Corrections/SmearingTool.cxx, Corrections/LocalSF.cxx
+* **MUONSF_USR_ISO_WP** (string):
+    * Description:
+    * Found in: Corrections/SmearingTool.cxx, EventLoop/MuonSelector.cxx, Corrections/LocalSF.cxx
+* **MUONSF_USR_TRIG** (string):
+    * Description:
+    * Found in: Corrections/SmearingTool.cxx, Corrections/LocalSF.cxx
+* **MUONSF_USR_TRIG_WP** (string):
+    * Description:
+    * Found in: Corrections/SmearingTool.cxx, Corrections/LocalSF.cxx
+* **MUONSF_USR_TTVA** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **MUONSF_USR_TTVA_WP** (string):
+    * Description:
+    * Found in: Corrections/LocalSF.cxx
+* **MUONSF_USR** (int):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx, Reweighters/SFReweighter.cxx, EventLoop/MuonSelector.cxx
+* **MUON_RECO_WP** (string):
+    * Description:
+    * Found in: Reweighters/SFReweighter.cxx
+
+### Selection
+
+#### Truth
+
+* **KINTYPE** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx
+* **UNITWEIGHT** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx
+* **TRUTHSMEARING** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx
+* **SMEARINGMODE** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx
+* **SMEARINGTYPE** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx
+* **MW_REWEIGHT** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **MW_SHIFTMASS** (double):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **MW_SHIFTWIDTH** (double):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **PTYM_REWEIGHT** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **PTYM_CORRFILE** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **PTYM_SOURCE** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **PTYM_TARGET** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **PTYM_RWTMODE** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **PTYM_USEABSY** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **AI_REWEIGHT** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **AI_CORRFILE** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **AI_SOURCE** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **AI_TARGET** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **AI_USEABSY** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **DEBUGTRUTH** (int):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx
+* **PTYM_PROCTYPE** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx
+* **AI_REWLIST_Z** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+* **AI_REWLIST_W** (string):
+    * Description:
+    * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
+
+#### Electron
+
+* **ELECPT_SYST_CP** (string):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECCALIB_USR** (int):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECCALIB_USR_SYSVAR** (string):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECCALIB_USR_SYSBIN** (int):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECISO_TOPOETCONE** (string):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECISO_TOPOETCONE_MINVAL** (float):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECISO_TOPOETCONE_MAXVAL** (float):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECISO_TOPOETCONE_DONTDIVIDEBYPT** (bool):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECISO_PTVARCONE** (string):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECISO_PTVARCONE_MINVAL** (float):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECISO_PTVARCONE_MAXVAL** (float):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+* **ELECISO_PTVARCONE_DONTDIVIDEBYPT** (bool):
+    * Description:
+    * Found in: EventLoop/ElectronSelector.cxx
+
+#### Event
+
+* **ISMULTIJET** (int):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **MULTIJETSCALE** (double):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **PUWEIGHT_USR** (int):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **VTXWEIGHT_USR** (int):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **PVLEPWEIGHT_USR** (int):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **PVLEPWEIGHT_FILE** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **PVLEPWEIGHT_SOURCE** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **PVLEPWEIGHT_TARGET** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **GENERICWEIGHT** (int):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **GENERICWEIGHT_FILE** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **GENERICWEIGHT_HIST** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **GENERICWEIGHT_VAR** (string):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOIL_SCALE_MET** (double):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **RECOIL_SCALE_SUMET** (double):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **ADDSOFTMU** (int):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+* **DEBUGEVENT** (int):
+    * Description:
+    * Found in: EventLoop/EventSelector.cxx
+
+#### Muon
+
+* **MUON_KINTYPE** (string):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONPT_SYST_CP** (string):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONCALIB_USR** (int):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONCALIB_SAGCORR_SYSVAR** (string):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONCALIB_SAGCORR_SYSBIN** (int):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONCALIB_ONDATA** (int):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONCALIB_SAGCORR** (string):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **STORESOFTMUONS** (int):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONISO_TOPOETCONE** (string):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONISO_TOPOETCONE_MINVAL** (float):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONISO_TOPOETCONE_MAXVAL** (float):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONISO_TOPOETCONE_DONTDIVIDEBYPT** (bool):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONISO_PTVARCONE** (string):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONISO_PTVARCONE_MINVAL** (float):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONISO_PTVARCONE_MAXVAL** (float):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **MUONISO_PTVARCONE_DONTDIVIDEBYPT** (bool):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+* **DEBUGMUON** (int):
+    * Description:
+    * Found in: EventLoop/MuonSelector.cxx
+
+### Reweighting
+
+#### Truth
+
+* **DEBUGMASS** (int):
+    * Description:
+    * Found in: Reweighters/BosonMassReweighter.cxx
+* **MW_BLINDMASS** (int):
+    * Description:
+    * Found in: Reweighters/BosonMassReweighter.cxx, EventLoop/EventSelector.cxx
+* **MW_BLINDWIDTH** (int):
+    * Description:
+    * Found in: Reweighters/BosonMassReweighter.cxx, EventLoop/EventSelector.cxx
+* **BOSONTYPE** (string):
+    * Description:
+    * Found in: Reweighters/BosonMassReweighter.cxx, EventLoop/EventSelector.cxx
+* **WIDTHSTEPS** (float):
+    * Description:
+    * Found in: Reweighters/BosonMassReweighter.cxx
+* **MASSSTEPS** (float):
+    * Description:
+    * Found in: Reweighters/BosonMassReweighter.cxx
+
+#### Bootstrap
+
+* **BOOTSTRAP_NTOY** (int):
+    * Description:
+    * Found in: Reweighters/BootstrapReweighter.cxx
+* **BOOTSTRAP_SEED** (int):
+    * Description:
+    * Found in: Reweighters/BootstrapReweighter.cxx
+
+#### PDF
+
+* **PDFSETID** (string):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+* **PTCONSTR_APPLY** (int):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+* **PTCONSTR_TYPE** (string):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+* **PTCONSTR_PATH** (string):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+* **PTCONSTR_TAG** (string):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+* **PTCONSTR_1D** (string):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+* **PTCONSTR_2D** (string):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+* **USRWGT_APPLY** (int):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+* **USRWGT_FUNC** (string):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+
+### Other
+
+* **APPLY_LUMINORM** (int):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **APPLY_NORMSYST** (int):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **NORM_PARTIALRUNCORR** (int):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **DATAINTLUMI** (float):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **LUMISYST** (float):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **USERANA_LIST** (string):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **USERANA_SEL** (string):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **REWEIGHTERS_SEL** (string):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **REWEIGHTERS** (string):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **REWEIGHTERS_STORE** (string):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **REWEIGHTERS_VETO** (string):
+    * Description:
+    * Found in: EventLoop/EventLoop.cxx
+* **DEBUGTEST** (int):
+    * Description:
+    * Found in: Reweighters/TestReweighter.cxx
+* **DEBUGPDF** (int):
+    * Description:
+    * Found in: Reweighters/PDFReweighter.cxx
+* **DRAW_WEIGHTS** (bool):
+    * Description:
+    * Found in: EventLoop/Selector.cxx
+* **VARWEIGHT_ABSCUT** (float):
+    * Description:
+    * Found in: EventLoop/Selector.cxx
+* **DEBUG** (int):
+    * Description:
+    * Found in: EventLoop/Selector.cxx, EventLoop/EventLoop.cxx
+* **WRITESYSNAMESFILES** (int):
+    * Description:
+    * Found in: EventLoop/MiniTreeSysNameGetter.cxx
+* **SYSNAMESFILE_PATH** (string):
+    * Description:
+    * Found in: EventLoop/MiniTreeSysNameGetter.cxx
+
+#### Micro tree
+
+* **MICROTREE_BOSON** (string):
+    * Description:
+    * Found in: UserAnalysis/MicroTreeMaker.cxx
+* **MICROTREE_SIGNAL** (bool):
+    * Description:
+    * Found in: UserAnalysis/MicroTreeMaker.cxx
+
 
