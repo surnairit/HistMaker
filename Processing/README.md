@@ -395,10 +395,10 @@ APPLY_NORMSYST          :       1
     * Found in: EventLoop/EventSelector.cxx
 * **RECOILCALIB_ONNX** (int):
     * Description:
-    * Found in: Processing/EventLoop/EventSelector.cxx
+    * Found in: EventLoop/EventSelector.cxx
 * **RECOILCALIBFILE_HIGHPT** (string):
     * Description:
-    * Found in: Processing/EventLoop/EventSelector.cxx
+    * Found in: EventLoop/EventSelector.cxx
 
 #### Electron
 
@@ -556,13 +556,13 @@ APPLY_NORMSYST          :       1
     * Found in: EventLoop/TruthSelector.cxx, EventLoop/EventSelector.cxx
 * **SMEARING_ELRESFAC** (double):
     * Description:
-    * Found in: Processing/EventLoop/TruthSelector.cxx
+    * Found in: EventLoop/TruthSelector.cxx
 * **SMEARING_MURESFAC** (double):
     * Description:
-    * Found in: Processing/EventLoop/TruthSelector.cxx
+    * Found in: EventLoop/TruthSelector.cxx
 * **SMEARING_UTRESFAC** (double):
     * Description:
-    * Found in: Processing/EventLoop/TruthSelector.cxx
+    * Found in: EventLoop/TruthSelector.cxx
 
 #### Electron
 
@@ -655,13 +655,13 @@ APPLY_NORMSYST          :       1
     * Found in: EventLoop/EventSelector.cxx
 * **MJMAXCONESCALE** (double):
     * Description:
-    * Found in: Processing/EventLoop/EventSelector.cxx
+    * Found in: EventLoop/EventSelector.cxx
 * **MJPTCONESCALE** (double):
     * Description:
-    * Found in: Processing/EventLoop/EventSelector.cxx
+    * Found in: EventLoop/EventSelector.cxx
 * **MJTOPOETCONESCALE** (double):
     * Description:
-    * Found in: Processing/EventLoop/EventSelector.cxx
+    * Found in: EventLoop/EventSelector.cxx
 
 #### Muon
 
@@ -741,10 +741,10 @@ APPLY_NORMSYST          :       1
     * Found in: Reweighters/BosonMassReweighter.cxx
 * **MW_NOMINALMASS** (double):
     * Description:
-    * Found in: Processing/EventLoop/TruthSelector.cxx, Processing/Reweighters/BosonMassReweighter.cxx
+    * Found in: EventLoop/TruthSelector.cxx, Reweighters/BosonMassReweighter.cxx
 * **MW_NOMINALWIDTH** (double):
     * Description:
-    * Found in: Processing/EventLoop/TruthSelector.cxx, Processing/Reweighters/BosonMassReweighter.cxx
+    * Found in: EventLoop/TruthSelector.cxx, Reweighters/BosonMassReweighter.cxx
 
 #### Bootstrap
 
@@ -843,7 +843,7 @@ APPLY_NORMSYST          :       1
     * Found in: EventLoop/MiniTreeSysNameGetter.cxx
 * **DEBUGJET** (int):
     * Description:
-    * Found in: Processing/EventLoop/JetSelector.cxx
+    * Found in: EventLoop/JetSelector.cxx
 
 #### Micro tree
 
