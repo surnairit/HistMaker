@@ -1,3 +1,13 @@
+#!/bin/env python3
+
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--onlynew", default=False, action='store_true', 
+   help="Only print configuration keys not already in $WZDIR/Processing/README.md")
+
+args = parser.parse_args()
+
 allFuncs = {"getIntParam": "int", 
         "getIntParm_0": "int", 
         "getBoolParam": "bool", 
@@ -11,7 +21,7 @@ allFuncs = {"getIntParam": "int",
 
 allKeys = {}
 
-import os
+import os,sys
 
 for current_dir, subdirs, files in os.walk( '.' ):
     #  # Current Iteration Directory
@@ -62,10 +72,25 @@ for current_dir, subdirs, files in os.walk( '.' ):
                     break
 
 # now print what we found
+wzdir = os.getenv("WZDIR")
+current_readme = []
+with open(wzdir+'/README.md') as f:
+   current_readme = f.readlines()
+
 for key, val in allKeys.items():
-    print('* **' + key + "** (" + val["type"] + '):')
-    print("    * Description:")
-    print("    * Found in: ", end='')
-    s = str(val["occurrences"])
-    s = s.replace('./', '').replace("'", "").replace("{","").replace("}","")
-    print(s)
+    # check if we already knew this
+    found = False
+    if args.onlynew:
+       for l in current_readme:
+          if "**"+key+"**" in l:
+             found = True
+             break
+    # print (if not found, or if not asking only for new conf keys)
+    if not found or not args.onlynew:
+       print('* **' + key + "** (" + val["type"] + '):')
+       print("    * Description:")
+       print("    * Found in: ", end='')
+       s = str(val["occurrences"])
+       s = s.replace('./', '').replace("'", "").replace("{","").replace("}","")
+       print(s)
+
