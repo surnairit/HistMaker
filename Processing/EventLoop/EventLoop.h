@@ -16,6 +16,7 @@
 #include "Reweighter.h"
 #include "TestReweighter.h"
 #include "BosonMassReweighter.h"
+#include "LineShapeReweighter.h"
 #include "PDFReweighter.h"
 #include "BootstrapReweighter.h"
 #include "SFReweighter.h"
