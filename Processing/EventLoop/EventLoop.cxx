@@ -443,6 +443,8 @@ void EventLoop::setupReweighters() {
       m_reweighters.push_back(new RecoilCalibReweighter(m_treeIn, m_treeOut, *iname, m_config));
     else if(*iname=="ElecCalib")
       m_reweighters.push_back(new ElecCalibReweighter(m_treeIn, m_treeOut, *iname, m_config));
+    else if(*iname=="LineShape")
+      m_reweighters.push_back(new LineShapeReweighter(m_treeIn, m_treeOut, *iname, m_config));
     else
       std::cout << *iname << "[31m  is an unrecognised Reweighter type. Skipping[0m" << std::endl;
     
