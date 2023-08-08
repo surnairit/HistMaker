@@ -39,6 +39,7 @@ class MicroTreeMaker : public UserBase {
 
   TLorentzVector UT_rotate;
   Bool_t m_isSignal;
+  bool m_isMC = false;
 
   Float_t tree_mu, tree_npv, tree_sumEt, tree_sumEtUE;
   Float_t tree_genWeight, tree_evtWeight;

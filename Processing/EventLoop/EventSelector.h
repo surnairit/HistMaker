@@ -107,6 +107,7 @@ class EventSelector : public Selector {
   bool			    m_recoilCalibGenSys_AfterBurner;
   ONNXWrapper               *m_OnnxWrapperTool_ut;
   ONNXWrapper               *m_OnnxWrapperTool_setue;
+  ONNXWrapper               *m_OnnxWrapperTool_setue_w;
 
   string m_recoilAlg;
   bool   m_recoilRmLooseElectrons;

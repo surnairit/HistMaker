@@ -328,8 +328,9 @@ bool Selector::passPtVarConeIso(string conetype, float minval, float maxval, std
     if(conetype == "")
         return true;
     if(dontdividebypt)
-        pt = 1.;
-    if(conetype != "ptvarcone20" && conetype != "ptvarcone30" && conetype != "ptvarcone40"){
+	pt = pt > 50000. ? 50000. : pt ;
+        //pt = 1.;
+    if(conetype != "ptcone20" && conetype != "ptvarcone20" && conetype != "ptvarcone30" && conetype != "ptvarcone40"){
         WHEREAMI();
         std::cout << "Isolation cone type "<< conetype << " not supported. Must be ptvarcone20/30/40." << std::endl;
         throw std::exception();
@@ -341,7 +342,8 @@ bool Selector::passTopoEtConeIso(string conetype, float minval, float maxval, st
     if(conetype == "")
         return true;
     if(dontdividebypt)
-        pt = 1.;
+	pt = pt > 50000. ? 50000. : pt ;
+        //pt = 1.;
     if(conetype != "topoetcone20"             && conetype != "topoetcone30"             && conetype != "topoetcone40"     &&
        conetype != "topoetcone20ptCorrection" && conetype != "topoetcone30ptCorrection" && conetype != "topoetcone40ptCorrection"){
         WHEREAMI();

@@ -11,3 +11,5 @@ CalibCorr/pdf/PDFweights_1Dpt.root filter=lfs diff=lfs merge=lfs -text
 CalibCorr/recoil/** filter=lfs diff=lfs merge=lfs -text
 CalibCorr/wzkin/** filter=lfs diff=lfs merge=lfs -text
 CalibCorr/ai/** filter=lfs diff=lfs merge=lfs -text
+CalibCorr/recoil/onnx/cvx_potential_249_gradient_minus.onnx filter=lfs diff=lfs merge=lfs -text
+CalibCorr/recoil/onnx/cvx_potential_249_gradient_plus.onnx filter=lfs diff=lfs merge=lfs -text

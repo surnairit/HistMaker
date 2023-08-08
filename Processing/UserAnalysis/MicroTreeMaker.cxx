@@ -16,6 +16,8 @@ bool MicroTreeMaker::ExecuteBeforeSelection() {
   //Need to go here so they can access treeIn (?)
   tree_mu =  (m_treeIn->actual_mu);
   tree_npv =  (m_treeIn->npv);
+  if(m_treeIn->getTree()->GetBranch("tlep_born_pt"))
+    m_isMC = true;
 
   return true;
 
@@ -166,8 +168,8 @@ bool MicroTreeMaker::InitializeTreeZ() {
 bool MicroTreeMaker::FillTreeWandZ() {
 
   tree_isSignalMC = (m_isSignal) ? kTRUE : kFALSE;
-  tree_genWeight = (m_isSignal) ? (m_treeOut->genWeight) : 0.;  
-  tree_evtWeight = (m_isSignal) ? (m_treeOut->eventWeight) : 0.;    
+  tree_genWeight = (m_isMC) ? (m_treeOut->genWeight) : 0.;  
+  tree_evtWeight = (m_treeOut->eventWeight) ;    
   tree_boson_pT_truth = (m_isSignal) ? (m_treeOut->genBoson_tlv).Pt() : 0.;
   tree_boson_pTx_truth = (m_isSignal) ? (m_treeOut->genBoson_tlv).Px() : 0.;
   tree_boson_pTy_truth = (m_isSignal) ? (m_treeOut->genBoson_tlv).Py() : 0.;
