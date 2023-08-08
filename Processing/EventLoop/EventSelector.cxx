@@ -204,6 +204,7 @@ bool EventSelector::fillAll() {
         if(m_userRecoilCalib_onnx){
           m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient_a.onnx");
           m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient.onnx");
+          m_OnnxWrapperTool_setue_w = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_249_gradient_minus.onnx");
 	}
         if(m_recoilCalibTool)
           m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
@@ -222,6 +223,7 @@ bool EventSelector::fillAll() {
         if(m_userRecoilCalib_onnx){
           m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient_a.onnx");
           m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient.onnx");
+          m_OnnxWrapperTool_setue_w = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_249_gradient_plus.onnx");
 	}
         if(m_recoilCalibTool)
           m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
@@ -238,8 +240,8 @@ bool EventSelector::fillAll() {
 	if(m_ptymReweightingTool)
 	  m_ptymReweightingTool->initialize("Z", m_sqrts);
         if(m_userRecoilCalib_onnx){
-          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/cvx_potential_gradient_a.onnx");
-          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/cvx_potential_gradient.onnx");
+          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient_a.onnx");
+          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient.onnx");
 	}
         if(m_recoilCalibTool)
           m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
@@ -278,11 +280,11 @@ bool EventSelector::fillAll() {
     }
     if(m_userRecoilCalib_onnx){	
     //if(m_DEBUG && m_userRecoilCalib_onnx){	
-      std::map<std::string, std::vector<int64_t>>model_inputs = m_OnnxWrapperTool_ut->GetModelInputs();
+      std::map<std::string, std::vector<int64_t>>model_inputs = m_OnnxWrapperTool_setue_w->GetModelInputs();
       for ( const auto &p : model_inputs ){
         std::cout <<"Inputs: "<< p.first << '\t' << p.second.at(0)<<","<< p.second.at(1) << std::endl;
       } 
-      std::map<std::string, std::vector<int64_t>>model_output = m_OnnxWrapperTool_ut->GetModelOutputs();
+      std::map<std::string, std::vector<int64_t>>model_output = m_OnnxWrapperTool_setue_w->GetModelOutputs();
       for ( const auto &p : model_output ){
         std::cout <<"Outputs: " << p.first << '\t' << p.second.at(0)<<","<< p.second.at(1) << std::endl;
       } 
@@ -345,9 +347,9 @@ bool EventSelector::fillAll() {
       //int getNumOutputs();
       
       //get parallel an perpendicular components
-      double uPar, uPerp;
+      double uPar, uPerp, Bias;
       TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->genBoson_tlv, uPar, uPerp);
- 
+      Bias = uPar + m_treeOut->genBoson_tlv.Pt();
       //
       // 1. calibrate setue
       //
@@ -364,25 +366,20 @@ bool EventSelector::fillAll() {
 
 
       //
-      // 2. calibrate uT
+      // 2. get calibrated uT as input to SemUTE vs uT
       //
  
       map<string, vector<float>> onnx_in_ut;
       //log_squash = sign(x) * Log (|x| +1)
       vector<float>pt_setue {(float) log_squash(m_treeOut->genBoson_tlv.Pt(), 1000.), (float) log_squash(m_treeOut->sumEtUE, 1000.)};
-      vector<float>recoil {(float) log_squash(uPerp, 1000.), (float) log_squash(uPar, 1000.)};
+      vector<float>recoil {(float) log_squash(uPerp, 1000.), (float) log_squash(Bias, 1000.)};
       onnx_in_ut["conds"] = pt_setue;
       onnx_in_ut["u_vec"] = recoil;
       auto onnx_out_ut = m_OnnxWrapperTool_ut->Run(onnx_in_ut, 1);	 
-      //cout << "log_squash sumetUE in = " <<onnx_in["sumEtUE"][0] << endl;
-      //cout << "log_squash sumetUE out = " <<onnx_out["sumEtUE_grad"][0] << endl;
       //undo log_squash
       float uPerp_out = undo_log_squash( onnx_out_ut["u_vec_grad"][0], 1000. );
-      float uPar_out = undo_log_squash( onnx_out_ut["u_vec_grad"][1], 1000. );
-      //cout << "uPerp in = " << uPerp << endl;
-      //cout << "uPerp out = " << uPerp_out << endl;
-      //cout << "uPar in = " << uPar << endl;
-      //cout << "uPar out = " << uPar_out << endl;
+      float Bias_out = undo_log_squash( onnx_out_ut["u_vec_grad"][1], 1000. );
+      float uPar_out = Bias_out - m_treeOut->genBoson_tlv.Pt();
 
       TVector2 bos2V(m_treeOut->genBoson_tlv.Px(), m_treeOut->genBoson_tlv.Py());
       TVector2 unitPar = bos2V.Unit();
@@ -390,6 +387,32 @@ bool EventSelector::fillAll() {
       m_treeOut->ut_tlv.SetPx( unitPar.Px()*uPar_out + unitPerp.Px()*uPerp_out ); 
       m_treeOut->ut_tlv.SetPy( unitPar.Py()*uPar_out + unitPerp.Py()*uPerp_out ); 
 
+      cout << "sumetUE out = " <<m_treeOut->sumEtUE<< endl;
+      //
+      // 3. get calibrated SumET_UE vs uT - only for W
+      //
+      if(!m_isMCZ){
+        map<string, vector<float>> onnx_in_setue_w;
+        vector<float>ut(1,(float) log_squash(m_treeOut->ut_tlv.Pt(), 1000.) ) ;
+        setue[0] = (float) log_squash(m_treeOut->sumEtUE, 1000.);
+        onnx_in_setue_w["sumEtUE"] =setue;
+        onnx_in_setue_w["conds"] = ut;
+        onnx_out_setue = m_OnnxWrapperTool_setue_w->Run(onnx_in_setue_w, 1);
+        m_treeOut->sumEtUE = undo_log_squash( onnx_out_setue["sumEtUE_grad"][0], 1000. );
+
+        //
+        // 4. get calibrated uT after SumETUE W correction - only for W
+        //
+        cout << "sumetUE in = " <<m_treeOut->sumEtUE<< endl;
+        pt_setue[1] = (float) log_squash(m_treeOut->sumEtUE, 1000.);
+        onnx_in_ut["conds"] = pt_setue;
+        onnx_out_ut = m_OnnxWrapperTool_ut->Run(onnx_in_ut, 1);	 
+        uPerp_out = undo_log_squash( onnx_out_ut["u_vec_grad"][0], 1000. );
+        Bias_out = undo_log_squash( onnx_out_ut["u_vec_grad"][1], 1000. );
+        uPar_out = Bias_out - m_treeOut->genBoson_tlv.Pt();
+        m_treeOut->ut_tlv.SetPx( unitPar.Px()*uPar_out + unitPerp.Px()*uPerp_out ); 
+        m_treeOut->ut_tlv.SetPy( unitPar.Py()*uPar_out + unitPerp.Py()*uPerp_out ); 
+      }
     }
  
     // ... add inclusive muons, if any
