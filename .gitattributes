@@ -13,3 +13,5 @@ CalibCorr/wzkin/** filter=lfs diff=lfs merge=lfs -text
 CalibCorr/ai/** filter=lfs diff=lfs merge=lfs -text
 CalibCorr/recoil/onnx/cvx_potential_249_gradient_minus.onnx filter=lfs diff=lfs merge=lfs -text
 CalibCorr/recoil/onnx/cvx_potential_249_gradient_plus.onnx filter=lfs diff=lfs merge=lfs -text
+CalibCorr/recoil/HRcalib_April2019_13TeV_dataRepro_20220105_alt_highpT.root filter=lfs diff=lfs merge=lfs -text
+CalibCorr/recoil/HRcalib_April2019_5TeV_dataRepro_20220105_alt_highpT.root filter=lfs diff=lfs merge=lfs -text
