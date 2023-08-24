@@ -55,7 +55,7 @@ ParamsMC::ParamsMC (const std::string& input_file) {
 	mcIDFiltEff_5TeV[fileContents[j].mcID] = fileContents[j].genFiltEff;
 	mcIDProcessType_5TeV[fileContents[j].mcID] = fileContents[j].processType;
       }
-      else if (fileContents[j].fileName.find("13TeV") != std::string::npos) {
+      else if (fileContents[j].fileName.find("13TeV") != std::string::npos || fileContents[j].fileName.find("13p6TeV") != std::string::npos) { // include 13.6 TeV into 13 TeV, ugly hack
 	mcIDCS_13TeV[fileContents[j].mcID] = fileContents[j].crossSection;
     mcIDUncertainty_13TeV[fileContents[j].mcID] = fileContents[j].uncertainty;
 

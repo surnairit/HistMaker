@@ -160,6 +160,7 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
   // ... recoil flavour
 
   m_recoilAlg = m_config->getStringParam("RECOILALG","el_loose_pfoEM");
+  m_MetAlg = m_config->getStringParam("METALG","TSTMet");
   m_recoilRmLooseElectrons = false;
   if( m_recoilAlg.find("el_loose")!=std::string::npos )
     m_recoilRmLooseElectrons = true;
@@ -260,7 +261,7 @@ bool EventSelector::fillAll() {
         m_userRecoilCalib = false;
 
       //get cross-section and filter efficiency
-
+      std::cout << "sqs = " << m_sqrts << std::endl;
       m_xsec   = m_mcpar->getCrossSectionByMCID(m_sqrts, m_treeIn->mcChannelNumber);
       m_xsecUp = m_mcpar->getUpVarByMCID(m_sqrts, m_treeIn->mcChannelNumber);
       m_xsecDn = m_mcpar->getDownVarByMCID(m_sqrts, m_treeIn->mcChannelNumber);
@@ -536,7 +537,12 @@ bool EventSelector::fillAll() {
     	if( m_DEBUG )
     	  cout << "  added minitree muon :     " << i << " / " << (*m_treeIn->mu_pt)[i] << " ; MET = " << m_treeOut->met_tlv.Pt() << endl; 
       }
-    
+   
+    if(m_MetAlg == "TSTMet"){
+      m_treeOut->met_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_MetAlg], 0., (*m_treeIn->u_phi)[m_MetAlg], 0.);
+    }
+
+ 
     if( m_DEBUG )
       cout << "EventSelector : MET calculation done" << endl << endl;
     
@@ -615,7 +621,9 @@ bool EventSelector::fillAll() {
       m_treeOut->recoZ_mT     = sqrt( 2.*m_treeOut->elcut_tlv[0].Pt()*m_treeOut->elcut_tlv[1].Pt() *
 				      ( 1-cos(m_treeOut->elcut_tlv[0].DeltaPhi(m_treeOut->elcut_tlv[1]))) );
       
-      TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
+      //TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
+      //use missing ET for performance studies
+      TLVUtils::getProjections(m_treeOut->met_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
 
       m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->elcut_tlv[0], m_treeOut->elcut_tlv[1]); 
       
@@ -627,7 +635,9 @@ bool EventSelector::fillAll() {
       m_treeOut->recoZ_mT     = sqrt( 2.*m_treeOut->mucut_tlv[0].Pt()*m_treeOut->mucut_tlv[1].Pt() *
 				      ( 1-cos(m_treeOut->mucut_tlv[0].DeltaPhi(m_treeOut->mucut_tlv[1]))) );
       
-      TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
+      //TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
+      //use missing ET for performance studies
+      TLVUtils::getProjections(m_treeOut->met_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
 
       m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->mucut_tlv[0], m_treeOut->mucut_tlv[1]); 
             

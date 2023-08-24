@@ -248,7 +248,6 @@ bool Selector::selectionLoop() {
 
       if( icut>0 && find(m_indexFail.begin(),m_indexFail.end(),ipart)!=m_indexFail.end() )
         continue;
-
       if ( m_objectTTFs[icut]->EvalInstance(ipart) ) {
 	
 	double weight = getWeight(Selector::Total, ipart);

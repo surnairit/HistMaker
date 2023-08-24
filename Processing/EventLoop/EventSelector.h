@@ -109,7 +109,7 @@ class EventSelector : public Selector {
   ONNXWrapper               *m_OnnxWrapperTool_setue;
   ONNXWrapper               *m_OnnxWrapperTool_setue_w;
 
-  string m_recoilAlg;
+  string m_recoilAlg, m_MetAlg;
   bool   m_recoilRmLooseElectrons;
   bool   m_recoilAddIncMuons;
   double m_recoilScaleMET;

@@ -60,6 +60,7 @@ bool JetSelector::fillSelected() {
   // ... fill transient tree
 
   m_treeOut->jetcut_n = selObjects.size();
+  m_treeOut->jetcut_nFwd = 0 ;
   for(unsigned int i=0; i<selObjects.size(); i++) {    
 
     double drel=999., drmu=999.;
@@ -73,6 +74,8 @@ bool JetSelector::fillSelected() {
     m_treeOut->jetcut_drel.push_back( drel );
     m_treeOut->jetcut_drmu.push_back( drmu );
     m_treeOut->jetcut_tlv.push_back( selObjects[i].tlv );
+    if( fabs(selObjects[i].tlv.Eta() > 2.5 ) )
+      m_treeOut->jetcut_nFwd ++ ;
 
   }  
   

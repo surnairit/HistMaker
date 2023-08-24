@@ -71,6 +71,7 @@ class TransientTree {
     // Jets passing cuts
 
     int                          jetcut_n;
+    int                          jetcut_nFwd;
     vector<int>                  jetcut_index;
     vector<double>               jetcut_weight;
     vector<double>               jetcut_drmu;

@@ -125,6 +125,7 @@ void TransientTree::clearMuons() {
 void TransientTree::branchJets() {
 
   m_tree->Branch("jetcut_n",          &jetcut_n);
+  m_tree->Branch("jetcut_nFwd",       &jetcut_nFwd);
   m_tree->Branch("jetcut_index",      &jetcut_index);
   m_tree->Branch("jetcut_weight",     &jetcut_weight); 
   m_tree->Branch("jetcut_drmu",       &jetcut_drmu); 
@@ -139,6 +140,7 @@ void TransientTree::branchJets() {
 void TransientTree::clearJets() {
 
   jetcut_n = 0;
+  jetcut_nFwd = 0;
   jetcut_index.clear();
   jetcut_weight.clear();
   jetcut_drmu.clear();
