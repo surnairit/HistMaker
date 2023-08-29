@@ -1,0 +1,3 @@
+/sps/atlas/e/echapon/minitreesWZ/rel22_Summer2023/user.echapon.mc20_13TeV.Pythia8B_A14_NNPDF23LO_bbTomu15.PHYS.e3878_s3681_r13145_r13146_p5631_v00_outTree.root/user.echapon.34295205._000001.outTree.root
+/sps/atlas/e/echapon/minitreesWZ/rel22_Summer2023/user.echapon.mc20_13TeV.Pythia8B_A14_NNPDF23LO_bbTomu15.PHYS.e3878_s3681_r13145_r13146_p5631_v00_outTree.root/user.echapon.34295205._000002.outTree.root
+/sps/atlas/e/echapon/minitreesWZ/rel22_Summer2023/user.echapon.mc20_13TeV.Pythia8B_A14_NNPDF23LO_bbTomu15.PHYS.e3878_s3681_r13145_r13146_p5631_v00_outTree.root/user.echapon.34295205._000003.outTree.root
