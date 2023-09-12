@@ -422,7 +422,7 @@ double MomentumCorrection::MuonCor(std::string file,double pt, double eta, doubl
 
 
   if(m_alpha2 && m_shift2 && m_s0Trk2 && m_s1Trk2 && m_s2Trk2)  pt_cor=(pt + m_shift2->GetBinContent(bin_shift)/100 + pt* m_alpha2->GetBinContent(bin_alpha)/1000 )/(1 + /*m_random->Gaus(0., 1.)* */std::hypot(m_s0Trk2->GetBinContent(bin_s0Trk)/(100*pt),m_s1Trk2->GetBinContent(bin_s1Trk)/1000 , m_s2Trk2->GetBinContent(bin_s2Trk)* pt/10000 ));
- 
+  }
    double scale=0;
  double content=0;
 
