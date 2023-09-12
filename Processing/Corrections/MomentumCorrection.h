@@ -11,6 +11,7 @@
 #include <TH1.h>
 #include <TFile.h>
 #include <TRandom3.h>
+#include <TH2F.h>
 
 
 class MomentumCorrection { 
