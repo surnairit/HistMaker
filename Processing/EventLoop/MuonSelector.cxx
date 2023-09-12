@@ -37,6 +37,25 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, 
     m_SF = m_localSF;
   }
 
+
+  // ... user muon calibration corrections //***************** All the above section for muon momentum calibration was added by D.Fakoudi                                                         
+
+  m_userMuonCalib = m_config->getIntParam("MUONCALIB_USR",0); 
+  if(m_userMuonCalib) {
+    cout << endl << "Initializing Muon momentum corrections" << endl;
+    m_momcorr = new MomentumCorrection();
+    correctionFile = m_config->getStringParam("MUONCALIB_MOMCORR", "");
+    if(correctionFile != "") {
+      cout << endl << " - correction data(OR MC? I DONT KNOW DFAKOUDI) : " << m_calibPath+m_calibTag+correctionFile << endl;
+      m_momcorr->initialize(m_calibPath+m_calibTag+correctionFile, MomentumCorrection::MCRel, MomentumCorrection::Tracker, m_isMC);
+    }
+  }
+   m_muonCalibSysVar   = MomentumCorrection::toEnum(m_config->getStringParam("MUONCALIB_USR_SYSVAR","Nominal"));
+   m_muonCalibSysBinNb = m_config->getIntParam("MUONCALIB_USR_SYSBIN",-1); //************** Not sure about these lines.
+
+
+
+
   m_userMuonCalib = m_config->getIntParam("MUONCALIB_USR",0);
   if(m_userMuonCalib) {
 
