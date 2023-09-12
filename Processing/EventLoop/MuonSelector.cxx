@@ -155,22 +155,43 @@ bool MuonSelector::fillSelected() {
     if(m_userMuonCalib) {
 
       // ... sagitta bias
-      // if(!m_isMC)
-      // 	pt = m_sagcorr->getSagittaCorrection(pt, (*m_treeIn->mu_eta)[*it], charge);
-      if(m_muonSagittaBiasSysVar == SagittaCorrection::Nominal ) // in principle a bit useless to separate Nominal from the rest
-          pt = m_sagcorr->getSagittaCorrection(pt, (*m_treeIn->mu_eta)[*it], charge, m_isMC);
+       if(!m_isMC){
+      //        pt = m_sagcorr->getSagittaCorrection(pt, (*m_treeIn->mu_eta)[*it], charge);
+      if(m_muonSagittaBiasSysVar == SagittaCorrection::Nominal ){ // in principle a bit useless to separate Nominal from the rest
+          pt = m_sagcorr->getSagittaCorrection(pt, (*m_treeIn->mu_eta)[*it], charge, m_isMC);} //*********************
       else if(m_muonSagittaBiasSysVar > SagittaCorrection::Nominal && m_muonSagittaBiasSysVar < SagittaCorrection::None) {
-	  	  //cout << "applying syst " << m_muonSagittaBiasSysVar << " -> " << pt << endl;
-		  //cout << "muon eta =  " << (*m_treeIn->mu_eta)[*it] << endl;
-		  //cout << "Nominal correction = " <<
-		  //m_sagcorr->getSagittaCorrection(pt, (*m_treeIn->mu_eta)[*it], charge, m_isMC)
-		  //<< endl;
-	  pt = m_sagcorr->getSagittaCorrection(pt, (*m_treeIn->mu_eta)[*it], charge, m_isMC, m_muonSagittaBiasSysVar , m_muonSagittaBiasSysBinNb);
-	}
-		//cout << "after syst " << pt << endl;
+                  //cout << "applying syst " << m_muonSagittaBiasSysVar << " -> " << pt << endl;
+                  //cout << "muon eta =  " << (*m_treeIn->mu_eta)[*it] << endl;
+                  //cout << "Nominal correction = " <<
+                  //m_sagcorr->getSagittaCorrection(pt, (*m_treeIn->mu_eta)[*it], charge, m_isMC)
+                  //<< endl;
+           pt = m_sagcorr->getSagittaCorrection(pt, (*m_treeIn->mu_eta)[*it],charge, m_isMC, m_muonSagittaBiasSysVar , m_muonSagittaBiasSysBinNb); //****************
+        }
+                //cout << "after syst " << pt << endl;
 
       // ... momentum scale
-      // TODO. Use MomentumCorrection class
+      // TODO. Use MomentumCorrection class //Here the MomentumCorrection stuff were added by D.FAKOUDI *********************************************************
+      }
+        if(m_isMC && m_muonCalibSysVar==MomentumCorrection::Nominal ) {
+            cout<<"pt before"<< pt <<endl;
+        //pt=m_momcorr->MuonCor(m_calibPath+m_calibTag+correctionFile, pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
+        pt=m_momcorr->getScaleCorrection( pt, eta, m_muonCalibSysVar,  m_muonCalibSysBinNb);
+        cout<<"pt after"<< pt <<endl;                     
+        int seed = -1;
+        }              
+         if(m_isMC && m_muonCalibSysVar>MomentumCorrection::Nominal && m_muonCalibSysVar<MomentumCorrection::aUp)
+          {
+                 cout << "applying syst " << m_muonCalibSysVar << " -> " << pt << endl;
+          //pt = m_momcorr->MuonCor(m_calibPath+m_calibTag+correctionFile, pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
+           pt=m_momcorr->getScaleCorrection( pt, eta, m_muonCalibSysVar,  m_muonCalibSysBinNb);
+           cout << "after syst " << pt << endl;
+          }
+
+
+        //***************************************************************************
+      
+
+
     }
 
     bool passtopoetIso = passTopoEtConeIso(iso_topoetcone, iso_topoet_minval, iso_topoet_maxval, (*m_treeIn->mu_isolation)[*it], pt, iso_topoet_dontdividebypt);
