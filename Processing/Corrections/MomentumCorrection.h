@@ -78,9 +78,14 @@ class MomentumCorrection {
   int getAlphaBin(double eta);
   int getCCaloBin(double eta);
 
+  double MuonCor(std::string file,double pt, double eta, double phi, VariationType var=Nominal,  int binsyst=-1); //*****************
+
+  
  private:
 
   TFile* m_file; 
+  TFile* m_file2;
+
 
   TH1D*  m_alpha; int m_alphaNbins=-1;
   TH1D*  m_shift; int m_shiftNbins=-1;
@@ -92,6 +97,19 @@ class MomentumCorrection {
   TH1D*  m_s0Trk; int m_s0TrkNbins=-1;
   TH1D*  m_s1Trk; int m_s1TrkNbins=-1;
   TH1D*  m_s2Trk; int m_s2TrkNbins=-1;
+
+  TH2F*  m_alpha2; int m_alphaNbins2=-1;  //***************
+  TH2F*  m_shift2; int m_shiftNbins2=-1;  //**************
+
+  TH2F*  m_aCalo2; int m_aCaloNbins2=-1;  //*************
+  TH2F*  m_bCalo2; int m_bCaloNbins2=-1;  //************
+  TH2F*  m_cCalo2; int m_cCaloNbins2=-1;  //***************
+
+  TH2F*  m_s0Trk2; int m_s0TrkNbins2=-1;  //****************
+  TH2F*  m_s1Trk2; int m_s1TrkNbins2=-1;  //****************
+  TH2F*  m_s2Trk2; int m_s2TrkNbins2=-1;  //***************
+
+
 
   ScaleCorrectionType m_scaleType;
   ResolutionCorrectionType m_resolType;
