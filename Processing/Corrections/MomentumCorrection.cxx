@@ -427,7 +427,7 @@ double MomentumCorrection::MuonCor(std::string file,double pt, double eta, doubl
  double content=0;
 
 
-
+  m_file2->Close();
   return pt_cor;
 }
 
