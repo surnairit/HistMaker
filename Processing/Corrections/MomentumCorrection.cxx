@@ -360,37 +360,37 @@ int MomentumCorrection::getCCaloBin(double eta) {
 }
 
 
-double MomentumCorrection::MuonCor(std::string file,double pt, double eta, double phi, VariationType var, int binsyst){ //*****************
+double MomentumCorrection::MuonCor(TFile* file_scale, TFile* file_res1, TFile* file_res2, double pt, double eta, double phi, VariationType var, int binsyst){ //*****************
  int bin_alpha=-1;
  int bin_shift=-1;
  int bin_s0Trk=-1;
  int bin_s1Trk=-1;
  int bin_s2Trk=-1;
 
-  m_file2 = TFile::Open(file.c_str());
+  
   double pt_cor=0;
-  if(m_file2==NULL) {
-    std::cout<<"Calibration file "<< file << " not found!" << std::endl;
+  if(m_file_scale==NULL || m_file_res1==NULL || m_file_res2==NULL) {
+    std::cout<<"Calibration files scale "<< file << "  res1 " << res1  <<"  res2  " << res2 << " not found!" << std::endl;
     exit(10);
   }
 
 
   if( m_resolType==Tracker){
-     TH2F* m_alpha2 = (TH2F*)  m_file2->Get("alpha");
-     TH2F* m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk");
-     TH2F* m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk");
+     TH1D* m_alpha2 = (TH1D*)  m_file_scale->Get("SCALEBIAS");
+     TH1D* m_s1Trk2 = (TH1D*)  m_file_res1->Get("SIGMASCAT");
+     TH1D* m_s2Trk2 = (TH1D*)  m_file_res2->Get("SIGMAALIGN");
 
-     if(m_alpha2){ m_alphaNbins = m_alpha2->GetNbinsX() * m_alpha2->GetNbinsY(); }//************
-     if(m_s1Trk2){m_s1TrkNbins = m_s1Trk2->GetNbinsX() * m_s1Trk2->GetNbinsY();}
-     if(m_s2Trk2){m_s2TrkNbins = m_s2Trk2->GetNbinsX() * m_s2Trk2->GetNbinsY();}
+     if(m_alpha2){ m_alphaNbins = m_alpha2->GetNbinsX(); }//************
+     if(m_s1Trk2){m_s1TrkNbins = m_s1Trk2->GetNbinsX();}
+     if(m_s2Trk2){m_s2TrkNbins = m_s2Trk2->GetNbinsX();}
 
-     if(m_alpha2)   { bin_alpha = m_alpha2->FindBin(eta, phi); }
-     if(m_s1Trk2)    { bin_s1Trk = m_s1Trk2->FindBin(eta, phi); }
-     if(m_s2Trk2) {  bin_s2Trk = m_s2Trk2->FindBin(eta, phi);  }
+     if(m_alpha2!=NULL)   { bin_alpha = m_alpha2->FindBin(eta); }
+     if(m_s1Trk2!=NULL)   { bin_s1Trk = m_s1Trk2->FindBin(eta); }
+     if(m_s2Trk2!=NULL)   { bin_s2Trk = m_s2Trk2->FindBin(eta); }
 
-    if(binsyst>0 && bin_alpha==binsyst && var==scaleUp)  {m_alpha2 = (TH2F*)  m_file2->Get("alpha_up");} if(binsyst>0 && bin_alpha==binsyst && var==scaleDown) { m_alpha2 = (TH2F*)  m_file2->Get("alpha_down"); std::cout<<"THIS IS THE DOWN VARIATION OF ALPHA"<<std::endl; }
-    if((binsyst<0 || (binsyst>0 && bin_s1Trk==binsyst)) && var==s1Up) { m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk_up"); }if((binsyst<0 || (binsyst>0 && bin_s1Trk==binsyst)) && var==s1Down)  {m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk_down");}
-    if((binsyst<0 || (binsyst>0 && bin_s2Trk==binsyst)) && var==s2Up)  {m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk_up");} if((binsyst<0 || (binsyst>0 && bin_s2Trk==binsyst)) && var==s2Down) { m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk_down");  }
+    i//f(binsyst>0 && binsyst ==scaleUp)  {m_alpha2 = (TH2F*)  m_file2->Get("alpha_up");} if(binsyst>0 && bin_alpha==binsyst && var==scaleDown) { m_alpha2 = (TH2F*)  m_file2->Get("alpha_down"); std::cout<<"THIS IS THE DOWN VARIATION OF ALPHA"<<std::endl; }
+    i//f((binsyst<0 || (binsyst>0 && bin_s1Trk==binsyst)) && var==s1Up) { m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk_up"); }if((binsyst<0 || (binsyst>0 && bin_s1Trk==binsyst)) && var==s1Down)  {m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk_down");}
+    //if((binsyst<0 || (binsyst>0 && bin_s2Trk==binsyst)) && var==s2Up)  {m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk_up");} if((binsyst<0 || (binsyst>0 && bin_s2Trk==binsyst)) && var==s2Down) { m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk_down");  }
      if(m_alpha2 && m_s1Trk2 && m_s2Trk2 && std::abs(eta)<2.0)  pt_cor=(pt + pt* m_alpha2->GetBinContent(bin_alpha)/1000 )/(1 + m_random->Gaus(0., 1.)  *   std::hypot(m_s1Trk2->GetBinContent(bin_s1Trk)/1000 , m_s2Trk2->GetBinContent(bin_s2Trk)* pt/10000 ));
 
  if(m_alpha2 && m_s1Trk2 && m_s2Trk2 && std::abs(eta)>2.0)  pt_cor=(pt + pt* m_alpha2->GetBinContent(bin_alpha)/1000 )/(1 + m_random->Gaus(0., 1.)  *   std::hypot(m_s1Trk2->GetBinContent(bin_s1Trk)/1000 , m_s2Trk2->GetBinContent(bin_s2Trk)* pt/(10000*std::tan(2*std::atan(std::exp(-eta)))* std::tan(2*std::atan(std::exp(-eta)))) ));
@@ -398,34 +398,6 @@ double MomentumCorrection::MuonCor(std::string file,double pt, double eta, doubl
 
 
    }
-  if( m_resolType==Calo){
-    TH2F* m_alpha2 = (TH2F*)  m_file2->Get("alpha");
-    TH2F* m_shift2 = (TH2F*)  m_file2->Get("shift");
-    TH2F* m_s0Trk2 = (TH2F*)  m_file2->Get("s0Trk");
-  TH2F* m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk");
-  TH2F* m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk");
-     if(m_alpha2){ m_alphaNbins = m_alpha2->GetNbinsX() * m_alpha2->GetNbinsY(); }//************
-     if(m_s1Trk2){m_s1TrkNbins = m_s1Trk2->GetNbinsX() * m_s1Trk2->GetNbinsY();}
-     if(m_s2Trk2){m_s2TrkNbins = m_s2Trk2->GetNbinsX() * m_s2Trk2->GetNbinsY();}
-
-  if(m_alpha2)     bin_alpha = m_alpha2->FindBin(eta, phi);//*********
-  if(m_shift2)    bin_shift = m_shift2->FindBin(eta, phi);//*********
-  if(m_s0Trk2)   bin_s0Trk = m_s0Trk2->FindBin(eta, phi);//*********
-  if(m_s1Trk2)  bin_s1Trk = m_s1Trk2->FindBin(eta, phi);//*********
-  if(m_s2Trk2)    bin_s2Trk = m_s2Trk2->FindBin(eta, phi);//*********
-
-      if(binsyst>0 && bin_alpha==binsyst &&var==scaleUp) { m_alpha2 = (TH2F*)  m_file2->Get("alpha_up");} if(binsyst>0 && bin_alpha==binsyst && var==scaleDown){  m_alpha2 = (TH2F*)  m_file2->Get("alpha_down");}
-      if(binsyst>0 && bin_shift==binsyst &&var==scaleUp) { m_shift2 = (TH2F*)  m_file2->Get("shift_up");} if(binsyst>0 && bin_shift==binsyst && var==scaleDown) { m_shift2 = (TH2F*)  m_file2->Get("shift_down");}
-      if((binsyst<0 || (binsyst>0 && bin_s0Trk==binsyst)) && var==s1Up)  {m_s1Trk2 = (TH2F*)  m_file2->Get("s0Trk_up"); }if((binsyst<0 || (binsyst>0 && bin_s0Trk==binsyst)) && var==s1Down) { m_s1Trk2 = (TH2F*)  m_file2->Get("s0Trk_down"); }
-      if((binsyst<0 || (binsyst>0 && bin_s1Trk==binsyst)) && var==s1Up)  {m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk_up"); }if((binsyst<0 || (binsyst>0 && bin_s1Trk==binsyst)) && var==s1Down) { m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk_down");}
-      if((binsyst<0 || (binsyst>0 && bin_s2Trk==binsyst)) && var==s2Up)  {m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk_up"); }if((binsyst<0 || (binsyst>0 && bin_s2Trk==binsyst)) && var==s2Down)  {m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk_down");}
-
-
-  if(m_alpha2 && m_shift2 && m_s0Trk2 && m_s1Trk2 && m_s2Trk2)  pt_cor=(pt + m_shift2->GetBinContent(bin_shift)/100 + pt* m_alpha2->GetBinContent(bin_alpha)/1000 )/(1 + /*m_random->Gaus(0., 1.)* */std::hypot(m_s0Trk2->GetBinContent(bin_s0Trk)/(100*pt),m_s1Trk2->GetBinContent(bin_s1Trk)/1000 , m_s2Trk2->GetBinContent(bin_s2Trk)* pt/10000 ));
-  }
-   double scale=0;
- double content=0;
-
 
   m_file2->Close();
   return pt_cor;
