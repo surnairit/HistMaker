@@ -114,38 +114,8 @@ double MomentumCorrection::getScale(double eta, VariationType var, int binsyst) 
       }
     }
     
-  // correction defined as Edata = (1+alpha)*Emc; everything applied on MC     
-  } else if(m_scaleType==MCRel) {
-    
-    if(!m_isMC) // data
-      scale = 1.;
-    else { // MC
-      scale = 1. + m_alpha->GetBinContent(bin);
-      if(var>Nominal && binsyst>0 && bin==binsyst) {	
-	if(var==scaleUp)
-	  scale += m_alpha->GetBinError(bin);
-	else if(var==scaleDown)
-	  scale -= m_alpha->GetBinError(bin);
-      }
-    }
-    
-  // correction defined as Edata = alpha*Emc; everything applied on MC     
-  } else if(m_scaleType==MCAbs) {
-    
-    if(!m_isMC) // data
-      scale = 1.;
-    else { // MC
-      scale = m_alpha->GetBinContent(bin);
-      if(var>Nominal && binsyst>0 && bin==binsyst) {	
-	if(var==scaleUp)
-	  scale += m_alpha->GetBinError(bin);
-	else if(var==scaleDown)
-	  scale -= m_alpha->GetBinError(bin);
-      }
-    }
-
   }
-
+  
   return scale;
 
 }
@@ -191,8 +161,8 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, VariationTy
     return ptcorr;
 
   double scale = getScale(eta, var, binsyst);
-  double shift = getShift(eta, var, binsyst);
-
+  //double shift = getShift(eta, var, binsyst);
+  double shift = 0; //Changed because in Z mass ID Calibrations we don't need shift.
   if(m_scaleType==DataRel || DataAbs)
     ptcorr = (pt - shift) / scale;
   else if(m_scaleType==MCRel || m_scaleType==MCAbs)
@@ -314,7 +284,7 @@ double MomentumCorrection::getResolutionCorrection(double pt, double eta, Variat
     m_random->SetSeed(seed);
   m_rn =  m_random->Gaus(0., 1.);
   double sigma = getResolution(pt, eta, var, binsyst);
-  
+   
   return pt * (1. + m_rn*sigma);
   
 }
