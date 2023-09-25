@@ -169,32 +169,31 @@ bool MuonSelector::fillSelected() {
         }
                 //cout << "after syst " << pt << endl;
 
-      // ... momentum scale
-      // TODO. Use MomentumCorrection class //Here the MomentumCorrection stuff were added by D.FAKOUDI *********************************************************
+
       }
-        if(!m_isMC && m_muonCalibSysVar==MomentumCorrection::Nominal ) {
-         cout<<"pt before"<< pt <<endl;
-         //pt=m_momcorr->MuonCor(m_calibPath+m_calibTag+correctionFile, pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
-         pt=m_momcorr->getScaleCorrection( pt, eta, m_muonCalibSysVar,  m_muonCalibSysBinNb);
-         cout<<"pt after"<< pt <<endl;                     
-         int seed = -1;
-        }
-        else if(m_isMC && m_muonCalibSysVar==MomentumCorrection::Nominal ){
-          pt = m_momcorr->getResolutionCorrection( pt, eta, m_muonCalibSysVar,  m_muonCalibSysBinNb);
-        }
-        if() ///********** CORRECT THIS
-         if(m_isMC && m_muonCalibSysVar>MomentumCorrection::Nominal && m_muonCalibSysVar<MomentumCorrection::aUp)
-          {
-                 cout << "applying syst " << m_muonCalibSysVar << " -> " << pt << endl;
-          //pt = m_momcorr->MuonCor(m_calibPath+m_calibTag+correctionFile, pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
-           pt=m_momcorr->getScaleCorrection( pt, eta, m_muonCalibSysVar,  m_muonCalibSysBinNb);
-           cout << "after syst " << pt << endl;
+      if(!m_isMC){
+         if( m_muonCalibSysVar==MomentumCorrection::Nominal ) {
+          cout<<"pt before"<< pt <<endl;
+          pt=m_momcorr->getScaleCorrection( pt, eta, m_muonCalibSysVar,  m_muonCalibSysBinNb);
+          cout<<"pt after"<< pt <<endl;                     
+          int seed = -1;
+         }
+         if( m_muonCalibSysVar>MomentumCorrection::Nominal && m_muonCalibSysVar < MomentumCorrection::shiftUp) {
+          cout<<"pt before"<< pt <<endl;
+          pt=m_momcorr->getScaleCorrection( pt, eta, m_muonCalibSysVar,  m_muonCalibSysBinNb);
+          cout<<"pt after"<< pt <<endl;                     
+          int seed = -1;
+         }
+      }
+      else if(m_isMC)
+      {
+          if( m_muonCalibSysVar==MomentumCorrection::Nominal ) {
+           pt = m_momcorr->getResolutionCorrection( pt, eta, m_muonCalibSysVar,  m_muonCalibSysBinNb);
           }
-
-
-        //***************************************************************************
-      
-
+          if( m_muonCalibSysVar>MomentumCorrection::S0Down && m_muonCalibSysVar < MomentumCorrection::None) {
+           pt = m_momcorr->getResolutionCorrection( pt, eta, m_muonCalibSysVar,  m_muonCalibSysBinNb);
+          }
+      } 
 
     }
 
