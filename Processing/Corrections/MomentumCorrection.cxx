@@ -157,64 +157,10 @@ double MomentumCorrection::getResolution(double pt, double eta, VariationType va
 
   double sigma2 = 0.;
 
-  if(m_resolType==Calo) {
-    
-    double a = -9999.;
-    if(m_aCalo) {
-      int bin = m_aCalo->FindBin(eta);
-      a = m_aCalo->GetBinContent(bin);
-      if(binsyst<0 || (binsyst>0 && bin==binsyst)) {     
-	if(var==aUp)
-	  a += m_aCalo->GetBinError(bin);
-	else if(var==aDown)
-	  a -= m_aCalo->GetBinError(bin);
-      }
-    }
-    
-    double b = -9999.;
-    if(m_bCalo) {
-      int bin = m_bCalo->FindBin(eta);
-      b = m_bCalo->GetBinContent(bin);
-      if(binsyst<0 || (binsyst>0 && bin==binsyst)) {     
-	if(var==bUp)
-	  b += m_bCalo->GetBinError(bin);
-	else if(var==bDown)
-	  b -= m_bCalo->GetBinError(bin);
-      }
-    }
 
-    double c = -9999.;
-    if(m_cCalo) {
-      int bin = m_cCalo->FindBin(eta);
-      c = m_cCalo->GetBinContent(bin);
-      if(binsyst<0 || (binsyst>0 && bin==binsyst)) {     
-	if(var==cUp)
-	  c += m_cCalo->GetBinError(bin);
-	else if(var==cDown)
-	  c -= m_cCalo->GetBinError(bin);
-      }
-    }
 
-    if(a>0) sigma2 += pow(a, 2)/(pt*cosh(eta));
-    if(b>0) sigma2 += pow(b/(pt*cosh(eta)), 2);
-    if(c>0) sigma2 += pow(c, 2);
-
-  } else if(m_resolType==Tracker) {
-
-    double s0 = -9999.;
-    if(m_s0Trk) {
-      int bin = m_s0Trk->FindBin(eta);
-      s0 = m_s0Trk->GetBinContent(bin);
-      if(binsyst<0 || (binsyst>0 && bin==binsyst)) {     
-	if(var==s0Up)
-	  s0 += m_s0Trk->GetBinError(bin);
-	else if(var==s0Down)
-	  s0 -= m_s0Trk->GetBinError(bin);
-      }
-    }
-
-    double s1 = -9999.;
-    if(m_s1Trk) {
+  double s1 = -9999.;
+  if(m_s1Trk) {
       int bin = m_s1Trk->FindBin(eta);
       s1 = m_s1Trk->GetBinContent(bin);
       if(binsyst<0 || (binsyst>0 && bin==binsyst)) {     
@@ -223,10 +169,10 @@ double MomentumCorrection::getResolution(double pt, double eta, VariationType va
 	else if(var==s1Down)
 	  s1 -= m_s1Trk->GetBinError(bin);
       }
-    }
+  }
 
-    double s2 = -9999.;
-    if(m_s2Trk) {
+  double s2 = -9999.;
+  if(m_s2Trk) {
       int bin = m_s2Trk->FindBin(eta);
       s2 = m_s2Trk->GetBinContent(bin);
       if(binsyst<0 || (binsyst>0 && bin==binsyst)) {     
@@ -235,14 +181,11 @@ double MomentumCorrection::getResolution(double pt, double eta, VariationType va
 	else if(var==s2Down)
 	  s2 -= m_s2Trk->GetBinError(bin);
       }
-    }
-
-    if(s0>0) sigma2 += pow(s0/pt, 2);
-    if(s1>0) sigma2 += pow(s1, 2);
-    if(s2>0) sigma2 += pow(s2*pt, 2);
-
   }
-  
+
+    if(s1>0) sigma2 += s1;
+    if(s2>0) sigma2 += s2*pt;
+
   return sqrt(sigma2);
 
 }
