@@ -81,30 +81,11 @@ double MomentumCorrection::getScale(double eta, VariationType var, int binsyst) 
   
   int bin = m_alpha->FindBin(eta);
   
-  //  std::cout << " BIN " << eta << " " << bin <<  " / " << m_alpha->GetBinCenter(binsyst) << " " << binsyst << std::endl;
+  std::cout << " BIN " << eta << " " << bin <<  " / " << m_alpha->GetBinCenter(binsyst) << " " << binsyst << std::endl;
 
-  // correction defined as Edata = (1+alpha)*Emc; applied to data; systematics on MC
-  if(m_scaleType==DataRel) { 
-    
-    if(!m_isMC) // data
-      scale = 1. + m_alpha->GetBinContent(bin);
-    else { // MC
-      scale = 1.;
-      if(var>Nominal && binsyst>0 && bin==binsyst) {	
-	//	std::cout << " BOUH!! " << std::endl;
-	if(var==scaleUp)
-	  scale += m_alpha->GetBinError(bin);
-	else if(var==scaleDown)
-	  scale -= m_alpha->GetBinError(bin);
-      }
-    } 
-    
-  // correction defined as Edata = alpha*Emc; applied to data; systematics on MC 
-  } else if(m_scaleType==DataAbs) {
-    
-    if(!m_isMC) // data
+  if(!m_isMC) // data
       scale = m_alpha->GetBinContent(bin);
-    else { // MC
+  else { // MC
       scale = 1.;
       if(var>Nominal && binsyst>0 && bin==binsyst) {
 	if(var==scaleUp)
@@ -114,7 +95,6 @@ double MomentumCorrection::getScale(double eta, VariationType var, int binsyst) 
       }
     }
     
-  }
   
   return scale;
 
