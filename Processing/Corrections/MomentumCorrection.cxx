@@ -29,7 +29,7 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     exit(10); 
   }  
 
-  m_alpha = (TH1D*) m_file->Get("alpha");
+  m_alpha = (TH1D*) m_file->Get("SCALEBIAS");
   if(m_alpha) m_alphaNbins = m_alpha->GetNbinsX();
   
   m_shift = (TH1D*) m_file->Get("shift");
@@ -47,10 +47,10 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
   m_s0Trk = (TH1D*) m_file->Get("s0Trk");
   if(m_s0Trk) m_s0TrkNbins = m_s0Trk->GetNbinsX();
  
-  m_s1Trk = (TH1D*) m_file->Get("s1Trk");
+  m_s1Trk = (TH1D*) m_file->Get("SIGMASCAT");
   if(m_s1Trk) m_s1TrkNbins = m_s1Trk->GetNbinsX();
 
-  m_s2Trk = (TH1D*) m_file->Get("s2Trk");
+  m_s2Trk = (TH1D*) m_file->Get("SIGMAALIGN");
   if(m_s2Trk) m_s2TrkNbins = m_s2Trk->GetNbinsX();
 
   std::cout << " - from file : " << file << std::endl;
