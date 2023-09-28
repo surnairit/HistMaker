@@ -163,11 +163,7 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, VariationTy
   double scale = getScale(eta, var, binsyst);
   //double shift = getShift(eta, var, binsyst);
   double shift = 0; //Changed because in Z mass ID Calibrations we don't need shift.
-  if(m_scaleType==DataRel || DataAbs)
-    ptcorr = (pt - shift) / scale;
-  else if(m_scaleType==MCRel || m_scaleType==MCAbs)
-    ptcorr = shift + pt * scale;
-  
+    ptcorr = pt + pt * scale;
   return ptcorr;
 
 }
