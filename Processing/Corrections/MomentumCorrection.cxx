@@ -249,50 +249,6 @@ int MomentumCorrection::getCCaloBin(double eta) {
 }
 
 
-double MomentumCorrection::MuonCor(TFile* file_scale, TFile* file_res1, TFile* file_res2, double pt, double eta, double phi, VariationType var, int binsyst){ //*****************
- int bin_alpha=-1;
- int bin_shift=-1;
- int bin_s0Trk=-1;
- int bin_s1Trk=-1;
- int bin_s2Trk=-1;
-
-  
-  double pt_cor=0;
-  if(m_file_scale==NULL || m_file_res1==NULL || m_file_res2==NULL) {
-    std::cout<<"Calibration files scale "<< file << "  res1 " << res1  <<"  res2  " << res2 << " not found!" << std::endl;
-    exit(10);
-  }
-
-
-  if( m_resolType==Tracker){
-     TH1D* m_alpha2 = (TH1D*)  m_file_scale->Get("SCALEBIAS");
-     TH1D* m_s1Trk2 = (TH1D*)  m_file_res1->Get("SIGMASCAT");
-     TH1D* m_s2Trk2 = (TH1D*)  m_file_res2->Get("SIGMAALIGN");
-
-     if(m_alpha2){ m_alphaNbins = m_alpha2->GetNbinsX(); }//************
-     if(m_s1Trk2){m_s1TrkNbins = m_s1Trk2->GetNbinsX();}
-     if(m_s2Trk2){m_s2TrkNbins = m_s2Trk2->GetNbinsX();}
-
-     if(m_alpha2!=NULL)   { bin_alpha = m_alpha2->FindBin(eta); }
-     if(m_s1Trk2!=NULL)   { bin_s1Trk = m_s1Trk2->FindBin(eta); }
-     if(m_s2Trk2!=NULL)   { bin_s2Trk = m_s2Trk2->FindBin(eta); }
-
-    i//f(binsyst>0 && binsyst ==scaleUp)  {m_alpha2 = (TH2F*)  m_file2->Get("alpha_up");} if(binsyst>0 && bin_alpha==binsyst && var==scaleDown) { m_alpha2 = (TH2F*)  m_file2->Get("alpha_down"); std::cout<<"THIS IS THE DOWN VARIATION OF ALPHA"<<std::endl; }
-    i//f((binsyst<0 || (binsyst>0 && bin_s1Trk==binsyst)) && var==s1Up) { m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk_up"); }if((binsyst<0 || (binsyst>0 && bin_s1Trk==binsyst)) && var==s1Down)  {m_s1Trk2 = (TH2F*)  m_file2->Get("s1Trk_down");}
-    //if((binsyst<0 || (binsyst>0 && bin_s2Trk==binsyst)) && var==s2Up)  {m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk_up");} if((binsyst<0 || (binsyst>0 && bin_s2Trk==binsyst)) && var==s2Down) { m_s2Trk2 = (TH2F*)  m_file2->Get("s2Trk_down");  }
-     if(m_alpha2 && m_s1Trk2 && m_s2Trk2 && std::abs(eta)<2.0)  pt_cor=(pt + pt* m_alpha2->GetBinContent(bin_alpha)/1000 )/(1 + m_random->Gaus(0., 1.)  *   std::hypot(m_s1Trk2->GetBinContent(bin_s1Trk)/1000 , m_s2Trk2->GetBinContent(bin_s2Trk)* pt/10000 ));
-
- if(m_alpha2 && m_s1Trk2 && m_s2Trk2 && std::abs(eta)>2.0)  pt_cor=(pt + pt* m_alpha2->GetBinContent(bin_alpha)/1000 )/(1 + m_random->Gaus(0., 1.)  *   std::hypot(m_s1Trk2->GetBinContent(bin_s1Trk)/1000 , m_s2Trk2->GetBinContent(bin_s2Trk)* pt/(10000*std::tan(2*std::atan(std::exp(-eta)))* std::tan(2*std::atan(std::exp(-eta)))) ));
-
-
-
-   }
-
-  m_file2->Close();
-  return pt_cor;
-}
-
-
 
 void MomentumCorrection::finalize() {
 
