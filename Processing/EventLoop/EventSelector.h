@@ -108,6 +108,10 @@ class EventSelector : public Selector {
   ONNXWrapper               *m_OnnxWrapperTool_ut;
   ONNXWrapper               *m_OnnxWrapperTool_setue;
   ONNXWrapper               *m_OnnxWrapperTool_setue_w;
+  string m_userRecoilCalibFile_onnx;
+  string m_userRecoilCalibFile_setue_onnx;
+  string m_userRecoilCalibFile_setuewm_onnx;
+  string m_userRecoilCalibFile_setuewp_onnx;
 
   string m_recoilAlg;
   bool   m_recoilRmLooseElectrons;

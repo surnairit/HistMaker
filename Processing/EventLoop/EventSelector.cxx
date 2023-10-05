@@ -94,8 +94,13 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut
 
   m_userRecoilCalib = m_config->getIntParam("RECOILCALIB_USR",0);
   m_userRecoilCalib_onnx = m_config->getIntParam("RECOILCALIB_ONNX",0);
+  m_userRecoilCalibFile_onnx = m_config->getStringParam("RECOILCALIB_ONNXMODEL","recoil/onnx/cvx_potential_gradient.onnx");
+  m_userRecoilCalibFile_setue_onnx = m_config->getStringParam("RECOILCALIB_ONNXMODEL_SETUE", "recoil/onnx/cvx_potential_gradient_a.onnx");
+  m_userRecoilCalibFile_setuewp_onnx = m_config->getStringParam("RECOILCALIB_ONNXMODEL_SETUEWP","recoil/onnx/cvx_potential_249_gradient_minus.onnx");
+  m_userRecoilCalibFile_setuewm_onnx = m_config->getStringParam("RECOILCALIB_ONNXMODEL_SETUEWM", "recoil/onnx/cvx_potential_249_gradient_plus.onnx");
   if(m_userRecoilCalib_onnx)
     m_userRecoilCalib = false;
+    //m_recoilCalibTool = new RecoilCalibration();
   m_userRecoilCalibCh = m_config->getStringParam("RECOILCALIB_Channel","z");
   m_recoilCorrectionFile = m_config->getStringParam("RECOILCALIBDATA","HRcalib13TeV_Z.root");
   m_recoilCalib_AfterBurner = m_config->getBoolParam("RECOILCALIB_AFTERBURNER", true); //Raimund's afterburner 
@@ -202,9 +207,9 @@ bool EventSelector::fillAll() {
 	if(m_ptymReweightingTool)
 	  m_ptymReweightingTool->initialize("W-", m_sqrts);
         if(m_userRecoilCalib_onnx){
-          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient_a.onnx");
-          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient.onnx");
-          m_OnnxWrapperTool_setue_w = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_249_gradient_minus.onnx");
+          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath + m_calibTag + m_userRecoilCalibFile_setue_onnx);
+          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath + m_calibTag + m_userRecoilCalibFile_onnx);
+          m_OnnxWrapperTool_setue_w = new ONNXWrapper(m_calibPath + m_calibTag + m_userRecoilCalibFile_setuewp_onnx);
 	}
         if(m_recoilCalibTool)
           m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
@@ -221,9 +226,9 @@ bool EventSelector::fillAll() {
 	if(m_ptymReweightingTool)
 	  m_ptymReweightingTool->initialize("W+", m_sqrts);
         if(m_userRecoilCalib_onnx){
-          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient_a.onnx");
-          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient.onnx");
-          m_OnnxWrapperTool_setue_w = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_249_gradient_plus.onnx");
+          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath + m_calibTag + m_userRecoilCalibFile_setue_onnx);
+          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath + m_calibTag + m_userRecoilCalibFile_onnx);
+          m_OnnxWrapperTool_setue_w = new ONNXWrapper(m_calibPath + m_calibTag + m_userRecoilCalibFile_setuewm_onnx);
 	}
         if(m_recoilCalibTool)
           m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
@@ -240,8 +245,8 @@ bool EventSelector::fillAll() {
 	if(m_ptymReweightingTool)
 	  m_ptymReweightingTool->initialize("Z", m_sqrts);
         if(m_userRecoilCalib_onnx){
-          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient_a.onnx");
-          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath+m_calibTag+"/recoil/onnx/cvx_potential_gradient.onnx");
+          m_OnnxWrapperTool_setue = new ONNXWrapper(m_calibPath + m_calibTag + m_userRecoilCalibFile_setue_onnx);
+          m_OnnxWrapperTool_ut = new ONNXWrapper(m_calibPath + m_calibTag + m_userRecoilCalibFile_onnx);
 	}
         if(m_recoilCalibTool)
           m_recoilCalibTool->initialize(m_calibPath+m_calibTag+m_recoilCorrectionFile, (TString)m_proctype , m_RecoilCalibAltReweighting, m_calibPath+m_calibTag+m_recoilCalibFile_AfterBurner, m_recoilCalib_AfterBurner, m_calibPath+m_calibTag+m_recoilCalibFile_HighpT);
@@ -280,11 +285,11 @@ bool EventSelector::fillAll() {
     }
     if(m_userRecoilCalib_onnx){	
     //if(m_DEBUG && m_userRecoilCalib_onnx){	
-      std::map<std::string, std::vector<int64_t>>model_inputs = m_OnnxWrapperTool_setue_w->GetModelInputs();
+      std::map<std::string, std::vector<int64_t>>model_inputs = m_OnnxWrapperTool_ut->GetModelInputs();
       for ( const auto &p : model_inputs ){
         std::cout <<"Inputs: "<< p.first << '\t' << p.second.at(0)<<","<< p.second.at(1) << std::endl;
       } 
-      std::map<std::string, std::vector<int64_t>>model_output = m_OnnxWrapperTool_setue_w->GetModelOutputs();
+      std::map<std::string, std::vector<int64_t>>model_output = m_OnnxWrapperTool_ut->GetModelOutputs();
       for ( const auto &p : model_output ){
         std::cout <<"Outputs: " << p.first << '\t' << p.second.at(0)<<","<< p.second.at(1) << std::endl;
       } 
@@ -346,6 +351,7 @@ bool EventSelector::fillAll() {
       //std::vector<const char*> getOutputNames();
       //int getNumOutputs();
       
+      m_treeOut->ut_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_recoilAlg], 0., (*m_treeIn->u_phi)[m_recoilAlg], 0.);
       //get parallel an perpendicular components
       double uPar, uPerp, Bias;
       TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->genBoson_tlv, uPar, uPerp);
@@ -387,11 +393,12 @@ bool EventSelector::fillAll() {
       m_treeOut->ut_tlv.SetPx( unitPar.Px()*uPar_out + unitPerp.Px()*uPerp_out ); 
       m_treeOut->ut_tlv.SetPy( unitPar.Py()*uPar_out + unitPerp.Py()*uPerp_out ); 
 
-      cout << "sumetUE out = " <<m_treeOut->sumEtUE<< endl;
+      //cout << "sumetUE out = " <<m_treeOut->sumEtUE<< endl;
       //
       // 3. get calibrated SumET_UE vs uT - only for W
       //
       if(!m_isMCZ){
+      //if(1<0){
         map<string, vector<float>> onnx_in_setue_w;
         vector<float>ut(1,(float) log_squash(m_treeOut->ut_tlv.Pt(), 1000.) ) ;
         setue[0] = (float) log_squash(m_treeOut->sumEtUE, 1000.);
@@ -403,7 +410,7 @@ bool EventSelector::fillAll() {
         //
         // 4. get calibrated uT after SumETUE W correction - only for W
         //
-        cout << "sumetUE in = " <<m_treeOut->sumEtUE<< endl;
+        //cout << "sumetUE in = " <<m_treeOut->sumEtUE<< endl;
         pt_setue[1] = (float) log_squash(m_treeOut->sumEtUE, 1000.);
         onnx_in_ut["conds"] = pt_setue;
         onnx_out_ut = m_OnnxWrapperTool_ut->Run(onnx_in_ut, 1);	 
@@ -413,6 +420,13 @@ bool EventSelector::fillAll() {
         m_treeOut->ut_tlv.SetPx( unitPar.Px()*uPar_out + unitPerp.Px()*uPerp_out ); 
         m_treeOut->ut_tlv.SetPy( unitPar.Py()*uPar_out + unitPerp.Py()*uPerp_out ); 
       }
+      //Attempt to use SumETUE from OT but 4D from standard calibration
+      /*
+      TLorentzVector genBos;
+      genBos.SetPtEtaPhiE(m_treeIn->tboson_pt, m_treeIn->tboson_eta, m_treeIn->tboson_phi, m_treeIn->tboson_e);
+      m_treeOut->ut_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_recoilAlg], 0., (*m_treeIn->u_phi)[m_recoilAlg], 0.);
+      m_recoilCalibTool->getCalibratedRecoil(genBos, m_treeOut->sumEtUE, m_treeOut->ut_tlv, RecoilCalibration::NOMINAL);
+      */
     }
  
     // ... add inclusive muons, if any
