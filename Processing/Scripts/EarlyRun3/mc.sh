@@ -38,6 +38,6 @@ genConfig.sh -c commands_${analysis}_nom_sig_${channel}_${sqrts}TeV.list -a ${an
 
 # Submit
 
-launchConfig.sh -c commands_${analysis}_nom_sig_${channel}_${sqrts}TeV.list
+##launchConfig.sh -c commands_${analysis}_nom_sig_${channel}_${sqrts}TeV.list
 #launchConfig.sh -c commands_${analysis}_nom_bkg_${channel}_${sqrts}TeV.list
 

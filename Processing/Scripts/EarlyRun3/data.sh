@@ -32,9 +32,9 @@ genConfig.sh -c commands_${analysis}_nom_data23_${channel}_${sqrts}TeV.list -a $
 
 launchConfig.sh -c commands_${analysis}_nom_data23_${channel}_${sqrts}TeV.list
 
-#data22
-genConfig.sh -c commands_${analysis}_nom_data22_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_13TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/data22_13p6TeV.list -v earlyRun3_${analysis} -n ${NPERJOB} -r "REWEIGHTERS : []" -m "--sqrts 13.6"
-
-launchConfig.sh -c commands_${analysis}_nom_data22_${channel}_${sqrts}TeV.list
+##data22
+#genConfig.sh -c commands_${analysis}_nom_data22_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_13TeV.config \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/data22_13p6TeV.list -v earlyRun3_${analysis} -n ${NPERJOB} -r "REWEIGHTERS : []" -m "--sqrts 13.6"
+#
+#launchConfig.sh -c commands_${analysis}_nom_data22_${channel}_${sqrts}TeV.list
 
