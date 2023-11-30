@@ -29,8 +29,11 @@ NPERJOB=500000
 
 # Nominal
 
-genConfig.sh -c commands_${analysis}_nom_sig_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_13p6TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -v earlyRun3_${analysis}  -n ${NPERJOB} -m "--sqrts 13.6 --isMC true"
+genConfig.sh -c commands_${analysis}_nom_mc23a_sig_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_13p6TeV.config \
+    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_mc23a_signal_${sqrts}TeV.list -v earlyRun3_${analysis}  -n ${NPERJOB} -m "--sqrts 13.6 --isMC true"
+
+genConfig.sh -c commands_${analysis}_nom_mc23c_sig_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_13p6TeV.config \
+    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_mc23c_signal_${sqrts}TeV.list -v earlyRun3_${analysis}  -n ${NPERJOB} -m "--sqrts 13.6 --isMC true" -r "DATAINTLUMI : 27766.7"
 
 #genConfig.sh -c commands_${analysis}_nom_bkg_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_13TeV.config \
 #    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_backgrounds_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB} -m "--sqrts 13.6 --isMC true"
@@ -38,6 +41,7 @@ genConfig.sh -c commands_${analysis}_nom_sig_${channel}_${sqrts}TeV.list -a ${an
 
 # Submit
 
-##launchConfig.sh -c commands_${analysis}_nom_sig_${channel}_${sqrts}TeV.list
+#launchConfig.sh -c commands_${analysis}_nom_mc23a_sig_${channel}_${sqrts}TeV.list
+#launchConfig.sh -c commands_${analysis}_nom_mc23c_sig_${channel}_${sqrts}TeV.list
 #launchConfig.sh -c commands_${analysis}_nom_bkg_${channel}_${sqrts}TeV.list
 
