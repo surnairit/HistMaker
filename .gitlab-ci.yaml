@@ -12,7 +12,7 @@ format_code:
       clang_dirs: 'Processing'              # clang-format headers and source files
   }
   before_script:
-    - git config --global user.name "ciatlwz" && git config --global user.email "cit.atlas.wz@cern.ch"
+    - git config --global user.name "echapon" && git config --global user.email "emilien.chapon@cern.ch"
       #  - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker/
     - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout ${CI_COMMIT_REF_NAME}
   script:
