@@ -3,12 +3,12 @@
 
 #include "Selector.h"
 #include "SmearingTool.h"
-#include "ParamMC.h"            
-#include "PtYMReweightingTool.h"
-#include "AiReweightingTool.h"  
-#include "LineShapeTool.h"  
-#include "Constants.h"
-#include "TLVUtils.h"
+#include "Utils/ParamMC.h"            
+#include "ReweightingTools/PtYMReweightingTool.h"
+#include "ReweightingTools/AiReweightingTool.h"  
+#include "ReweightingTools/LineShapeTool.h"  
+#include "ReweightingTools/Constants.h"
+#include "Utils/TLVUtils.h"
 
 #include <vector>
 #include <string>

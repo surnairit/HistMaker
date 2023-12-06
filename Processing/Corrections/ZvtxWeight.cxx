@@ -3,7 +3,7 @@
 #define ZVTXWEIGHT_CXX
 
 #include "ZvtxWeight.h"
-#include "DBGUtils.h"
+#include "Utils/DBGUtils.h"
 
 #include <cmath>
 #include <iostream>

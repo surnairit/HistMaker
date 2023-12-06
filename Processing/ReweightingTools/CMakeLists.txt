@@ -1,0 +1,3 @@
+add_library(ReweightingTools LineShapeTool LineShape GaugeBoson Constants PtYMReweightingTool AiReweightingTool genericweight)
+target_link_libraries(ReweightingTools PUBLIC ROOT::Core)
+

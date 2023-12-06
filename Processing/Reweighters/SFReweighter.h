@@ -2,8 +2,8 @@
 #define SFREWEIGHTER_H
 
 #include "Reweighter.h"
-#include "LocalSF.h"
-#include "ParamMC.h"
+#include "Corrections/LocalSF.h"
+#include "Utils/ParamMC.h"
 #include <vector>
 #include <string>
 

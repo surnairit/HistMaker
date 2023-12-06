@@ -13,7 +13,7 @@
 
 #include "TRegexp.h"
 
-#include "yaml.h"
+#include "Yaml/yaml.h"
 
 using namespace std;
 
@@ -60,7 +60,7 @@ class ConfigTool {
   const YAML::Node& getNode(string name) const;    
   const YAML::Node& getNode(string name, bool* found) const;    
   ConfigTool* getConfigTool(string name) const;
-  void appendNode(string name, auto_ptr<YAML::Node> node);
+  void appendNode(string name, unique_ptr<YAML::Node> node);
 
   template<class T>
   vector<T> getParamVec(string name) const;

@@ -2,11 +2,11 @@
 #ifndef TRUTHANALYSIS_H
 #define TRUTHANALYSIS_H
 
-#include "MiniTreeMakerCommon.h"
-#include "TransientTree.h"
-#include "ConfigTool.h"
+#include "Common/include/MiniTreeMakerCommon.h"
+#include "EventLoop/TransientTree.h"
+#include "EventLoop/ConfigTool.h"
 #include "UserBase.h"
-#include "AiMoments.h"
+#include "Utils/AiMoments.h"
 
 class TruthAnalysis : public UserBase {
 

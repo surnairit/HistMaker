@@ -13,19 +13,19 @@
 #include "EventSelector.h"
 #include "TruthSelector.h"
 
-#include "Reweighter.h"
-#include "TestReweighter.h"
-#include "BosonMassReweighter.h"
-#include "PDFReweighter.h"
-#include "BootstrapReweighter.h"
-#include "SFReweighter.h"
-#include "ElecCalibReweighter.h"
-#include "RecoilCalibReweighter.h"
+#include "Reweighters/Reweighter.h"
+#include "Reweighters/TestReweighter.h"
+#include "Reweighters/BosonMassReweighter.h"
+#include "Reweighters/PDFReweighter.h"
+#include "Reweighters/BootstrapReweighter.h"
+#include "Reweighters/SFReweighter.h"
+#include "Reweighters/ElecCalibReweighter.h"
+#include "Reweighters/RecoilCalibReweighter.h"
 #include "MiniTreeSysNameGetter.h"
-#include "LocalSF.h"
+#include "Corrections/LocalSF.h"
 
-#include "UserBase.h"
-#include "UserAnalysis.h"
+#include "UserAnalysis/UserBase.h"
+#include "UserAnalysis/UserAnalysis.h"
 
 #include <sys/stat.h>
 #include <map>

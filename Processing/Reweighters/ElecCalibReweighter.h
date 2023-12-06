@@ -2,7 +2,7 @@
 #define ELECCALIBREWEIGHTER_H
 
 #include "Reweighter.h"
-#include "MomentumCorrection.h"
+#include "Corrections/MomentumCorrection.h"
 
 #include <vector>
 #include <string>

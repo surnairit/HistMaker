@@ -4,6 +4,16 @@
 // Email: chen.w@cern.ch
 // 2020.08.04
 
+#include "TFile.h"
+#include "TH1.h"
+#include "TH2.h"
+#include "TRandom3.h"
+#include "TMath.h"
+
+#include <iostream>
+
+using namespace std;
+
 class D0RecoilGenerator
 {
 private:
