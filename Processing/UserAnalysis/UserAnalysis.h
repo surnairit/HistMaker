@@ -4,6 +4,7 @@
 #include "RecoilCalibHistos.h"
 #include "MicroTreeMaker.h"
 #include "TruthAnalysis.h"
+#include "Zbalance.h"
 
 #include "UserBase.h"
 

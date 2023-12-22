@@ -9,6 +9,8 @@ UserBase* UserAnalysis::load(string name,
     
   if(name=="Example")
     return (UserBase*) new Example(treeIn, treeOut, config);
+  else if(name=="Zbalance")
+    return (UserBase*) new Zbalance(treeIn, treeOut, config);
   else if(name=="MicroTreeMaker")
     return (UserBase*) new MicroTreeMaker(treeIn, treeOut, config);
    else if(name=="TruthAnalysis")

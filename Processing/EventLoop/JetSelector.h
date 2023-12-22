@@ -31,6 +31,7 @@ class JetSelector : public Selector {
   long m_jetcounter;
   static int m_counter;
   bool m_DEBUG;
+  string m_jetPtSystCP;
 
 };
 

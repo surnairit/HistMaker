@@ -20,6 +20,7 @@ JetSelector::JetSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, st
   // specific settings for this selector
 
   // ... None
+  m_jetPtSystCP = m_config->getStringParam("JETPT_SYST_CP", "");
   
   // spam
   
@@ -49,7 +50,11 @@ bool JetSelector::fillSelected() {
     double ptvarcone20topT = 0.;   // dummy here
     
     TLorentzVector tlv;
-    tlv.SetPtEtaPhiM((*m_treeIn->jet_pt)[*it], (*m_treeIn->jet_eta)[*it], (*m_treeIn->jet_phi)[*it], 0.);
+    double pt = (*m_treeIn->jet_pt)[*it];
+    if(m_jetPtSystCP.size()>0)
+      pt = (*m_treeIn->jet_syspt_vec)[*it][m_jetPtSystCP];
+    
+    tlv.SetPtEtaPhiM(pt, (*m_treeIn->jet_eta)[*it], (*m_treeIn->jet_phi)[*it], 0.);
     
     selObject sel = { (*it), charge, offlineWeight, offlineMCEff, triggerWeight, triggerMCEff, triggerMatched, isIsolated, ptcone20, ptvarcone20topT, topoetcone20, tlv };
     selObjects.push_back(sel);
