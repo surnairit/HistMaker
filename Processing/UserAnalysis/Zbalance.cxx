@@ -57,6 +57,7 @@ bool Zbalance::ExecuteAfterSelection() {
   double Rdb = boson.Pt() / maxpt ; 
   
   h_Rdb -> Fill(Rdb, w);
+  h_Rdb_v_ptref -> Fill(Rdb, boson.Pt()/1000.,  w);
 
   return true;
 
@@ -74,6 +75,7 @@ bool Zbalance::Initialize() {
 
   //Initialize your own histos.
   h_Rdb = new TH1D("h_Rdb", "R_db", 100, 0, 5) ;
+  h_Rdb_v_ptref = new TH2D("h_Rdb_v_ptref", "R_db_v_ptref", 100, 0, 5, 100, 0, 100) ;
   return true;
 
 }
@@ -87,6 +89,7 @@ bool Zbalance::Finalize() {
   gDirectory->pwd();
   
   h_Rdb->Write();
+  h_Rdb_v_ptref ->Write();
   
   return true;
 

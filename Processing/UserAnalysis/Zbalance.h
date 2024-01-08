@@ -23,6 +23,7 @@ class Zbalance : public UserBase {
  private:
   //Define your histos here
   TH1D *h_Rdb ;
+  TH2D *h_Rdb_v_ptref;
 
   float deltaPhi(float phi1, float phi2) {
     return TVector2::Phi_mpi_pi(phi1-phi2);
