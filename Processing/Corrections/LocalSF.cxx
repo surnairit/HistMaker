@@ -57,7 +57,9 @@ void LocalSF::initialize(TString Name,  TString sfFile, bool isel, TString Type)
 						}
 					if(keyname.Contains("eff"))
 						elid_mceff = (TH2F*)dir->Get(keyname);
-					if((keyname.Contains("_corr") || keyname.Contains("_uncorr"))){		//Store Full Model Hists
+					if(keyname.Contains("_corr") ||
+					   (keyname.Contains("_smoothvar") && elid_sf_issmooth) || // smoothing variations (treated like "corr" systs)
+					   (keyname.Contains("_uncorr") && !elid_sf_issmooth)){		//Store Full Model Hists
 							TH2F * _tempHist = (TH2F*)dir->Get(keyname);
 							if(_tempHist->Integral() == 0) continue;
 							(*_mapSysts)[keyname.Data()] = _tempHist;	
@@ -71,7 +73,9 @@ void LocalSF::initialize(TString Name,  TString sfFile, bool isel, TString Type)
 						}
 					if(keyname.Contains("eff"))
 						eliso_mceff = (TH2F*)dir->Get(keyname);
-					if((keyname.Contains("_corr") || keyname.Contains("_uncorr"))){		//Store Full Model Hists
+					if(keyname.Contains("_corr") ||
+					   (keyname.Contains("_smoothvar") && eliso_sf_issmooth) ||  // smoothing variations
+					   (keyname.Contains("_uncorr") && !eliso_sf_issmooth)){		//Store Full Model Hists
 							TH2F * _tempHist = (TH2F*)dir->Get(keyname);
 							if(_tempHist->Integral() == 0) continue;
 							(*_mapSysts)[keyname.Data()] = _tempHist;	
@@ -85,7 +89,9 @@ void LocalSF::initialize(TString Name,  TString sfFile, bool isel, TString Type)
 						}
 					if(keyname.Contains("eff"))
 						eltrig_mceff = (TH2F*)dir->Get(keyname);
-					if((keyname.Contains("_corr") || keyname.Contains("_uncorr"))){		//Store Full Model Hists
+					if(keyname.Contains("_corr") ||
+					   (keyname.Contains("_smoothvar") && eltrig_sf_issmooth) ||  // smoothing variations
+					   (keyname.Contains("_uncorr") && !eltrig_sf_issmooth)){		//Store Full Model Hists
 						TH2F * _tempHist = (TH2F*)dir->Get(keyname);
 						if(_tempHist->Integral() == 0) continue;
 						(*_mapSysts)[keyname.Data()] = _tempHist;	
@@ -99,7 +105,9 @@ void LocalSF::initialize(TString Name,  TString sfFile, bool isel, TString Type)
 						}
 					if(keyname.Contains("eff"))
 						elreco_mceff = (TH2F*)dir->Get(keyname);
-					if((keyname.Contains("_corr") || keyname.Contains("_uncorr"))){		//Store Full Model Hists
+					if(keyname.Contains("_corr") ||
+					   (keyname.Contains("_smoothvar") && elreco_sf_issmooth) ||  // smoothing variations
+					   (keyname.Contains("_uncorr") && !elreco_sf_issmooth)){		//Store Full Model Hists
 							TH2F * _tempHist = (TH2F*)dir->Get(keyname);
 							if(_tempHist->Integral() == 0) continue;
 							(*_mapSysts)[keyname.Data()] = _tempHist;	
@@ -160,6 +168,35 @@ void LocalSF::initialize(TString Name,  TString sfFile, bool isel, TString Type)
 
               mu_isosf_vars["MuIsoSys_corr_"+hm_sys] = (TH2F*)sffile->Get((Name+"_PtEta_All_"+sys));
           }
+	  // Load smoothed Iso SFs variations
+	  // get  iso systs with '_smoothvar_' in name -- used for smoothed SFs
+	  if(muiso_sf_issmooth){
+	    for(auto *k : *sffile->GetListOfKeys()){
+	      TString basename = Name+"_PtEta_All_smoothvar_";
+	      string fullname=k->GetName();
+	      if(fullname.find(basename)!= std::string::npos){
+		// Name without 'Name+"_PtEta_All_corr_"', e.g., 'EtaBin7_var3'
+		string sysname=fullname.substr(basename.Length());
+		// The systematic names in this vector don't match they key names in the map holding systematic histograms
+		// The part MuIsoSys_corr_ will be added later (as is the case for other mu iso variations)
+		mu_isosf_vars_names.push_back("smoothvar_"+sysname+"_up");
+		mu_isosf_vars_names.push_back("smoothvar_"+sysname+"_down");
+		string upsys="MuIsoSys_corr_smoothvar_"+sysname+"_up";
+		string downsys="MuIsoSys_corr_smoothvar_"+sysname+"_down";
+
+		// The 'smoothvar' Histograms are defined as difference to nominal, as is the case in the electron channel
+		// Add nominal here and create up and down variations using the same covention as muon systematics
+		TH2F* hup = (TH2F*) sffile->Get(fullname.c_str())->Clone(upsys.c_str());
+		hup->Add(muiso_sf);
+		mu_isosf_vars[upsys] = hup;
+		TH2F* hdown = (TH2F*) sffile->Get(fullname.c_str())->Clone(downsys.c_str());
+		hdown->Scale(-1.);
+		hdown->Add(muiso_sf);
+		mu_isosf_vars[downsys] = hdown;
+	      }
+	    }
+	  }
+	  //End loading smoothed SFs variations
       }
       TString mceffname = Name.Replace(4,2,"MCEff") + "_PtEta_All";
       muiso_mceff = (TH2F*)sffile->Get(mceffname);
@@ -200,6 +237,34 @@ void LocalSF::initialize(TString Name,  TString sfFile, bool isel, TString Type)
               }
           }
       }
+      // Load smoothed Trig SFs variations
+      // In principle the same as for Iso and could be handled by common function.
+      // However, magic names slightly different here
+      if(mutrig_sf_issmooth){
+	for(auto *k : *sffile->GetListOfKeys()){
+	  TString basename = Name+"_PtEta_All_smoothvar_";
+	  string fullname=k->GetName();
+	  if(fullname.find(basename)!= std::string::npos){
+	    // Name without 'Name+"_PtEta_All_smoothvar_"', e.g., 'EtaBin7_var3'
+	    string sysname=fullname.substr(basename.Length());
+	    mu_trigsf_vars_names.push_back("smoothvar_"+sysname+"_up");
+	    mu_trigsf_vars_names.push_back("smoothvar_"+sysname+"_down");
+	    string upsys="MuTrigSys_PtEta_corr_smoothvar_"+sysname+"_up";
+	    string downsys="MuTrigSys_PtEta_corr_smoothvar_"+sysname+"_down";
+	    // The '*_smoothvar_*' Histograms are defined as difference to nominal, as is the case in the electron channel
+	    // Add nominal here and create up and down variations using the same covention as muon systematics
+	    TH2F* hup = (TH2F*) sffile->Get(fullname.c_str())->Clone(upsys.c_str());
+	    hup->Add(mutrig_sf);
+	    mu_trigsf_vars[upsys] = hup;
+	    TH2F* hdown = (TH2F*) sffile->Get(fullname.c_str())->Clone(downsys.c_str());
+	    hdown->Scale(-1.);
+	    hdown->Add(mutrig_sf);
+	    mu_trigsf_vars[downsys] = hdown;
+	  }
+	}
+      }
+      //End loading smoothed SFs variations
+
       if(!mutrig_doEtaPhi){
           TString mceffname = Name.Replace(5,2,"MCEff") +  "_PtEta_All";
           mutrig_mceff     = (TH2F*)sffile->Get(mceffname);
@@ -254,6 +319,22 @@ void LocalSF::initialize_all(){
 
     m_calibPath = m_config->getStringParam("CALIBCORRPATH","/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/corrections/");
     m_calibTag  = m_config->getStringParam("CALIBCORRTAG","2018_v00/");
+    elreco_sf_issmooth=m_config->getBoolParam("ELECSF_USR_RECO_SMOOTHED");
+    eliso_sf_issmooth=m_config->getBoolParam("ELECSF_USR_ISO_SMOOTHED");
+    elid_sf_issmooth=m_config->getBoolParam("ELECSF_USR_ID_SMOOTHED");
+    eltrig_sf_issmooth=m_config->getBoolParam("ELECSF_USR_TRIG_SMOOTHED");
+    muiso_sf_issmooth = m_config->getBoolParam("MUONSF_USR_ISO_SMOOTHED");
+    mutrig_sf_issmooth = m_config->getBoolParam("MUONSF_USR_TRIG_SMOOTHED");
+
+    if(mutrig_doEtaPhi && mutrig_sf_issmooth){
+      std::cerr << "Smoothing of eta phi SFs not implemented" << std::endl;
+    }
+    if(m_config->getBoolParam("MUONSF_USR_RECO_SMOOTHED") or m_config->getBoolParam("MUONSF_USR_TTVA_SMOOTHED")){
+      std::cerr << "Smoothing of muon reco or ttva SF not implemented" << std::endl;
+    }
+    // ttva and reco SF not as a function of pt(?), so smoothing makes little sense
+    // if they should be smoothed in the future, it needs to be implemented below (in particular in 'initialize')
+    
     std::string correctionFile;
     correctionFile = m_config->getStringParam("ELECSF_USR_RECO", "");
     if(correctionFile != "") {
@@ -332,15 +413,36 @@ void LocalSF::applyLocalSF(std::vector<TLorentzVector> * recoleps, double &weigh
 
 double LocalSF::GetElecSF(TLorentzVector *lep, std::string pfx){
     TString tpfx(pfx);
-		double temp = 1.;
-    if(tpfx.Contains("reco") && elreco_sf) 
-			temp =elreco_sf->GetBinContent(elreco_sf->FindBin(lep->Pt(), lep->Eta()));
-    if(tpfx.Contains("id") && elid_sf) 
-			temp = elid_sf->GetBinContent(elid_sf->FindBin(lep->Pt(), lep->Eta()));
-    if(tpfx.Contains("iso") && eliso_sf) 
-			temp = eliso_sf->GetBinContent(eliso_sf->FindBin(lep->Pt(), lep->Eta()));
-    if(tpfx.Contains("trig")&&  eltrig_sf)// !tpfx.Contains("eff")) 
-			temp = eltrig_sf->GetBinContent(eltrig_sf->FindBin(lep->Pt(), lep->Eta()));
+    double temp = 1.;
+    if(tpfx.Contains("reco") && elreco_sf){
+      temp =elreco_sf->GetBinContent(elreco_sf->FindBin(lep->Pt(), lep->Eta()));
+      if(elreco_sf_issmooth && lep->Pt() < smooth_sf_minpt){
+	std::cerr << "Smoothed el reco  SF does not support pt < "<< smooth_sf_minpt/1e3 << " GeV" << std::endl;
+	std::cerr << "pT is " << lep->Pt() << std::endl;
+      }
+    }
+    if(tpfx.Contains("id") && elid_sf){
+      temp = elid_sf->GetBinContent(elid_sf->FindBin(lep->Pt(), lep->Eta()));
+      if(elid_sf_issmooth && lep->Pt() < smooth_sf_minpt){
+	std::cerr << "Smoothed el id  SF does not support pt < "<< smooth_sf_minpt/1e3 << " GeV" << std::endl;
+	std::cerr << "pT is " << lep->Pt() << std::endl;
+      }
+    }
+    if(tpfx.Contains("iso") && eliso_sf){
+      temp = eliso_sf->GetBinContent(eliso_sf->FindBin(lep->Pt(), lep->Eta()));
+      if(eliso_sf_issmooth && lep->Pt() < smooth_sf_minpt){
+	std::cerr << "Smoothed el is SF does not support pt < "<< smooth_sf_minpt/1e3 << " GeV" << std::endl;
+	std::cerr << "pT is " << lep->Pt() << std::endl;
+      }
+    }
+
+    if(tpfx.Contains("trig")&&  eltrig_sf){// !tpfx.Contains("eff"))
+      temp = eltrig_sf->GetBinContent(eltrig_sf->FindBin(lep->Pt(), lep->Eta()));
+      if(eltrig_sf_issmooth && lep->Pt() < smooth_sf_minpt){
+	std::cerr << "Smoothed el trig  SF does not support pt < "<< smooth_sf_minpt/1e3 << " GeV" << std::endl;
+	std::cerr << "pT is " << lep->Pt() << std::endl;
+      }
+    }
     //if(tpfx.Contains("trigmceff")) 
         //return eltrig_mceff->GetBinContent(eltrig_mceff->FindBin(lep->Pt(), lep->Eta()));
   	if(temp!= 0.) return temp;
@@ -358,10 +460,19 @@ double LocalSF::GetMuonSF(TLorentzVector *lep, std::string pfx){
     }   
     if(tpfx.Contains("iso") && muiso_sf){
 			temp = muiso_sf->GetBinContent(muiso_sf->FindBin(lep->Pt()/1000., lep->Eta()));
+			if(muiso_sf_issmooth && lep->Pt() < smooth_sf_minpt){
+			  std::cerr << "Smoothed mu iso  SF does not support pt < "<< smooth_sf_minpt/1e3 << " GeV" << std::endl;
+			  std::cerr << "pT is " << lep->Pt() << std::endl;
+			}
     }
     if(tpfx.Contains("trig") && mutrig_sf){
-        if(!mutrig_doEtaPhi)
-					temp = mutrig_sf->GetBinContent(mutrig_sf->FindBin(lep->Pt()/1000., lep->Eta()));
+      if(!mutrig_doEtaPhi){
+	temp = mutrig_sf->GetBinContent(mutrig_sf->FindBin(lep->Pt()/1000., lep->Eta()));
+	if(mutrig_sf_issmooth && lep->Pt() < smooth_sf_minpt){
+	  std::cerr << "Smoothed mu trig  SF does not support pt < "<< smooth_sf_minpt/1e3 << " GeV" << std::endl;
+	  std::cerr << "pT is " << lep->Pt() << std::endl;
+	}
+      }
         if(mutrig_doEtaPhi){
             if(fabs(lep->Eta()) < 1.05  ){
 							temp = mutrig_sf_etaphi_barrel->GetBinContent(mutrig_sf_etaphi_barrel->FindBin( lep->Eta(), toMuTrigPhi(lep->Eta(), lep->Phi())));
@@ -376,7 +487,7 @@ double LocalSF::GetMuonSF(TLorentzVector *lep, std::string pfx){
 			temp = muttva_sf->GetBinContent(muttva_sf->FindBin(fabs(lep->Eta()), lep->Pt()/1000.  ));
     }
 
-		if(temp != 0.) return temp;
+    if(temp != 0.) return temp;
     return 1.;
 }
 
@@ -618,25 +729,25 @@ std::vector< std::string > LocalSF::InitiaSysList(std::string ch, std::string pf
 			for (hist_iter = elSystHists.begin(); hist_iter != elSystHists.end(); hist_iter++){
  				TString TSys =  hist_iter->first;
 				if(tpfx.Contains("reco") && TSys.Contains("reco"))
-					return LoopElecSyst(hist_iter->second, "reco", syspfx_elreco);
+				  return LoopElecSyst(hist_iter->second, "reco", syspfx_elreco, !elreco_sf_issmooth);
 				if(tpfx.Contains("id") && TSys.Contains("id"))
-					return LoopElecSyst(hist_iter->second, "id", syspfx_elid);
+					return LoopElecSyst(hist_iter->second, "id", syspfx_elid, !elid_sf_issmooth);
 				if(tpfx.Contains("iso") && TSys.Contains("iso"))
-					return LoopElecSyst(hist_iter->second, "iso",syspfx_eliso);
+					return LoopElecSyst(hist_iter->second, "iso",syspfx_eliso, !eliso_sf_issmooth);
       	if(tpfx.Contains("trig") && TSys.Contains("trig"))
-					return LoopElecSyst(hist_iter->second,"trig", syspfx_eltrig);
+					return LoopElecSyst(hist_iter->second,"trig", syspfx_eltrig, !eltrig_sf_issmooth);
 				}
 			}
     if(ch == "mu"){ 
         if(tpfx.Contains("reco") && mureco_sfsys)
-            return LoopMuonSyst(mureco_sf, "MuRecoSys");    
+            return LoopMuonSyst(mureco_sf, "MuRecoSys");
         if(tpfx.Contains("iso") && muiso_sfsys)
-            return LoopMuonSyst(muiso_sf, "MuIsoSys");  
+	    return LoopMuonSyst(muiso_sf, "MuIsoSys", !muiso_sf_issmooth);
         if(tpfx.Contains("ttva") && muttva_sfsys)
             return LoopMuonSyst(muttva_sf, "MuTTVASys");
         if(tpfx.Contains("trig") && mutrig_sfsys){
             if(!mutrig_doEtaPhi)
-                return LoopMuonSyst(mutrig_sf, "MuTrigSys_PtEta");
+                return LoopMuonSyst(mutrig_sf, "MuTrigSys_PtEta", !mutrig_sf_issmooth);
             if(mutrig_doEtaPhi){
                 std::cout << "doing barrel systs...." << std::endl;
                 std::vector<std::string> barrel = LoopMuonSyst(mutrig_sf_etaphi_barrel, "MuTrigSys_EtaPhi_Barrel");
@@ -654,13 +765,14 @@ std::vector< std::string > LocalSF::InitiaSysList(std::string ch, std::string pf
 }
 
 ////generate Corr and Uncorr sys list for elec, insert to new map 
-std::vector< std::string > LocalSF::LoopElecSyst(std::map<std::string, TH2F *> * hsys, std::string type,  std::string pfx){
+ std::vector< std::string > LocalSF::LoopElecSyst(std::map<std::string, TH2F *> * hsys, std::string type,  std::string pfx, bool do_uncorr){
 	std::vector< std::string > _vsys;
 	std::map<std::string,TH2F *>::const_iterator hist_iter;
   std::map<std::string, TH2F *> * _newmap = new std::map<std::string, TH2F *>();
 	for (hist_iter = hsys->begin(); hist_iter != hsys->end(); hist_iter++){
 		TString TSys =  hist_iter->first;
-		if(TSys.Contains("uncorr")){
+		// only create bin-by-bin uncorr systematics if no smoothing is applied
+		if(do_uncorr && TSys.Contains("uncorr")){
 			std::vector< std::string > _UncorrList = LoopElecUncorrSyst(hist_iter->second, pfx);
 			_vsys.insert(_vsys.end(), _UncorrList.begin(), _UncorrList.end() );
 			(*_newmap)["uncorr"] = hist_iter->second;
@@ -731,7 +843,7 @@ double LocalSF::GetElecSFSystDiff(TLorentzVector *lep, std::string pfx, std::str
 		if(tsyst.Contains("uncorr")){
 
 
-			if(!tsyst.Contains(Form("_%dBin",_nbin))) return 0.; 
+			if(!tsyst.Contains(Form("_%dBin",_nbin))) return 0.;
 			else return elid_sfuncorrsys->GetBinContent(_nbin);
 		//	else return (*(elSystHistsRemap["id"]))["uncorr"]->GetBinContent(_nbin);
 			}
@@ -771,17 +883,19 @@ double LocalSF::GetElecSFSystDown(TLorentzVector *lep, std::string pfx, std::str
 	return GetElecSF(lep, pfx) - GetElecSFSystDiff(lep, pfx, syst);
 }
 
-std::vector< std::string > LocalSF::LoopMuonSyst(TH2F * hsys,  std::string pfx){        //generate sys list for muon
+std::vector< std::string > LocalSF::LoopMuonSyst(TH2F * hsys,  std::string pfx, bool do_uncorr){        //generate sys list for muon
     std::vector< std::string > _vsys;
     std::vector< std::string > tmp_sysnames = mu_trigsf_vars_names;
     std::string sysprx_up = pfx+"_up_";
     std::string sysprx_down = pfx+"_down_";
 
-    for(int i = 0; i < hsys->GetNcells() ; i ++ ){
-        _vsys.push_back(sysprx_up + Form("%dBin",i));
-        _vsys.push_back(sysprx_down + Form("%dBin",i));
+    // only create bin-by-bin uncorr systematics if no smoothing is applied
+    if(do_uncorr){
+	for(int i = 0; i < hsys->GetNcells() ; i ++ ){
+	  _vsys.push_back(sysprx_up + Form("%dBin",i));
+	  _vsys.push_back(sysprx_down + Form("%dBin",i));
+	}
     }
-
     if(pfx == "MuRecoSys"){
         for(auto &sysname : mu_recosf_vars_names) sysname = pfx+"_corr_"+sysname;
         _vsys.insert(_vsys.end(), mu_recosf_vars_names.begin(), mu_recosf_vars_names.end());
@@ -791,7 +905,11 @@ std::vector< std::string > LocalSF::LoopMuonSyst(TH2F * hsys,  std::string pfx){
 
     if(pfx.find("MuTrigSys") != std::string::npos ){
         for(auto &sysname : tmp_sysnames){
-            sysname = pfx+"_corr_"+sysname+"_avg";
+	  sysname = pfx+"_corr_"+sysname;
+	  // smooth variations are defined as _up and _down
+	  if(sysname.find("smoothvar") == std::string::npos){
+	    sysname = sysname+"_avg";
+	  }
         } 
         _vsys.insert(_vsys.end(), tmp_sysnames.begin(), tmp_sysnames.end());
     } 

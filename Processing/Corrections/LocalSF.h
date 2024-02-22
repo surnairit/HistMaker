@@ -66,8 +66,8 @@ class LocalSF {
  private: 
   double WCalculateEl(double pt, double eta);
   TH2F* DefineMuonSystHist(TH2F * hsf, std::string pfx);
-  std::vector< std::string > LoopMuonSyst(TH2F * hsys,  std::string pfx);
-  std::vector< std::string > LoopElecSyst(std::map<std::string, TH2F *> * hsys, std::string type,  std::string pfx);
+  std::vector< std::string > LoopMuonSyst(TH2F * hsys,  std::string pfx, bool do_uncorr=false);
+  std::vector< std::string > LoopElecSyst(std::map<std::string, TH2F *> * hsys, std::string type,  std::string pfx, bool do_uncorr=false);
   std::vector< std::string > LoopElecUncorrSyst(TH2F * hsys,  std::string pfx);
   double ZCalculateEl(double pt1, double eta1, double pt2, double eta2);
   double CalculateMuVetoSF(TLorentzVector *lep);
@@ -81,6 +81,7 @@ class LocalSF {
 	std::string syspfx_eliso = "ElIsoSys";
 	std::string syspfx_eltrig = "ElTrigSys";
   TH2F  *elreco_sf=NULL, *elreco_mceff=NULL, *elid_sf=NULL,*elid_mceff=NULL, *eliso_sf=NULL, *eliso_mceff=NULL,*eltrig_sf=NULL, *eltrig_mceff=NULL; //histo for truth sfs
+  bool elreco_sf_issmooth=false, elid_sf_issmooth=false, eliso_sf_issmooth=false, eltrig_sf_issmooth=false;
   TH2F  *elreco_sfsys=NULL, *elid_sfsys=NULL, *eliso_sfsys=NULL, *eltrig_sfsys=NULL; //histo for truth sfs
   TH2F  *elreco_sfuncorrsys=NULL, *elid_sfuncorrsys=NULL, *eliso_sfuncorrsys=NULL, *eltrig_sfuncorrsys=NULL;
   TH2F  *muiso_mceff = NULL, *muiso_sf = NULL,  *muttva_sf=NULL, *muttva_mceff=NULL;   //histo for truth sfs
@@ -89,8 +90,9 @@ class LocalSF {
   TH2F  *mutrig_sf_etaphi_barrel=NULL, *mutrig_mceff_etaphi_barrel=NULL;
   TH2F  *mutrig_sf_etaphi_endcap=NULL, *mutrig_mceff_etaphi_endcap=NULL;
   //TH3F *mureco_mceff = NULL;
-
   TH2F *mureco_mceff = NULL, *mureco_sf=NULL, *mureco_sfsys=NULL;
+  bool mutrig_sf_issmooth=false, muiso_sf_issmooth=false;
+  const double smooth_sf_minpt=15e3;
 
   std::map<std::string, TH2F*> mu_recosf_vars;
   TH1F* h_mu_ptdep;
