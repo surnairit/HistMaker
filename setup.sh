@@ -14,7 +14,13 @@ lsetup cmake || echo 'cmake : ignore'
 # setup recent gcc version and boost libraries
 
 ###source /cvmfs/sft.cern.ch/lcg/views/LCG_92/x86_64-centos7-gcc62-opt/setup.sh
-localSetupROOT 6.18.04-x86_64-centos7-gcc8-opt || echo 'localSetupROOT : ignore'
+if [[ ! -z "`grep 'release 9' /etc/redhat-release`" ]]; then #Alma9
+   lsetup "views LCG_104c x86_64-el9-gcc13-opt" || echo 'localSetupROOT : ignore'
+elif [[ ! -z "`grep 'release 7' /etc/redhat-release`" ]]; then #Centos7
+   lsetup "views LCG_104c x86_64-centos7-gcc11-opt" || echo 'localSetupROOT : ignore'
+else
+   echo "This seems to be neiter CentOS7 nor Alma9... assuming ROOT is already setup..."
+fi
 
 # LHAPDF data
 

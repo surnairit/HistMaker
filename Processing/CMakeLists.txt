@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 # Locate the ROOT package and define a number of useful targets and variables.
 find_package(ROOT 6.18 CONFIG REQUIRED)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR} ${ROOT_INCLUDE_DIRS})
-include("${ROOT_DIR}/modules/RootNewMacros.cmake")
+include(${ROOT_USE_FILE})
 
 # set optimisation level
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
@@ -43,6 +43,9 @@ target_include_directories(HistMaker PUBLIC
    "${PROJECT_SOURCE_DIR}/Utils"
    "${PROJECT_SOURCE_DIR}/Yaml"
    )
+
+# ROOT dictionary
+ROOT_GENERATE_DICTIONARY(HistMaker_dict TLorentzVector.h TCut.h map.h MODULE HistMaker LINKDEF EventLoop/LinkDef.h)
 
 #  # profiling with gprof
 #  SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pg")

@@ -3,4 +3,4 @@ add_library(EventLoop EventLoop CutManager ConfigTool Selector ElectronSelector 
 target_link_libraries(EventLoop PUBLIC ROOT::Core ROOT::Hist ROOT::Tree ROOT::TreePlayer Corrections Utils Yaml)
 
 # ROOT dictionary
-ROOT_GENERATE_DICTIONARY(EventLoop_dict TLorentzVector.h TCut.h MODULE EventLoop LINKDEF EventLoop/LinkDef.h)
+# ROOT_GENERATE_DICTIONARY(EventLoop_dict TLorentzVector.h TCut.h MODULE EventLoop LINKDEF LinkDef.h)
