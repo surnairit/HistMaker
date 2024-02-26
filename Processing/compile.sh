@@ -19,4 +19,5 @@ make -j4
 mkdir $PWD/../bin
 cmake --install . --prefix $PWD/../bin
 cd -
-
+# cp build/EventLoop/libEventLoop_rdict.pcm EventLoop # the ROOT dictionary needs to be copied by hand for now
+cp build/libHistMaker_rdict.pcm bin # the ROOT dictionary needs to be copied by hand for now
