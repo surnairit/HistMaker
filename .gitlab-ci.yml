@@ -19,7 +19,6 @@ format_code:
    
    - git config --global user.name "$CERN_USER" && git config --global user.email "${CERN_USER}@CERN.CH"
    - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker
-   - git config --global token = user.personal_access_tokens.create(scopes: ['read_user', 'read_repository'], name: 'Automation token', expires_at: 365.days.from_now)
    - rm .git/hooks/post-checkout # disable git LFS, we don't need it for code formatting
    - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout ${CI_COMMIT_REF_NAME}
    - rm .git/hooks/post-commit # also need to remove this one for git LFS
