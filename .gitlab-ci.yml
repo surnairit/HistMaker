@@ -19,7 +19,7 @@ format_code:
    - git config --global user.name "$CERN_USER" && git config --global user.name "CI bot"
    - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker
    - rm .git/hooks/post-checkout # disable git LFS, we don't need it for code formatting
-   - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout $#{CI_COMMIT_REF_NAME}
+   - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout ${CI_COMMIT_REF_NAME}
  script:
     - /scripts/format_code
 #  only:
