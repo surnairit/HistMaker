@@ -1,26 +1,26 @@
 # This CI is formatting python files using the common ATLAS/XAMPP style
 stages:
-#  - format_code
+  - format_code
   - build
   - run
   - test
   
-#format_code:
-#  stage: format_code
-#  image: gitlab-registry.cern.ch/xampp/atlas-code-format
-#  variables: {
-#      yapf_dirs: 'Processing Scripts',      # yapf-format python files
-#      clang_dirs: 'Processing'              # clang-format headers and source files
-#  }
-#  before_script:
-#    - git config --global user.name "$CERN_USER" && git config --global user.name "CI bot"
-#    - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker
-#    - rm .git/hooks/post-checkout # disable git LFS, we don't need it for code formatting
-#    - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout $#{CI_COMMIT_REF_NAME}
-#  script:
-#     - /scripts/format_code
-#  only:
-#    - master
+format_code:
+ stage: format_code
+ image: gitlab-registry.cern.ch/xampp/atlas-code-format
+ variables: {
+     yapf_dirs: 'Plotting_Z Processing Scripts',      # yapf-format python files
+     clang_dirs: 'Processing'              # clang-format headers and source files
+ }
+ before_script:
+   - git config --global user.name "$CERN_USER" && git config --global user.name "CI bot"
+   - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker
+   - rm .git/hooks/post-checkout # disable git LFS, we don't need it for code formatting
+   - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout $#{CI_COMMIT_REF_NAME}
+ script:
+    - /scripts/format_code
+ only:
+   - master
 
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
