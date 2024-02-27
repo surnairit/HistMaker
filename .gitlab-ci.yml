@@ -16,7 +16,8 @@ format_code:
      clang_dirs: 'Processing'              # clang-format headers and source files
  }
  before_script:
-   - git config --global user.name "$CERN_USER" && git config --global user.name "CI bot"
+   
+   - git config --global user.name "$CERN_USER" && git config --global user.email "${CERN_USER}@CERN.CH"
    - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker
    - rm .git/hooks/post-checkout # disable git LFS, we don't need it for code formatting
    - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout ${CI_COMMIT_REF_NAME}
