@@ -4,6 +4,9 @@ stages:
   - build
   - run
   - test
+
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
   
 format_code:
  stage: format_code
@@ -19,27 +22,44 @@ format_code:
    - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout $#{CI_COMMIT_REF_NAME}
  script:
     - /scripts/format_code
- only:
-   - master
+#  only:
+  #  - master
 
-variables:
-  GIT_SUBMODULE_STRATEGY: recursive
-
-compile:
-  image: atlas/centos7-atlasos
+## Build docker image used for tests
+build_docker:
   stage: build
-  tags:
-    - cvmfs
+  variables:
+    IMAGE_DESTINATION: ${CI_REGISTRY_IMAGE}:$CI_COMMIT_REF_NAME
+    # all submodules will be cloned recursively upon start of CI job
+    GIT_SUBMODULE_STRATEGY: recursive
+    GIT_SSL_NO_VERIFY: "true"
+  image: 
+      name: gcr.io/kaniko-project/executor:debug
+      entrypoint: [""]
   script:
-    - source setup.sh
-    - cd Processing
-    - source compile.sh
-  artifacts:
-    paths:
-      - Processing/bin
-      - Processing/lib
-    expire_in: 1 week
-    when: always
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CERN_USER\",\"password\":\"$SERVICE_PASS\"}}}" > /kaniko/.docker/config.json
+    # Build and push the image from the Dockerfile at the root of the project.
+    - /kaniko/executor --context $CI_PROJECT_DIR --dockerfile $CI_PROJECT_DIR/Dockerfile --build-arg CERN_USER=${CERN_USER} --build-arg SERVICE_PASS=${SERVICE_PASS} --destination $IMAGE_DESTINATION
+    # Print the full registry path of the pushed image
+    - echo "Image pushed successfully to ${IMAGE_DESTINATION}"
+  interruptible: true
+
+
+# compile:
+#   image: atlas/centos7-atlasos
+#   stage: build
+#   tags:
+#     - cvmfs
+#   script:
+#     - source setup.sh
+#     - cd Processing
+#     - source compile.sh
+#   artifacts:
+#     paths:
+#       - Processing/bin
+#       - Processing/lib
+#     expire_in: 1 week
+#     when: always
 
 run_data_wmunu:
   image: atlas/centos7-atlasos
@@ -47,7 +67,7 @@ run_data_wmunu:
   tags:
     - cvmfs
   dependencies:
-    - compile
+    - build_docker
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -63,7 +83,7 @@ run_data_wenu:
   tags:
     - cvmfs
   dependencies:
-    - compile
+    - build_docker
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -79,7 +99,7 @@ run_mc_wmunu:
   tags:
     - cvmfs
   dependencies:
-    - compile
+    - build_docker
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -95,7 +115,7 @@ run_mc_wenu:
   tags:
     - cvmfs
   dependencies:
-    - compile
+    - build_docker
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -111,7 +131,7 @@ test_data_wmunu:
   tags:
     - cvmfs
   dependencies:
-    - run_data_wmunu
+    - build_docker
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
