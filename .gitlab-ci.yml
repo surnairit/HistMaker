@@ -25,7 +25,7 @@ format_code:
  script:
     - /scripts/format_code
  only:
-   - master
+   - merge_requests
 
 # ## Build docker image used for tests
 # build_docker:
