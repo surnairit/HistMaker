@@ -45,6 +45,7 @@ filemap["signalmc"] = ["Signal", True,
                        [process+"_passReco",\
                         #process+"_passReco_WeightVariations"
 
+
                     ]]
 filemap["signalmc_Truth"] = ["Signal", True, ["TruthSelection"]]
 

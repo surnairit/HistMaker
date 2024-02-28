@@ -272,7 +272,7 @@ bool TruthSelector::fillAll() {
                 m_smearingType == 11) {
 
                 //	cout << "TruthSelection : applying electron smearing" <<
-                //endl;
+                // endl;
                 m_smearing->getElectronSmearing(m_treeOut->genLeptons_tlv[i],
                                                 tlv, offlineWeight,
                                                 triggerWeight, m_smearingMode);
@@ -282,7 +282,7 @@ bool TruthSelector::fillAll() {
                        m_smearingType == 13) {
 
                 //	cout << "TruthSelection : applying muon smearing" <<
-                //endl;
+                // endl;
                 m_smearing->getMuonSmearing(m_treeOut->genLeptons_tlv[i], tlv,
                                             offlineWeight, triggerWeight,
                                             m_smearingMode);

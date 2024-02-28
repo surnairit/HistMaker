@@ -343,10 +343,10 @@ void MJmodules::goUncertainty() {  // do the uncertainty calculation
         // //error(MC stat)=\frac{\Sigma
         // content}{Sqrt(\Sigma\frac{content^2}{error^2})} is an approximate
         // estimation
-        double ew_stat_err_CR_loose = ApproMCStatErr(
-            hist_ew_CR_loose_vec.at(i));  // error(MC stat)=\frac{\Sigma
-                                          // content}{Sqrt(\Sigma\frac{content^2}{error^2})}
-                                          // is an approximate estimation
+        double ew_stat_err_CR_loose = ApproMCStatErr(hist_ew_CR_loose_vec.at(
+            i));  // error(MC stat)=\frac{\Sigma
+                  // content}{Sqrt(\Sigma\frac{content^2}{error^2})}
+                  // is an approximate estimation
         // float mj_stat_err_CR_loose = sqrt( total_data_CR_loose +
         // total_ew_CR_loose );//error propagation
         float mj_stat_err_CR_loose =
@@ -365,10 +365,10 @@ void MJmodules::goUncertainty() {  // do the uncertainty calculation
         // //error(MC stat)=\frac{\Sigma
         // content}{Sqrt(\Sigma\frac{content^2}{error^2})} is an approximate
         // estimation
-        double ew_stat_err_CR_tight = ApproMCStatErr(
-            hist_ew_CR_tight_vec.at(i));  // error(MC stat)=\frac{\Sigma
-                                          // content}{Sqrt(\Sigma\frac{content^2}{error^2})}
-                                          // is an approximate estimation
+        double ew_stat_err_CR_tight = ApproMCStatErr(hist_ew_CR_tight_vec.at(
+            i));  // error(MC stat)=\frac{\Sigma
+                  // content}{Sqrt(\Sigma\frac{content^2}{error^2})}
+                  // is an approximate estimation
         // float mj_stat_err_CR_tight = sqrt( total_data_CR_tight +
         // total_ew_CR_tight );
         float mj_stat_err_CR_tight =
@@ -1112,7 +1112,7 @@ std::map<std::string, float> *MJmodules::doRooFit(TH1D *hdata, TH1D *hew,
     (*fitresult)[fitrange_mj_str] = hmj->Integral(
         fitbin_down, fitbin_up);  // integral of MJ in the fit range of CR1
     //(*fitresult)[fitrange_mj_str] =
-    //MJ_free.getVal()*hmj->Integral(fitbin_down, fitbin_up);
+    // MJ_free.getVal()*hmj->Integral(fitbin_down, fitbin_up);
     (*fitresult)[fit_mj_scale_str] =
         (*fitresult)[fitrange_data_str] * (*fitresult)[mj_frac_str] /
         (*fitresult)[fitrange_mj_str];  // MJ in FR/MJ in CR1

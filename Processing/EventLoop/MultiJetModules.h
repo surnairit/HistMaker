@@ -4,7 +4,7 @@
 //	CR_tight: Control Region1,  SR with sets of isolation cuts, vector
 //	CR_loose: Control Region2,  FR with sets of isolation cuts, vector
 //	CR_loose: MJshape,         FR and CR_tight: MJ yeilding
-//SR: just for control plots, can be empty
+// SR: just for control plots, can be empty
 
 #ifndef MULTIJETMODULES_H
 #define MULTIJETMODULES_H
@@ -22,7 +22,6 @@
 #include <TCanvas.h>
 #include <TF1.h>
 #include <TFile.h>
-#include <TFile.h>
 #include <TFractionFitter.h>
 #include <TGraphErrors.h>
 #include <TH1.h>
@@ -37,8 +36,6 @@
 #include <iostream>
 #include <map>
 #include <string>
-#include <string>
-#include <vector>
 #include <vector>
 
 #include "TGraphPainter.h"

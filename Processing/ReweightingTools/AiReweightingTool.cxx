@@ -90,9 +90,9 @@ AiReweightingTool::AiReweightingTool(
                         .c_str());
 
                 //	cout <<
-                //source+"/a"+ss.str()+varnames.at(ivariable)+polnames[ibosons]
+                // source+"/a"+ss.str()+varnames.at(ivariable)+polnames[ibosons]
                 //<< " " << buffersource << endl; 	cout <<
-                //target+"/a"+ss.str()+varnames.at(ivariable)+polnames[ibosons]
+                // target+"/a"+ss.str()+varnames.at(ivariable)+polnames[ibosons]
                 //<< " " << buffertarget << endl;
 
                 // Test the histo presence

@@ -1403,9 +1403,8 @@ struct CustomOpApi {
 
     template <typename T>  // T is only implemented for std::vector<float>,
                            // std::vector<int64_t>, float, int64_t, and string
-                           T KernelInfoGetAttribute(
-                               _In_ const OrtKernelInfo* info,
-                               _In_ const char* name);
+    T KernelInfoGetAttribute(_In_ const OrtKernelInfo* info,
+                             _In_ const char* name);
 
     OrtTensorTypeAndShapeInfo* GetTensorTypeAndShape(
         _In_ const OrtValue* value);

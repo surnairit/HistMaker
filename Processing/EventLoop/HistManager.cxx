@@ -213,7 +213,7 @@ bool HistManager::Book(string suffix, bool DEBUG) {
                         StringSplit(histos[i][5], ",", bins2);
 
                         //} else if( nBinsX==0 && histos[i].size() == (unsigned
-                        //int)(7) )
+                        // int)(7) )
                     } else if (checkbins.size() > 1 &&
                                histos[i].size() == (unsigned int)(7))
                         StringSplit(histos[i][3], ",", bins);

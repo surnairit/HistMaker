@@ -147,20 +147,20 @@ bool ElectronSelector::fillSelected() {
 
                 //	cout << "Data1 "<< (*m_treeIn->el_uncalib_pt)[*it] << "
                 //" << pt << " " << m_elecCalibSysVar << " " <<
-                //m_elecCalibSysBinNb << endl;
+                // m_elecCalibSysBinNb << endl;
 
                 pt = m_momcorr->getScaleCorrection(
                     (*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it]);
 
                 //	cout << "Data2 "<< (*m_treeIn->el_uncalib_pt)[*it] << "
                 //" << pt << " " << m_elecCalibSysVar << " " <<
-                //m_elecCalibSysBinNb << endl;
+                // m_elecCalibSysBinNb << endl;
 
             } else if (m_isMC) {
 
                 //	cout << "MC1 "<< (*m_treeIn->el_uncalib_pt)[*it] << " "
                 //<< pt << " " << m_elecCalibSysVar << " " <<
-                //m_elecCalibSysBinNb << " "  << selObjects.size() << endl;
+                // m_elecCalibSysBinNb << " "  << selObjects.size() << endl;
 
                 // when seed=-1, seed increments normally in m_momcorr. Reseed
                 // every 1000th electron.

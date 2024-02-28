@@ -151,8 +151,8 @@ void dofit(string file) {
         range_up = 100.e3;
         svar = "E_{T}#{miss}[MeV]";
     }
-    // if(Tvar.Contains("Pt"))	 {range_down = 25.; range_up = 34.; if(isMu) svar
-    // = "muon p_{T}[GeV]"; else svar = "elec p_{T}[GeV]"; }
+    // if(Tvar.Contains("Pt"))	 {range_down = 25.; range_up = 34.; if(isMu)
+    // svar = "muon p_{T}[GeV]"; else svar = "elec p_{T}[GeV]"; }
     if (Tvar.Contains("Pt")) {
         range_down = 25.e3;
         range_up = 100.e3;
@@ -167,8 +167,8 @@ void dofit(string file) {
         svar = "delta Phi";
     }  // delta Phi
 
-    // vector<int> bin = {0,2,3,4,5,6,7,8};		//step : 0.05 of ptcone20/pT
-    // non-hard coded prefer
+    // vector<int> bin = {0,2,3,4,5,6,7,8};		//step : 0.05 of
+    // ptcone20/pT non-hard coded prefer
     vector<int> bin;
     bin.push_back(0);
     bin.push_back(iso_cut / 0.05);
