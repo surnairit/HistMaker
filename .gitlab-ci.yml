@@ -133,7 +133,7 @@ test_data_wmunu:
   tags:
     - cvmfs
   dependencies:
-    - compile
+    - run_data_wmunu
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
