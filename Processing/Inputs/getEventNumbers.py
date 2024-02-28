@@ -33,10 +33,10 @@ def getEventNumbers(listfile):
                ntot = ntot+getentries(bbb, "treeAnaWZ")
          lines_out.append(aaa+' '+str(ntot)+'\n')
 
-    # overwrite listfile with event numbers added
-    with open(listfile, 'w') as f_out:
-        for line in lines_out:
-            f_out.write(line)
+   # overwrite listfile with event numbers added
+   with open(listfile, 'w') as f_out:
+       for line in lines_out:
+           f_out.write(line)
 
 
 if __name__ == "__main__":
