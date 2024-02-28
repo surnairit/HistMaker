@@ -34,14 +34,14 @@ def getEventNumbers(listfile):
          lines_out.append(aaa+' '+str(ntot)+'\n')
 
     # overwrite listfile with event numbers added
-   with open(listfile,'w') as f_out:
-      for line in lines_out:
-         f_out.write(line)
+    with open(listfile, 'w') as f_out:
+        for line in lines_out:
+            f_out.write(line)
 
 
 if __name__ == "__main__":
-   import sys
-   if len(sys.argv) != 2:
-      print("ERROR expected exactly 1 argument (the list file)")
-      sys.exit(0)
-   getEventNumbers(sys.argv[1])
+    import sys
+    if len(sys.argv) != 2:
+        print("ERROR expected exactly 1 argument (the list file)")
+        sys.exit(0)
+    getEventNumbers(sys.argv[1])
