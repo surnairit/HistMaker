@@ -6,7 +6,10 @@ import os
 
 def getentries(filename, treename="tr"):
    """Return the number of entries for tree in filename"""
+   # print(filename)
    with ur.open(filename) as file:
+      if not treename in file:
+         return 0
       tr = file[treename]
       return tr.num_entries
 
@@ -25,6 +28,8 @@ def getEventNumbers(listfile):
          with open(WZDIR+'/Inputs/'+aaa) as file_aaa:
             for bbb in file_aaa:
                bbb = bbb.replace('\n','') 
+               if bbb[-5:] != ".root":
+                  continue
                ntot = ntot+getentries(bbb, "treeAnaWZ")
          lines_out.append(aaa+' '+str(ntot)+'\n')
 
