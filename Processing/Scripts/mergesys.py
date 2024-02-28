@@ -41,10 +41,14 @@ filemap = {}
 # filemap["data"] = ["Data", False,\
 #                    [process+"_passReco",\
 #                     process+"_passReco_WeightVariations"]]
-filemap["signalmc"] = ["Signal", True,
-                       [process+"_passReco"
-                        #process+"_passReco_WeightVariations"
-                    ]]
+filemap["signalmc"] = [
+    "Signal",
+    True,
+    [
+        process + "_passReco"
+        #process+"_passReco_WeightVariations"
+    ]
+]
 filemap["signalmc_Truth"] = ["Signal", True, ["TruthSelection"]]
 
 filemap["signalmc_failReco_passTruth"] \
