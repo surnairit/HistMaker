@@ -57,7 +57,7 @@ filemap["signalmc_failReco_passTruth"] \
 filemap["signalmc_passReco_failTruth"]\
     = ["Signal", False, [process+"_passReco_failTruth"]]
 
-filemap["background"]= ["BG", False, [process + "_passReco"]]
+filemap["background"] = ["BG", False, [process + "_passReco"]]
 
 filemap["ElIdSys"] = ["_SFid", True, [process + "_passReco_WeightVariations"]]
 
