@@ -12,8 +12,9 @@ format_code:
  stage: format_code
  image: gitlab-registry.cern.ch/xampp/atlas-code-format
  variables: {
-     yapf_dirs: 'Plotting_Z Processing Scripts',      # yapf-format python files
-     clang_dirs: 'Processing'              # clang-format headers and source files
+     yapf_dirs: 'Plotting_Z Processing Scripts',  # yapf-format python files
+     clang_dirs: 'Processing',                    # clang-format headers and source files
+     GIT_SUBMODULE_STRATEGY: recursive            # do no try to format code in submodules
  }
  before_script:
    - git config --global user.name "$CERN_USER" && git config --global user.email "${CERN_USER}@CERN.CH"
@@ -26,8 +27,6 @@ format_code:
     - /scripts/format_code
  rules:
    - if: $CI_COMMIT_AUTHOR == "$CERN_USER" # do not try to format_code if CI just pushed a commit
-     when: manual
-   - if: $CI_PIPELINE_SOURCE != "merge_request_event" # only run on merge requests
      when: manual
    - when: on_success
 
