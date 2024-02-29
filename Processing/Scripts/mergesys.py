@@ -41,10 +41,14 @@ filemap = {}
 # filemap["data"] = ["Data", False,\
 #                    [process+"_passReco",\
 #                     process+"_passReco_WeightVariations"]]
-filemap["signalmc"] = ["Signal", True,
-                       [process+"_passReco",\
-                        #process+"_passReco_WeightVariations"
-                    ]]
+filemap["signalmc"] = [
+    "Signal",
+    True,
+    [
+        process + "_passReco"
+        #process+"_passReco_WeightVariations"
+    ]
+]
 filemap["signalmc_Truth"] = ["Signal", True, ["TruthSelection"]]
 
 filemap["signalmc_failReco_passTruth"] \
@@ -53,17 +57,15 @@ filemap["signalmc_failReco_passTruth"] \
 filemap["signalmc_passReco_failTruth"]\
     = ["Signal", False, [process+"_passReco_failTruth"]]
 
-filemap["background"] = ["BG", False, [process+"_passReco"]]
+filemap["background"] = ["BG", False, [process + "_passReco"]]
 
-filemap["ElIdSys"] = ["_SFid", True, [process+"_passReco_WeightVariations"]]
+filemap["ElIdSys"] = ["_SFid", True, [process + "_passReco_WeightVariations"]]
 
-filemap["ElIdReco"] = ["_SFreco", True, [process+"_passReco_WeightVariations"]]
-
+filemap["ElIdReco"] = ["_SFreco", True, [process + "_passReco_WeightVariations"]]
 
 # open output file
 outfile = ROOT.TFile(outfilename, "RECREATE")
 sysmap = {}
-
 
 # loop over directories
 for directory in os.listdir(basedirectory):
@@ -71,7 +73,7 @@ for directory in os.listdir(basedirectory):
 
     # for safety skip files that are not directories
     if not os.path.isdir(fulldir): continue
-    
+
     # look at all files
     for infile in os.listdir(fulldir):
 
@@ -87,7 +89,6 @@ for directory in os.listdir(basedirectory):
         if not file.IsOpen():
             print 'Problem with file', infile
             continue
-
 
     processTruth = filemap[type][1]
     print infile, type, processTruth
@@ -118,17 +119,17 @@ for directory in os.listdir(basedirectory):
             if len(histlist) != 1:
                 print "No or multiple cutflow histos found, exit."
                 exit(1)
-            cut = "_cut%i" % (cfdir.Get(histlist[0]).GetNbinsX()-1)
+            cut = "_cut%i" % (cfdir.Get(histlist[0]).GetNbinsX() - 1)
 
         print dirname, isWeightVar, cut
-        
+
         histlist = [key.GetName() for key in dir.GetListOfKeys() \
                     if histfilter.match(key.GetName())!=None\
                     and key.GetName().find(cut)>0]
 
         if not processTruth:
             histlist = [h for h in histlist if not 'Truth' in h]
-    
+
         outfile.cd()
 
         if not isWeightVar:
@@ -151,13 +152,13 @@ for directory in os.listdir(basedirectory):
 
             sysname = h.GetName().split(cut)[1].strip("_")
             if sysname.find("_") >= 0:
-                basesysname = sysname.split("_",1)[0]
-                restsysname = sysname.split("_",1)[1]
+                basesysname = sysname.split("_", 1)[0]
+                restsysname = sysname.split("_", 1)[1]
             else:
                 num = re.findall(r'\d+', sysname)[0]
                 basesysname = sysname.replace(num, "")
                 restsysname = sysname
-            if type == "data": basesysname = "data_"+basesysname
+            if type == "data": basesysname = "data_" + basesysname
             #print sysname, basesysname, restsysname
 
             if not basesysname in sysmap:
@@ -166,7 +167,7 @@ for directory in os.listdir(basedirectory):
                 sysmap[basesysname] = 1
 
             outfile.cd(basesysname)
-            h.SetNameTitle(hname+"_"+restsysname, hname+"_"+restsysname)
+            h.SetNameTitle(hname + "_" + restsysname, hname + "_" + restsysname)
             h.Write()
 
     file.Close()
@@ -175,6 +176,3 @@ outfile.Close()
 
 print
 print sysmap
-
-
-

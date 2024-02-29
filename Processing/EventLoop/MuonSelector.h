@@ -2,60 +2,54 @@
 #define MUONSELECTOR_H
 
 #include <map>
-#include <vector>
 #include <string>
+#include <vector>
 
-#include "Selector.h"
 #include "Corrections/LocalSF.h"
 #include "Corrections/SagittaCorrection.h"
+#include "Selector.h"
 
 class MuonSelector : public Selector {
 
- public:
- 
-  MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config, bool isMC, LocalSF *m_localSF);
-  ~MuonSelector() {}
+   public:
+    MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
+                 string cutname, string cutfile, ConfigTool* config, bool isMC,
+                 LocalSF* m_localSF);
+    ~MuonSelector() {}
 
-  void clear() { m_treeOut->clearMuons(); }
+    void clear() { m_treeOut->clearMuons(); }
 
-  // calculate object weights
-  // - idx : electron index
-  // - wtype : type of weight; see Selector.h
-  // - mode : 0 = scale factor; 1 = MC efficiency
-  double getWeight(Selector::WeightType wtype=Selector::Total, unsigned int idx=0, int mode=0);
+    // calculate object weights
+    // - idx : electron index
+    // - wtype : type of weight; see Selector.h
+    // - mode : 0 = scale factor; 1 = MC efficiency
+    double getWeight(Selector::WeightType wtype = Selector::Total,
+                     unsigned int idx = 0, int mode = 0);
 
-  // fill transient tree with selected electrons
-  bool fillSelected();
+    // fill transient tree with selected electrons
+    bool fillSelected();
 
-  LocalSF *m_SF;
+    LocalSF* m_SF;
 
-  SagittaCorrection* m_sagcorr;
+    SagittaCorrection* m_sagcorr;
 
- private:
-  
-  bool m_isReqMedium, m_isReqTight, m_isIsolated, m_isTriggerMatched;
-  bool m_weightsSet;
+   private:
+    bool m_isReqMedium, m_isReqTight, m_isIsolated, m_isTriggerMatched;
+    bool m_weightsSet;
 
-  enum KinType { CMB,
-		 MS,
-		 ID,
-		 CMB_uncalib,
-		 MS_uncalib,
-		 ID_uncalib,
-		 Unknown };
-  KinType toEnum(std::string kintype);
-  KinType m_kinType;
-  
-  string m_muonPtSystCP;
+    enum KinType { CMB, MS, ID, CMB_uncalib, MS_uncalib, ID_uncalib, Unknown };
+    KinType toEnum(std::string kintype);
+    KinType m_kinType;
 
-  bool   m_userMuonSFs, m_userMuonCalib, m_storeSoftMuons;
+    string m_muonPtSystCP;
 
-  SagittaCorrection::VariationType m_muonSagittaBiasSysVar;
-  int m_muonSagittaBiasSysBinNb;
+    bool m_userMuonSFs, m_userMuonCalib, m_storeSoftMuons;
 
-  static int m_counter;
-  bool m_DEBUG;
+    SagittaCorrection::VariationType m_muonSagittaBiasSysVar;
+    int m_muonSagittaBiasSysBinNb;
 
+    static int m_counter;
+    bool m_DEBUG;
 };
 
-#endif //MUONSELECTOR_H
+#endif  // MUONSELECTOR_H

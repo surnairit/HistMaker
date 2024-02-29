@@ -1,41 +1,28 @@
 #ifndef BOOTSTRAPREWEIGHTER_H
 #define BOOTSTRAPREWEIGHTER_H
 
-#include "Reweighter.h"
-
-#include "TRandom3.h"
-
-#include <vector>
-#include <string>
-#include <iostream>
 #include <iomanip>
+#include <iostream>
+#include <string>
+#include <vector>
+
+#include "Reweighter.h"
+#include "TRandom3.h"
 
 class BootstrapReweighter : public Reweighter {
 
- public:
-  
-  BootstrapReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string name, ConfigTool* config);
-  ~BootstrapReweighter() {}
+   public:
+    BootstrapReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
+                        string name, ConfigTool* config);
+    ~BootstrapReweighter() {}
 
-  void calculateWeights();
+    void calculateWeights();
 
- private:
-  long m_counter;
-  int m_nToys;
-  int m_seed;
-  TRandom3* m_random;
-
+   private:
+    long m_counter;
+    int m_nToys;
+    int m_seed;
+    TRandom3* m_random;
 };
 
 #endif
-
-
-
-
-
-
-
-
-
-
-

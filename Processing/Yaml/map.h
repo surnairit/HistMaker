@@ -3,53 +3,53 @@
 #ifndef MAP_H_62B23520_7C8E_11DE_8A39_0800200C9A66
 #define MAP_H_62B23520_7C8E_11DE_8A39_0800200C9A66
 
-
-#include "content.h"
 #include <map>
 #include <memory>
 
-namespace YAML
-{
-	class Node;
+#include "content.h"
 
-	class Map: public Content
-	{
-	private:
-		typedef std::map <Node *, Node *, ltnode> node_map;
+namespace YAML {
+class Node;
 
-	public:
-		Map();
-		Map(const node_map& data);
-		virtual ~Map();
+class Map : public Content {
+   private:
+    typedef std::map<Node *, Node *, ltnode> node_map;
 
-		void Clear();
-		virtual Content *Clone() const;
+   public:
+    Map();
+    Map(const node_map &data);
+    virtual ~Map();
 
-		virtual bool GetBegin(std::map <Node *, Node *, ltnode>::const_iterator& it) const;
-		virtual bool GetEnd(std::map <Node *, Node *, ltnode>::const_iterator& it) const;
-		virtual std::size_t GetSize() const;
-		virtual void Parse(Scanner *pScanner, ParserState& state);
-		virtual void Write(Emitter& out) const;
+    void Clear();
+    virtual Content *Clone() const;
 
-		virtual bool IsMap() const { return true; }
+    virtual bool GetBegin(
+        std::map<Node *, Node *, ltnode>::const_iterator &it) const;
+    virtual bool GetEnd(
+        std::map<Node *, Node *, ltnode>::const_iterator &it) const;
+    virtual std::size_t GetSize() const;
+    virtual void Parse(Scanner *pScanner, ParserState &state);
+    virtual void Write(Emitter &out) const;
 
-		// ordering
-		virtual int Compare(Content *pContent);
-		virtual int Compare(Scalar *) { return 1; }
-		virtual int Compare(Sequence *) { return 1; }
-		virtual int Compare(Map *pMap);
+    virtual bool IsMap() const { return true; }
 
-	private:
-		void ParseBlock(Scanner *pScanner, ParserState& state);
-		void ParseFlow(Scanner *pScanner, ParserState& state);
-		void ParseCompact(Scanner *pScanner, ParserState& state);
-		void ParseCompactWithNoKey(Scanner *pScanner, ParserState& state);
-		
-		void AddEntry(std::unique_ptr<Node> &pKey, std::unique_ptr<Node> &pValue);
+    // ordering
+    virtual int Compare(Content *pContent);
+    virtual int Compare(Scalar *) { return 1; }
+    virtual int Compare(Sequence *) { return 1; }
+    virtual int Compare(Map *pMap);
 
-	private:
-		node_map m_data;
-	};
-}
+   private:
+    void ParseBlock(Scanner *pScanner, ParserState &state);
+    void ParseFlow(Scanner *pScanner, ParserState &state);
+    void ParseCompact(Scanner *pScanner, ParserState &state);
+    void ParseCompactWithNoKey(Scanner *pScanner, ParserState &state);
 
-#endif // MAP_H_62B23520_7C8E_11DE_8A39_0800200C9A66
+    void AddEntry(std::unique_ptr<Node> &pKey, std::unique_ptr<Node> &pValue);
+
+   private:
+    node_map m_data;
+};
+}  // namespace YAML
+
+#endif  // MAP_H_62B23520_7C8E_11DE_8A39_0800200C9A66

@@ -1,191 +1,199 @@
 #ifndef SELECTOR_H
 #define SELECTOR_H
 
-#include <vector>
-#include <sstream>
-#include <iostream>
 #include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <vector>
 
-#include "TFile.h"
-#include "TTree.h"
-#include "TLorentzVector.h"
-#include "TTreeFormula.h"
-#include "TH1D.h"
-#include "TH1F.h"
-
-#include "Utils/DBGUtils.h"
-#include "CutManager.h"
 #include "ConfigTool.h"
+#include "CutManager.h"
 #include "HistManager.h"
 #include "MiniTreeMakerCommon.h"
-#include "TransientTree.h"
 #include "Reweighters/Reweighter.h"
+#include "TFile.h"
+#include "TH1D.h"
+#include "TH1F.h"
+#include "TLorentzVector.h"
+#include "TTree.h"
+#include "TTreeFormula.h"
+#include "TransientTree.h"
+#include "Utils/DBGUtils.h"
 
 using namespace std;
 
 class Selector {
 
- protected :
+   protected:
+    // input and output trees
 
-  // input and output trees
+    MiniTreeMakerCommon* m_treeIn;
+    TransientTree* m_treeOut;
 
-  MiniTreeMakerCommon* m_treeIn; 
-  TransientTree* m_treeOut;
+    // selector type : "Electron", "Muon", "Event", "Truth"...
 
-  // selector type : "Electron", "Muon", "Event", "Truth"...
+    string m_selectorType;
 
-  string m_selectorType;
+    // analysis configuration
 
-  // analysis configuration
+    ConfigTool* m_config;
 
-  ConfigTool* m_config;
+    // to configure and interpret cuts
 
-  // to configure and interpret cuts
+    string m_cutName;
+    string m_cutFile;
+    CutManager m_objectCuts;
 
-  string m_cutName;
-  string m_cutFile;
-  CutManager m_objectCuts;
+    vector<double> nselObject;
+    vector<double> nselObjectSW2;
+    TTreeFormula* m_objectTTF;
+    vector<TTreeFormula*> m_objectTTFs;
 
-  vector<double> nselObject;
-  vector<double> nselObjectSW2;
-  TTreeFormula* m_objectTTF;
-  vector<TTreeFormula*> m_objectTTFs;
+    virtual void UpdateTTFNames(string name);
+    virtual bool checkNdata(int n_obj);
 
-  virtual void UpdateTTFNames(string name);
-  virtual bool checkNdata(int n_obj);
+    // enum for the type of weights
 
-  // enum for the type of weights
+    enum WeightType {
 
-  enum WeightType { 
+        // object-level weights (scale factors or efficiencies)
+        Reco,
+        ID,
+        Iso,
+        Offline,  // ... Reco * ID * Iso
+        Trigger,
 
-    // object-level weights (scale factors or efficiencies)
-    Reco,
-    ID, 
-    Iso, 
-    Offline,   // ... Reco * ID * Iso
-    Trigger, 
+        // event-level weights
+        PileUp,   // ... mu reweighting
+        SumET,    // ... recoil calibration
+        Zvtx,     // ... Vertex z distribution
+        PvLep,    // ... Pv+Lep scale factor
+        Gen,      // ... generator weight (typically +1/-1)
+        Truth,    // ... truth-level reweightings
+        Leptons,  // ... lepton-induced event weights
+        Total     // ... PileUp * SumET * Zvtx * PvLep * Gen * Truth * Leptons
 
-    // event-level weights
-    PileUp,    // ... mu reweighting
-    SumET,     // ... recoil calibration
-    Zvtx,      // ... Vertex z distribution
-    PvLep,     // ... Pv+Lep scale factor
-    Gen,       // ... generator weight (typically +1/-1)
-    Truth,     // ... truth-level reweightings
-    Leptons,   // ... lepton-induced event weights
-    Total      // ... PileUp * SumET * Zvtx * PvLep * Gen * Truth * Leptons
+    };
 
-  };
+    // HistManagers associated to this selector.
+    // - 1 HistManager for each cut defined in this selector;
+    //   possibly replicated for each template or theory reweighting
+    // - each HistManager carries a vector of TH1's : one for each variable to
+    // plot
 
-  // HistManagers associated to this selector.
-  // - 1 HistManager for each cut defined in this selector; 
-  //   possibly replicated for each template or theory reweighting
-  // - each HistManager carries a vector of TH1's : one for each variable to plot
-  
-  vector<HistManager*> m_histmgr;
+    vector<HistManager*> m_histmgr;
 
-  // weight variations
+    // weight variations
 
-  vector<double> m_weightVariations;
-  bool m_drawVariations;
-  float m_VarWeightAbsCut;
+    vector<double> m_weightVariations;
+    bool m_drawVariations;
+    float m_VarWeightAbsCut;
 
-  // index(w.r.t the miniTree) of selected/rejected objects
+    // index(w.r.t the miniTree) of selected/rejected objects
 
-  vector<unsigned int> m_indexPass;
-  vector<unsigned int> m_indexFail;
+    vector<unsigned int> m_indexPass;
+    vector<unsigned int> m_indexFail;
 
-  // to sort object arrays according to pT (descending)
+    // to sort object arrays according to pT (descending)
 
-  struct selObject {
-    unsigned int index;
-    double charge;
-    double offlineWeight;
-    double offlineMCEff;
-    double triggerWeight;
-    double triggerMCEff;
-    bool   triggerMatched;
-    bool   isIsolated;
-    double ptcone20;
-    double ptvarcone20topT;
-    double topoetcone20;
-    
-    TLorentzVector tlv;
-    bool operator<(const selObject& rhs)const {
-      return tlv.Pt()>rhs.tlv.Pt(); // this is not a bug!
+    struct selObject {
+        unsigned int index;
+        double charge;
+        double offlineWeight;
+        double offlineMCEff;
+        double triggerWeight;
+        double triggerMCEff;
+        bool triggerMatched;
+        bool isIsolated;
+        double ptcone20;
+        double ptvarcone20topT;
+        double topoetcone20;
+
+        TLorentzVector tlv;
+        bool operator<(const selObject& rhs) const {
+            return tlv.Pt() > rhs.tlv.Pt();  // this is not a bug!
+        }
+    };
+
+    // other flags
+
+    // ... is this MC or data?
+
+    bool m_isMC;
+
+    // ... nb of cut levels to write out
+
+    int m_nLevels;
+
+    // ... path to calibration data
+
+    string m_calibPath;
+    string m_calibTag;
+
+    // iso config
+
+    string iso_topoetcone;
+    float iso_topoet_minval;
+    float iso_topoet_maxval;
+    bool iso_topoet_dontdividebypt;
+    string iso_ptvarcone;
+    float iso_ptvar_minval;
+    float iso_ptvar_maxval;
+    bool iso_ptvar_dontdividebypt;
+
+    // ... general debugging
+
+    bool m_DEBUG;
+
+   public:
+    Selector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
+             string cutname, string cutfile, string selectortype,
+             ConfigTool* config, bool isMC);
+    Selector(){};
+    virtual ~Selector();
+
+    // main selector methods
+
+    virtual double getWeight(Selector::WeightType /* wtype */,
+                             unsigned int /* idx */) {
+        return 1.;
     }
-  };
+    virtual bool fillAll() { return true; }
+    virtual bool fillSelected() { return true; }
 
-  // other flags
+    // book keeping
 
-  // ... is this MC or data?
+    TH1D* CutFlow;
 
-  bool m_isMC;
+    void setHistograms(string path, string name, string type, int nlevels);
 
-  // ... nb of cut levels to write out
+    void addHistogramVariations(vector<string> names, vector<string> wildcards,
+                                vector<string> veto);
+    void addWeightVariations(vector<double> values);
 
-  int m_nLevels;
+    void WriteHists(string substr = "", float scale = 1., string dirsuffix = "",
+                    string hsuffix = "", bool doAll = true,
+                    bool doWeights = true);
+    void WriteHistsVeto(string substr, float scale = 1., string dirsuffix = "");
+    void Summary(float scale = 1.);
 
-  // ... path to calibration data
+    virtual void clear() = 0;
+    void UpdateFormulaLeaves();
 
-  string m_calibPath;
-  string m_calibTag;
+    string getType() { return m_selectorType; }
+    string getName() { return m_cutName; }
+    CutManager* getCutMgr() { return &m_objectCuts; }
 
-  // iso config 
-  
-  string iso_topoetcone;
-  float iso_topoet_minval;
-  float iso_topoet_maxval;
-  bool  iso_topoet_dontdividebypt;
-  string iso_ptvarcone;
-  float iso_ptvar_minval;
-  float iso_ptvar_maxval;
-  bool  iso_ptvar_dontdividebypt;
+    virtual bool selectionLoop();
+    bool passPtVarConeIso(string conetype, float minval, float maxval,
+                          std::map<std::string, float> isomap, float pt,
+                          bool dontdividebypt);
+    bool passTopoEtConeIso(string conetype, float minval, float maxval,
+                           std::map<std::string, float> isomap, float pt,
+                           bool dontdividebypt);
 
-  // ... general debugging
-
-  bool m_DEBUG;
-
- public:
-  
-  Selector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, string selectortype, ConfigTool* config, bool isMC);
-  Selector() {};
-  virtual ~Selector();
-
-  // main selector methods
-
-  virtual double getWeight(Selector::WeightType /* wtype */, unsigned int /* idx */) { return 1.; }
-  virtual bool fillAll() { return true; }
-  virtual bool fillSelected() { return true; }
-
-  // book keeping
-
-  TH1D* CutFlow;
-  
-  void setHistograms(string path, string name, string type, int nlevels);
-
-  void addHistogramVariations(vector<string> names, vector<string> wildcards, vector<string> veto);
-  void addWeightVariations(vector<double> values);
-
-  void WriteHists(string substr="", float scale=1., string dirsuffix="", string hsuffix="", bool doAll=true, bool doWeights=true);
-  void WriteHistsVeto(string substr, float scale=1., string dirsuffix="");
-  void Summary(float scale = 1.);
-    
-  virtual void clear()=0;
-  void UpdateFormulaLeaves();
-
-  string getType() { return m_selectorType; }
-  string getName() { return m_cutName; }
-  CutManager* getCutMgr() {return &m_objectCuts; }
-
-  virtual bool selectionLoop();
-  bool passPtVarConeIso (string conetype, float minval, float maxval, std::map<std::string, float> isomap, float pt, bool dontdividebypt);
-  bool passTopoEtConeIso(string conetype, float minval, float maxval, std::map<std::string, float> isomap, float pt, bool dontdividebypt);
-
-  int getCutSize();
-  virtual TH1D* getCutFlow(float scale = 1.);
-
+    int getCutSize();
+    virtual TH1D* getCutFlow(float scale = 1.);
 };
-
 
 #endif

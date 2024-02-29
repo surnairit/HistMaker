@@ -1,49 +1,49 @@
 #ifndef ELECTRONSELECTOR_H
 #define ELECTRONSELECTOR_H
 
-#include <vector>
 #include <string>
+#include <vector>
 
-#include "Selector.h"
 #include "Corrections/LocalSF.h"
 #include "Corrections/MomentumCorrection.h"
+#include "Selector.h"
 
 class ElectronSelector : public Selector {
 
- public:
- 
-  ElectronSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string cutname, string cutfile, ConfigTool* config, bool isMC, LocalSF *m_localSF);
-  ~ElectronSelector() {}
+   public:
+    ElectronSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
+                     string cutname, string cutfile, ConfigTool* config,
+                     bool isMC, LocalSF* m_localSF);
+    ~ElectronSelector() {}
 
-  void clear() { m_treeOut->clearElectrons(); }
+    void clear() { m_treeOut->clearElectrons(); }
 
-  // calculate object weights
-  // - idx : electron index
-  // - wtype : type of weight; see Selector.h
-  // - mode : 0 = scale factor; 1 = MC efficiency
-  double getWeight(Selector::WeightType wtype=Selector::Total, unsigned int idx=0, int mode=0);
+    // calculate object weights
+    // - idx : electron index
+    // - wtype : type of weight; see Selector.h
+    // - mode : 0 = scale factor; 1 = MC efficiency
+    double getWeight(Selector::WeightType wtype = Selector::Total,
+                     unsigned int idx = 0, int mode = 0);
 
-  // fill transient tree with selected electrons
-  bool fillSelected();
+    // fill transient tree with selected electrons
+    bool fillSelected();
 
- private:
+   private:
+    string m_elecPtSystCP;
 
-  string m_elecPtSystCP;
+    bool m_userElecSFs;
+    LocalSF* m_SF;
+    bool m_isReqMedium, m_isReqTight, m_isIsolated, m_isTriggerMatched;
+    bool m_weightsSet;
 
-  bool m_userElecSFs;
-  LocalSF *m_SF;
-  bool m_isReqMedium, m_isReqTight, m_isIsolated, m_isTriggerMatched;
-  bool m_weightsSet;
-  
-  bool m_userElecCalib;
-  long m_eleccounter;
-  MomentumCorrection* m_momcorr;
-  MomentumCorrection::VariationType m_elecCalibSysVar;
-  int m_elecCalibSysBinNb;
+    bool m_userElecCalib;
+    long m_eleccounter;
+    MomentumCorrection* m_momcorr;
+    MomentumCorrection::VariationType m_elecCalibSysVar;
+    int m_elecCalibSysBinNb;
 
-  static int m_counter;
-  bool m_DEBUG;
-
+    static int m_counter;
+    bool m_DEBUG;
 };
 
-#endif //ELECTRONSELECTOR_H
+#endif  // ELECTRONSELECTOR_H

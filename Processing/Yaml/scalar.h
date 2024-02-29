@@ -3,42 +3,39 @@
 #ifndef SCALAR_H_62B23520_7C8E_11DE_8A39_0800200C9A66
 #define SCALAR_H_62B23520_7C8E_11DE_8A39_0800200C9A66
 
-
-#include "content.h"
 #include <string>
 
-namespace YAML
-{
-	class Scalar: public Content
-	{
-	public:
-		Scalar();
-		Scalar(const std::string& data);
-		virtual ~Scalar();
+#include "content.h"
 
-		virtual Content *Clone() const;
+namespace YAML {
+class Scalar : public Content {
+   public:
+    Scalar();
+    Scalar(const std::string &data);
+    virtual ~Scalar();
 
-		virtual void Parse(Scanner *pScanner, ParserState& state);
-		virtual void Write(Emitter& out) const;
+    virtual Content *Clone() const;
 
-		virtual bool IsScalar() const { return true; }
+    virtual void Parse(Scanner *pScanner, ParserState &state);
+    virtual void Write(Emitter &out) const;
 
-		// extraction
-		virtual bool GetScalar(std::string& scalar) const {
-			scalar = m_data;
-			return true;
-		}
+    virtual bool IsScalar() const { return true; }
 
-		// ordering
-		virtual int Compare(Content *pContent);
-		virtual int Compare(Scalar *pScalar);
-		virtual int Compare(Sequence *) { return -1; }
-		virtual int Compare(Map *) { return -1; }
+    // extraction
+    virtual bool GetScalar(std::string &scalar) const {
+        scalar = m_data;
+        return true;
+    }
 
-	protected:
-		std::string m_data;
-	};
-}
+    // ordering
+    virtual int Compare(Content *pContent);
+    virtual int Compare(Scalar *pScalar);
+    virtual int Compare(Sequence *) { return -1; }
+    virtual int Compare(Map *) { return -1; }
 
-#endif // SCALAR_H_62B23520_7C8E_11DE_8A39_0800200C9A66
+   protected:
+    std::string m_data;
+};
+}  // namespace YAML
 
+#endif  // SCALAR_H_62B23520_7C8E_11DE_8A39_0800200C9A66

@@ -1,29 +1,58 @@
 # This CI is formatting python files using the common ATLAS/XAMPP style
 stages:
-#  - format_code
+  - format_code
   - build
   - run
   - test
-  
-#format_code:
-#  stage: format_code
-#  image: gitlab-registry.cern.ch/xampp/atlas-code-format
-#  variables: {
-#      yapf_dirs: 'Processing Scripts',      # yapf-format python files
-#      clang_dirs: 'Processing'              # clang-format headers and source files
-#  }
-#  before_script:
-#    - git config --global user.name "$CERN_USER" && git config --global user.name "CI bot"
-#    - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker
-#    - rm .git/hooks/post-checkout # disable git LFS, we don't need it for code formatting
-#    - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout $#{CI_COMMIT_REF_NAME}
-#  script:
-#     - /scripts/format_code
-#  only:
-#    - master
 
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
+
+# disable pipelines for merge requests
+include:
+  - template: 'Workflows/Branch-Pipelines.gitlab-ci.yml'
+  
+format_code:
+ stage: format_code
+ image: gitlab-registry.cern.ch/xampp/atlas-code-format
+ variables: {
+     yapf_dirs: 'Plotting_Z Processing Scripts',  # yapf-format python files
+     clang_dirs: 'Processing',                    # clang-format headers and source files
+     GIT_SUBMODULE_STRATEGY: none                 # do no try to format code in submodules
+ }
+ before_script:
+   - git config --global user.name "$CERN_USER" && git config --global user.email "${CERN_USER}@CERN.CH"
+   - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker
+   - rm .git/hooks/post-checkout # disable git LFS, we don't need it for code formatting
+   - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout ${CI_COMMIT_REF_NAME}
+   - rm .git/hooks/post-commit # also need to remove this one for git LFS
+   - rm .git/hooks/pre-push # also need to remove this one for git LFS
+ script:
+    - /scripts/format_code
+ rules:
+   - if: $CI_COMMIT_AUTHOR == "$CERN_USER" # do not try to format_code if CI just pushed a commit
+     when: manual
+   - when: on_success
+
+# ## Build docker image used for tests
+# build_docker:
+#   stage: build
+#   variables:
+#     IMAGE_DESTINATION: ${CI_REGISTRY_IMAGE}:$CI_COMMIT_REF_NAME
+#     # all submodules will be cloned recursively upon start of CI job
+#     GIT_SUBMODULE_STRATEGY: recursive
+#     GIT_SSL_NO_VERIFY: "true"
+#   image: 
+#       name: gcr.io/kaniko-project/executor:debug
+#       entrypoint: [""]
+#   script:
+#     - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CERN_USER\",\"password\":\"$SERVICE_PASS\"}}}" > /kaniko/.docker/config.json
+#     # Build and push the image from the Dockerfile at the root of the project.
+#     - /kaniko/executor --context $CI_PROJECT_DIR --dockerfile $CI_PROJECT_DIR/Dockerfile --build-arg CERN_USER=${CERN_USER} --build-arg SERVICE_PASS=${SERVICE_PASS} --destination $IMAGE_DESTINATION
+#     # Print the full registry path of the pushed image
+#     - echo "Image pushed successfully to ${IMAGE_DESTINATION}"
+#   interruptible: true
+
 
 compile:
   image: atlas/centos7-atlasos
