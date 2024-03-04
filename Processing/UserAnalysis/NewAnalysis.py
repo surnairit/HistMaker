@@ -1,54 +1,56 @@
 import os, sys, textwrap, fileinput
 
-InputSize=len(sys.argv)
-TheName=""
+InputSize = len(sys.argv)
+TheName = ""
 
-def DumpHelper() :
+
+def DumpHelper():
     print ""
     print "This macro should be used to create a user analysis skeleton derived from UserBase"
     print "Usage: python NewUserAnalysis.py AnalysisClassName (no suffxes)"
     print ""
     return
 
-def DumpCXX() :
-    TheCxxFile=open(TheName+".cxx","w")
-    TheText=textwrap.dedent("""
-#ifndef """+TheName.upper()+"""_CXX
-#define """+TheName.upper()+"""_CXX
 
-#include \""""+TheName+""".h\"
+def DumpCXX():
+    TheCxxFile = open(TheName + ".cxx", "w")
+    TheText = textwrap.dedent("""
+#ifndef """ + TheName.upper() + """_CXX
+#define """ + TheName.upper() + """_CXX
 
-"""+TheName+"""::"""+TheName+"""(MiniTreeMakerCommon* treeIn,
+#include \"""" + TheName + """.h\"
+
+""" + TheName + """::""" + TheName + """(MiniTreeMakerCommon* treeIn,
                                  TransientTree* treeOut,
                                  ConfigTool* config): UserBase(treeIn, treeOut, config) {
 
-  m_AlgName = \""""+TheName+"""\";
+  m_AlgName = \"""" + TheName + """\";
 
 }
 
 
-bool """+TheName+"""::ExecuteBeforeSelection() {
+bool """ + TheName + """::ExecuteBeforeSelection() {
 
   return true;
 
 }
 
 
-bool """+TheName+"""::ExecuteAfterSelection() {
+bool """ + TheName + """::ExecuteAfterSelection() {
 
   return true;
 
 }
 
 
-bool """+TheName+"""::ExecuteAfterSelectionFail() {
+bool """ + TheName + """::ExecuteAfterSelectionFail() {
 
   return true;
 
 }
 
 
-bool """+TheName+"""::Initialize() {
+bool """ + TheName + """::Initialize() {
 
   //Initialize your own histos.
   return true;
@@ -56,10 +58,10 @@ bool """+TheName+"""::Initialize() {
 }
 
 
-bool """+TheName+"""::Finalize() {
+bool """ + TheName + """::Finalize() {
 
   //Uncomment to create the folder that correspondto your algo and then wrtie your own histos.
-  //TDirectory* dir = gFile->mkdir( \""""+TheName+"""\" );
+  //TDirectory* dir = gFile->mkdir( \"""" + TheName + """\" );
   //dir->cd();
   //gDirectory->pwd();
   return true;
@@ -71,21 +73,22 @@ bool """+TheName+"""::Finalize() {
     TheCxxFile.write(TheText)
     return
 
+
 def DumpH():
-    TheHFile=open(TheName+".h","w")
-    TheText=textwrap.dedent("""
-#ifndef """+TheName.upper()+"""_H
-#define """+TheName.upper()+"""_H
+    TheHFile = open(TheName + ".h", "w")
+    TheText = textwrap.dedent("""
+#ifndef """ + TheName.upper() + """_H
+#define """ + TheName.upper() + """_H
 
 #include \"MiniTreeMakerCommon.h\"
 #include \"TransientTree.h\"
 #include \"ConfigTool.h\"
 #include \"UserBase.h\"
 
-class """+TheName+""" : public UserBase {
+class """ + TheName + """ : public UserBase {
   
  public:
-  """+TheName+"""(MiniTreeMakerCommon* treeIn,
+  """ + TheName + """(MiniTreeMakerCommon* treeIn,
                   TransientTree* treeOut,
                   ConfigTool* config);
   
@@ -105,59 +108,62 @@ class """+TheName+""" : public UserBase {
     TheHFile.write(TheText)
     return
 
-def UpdateModuleMK() :
-    
+
+def UpdateModuleMK():
+
     for Line in fileinput.input("module.mk", inplace=1):
-        line=Line[:-1]
-        if "FILES := UserBase" in line :
-            print line+" "+TheName
+        line = Line[:-1]
+        if "FILES := UserBase" in line:
+            print line + " " + TheName
             pass
-        else :
+        else:
             print line
             pass
         pass
     return
 
-def UpdateUserAnalysis() :
+
+def UpdateUserAnalysis():
 
     #modify the .h to include this new class
-    Hmodified=False
+    Hmodified = False
     for Line in fileinput.input("UserAnalysis.h", inplace=1):
-        line=Line[:-1]
-        if "#" not in line and not Hmodified :
-            print "#include \""+TheName+".h\""
+        line = Line[:-1]
+        if "#" not in line and not Hmodified:
+            print "#include \"" + TheName + ".h\""
             print line
-            Hmodified=True
+            Hmodified = True
             pass
-        else :
+        else:
             print line
             pass
         pass
 
-    CXXmodified=False
+    CXXmodified = False
     for Line in fileinput.input("UserAnalysis.cxx", inplace=1):
-        line=Line[:-1]
-        if "else" in line and not CXXmodified :
-            print "  else if(name==\""+TheName+"\")"
-            print "    return (UserBase*) new "+TheName+"(treeIn, treeOut, config);"
+        line = Line[:-1]
+        if "else" in line and not CXXmodified:
+            print "  else if(name==\"" + TheName + "\")"
+            print "    return (UserBase*) new " + TheName + "(treeIn, treeOut, config);"
             print line
-            CXXmodified=True
+            CXXmodified = True
             pass
-        else :
+        else:
             print line
             pass
         pass
 
     return
 
+
 try:
-    TheName=sys.argv[1]
+    TheName = sys.argv[1]
 except:
     DumpHelper()
     sys.exit()
     pass
 
-if InputSize != 2 or  TheName == "-h" or TheName == "--help" :
+if InputSize != 2 or TheName == "-h" or TheName == "--help":
     DumpHelper()
     pass
 
