@@ -3,36 +3,25 @@
 
 #include "Reweighter.h"
 
-Reweighter::Reweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut, string name, ConfigTool* config) :
-  m_treeIn(treeIn),
-  m_treeOut(treeOut),
-  m_name(name),
-  m_config(config) {
+Reweighter::Reweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
+                       string name, ConfigTool* config)
+    : m_treeIn(treeIn), m_treeOut(treeOut), m_name(name), m_config(config) {
 
-  // settings and flags
+    // settings and flags
 
-  m_DEBUG = (bool) m_config->getIntParam("DEBUGWEIGHTS");
-
+    m_DEBUG = (bool)m_config->getIntParam("DEBUGWEIGHTS");
 }
 
-
-Reweighter::~Reweighter() {
-
-}
-
+Reweighter::~Reweighter() {}
 
 vector<double> Reweighter::getWeightValues() {
 
-  return m_weightValues;
-
+    return m_weightValues;
 }
-
 
 vector<string> Reweighter::getWeightNames() {
 
-  return m_weightNames;
-
+    return m_weightNames;
 }
-
 
 #endif

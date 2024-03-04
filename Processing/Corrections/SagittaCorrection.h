@@ -1,48 +1,53 @@
 #ifndef SAGITTACORRECTION_H
 #define SAGITTACORRECTION_H
 
-#include <string>
-#include <vector>
+#include <TFile.h>
+#include <TH1.h>
+
 #include <cmath>
 #include <iostream>
+#include <string>
+#include <vector>
 
-#include "TString.h"
 #include "TMath.h"
-#include <TH1.h>
-#include <TFile.h>
+#include "TString.h"
 
+class SagittaCorrection {
 
-class SagittaCorrection { 
- 
- public: 
- 
-  // variations
-  enum VariationType { 
-    Nominal,
-    statUp, statDown,
-    OffsetUp, OffsetDown,
-    None
-  };
-  static VariationType toEnum(std::string mode);
-  static std::string toString(SagittaCorrection::VariationType var);
+   public:
+    // variations
+    enum VariationType {
+        Nominal,
+        statUp,
+        statDown,
+        OffsetUp,
+        OffsetDown,
+        None
+    };
+    static VariationType toEnum(std::string mode);
+    static std::string toString(SagittaCorrection::VariationType var);
 
-  SagittaCorrection();
-  virtual ~SagittaCorrection();
+    SagittaCorrection();
+    virtual ~SagittaCorrection();
 
-  void  initialize(TString File, bool applyOnData=true);
-  void  finalize();
+    void initialize(TString File, bool applyOnData = true);
+    void finalize();
 
-  double getSagittaBias(float eta);
-  float  getSagittaCorrection(float pt, float eta, float charge, bool isMC=false, VariationType var=Nominal, int binsyst=-1);
-  void   applySagittaCorrection(std::vector<float> * mu_pt, std::vector<float> * mu_eta, std::vector<float> * mu_charge,  std::vector<float> * mu_pt_corr);
-  int getDeltaBin(double eta) ;
- private:
+    double getSagittaBias(float eta);
+    float getSagittaCorrection(float pt, float eta, float charge,
+                               bool isMC = false, VariationType var = Nominal,
+                               int binsyst = -1);
+    void applySagittaCorrection(std::vector<float>* mu_pt,
+                                std::vector<float>* mu_eta,
+                                std::vector<float>* mu_charge,
+                                std::vector<float>* mu_pt_corr);
+    int getDeltaBin(double eta);
 
-  TFile* m_file; 
-  TH1D*  m_sagittaBias;
-  TH1D*  m_uncOffset;
-  bool   m_applyOnData;
-
-}; 
+   private:
+    TFile* m_file;
+    TH1D* m_sagittaBias;
+    TH1D* m_uncOffset;
+    bool m_applyOnData;
+};
 
 #endif
