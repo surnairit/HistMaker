@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <regex>
 
 #include "Corrections/LocalSF.h"
 #include "Reweighter.h"
@@ -48,6 +49,9 @@ class SFReweighter : public Reweighter {
     void readSystematicsList();
 
     void updateSFMaps();
+
+    void filterSysts(std::vector<std::string> patterns);
+    std::vector<std::string> filterNames(const std::vector<std::string>& names, const std::vector<std::string>& patterns);
 };
 
 #endif
