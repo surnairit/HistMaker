@@ -3,7 +3,7 @@ void drawHistos(TCanvas& c, TH1* hold, TH1* hnew, TH1* hdiff, string pdfname) {
     gStyle->SetOptStat(0);
     hdiff->SetTitle((hdiff->GetTitle() + string(" Ratio")).c_str());
     hold->SetTitle((hold->GetTitle() + string(" old")).c_str());
-    hnew->SetTitle((hold->GetTitle() + string(" new")).c_str());
+    hnew->SetTitle((hnew->GetTitle() + string(" new")).c_str());
     hold->SetLineColor(kRed);
     hnew->SetLineColor(kGreen);
     c.cd(1);
