@@ -1,4 +1,4 @@
-int validation(string newname, string oldname, string dirname, string pdfname) {
+int validation(string newname, string oldname, string dirname, string pdfname, bool docutflow=true) {
 
     gErrorIgnoreLevel = kWarning;
 
@@ -8,21 +8,23 @@ int validation(string newname, string oldname, string dirname, string pdfname) {
     TFile* fNew = TFile::Open(newname.c_str());
     TFile* fOld = TFile::Open(oldname.c_str());
 
-    TH1* newCF = (TH1*)fNew->Get((dirname + "CutFlow").c_str());
-    TH1* oldCF = (TH1*)fOld->Get((dirname + "CutFlow").c_str());
+    if (docutflow) {    
+	TH1* newCF = (TH1*)fNew->Get((dirname + "CutFlow").c_str());
+	TH1* oldCF = (TH1*)fOld->Get((dirname + "CutFlow").c_str());
 
-    c.Print((pdfname + "[").c_str());
-    cout << "Histogram comparisons:" << endl;
+	c.Print((pdfname + "[").c_str());
+	cout << "Histogram comparisons:" << endl;
 
-    newCF->Add(oldCF, -1);
-    if (newCF->GetSumOfWeights() != 0.)
-        iok++;
-    newCF->Draw();
-    c.Print(pdfname.c_str());
-    cout << " - " << setw(40) << oldCF->GetName() << "   "
-         << (newCF->GetSumOfWeights() / oldCF->GetSumOfWeights()) * 100. << " %"
-         << endl;
-
+	newCF->Add(oldCF, -1);
+	if (newCF->GetSumOfWeights() != 0.)
+	    iok++;
+	newCF->Draw();
+	c.Print(pdfname.c_str());
+	cout << " - " << setw(40) << oldCF->GetName() << "   "
+	     << (newCF->GetSumOfWeights() / oldCF->GetSumOfWeights()) * 100. << " %"
+	     << endl;
+    }
+    
     fNew->cd(dirname.c_str());
     TKey* key;
     TIter next(gDirectory->GetListOfKeys());

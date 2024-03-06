@@ -202,3 +202,37 @@ test_mc_wenu:
     expire_in: 1 week
     when: always
 
+test_mc_sys_wmunu:
+  image: atlas/centos7-atlasos
+  stage: test
+  tags:
+    - cvmfs
+  dependencies:
+    - run_mc_wmunu
+  script:
+    - source setup.sh
+    - echo "$SERVICE_PASS" | kinit $CERN_USER
+    - root -l -b -q '${WZDIR}/Inputs/Samples_CItests/validation.C("wmunu_mc.root","${WZDIR}/Inputs/Samples_CItests/wmunu_mc.root","WplusmunuSelection_WeightVariations","wmunu_mc_sys.pdf",false)'
+  artifacts:
+    paths:
+      - wmunu_mc_sys.pdf
+    expire_in: 1 week
+    when: always
+
+test_mc_sys_wenu:
+  image: atlas/centos7-atlasos
+  stage: test
+  tags:
+    - cvmfs
+  dependencies:
+    - run_mc_wenu
+  script:
+    - source setup.sh
+    - echo "$SERVICE_PASS" | kinit $CERN_USER
+    - root -l -b -q '${WZDIR}/Inputs/Samples_CItests/validation.C("wenu_mc.root","${WZDIR}/Inputs/Samples_CItests/wenu_mc.root","WplusenuSelection_WeightVariations","wenu_mc_sys.pdf",false)'
+  artifacts:
+    paths:
+      - wenu_mc_sys.pdf
+    expire_in: 1 week
+    when: always
+
