@@ -4,6 +4,7 @@ int validation(string newname, string oldname, string dirname, string pdfname, b
 
     int iok = 0;
     TCanvas c;
+    c.Print((pdfname + "[").c_str());
 
     TFile* fNew = TFile::Open(newname.c_str());
     TFile* fOld = TFile::Open(oldname.c_str());
@@ -12,7 +13,6 @@ int validation(string newname, string oldname, string dirname, string pdfname, b
 	TH1* newCF = (TH1*)fNew->Get((dirname + "CutFlow").c_str());
 	TH1* oldCF = (TH1*)fOld->Get((dirname + "CutFlow").c_str());
 
-	c.Print((pdfname + "[").c_str());
 	cout << "Histogram comparisons:" << endl;
 
 	newCF->Add(oldCF, -1);
