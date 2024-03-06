@@ -95,7 +95,7 @@ SFReweighter::SFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     std::vector<std::string> sfSystPatterns = m_config->getStringParamVec("SF_SYS_PATTERNS");
     if (sfSystPatterns.size()>0){
       std::cout << "limit SF systs to those with the following patterns: " << std::endl;
-      for(const auto& pat : patterns){
+      for(const auto& pat : sfSystPatterns){
 	std::cout << pat+"(_up|_down)*" << std::endl;
       }
       filterSysts(sfSystPatterns);
