@@ -92,13 +92,15 @@ SFReweighter::SFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     // Get whitelist of systematics patterns
     // Can be used to reduce number of systematics for tests
     // If no list given, all sytematics will be used
-    std::vector<std::string> sfSystPatterns = m_config->getStringParamVec("SF_SYS_PATTERNS");
-    if (sfSystPatterns.size()>0){
-      std::cout << "limit SF systs to those with the following patterns: " << std::endl;
-      for(const auto& pat : sfSystPatterns){
-	std::cout << pat+"(_up|_down)*" << std::endl;
-      }
-      filterSysts(sfSystPatterns);
+    std::vector<std::string> sfSystPatterns =
+        m_config->getStringParamVec("SF_SYS_PATTERNS");
+    if (sfSystPatterns.size() > 0) {
+        std::cout << "limit SF systs to those with the following patterns: "
+                  << std::endl;
+        for (const auto& pat : sfSystPatterns) {
+            std::cout << pat + "(_up|_down)*" << std::endl;
+        }
+        filterSysts(sfSystPatterns);
     }
 
     if (m_DEBUG) {
@@ -117,28 +119,32 @@ SFReweighter::SFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 }
 
 void SFReweighter::filterSysts(std::vector<std::string> patterns) {
-  cout << "SFReweighter weight names before filtering" << m_weightNames.size() << endl;
-  m_weightNames=filterNames(m_weightNames,patterns);
-  cout << "SFReweighter weight names after filtering" << m_weightNames.size() << endl;
-  elecSFsysts=filterNames(elecSFsysts,patterns);
-  muonSFsysts=filterNames(muonSFsysts,patterns);
+    cout << "SFReweighter weight names before filtering" << m_weightNames.size()
+         << endl;
+    m_weightNames = filterNames(m_weightNames, patterns);
+    cout << "SFReweighter weight names after filtering" << m_weightNames.size()
+         << endl;
+    elecSFsysts = filterNames(elecSFsysts, patterns);
+    muonSFsysts = filterNames(muonSFsysts, patterns);
 }
-  
-std::vector<std::string> SFReweighter::filterNames(const std::vector<std::string>& names, const std::vector<std::string>& patterns) {
-  std::vector<std::regex> res;
-  for(const auto& pat : patterns){
-    res.push_back(std::regex(pat+"(_up|_down)*"));
-  } 
-  std::vector<std::string> filtered_names;
-  for(auto name : names){
-    for(const auto& re : res){
-      if(std::regex_match(name, re)){
-	filtered_names.push_back(name);
-	break;
-      }
+
+std::vector<std::string> SFReweighter::filterNames(
+    const std::vector<std::string>& names,
+    const std::vector<std::string>& patterns) {
+    std::vector<std::regex> res;
+    for (const auto& pat : patterns) {
+        res.push_back(std::regex(pat + "(_up|_down)*"));
     }
-  }
-  return filtered_names;
+    std::vector<std::string> filtered_names;
+    for (auto name : names) {
+        for (const auto& re : res) {
+            if (std::regex_match(name, re)) {
+                filtered_names.push_back(name);
+                break;
+            }
+        }
+    }
+    return filtered_names;
 }
 
 void SFReweighter::calculateWeights() {
