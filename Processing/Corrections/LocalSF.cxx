@@ -549,41 +549,34 @@ void LocalSF::applyLocalSF(std::vector<TLorentzVector> *recoleps,
 double LocalSF::GetElecSF(TLorentzVector *lep, std::string pfx) {
     TString tpfx(pfx);
     double temp = 1.;
-    if (tpfx.Contains("reco") && elreco_sf) {
-        temp =
-            elreco_sf->GetBinContent(elreco_sf->FindBin(lep->Pt(), lep->Eta()));
-        if (elreco_sf_issmooth && lep->Pt() < smooth_sf_minpt) {
-            std::cerr << "Smoothed el reco  SF does not support pt < "
-                      << smooth_sf_minpt / 1e3 << " GeV" << std::endl;
-            std::cerr << "pT is " << lep->Pt() << std::endl;
-        }
-    }
-    if (tpfx.Contains("id") && elid_sf) {
-        temp = elid_sf->GetBinContent(elid_sf->FindBin(lep->Pt(), lep->Eta()));
-        if (elid_sf_issmooth && lep->Pt() < smooth_sf_minpt) {
-            std::cerr << "Smoothed el id  SF does not support pt < "
-                      << smooth_sf_minpt / 1e3 << " GeV" << std::endl;
-            std::cerr << "pT is " << lep->Pt() << std::endl;
-        }
-    }
-    if (tpfx.Contains("iso") && eliso_sf) {
-        temp =
-            eliso_sf->GetBinContent(eliso_sf->FindBin(lep->Pt(), lep->Eta()));
-        if (eliso_sf_issmooth && lep->Pt() < smooth_sf_minpt) {
-            std::cerr << "Smoothed el is SF does not support pt < "
+    double pt = lep->Pt();
+    double eta = lep->Eta();
+
+    // smoothing fit only down to 15 GeV
+    bool any_issmooth = eltrig_sf_issmooth || eliso_sf_issmooth ||
+                        elreco_sf_issmooth || elid_sf_issmooth;
+    if (any_issmooth && pt < smooth_sf_minpt) {
+        pt = smooth_sf_minpt + 1e-3;
+        // some grace, we seem to have a few events just below the threshold
+        // these should be ultimately irrelevant anyway
+        if (pt < smooth_sf_minpt * 0.95) {
+            std::cerr << "Smoothed el SF do not support pt < "
                       << smooth_sf_minpt / 1e3 << " GeV" << std::endl;
             std::cerr << "pT is " << lep->Pt() << std::endl;
         }
     }
 
+    if (tpfx.Contains("reco") && elreco_sf) {
+        temp = elreco_sf->GetBinContent(elreco_sf->FindBin(pt, eta));
+    }
+    if (tpfx.Contains("id") && elid_sf) {
+        temp = elid_sf->GetBinContent(elid_sf->FindBin(pt, eta));
+    }
+    if (tpfx.Contains("iso") && eliso_sf) {
+        temp = eliso_sf->GetBinContent(eliso_sf->FindBin(pt, eta));
+    }
     if (tpfx.Contains("trig") && eltrig_sf) {  // !tpfx.Contains("eff"))
-        temp =
-            eltrig_sf->GetBinContent(eltrig_sf->FindBin(lep->Pt(), lep->Eta()));
-        if (eltrig_sf_issmooth && lep->Pt() < smooth_sf_minpt) {
-            std::cerr << "Smoothed el trig  SF does not support pt < "
-                      << smooth_sf_minpt / 1e3 << " GeV" << std::endl;
-            std::cerr << "pT is " << lep->Pt() << std::endl;
-        }
+        temp = eltrig_sf->GetBinContent(eltrig_sf->FindBin(pt, eta));
     }
     // if(tpfx.Contains("trigmceff"))
     // return eltrig_mceff->GetBinContent(eltrig_mceff->FindBin(lep->Pt(),
@@ -611,6 +604,8 @@ double LocalSF::GetMuonSF(TLorentzVector *lep, std::string pfx) {
             std::cerr << "Smoothed mu iso  SF does not support pt < "
                       << smooth_sf_minpt / 1e3 << " GeV" << std::endl;
             std::cerr << "pT is " << lep->Pt() << std::endl;
+            temp = muiso_sf->GetBinContent(
+                muiso_sf->FindBin(smooth_sf_minpt / 1000. + 1e-3, lep->Eta()));
         }
     }
     if (tpfx.Contains("trig") && mutrig_sf) {
@@ -621,6 +616,8 @@ double LocalSF::GetMuonSF(TLorentzVector *lep, std::string pfx) {
                 std::cerr << "Smoothed mu trig  SF does not support pt < "
                           << smooth_sf_minpt / 1e3 << " GeV" << std::endl;
                 std::cerr << "pT is " << lep->Pt() << std::endl;
+                temp = mutrig_sf->GetBinContent(mutrig_sf->FindBin(
+                    smooth_sf_minpt / 1000. + 1e-3, lep->Eta()));
             }
         }
         if (mutrig_doEtaPhi) {
