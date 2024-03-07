@@ -202,8 +202,13 @@ void LocalSF::initialize(TString Name, TString sfFile, bool isel,
                     if (hm_sys.find("Down") != std::string::npos)
                         hm_sys.replace(hm_sys.find("Down"), 4, "_down");
 
-                    mu_isosf_vars["MuIsoSys_corr_" + hm_sys] =
-                        (TH2F *)sffile->Get((Name + "_PtEta_All_" + sys));
+                    if (hm_sys.find("smoothvar") != std::string::npos) {
+                        mu_isosf_vars["MuIsoSys_" + hm_sys] =
+                            (TH2F *)sffile->Get((Name + "_PtEta_All_" + sys));
+                    } else {
+                        mu_isosf_vars["MuIsoSys_corr_" + hm_sys] =
+                            (TH2F *)sffile->Get((Name + "_PtEta_All_" + sys));
+                    }
                 }
                 // Load smoothed Iso SFs variations
                 // get  iso systs with '_smoothvar_' in name -- used for
@@ -219,7 +224,7 @@ void LocalSF::initialize(TString Name, TString sfFile, bool isel,
                             // The systematic names in this vector don't match
                             // they key names
                             // in the map holding systematic histograms
-                            // The part MuIsoSys_corr_ will be added later (as
+                            // The part MuIsoSys_ will be added later (as
                             // is the case for
                             // other mu iso variations)
                             mu_isosf_vars_names.push_back("smoothvar_" +
@@ -227,9 +232,9 @@ void LocalSF::initialize(TString Name, TString sfFile, bool isel,
                             mu_isosf_vars_names.push_back("smoothvar_" +
                                                           sysname + "_down");
                             string upsys =
-                                "MuIsoSys_corr_smoothvar_" + sysname + "_up";
+                                "MuIsoSys_smoothvar_" + sysname + "_up";
                             string downsys =
-                                "MuIsoSys_corr_smoothvar_" + sysname + "_down";
+                                "MuIsoSys_smoothvar_" + sysname + "_down";
 
                             // The 'smoothvar' Histograms are defined as
                             // difference to
@@ -1165,10 +1170,11 @@ std::vector<std::string> LocalSF::LoopMuonSyst(
 
     if (pfx.find("MuTrigSys") != std::string::npos) {
         for (auto &sysname : tmp_sysnames) {
-            sysname = pfx + "_corr_" + sysname;
             // smooth variations are defined as _up and _down
-            if (sysname.find("smoothvar") == std::string::npos) {
-                sysname = sysname + "_avg";
+            if (sysname.find("smoothvar") != std::string::npos) {
+                sysname = pfx + "_" + sysname;
+            } else {
+                sysname = pfx + "_corr_" + sysname + "_avg";
             }
         }
         _vsys.insert(_vsys.end(), tmp_sysnames.begin(), tmp_sysnames.end());
@@ -1176,7 +1182,11 @@ std::vector<std::string> LocalSF::LoopMuonSyst(
 
     if (pfx == "MuIsoSys") {
         for (auto &sysname : mu_isosf_vars_names)
-            sysname = pfx + "_corr_" + sysname;
+            if (sysname.find("smoothvar") != std::string::npos) {
+                sysname = pfx + "_" + sysname;
+            } else {
+                sysname = pfx + "_corr_" + sysname;
+            }
         _vsys.insert(_vsys.end(), mu_isosf_vars_names.begin(),
                      mu_isosf_vars_names.end());
     }
@@ -1231,7 +1241,6 @@ int LocalSF::GetMuonSumNBins(std::string pfx) {
 double LocalSF::GetMuonSFSyst(TLorentzVector *lep, std::string pfx,
                               std::string syst) {  // get muec sys with giving
                                                    // sys name
-
     TString tpfx(pfx);
     TString tsyst(syst);
 
@@ -1243,7 +1252,7 @@ double LocalSF::GetMuonSFSyst(TLorentzVector *lep, std::string pfx,
             return muiso_sf->GetBinContent(_nbin);
 
         if (tsyst.Contains("MuIso") && muiso_sfsys) {
-            if (tsyst.Contains("corr"))
+            if (tsyst.Contains("corr") || tsyst.Contains("smoothvar"))
                 return mu_isosf_vars[syst]->GetBinContent(_nbin);
 
             // uncorr syst, wrong bin
@@ -1297,7 +1306,8 @@ double LocalSF::GetMuonSFSyst(TLorentzVector *lep, std::string pfx,
                  (tsyst.Contains("Endcap") && fabs(lep->Eta()) < 1.05)))
                 return sfhist->GetBinContent(_nbin);
 
-            if (tsyst.Contains("corr")) {
+            if (tsyst.Contains("corr") || tsyst.Contains("smoothvar")) {
+                mu_trigsf_vars[syst]->GetBinContent(_nbin);
                 return mu_trigsf_vars[syst]->GetBinContent(_nbin);
             }
 
