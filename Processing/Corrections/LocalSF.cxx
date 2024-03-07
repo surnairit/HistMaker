@@ -227,9 +227,9 @@ void LocalSF::initialize(TString Name, TString sfFile, bool isel,
                             mu_isosf_vars_names.push_back("smoothvar_" +
                                                           sysname + "_down");
                             string upsys =
-                                "MuIsoSys_corr_smoothvar_" + sysname + "_up";
+                                "MuIsoSys_smoothvar_" + sysname + "_up";
                             string downsys =
-                                "MuIsoSys_corr_smoothvar_" + sysname + "_down";
+                                "MuIsoSys_smoothvar_" + sysname + "_down";
 
                             // The 'smoothvar' Histograms are defined as
                             // difference to
@@ -331,8 +331,8 @@ void LocalSF::initialize(TString Name, TString sfFile, bool isel,
                         mu_trigsf_vars_names.push_back("smoothvar_" + sysname +
                                                        "_down");
                         string upsys =
-                            "MuTrigSys_PtEta_corr_smoothvar_" + sysname + "_up";
-                        string downsys = "MuTrigSys_PtEta_corr_smoothvar_" +
+                            "MuTrigSys_PtEta_smoothvar_" + sysname + "_up";
+                        string downsys = "MuTrigSys_PtEta_smoothvar_" +
                                          sysname + "_down";
                         // The '*_smoothvar_*' Histograms are defined as
                         // difference to
