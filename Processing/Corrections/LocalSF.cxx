@@ -332,8 +332,8 @@ void LocalSF::initialize(TString Name, TString sfFile, bool isel,
                                                        "_down");
                         string upsys =
                             "MuTrigSys_PtEta_smoothvar_" + sysname + "_up";
-                        string downsys = "MuTrigSys_PtEta_smoothvar_" +
-                                         sysname + "_down";
+                        string downsys =
+                            "MuTrigSys_PtEta_smoothvar_" + sysname + "_down";
                         // The '*_smoothvar_*' Histograms are defined as
                         // difference to
                         // nominal, as is the case in the electron channel
