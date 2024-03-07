@@ -1,9 +1,12 @@
-void drawHistos(TCanvas& c, TH1* hold, TH1* hnew, TH1* hdiff, string pdfname) {
+void drawHistos(TCanvas& c, TH1* hold, TH1* hnew, string pdfname) {
     gStyle->SetOptTitle(kFALSE);
     gStyle->SetOptStat(0);
-    hdiff->SetTitle((hdiff->GetTitle() + string(" Ratio")).c_str());
-    hold->SetTitle((hold->GetTitle() + string(" old")).c_str());
-    hnew->SetTitle((hnew->GetTitle() + string(" new")).c_str());
+    TH1* hdiff = (TH1*)hnew->Clone();
+    hdiff->Divide(hold);
+    hdiff->SetTitle((hnew->GetName() + string(" Ratio")).c_str());
+    hdiff->GetYaxis()->SetRangeUser(0.95, 1.05);
+    hold->SetTitle((hold->GetName() + string(" old")).c_str());
+    hnew->SetTitle((hnew->GetName() + string(" new")).c_str());
     hold->SetLineColor(kRed);
     hnew->SetLineColor(kGreen);
     c.cd(1);
@@ -40,7 +43,7 @@ int validation(string newname, string oldname, string dirname, string pdfname,
         diffCF->Add(oldCF, -1);
         if (diffCF->GetSumOfWeights() != 0.)
             iok++;
-        drawHistos(c, oldCF, newCF, diffCF, pdfname);
+        drawHistos(c, oldCF, newCF, pdfname);
         cout << "Histogram comparisons:" << endl;
         cout << " - " << setw(40) << oldCF->GetName() << "   "
              << (newCF->GetSumOfWeights() / oldCF->GetSumOfWeights()) * 100.
@@ -62,7 +65,7 @@ int validation(string newname, string oldname, string dirname, string pdfname,
         hDiff->Add(hOld, -1);
         if (hDiff->GetSumOfWeights() != 0.)
             iok++;
-        drawHistos(c, hOld, hNew, hDiff, pdfname);
+        drawHistos(c, hOld, hNew, pdfname);
         cout << "Histogram comparisons:" << endl;
         cout << " - " << setw(40) << hOld->GetName() << "   "
              << (hNew->GetSumOfWeights() / hOld->GetSumOfWeights()) * 100.
