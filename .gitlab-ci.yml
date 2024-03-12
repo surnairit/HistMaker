@@ -27,6 +27,8 @@ format_code:
    - git checkout -b ${CI_COMMIT_REF_NAME} || echo "Branch ${CI_COMMIT_REF_NAME} already exists, checking it out" && git checkout ${CI_COMMIT_REF_NAME}
    - rm .git/hooks/post-commit # also need to remove this one for git LFS
    - rm .git/hooks/pre-push # also need to remove this one for git LFS
+   - for file in `git status | grep modified | awk -F ':' '{print $2}'`; do git checkout --force $file; done # clean the weird checkout mess with LFS files
+   - git status
  script:
     - /scripts/format_code
  rules:

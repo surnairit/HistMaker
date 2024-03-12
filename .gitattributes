@@ -1,13 +1,2 @@
-CalibCorr/pdf/PDFweights_wm_2D.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/pdf/PDFweights_wm_2D_7TeV.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/pdf/PDFweights_wp_1D_7TeV.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/pdf/PDFweights_wp_2D_7TeV.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/pdf/PDFweights_wm_1D_7TeV.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/pdf/PDFweights_2Dpty.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/pdf/PDFweights_wm_1D.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/pdf/PDFweights_wp_1D.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/pdf/PDFweights_wp_2D.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/pdf/PDFweights_1Dpt.root filter=lfs diff=lfs merge=lfs -text
-CalibCorr/recoil/** filter=lfs diff=lfs merge=lfs -text
-CalibCorr/wzkin/** filter=lfs diff=lfs merge=lfs -text
-CalibCorr/ai/** filter=lfs diff=lfs merge=lfs -text
+*.root filter=lfs diff=lfs merge=lfs -text
+*.onnx filter=lfs diff=lfs merge=lfs -text
