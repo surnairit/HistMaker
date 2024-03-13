@@ -7,7 +7,7 @@ stages:
 
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
-  GIT_SUBMODULE_PATHS: Common
+  GIT_SUBMODULE_PATHS: Processing/Common
 
 # disable pipelines for merge requests
 include:
