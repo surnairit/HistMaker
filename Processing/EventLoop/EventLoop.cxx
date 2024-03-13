@@ -488,31 +488,41 @@ void EventLoop::setupReweighters() {
 
     // Initialise them
 
-  for(vector<string>::iterator iname=names.begin(); iname!=names.end(); iname++) {
- 
-    if(*iname=="Test")
-      m_reweighters.push_back(new TestReweighter(m_treeIn, m_treeOut, *iname, m_config));
-    else if(*iname=="BosonMass")
-      m_reweighters.push_back(new BosonMassReweighter(m_treeIn, m_treeOut, *iname, m_config));
-    else if(*iname=="PDF")
-      m_reweighters.push_back(new PDFReweighter(m_treeIn, m_treeOut, *iname, m_config));
-    else if(*iname=="Bootstrap")
-      m_reweighters.push_back(new BootstrapReweighter(m_treeIn, m_treeOut, *iname, m_config));
-    else if(*iname=="SF")
-      m_reweighters.push_back(new SFReweighter(m_treeIn, m_treeOut, *iname, m_config, m_localSF));
-    else if(*iname=="RecoilCalib")
-      m_reweighters.push_back(new RecoilCalibReweighter(m_treeIn, m_treeOut, *iname, m_config));
-    else if(*iname=="ElecCalib")
-      m_reweighters.push_back(new ElecCalibReweighter(m_treeIn, m_treeOut, *iname, m_config));
-    else if(*iname=="LineShape")
-      m_reweighters.push_back(new LineShapeReweighter(m_treeIn, m_treeOut, *iname, m_config));
-    else
-      std::cout << *iname << "[31m  is an unrecognised Reweighter type. Skipping[0m" << std::endl;
-    
-    if( m_DEBUG )
-      WHEREAMI();
-    std::cout << "Creating reweighter of type: " << *iname << std::endl;
-    
-  }
+    for (vector<string>::iterator iname = names.begin(); iname != names.end();
+         iname++) {
 
+        if (*iname == "Test")
+            m_reweighters.push_back(
+                new TestReweighter(m_treeIn, m_treeOut, *iname, m_config));
+        else if (*iname == "BosonMass")
+            m_reweighters.push_back(
+                new BosonMassReweighter(m_treeIn, m_treeOut, *iname, m_config));
+        else if (*iname == "PDF")
+            m_reweighters.push_back(
+                new PDFReweighter(m_treeIn, m_treeOut, *iname, m_config));
+        else if (*iname == "Bootstrap")
+            m_reweighters.push_back(
+                new BootstrapReweighter(m_treeIn, m_treeOut, *iname, m_config));
+        else if (*iname == "SF")
+            m_reweighters.push_back(new SFReweighter(
+                m_treeIn, m_treeOut, *iname, m_config, m_localSF));
+        else if (*iname == "RecoilCalib")
+            m_reweighters.push_back(new RecoilCalibReweighter(
+                m_treeIn, m_treeOut, *iname, m_config));
+        else if (*iname == "ElecCalib")
+            m_reweighters.push_back(
+                new ElecCalibReweighter(m_treeIn, m_treeOut, *iname, m_config));
+        else if (*iname == "LineShape")
+            m_reweighters.push_back(
+                new LineShapeReweighter(m_treeIn, m_treeOut, *iname, m_config));
+        else
+            std::cout
+                << *iname
+                << "[31m  is an unrecognised Reweighter type. Skipping[0m"
+                << std::endl;
+
+        if (m_DEBUG)
+            WHEREAMI();
+        std::cout << "Creating reweighter of type: " << *iname << std::endl;
+    }
 }

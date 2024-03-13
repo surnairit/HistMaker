@@ -30,40 +30,45 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
 
     string correctionFile, source, target, boson;
 
-  // ... mW reweighting
-  
-  m_mWReweight = m_config->getIntParam("MW_REWEIGHT",0);
-  if(m_mWReweight) {
-    m_blindMass  = m_config->getIntParam("MW_BLINDMASS",0);
-    m_blindWidth = m_config->getIntParam("MW_BLINDWIDTH",0);
-    TString bosontype = m_config->getStringParam("BOSONTYPE","W");
-    if( m_blindMass || m_blindWidth ) {      
-      std::string fName = (std::string) getenv("WZDIR")+"/ReweightingTools/donteventhinkaboutit";
-      ifstream fSeeds(fName.c_str());
-      if(!fSeeds) {
-	cout << endl << "EventSelector : mW blinding requested, but seeds not found. Exiting" << endl << endl;
-	throw std::exception();
-      }
-      int iSeed1=0, iSeed2=0;
-      fSeeds >> iSeed1 >> iSeed2;
-      if( m_blindMass ) {
-	gRandom->SetSeed(iSeed1);
-   if (bosontype != "Z")
-      m_massOffset = gRandom->Uniform(-500., 500.);
-   else
-      m_massOffset = gRandom->Uniform(-100., 100.);
-      }
-      if( m_blindWidth ) {
-	gRandom->SetSeed(iSeed2);
-   if (bosontype != "Z")
-      m_widthOffset = gRandom->Uniform(-200, 200.);
-   else
-      m_widthOffset = gRandom->Uniform(-40, 40.);
-      }      
+    // ... mW reweighting
+
+    m_mWReweight = m_config->getIntParam("MW_REWEIGHT", 0);
+    if (m_mWReweight) {
+        m_blindMass = m_config->getIntParam("MW_BLINDMASS", 0);
+        m_blindWidth = m_config->getIntParam("MW_BLINDWIDTH", 0);
+        TString bosontype = m_config->getStringParam("BOSONTYPE", "W");
+        if (m_blindMass || m_blindWidth) {
+            std::string fName = (std::string)getenv("WZDIR") +
+                                "/ReweightingTools/donteventhinkaboutit";
+            ifstream fSeeds(fName.c_str());
+            if (!fSeeds) {
+                cout << endl
+                     << "EventSelector : mW blinding requested, but seeds not "
+                        "found. Exiting"
+                     << endl
+                     << endl;
+                throw std::exception();
+            }
+            int iSeed1 = 0, iSeed2 = 0;
+            fSeeds >> iSeed1 >> iSeed2;
+            if (m_blindMass) {
+                gRandom->SetSeed(iSeed1);
+                if (bosontype != "Z")
+                    m_massOffset = gRandom->Uniform(-500., 500.);
+                else
+                    m_massOffset = gRandom->Uniform(-100., 100.);
+            }
+            if (m_blindWidth) {
+                gRandom->SetSeed(iSeed2);
+                if (bosontype != "Z")
+                    m_widthOffset = gRandom->Uniform(-200, 200.);
+                else
+                    m_widthOffset = gRandom->Uniform(-40, 40.);
+            }
+        }
+        m_massOffset += m_config->getDoubleParam("MW_SHIFTMASS", 0.);
+        m_widthOffset += m_config->getDoubleParam("MW_SHIFTWIDTH", 0.);
     }
-    m_massOffset += m_config->getDoubleParam("MW_SHIFTMASS",0.);
-    m_widthOffset += m_config->getDoubleParam("MW_SHIFTWIDTH",0.);
-  }
 
     // ... pT,y,M reweighting
 
@@ -833,35 +838,47 @@ bool EventSelector::fillAll() {
                                      m_treeOut->uParBoson,
                                      m_treeOut->uPerpBoson);
 
-      m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->elcut_tlv[0], m_treeOut->elcut_tlv[1]); 
+            m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->elcut_tlv[0],
+                                                       m_treeOut->elcut_tlv[1]);
 
-      // Collins-Soper angles
+            // Collins-Soper angles
 
-      double ebeam = 2500; // has no influence and should be removed from the functions below!
-      TLVUtils::getCSFAngles(m_treeOut->elcut_tlv[0], m_treeOut->elcut_charge[0], m_treeOut->elcut_tlv[1], 
-            ebeam, m_treeOut->recoCosThetaCS, m_treeOut->recoPhiCS);
-      
-    }
-    
-    if( m_treeOut->mucut_n>=2 ) {
-      
-      m_treeOut->recoZ_tlv    = m_treeOut->mucut_tlv[0] + m_treeOut->mucut_tlv[1];
-      m_treeOut->recoZ_mT     = sqrt( 2.*m_treeOut->mucut_tlv[0].Pt()*m_treeOut->mucut_tlv[1].Pt() *
-				      ( 1-cos(m_treeOut->mucut_tlv[0].DeltaPhi(m_treeOut->mucut_tlv[1]))) );
-      
-      TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv, m_treeOut->uParBoson, m_treeOut->uPerpBoson);
+            double ebeam = 2500;  // has no influence and should be removed from
+                                  // the functions below!
+            TLVUtils::getCSFAngles(
+                m_treeOut->elcut_tlv[0], m_treeOut->elcut_charge[0],
+                m_treeOut->elcut_tlv[1], ebeam, m_treeOut->recoCosThetaCS,
+                m_treeOut->recoPhiCS);
+        }
 
-      m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->mucut_tlv[0], m_treeOut->mucut_tlv[1]); 
+        if (m_treeOut->mucut_n >= 2) {
 
-      // Collins-Soper angles
+            m_treeOut->recoZ_tlv =
+                m_treeOut->mucut_tlv[0] + m_treeOut->mucut_tlv[1];
+            m_treeOut->recoZ_mT =
+                sqrt(2. * m_treeOut->mucut_tlv[0].Pt() *
+                     m_treeOut->mucut_tlv[1].Pt() *
+                     (1 - cos(m_treeOut->mucut_tlv[0].DeltaPhi(
+                              m_treeOut->mucut_tlv[1]))));
 
-      double ebeam = 2500; // has no influence and should be removed from the functions below!
-      TLVUtils::getCSFAngles(m_treeOut->mucut_tlv[0], m_treeOut->mucut_charge[0], m_treeOut->mucut_tlv[1], 
-            ebeam, m_treeOut->recoCosThetaCS, m_treeOut->recoPhiCS);
-            
-    }
-    
-    // ... done kinematics
+            TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv,
+                                     m_treeOut->uParBoson,
+                                     m_treeOut->uPerpBoson);
+
+            m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->mucut_tlv[0],
+                                                       m_treeOut->mucut_tlv[1]);
+
+            // Collins-Soper angles
+
+            double ebeam = 2500;  // has no influence and should be removed from
+                                  // the functions below!
+            TLVUtils::getCSFAngles(
+                m_treeOut->mucut_tlv[0], m_treeOut->mucut_charge[0],
+                m_treeOut->mucut_tlv[1], ebeam, m_treeOut->recoCosThetaCS,
+                m_treeOut->recoPhiCS);
+        }
+
+        // ... done kinematics
 
         m_treeOut->eventFilled = true;
     }
