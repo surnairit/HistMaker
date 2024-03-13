@@ -1,6 +1,6 @@
 [submodule "Processing/Common"]
 	path = Processing/Common
-	url = ssh://git@gitlab.cern.ch:7999/atlas-physics/sm/wz/mw-lowmu/Common.git
+	url = ../Common.git
 [submodule "HM2TRF"]
 	path = HM2TRF
 	url = ssh://git@gitlab.cern.ch:7999/atlas-zmass/hm2trf.git
