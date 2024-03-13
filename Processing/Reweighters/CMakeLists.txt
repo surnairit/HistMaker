@@ -1,3 +1,3 @@
-add_library(Reweighters Reweighter TestReweighter BosonMassReweighter PDFReweighter BootstrapReweighter SFReweighter RecoilCalibReweighter ElecCalibReweighter ptweight)
+add_library(Reweighters Reweighter TestReweighter BosonMassReweighter LineShapeReweighter PDFReweighter BootstrapReweighter SFReweighter RecoilCalibReweighter ElecCalibReweighter ptweight)
 target_link_libraries(Reweighters PUBLIC ROOT::Core)
 
