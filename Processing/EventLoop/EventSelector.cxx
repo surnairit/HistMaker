@@ -217,6 +217,11 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
 
     m_recoilAddIncMuons = m_config->getIntParam("ADDSOFTMU", 1);
 
+    // ... "ignore" flags
+    m_ignoreElectrons = m_config->getBoolParam("IGNORE_ELECTRONS", false);
+    m_ignoreMuons = m_config->getBoolParam("IGNORE_MUONS", false);
+    m_ignoreRecoil = m_config->getBoolParam("IGNORE_RECOIL", false);
+
     // ... spam
 
     m_DEBUG = (bool)m_config->getIntParam("DEBUGEVENT", 0);
@@ -382,7 +387,7 @@ bool EventSelector::fillAll() {
 
         // spam
 
-        if (m_DEBUG) {
+        if (!m_ignoreRecoil && m_DEBUG) {
             WHEREAMI();
             cout << " Available recoil definitions:" << endl;
             std::map<std::string, float>::iterator it;
@@ -419,320 +424,321 @@ bool EventSelector::fillAll() {
     // instance)
 
     if (!m_treeOut->eventFilled) {
+        if (!m_ignoreRecoil) {
+            // ... recoil
 
-        // ... recoil
-
-        m_treeOut->ut_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_recoilAlg], 0.,
-                                       (*m_treeIn->u_phi)[m_recoilAlg], 0.);
-
-        // ... SumET
-
-        m_treeOut->sumEt = (*m_treeIn->u_sumet)[m_recoilAlg];
-        m_treeOut->sumEtUE = (*m_treeIn->u_sumet)[m_recoilAlg] -
-                             m_recoilScaleSoftSumET * m_treeOut->ut_tlv.Pt();
-
-        // ... apply data-driven correction
-
-        if (m_userRecoilCalib && m_isMC) {
-
-            TLorentzVector genBos;
-            genBos.SetPtEtaPhiE(m_treeIn->tboson_pt, m_treeIn->tboson_eta,
-                                m_treeIn->tboson_phi, m_treeIn->tboson_e);
-            int binnb = -1;
-            if (m_recoilCalibSysVar > RecoilCalibration::NOMINAL &&
-                m_recoilCalibSysVar < RecoilCalibration::RESOLUTION_SYS_UP)
-                m_recoilCalibTool->getBinResolution(genBos, m_treeOut->sumEtUE,
-                                                    binnb);
-            else if (m_recoilCalibSysVar >
-                         RecoilCalibration::RESOLUTION_EXTSYS_DOWN &&
-                     m_recoilCalibSysVar < RecoilCalibration::RESPONSE_SYS_UP)
-                m_recoilCalibTool->getBinResponse(genBos, m_treeOut->sumEtUE,
-                                                  binnb);
-
-            if (binnb == m_recoilCalibSysBinNb && m_recoilCalibSysBinNb > 0 &&
-                m_recoilCalibSysVar < RecoilCalibration::RESPONSE_SYS_UP)
-                m_recoilCalibTool->getCalibratedRecoil(
-                    genBos, m_treeOut->sumEtUE, m_treeOut->ut_tlv,
-                    m_recoilCalibSysVar);
-            else if (binnb == -1 &&
-                     m_recoilCalibSysVar > RecoilCalibration::NOMINAL)
-                m_recoilCalibTool->getCalibratedRecoil(
-                    genBos, m_treeOut->sumEtUE, m_treeOut->ut_tlv,
-                    m_recoilCalibSysVar);
-            else
-                m_recoilCalibTool->getCalibratedRecoil(
-                    genBos, m_treeOut->sumEtUE, m_treeOut->ut_tlv,
-                    RecoilCalibration::NOMINAL);
-        }
-        m_CalUt = m_treeOut->ut_tlv.Pt();
-        if (m_RecoilCalibExpertMode && !m_RecoilCalibInSitu &&
-            m_isMC)  // non-calibrated case
             m_treeOut->ut_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_recoilAlg], 0.,
-                                           (*m_treeIn->u_phi)[m_recoilAlg], 0.);
+                                        (*m_treeIn->u_phi)[m_recoilAlg], 0.);
 
-        if (m_RecoilCalibExpertMode && m_RecoilCalibGenSys && m_isMC) {
-            m_GenSysCalibTool->getCalibratedRecoil(m_treeOut->genBoson_tlv,
-                                                   m_treeOut->ut_tlv);
-            // m_treeOut->ut_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_recoilAlg],
-            // 0., (*m_treeIn->u_phi)[m_recoilAlg], 0.);
-        }
+            // ... SumET
 
-        ///////// ONNX calibration
+            m_treeOut->sumEt = (*m_treeIn->u_sumet)[m_recoilAlg];
+            m_treeOut->sumEtUE = (*m_treeIn->u_sumet)[m_recoilAlg] -
+                                m_recoilScaleSoftSumET * m_treeOut->ut_tlv.Pt();
 
-        if (m_userRecoilCalib_onnx && m_isMC) {
-            // for (unsigned int i=0 ; i<m_OnnxWrapperTool->getNumInputs(); i++)
-            // std::vector<const char*> getOutputNames();
-            // int getNumOutputs();
+            // ... apply data-driven correction
 
-            // get parallel an perpendicular components
-            double uPar, uPerp;
-            TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->genBoson_tlv,
-                                     uPar, uPerp);
+            if (m_userRecoilCalib && m_isMC) {
 
-            //
-            // 1. calibrate setue
-            //
-            map<string, vector<float>> onnx_in_setue;
-            // log_squash = sign(x) * Log (|x| +1)
-            vector<float> pt(
-                1, (float)log_squash(m_treeOut->genBoson_tlv.Pt(), 1000.));
-            vector<float> setue(1,
-                                (float)log_squash(m_treeOut->sumEtUE, 1000.));
-            onnx_in_setue["pT_ll"] = pt;
-            onnx_in_setue["sumEtUE"] = setue;
-            auto onnx_out_setue =
-                m_OnnxWrapperTool_setue->Run(onnx_in_setue, 1);
-            // cout << "sumetUE in = " <<m_treeOut->sumEtUE<< endl;
-            m_treeOut->sumEtUE =
-                undo_log_squash(onnx_out_setue["sumEtUE_grad"][0], 1000.);
-            // cout << "sumetUE out = " <<m_treeOut->sumEtUE<< endl;
+                TLorentzVector genBos;
+                genBos.SetPtEtaPhiE(m_treeIn->tboson_pt, m_treeIn->tboson_eta,
+                                    m_treeIn->tboson_phi, m_treeIn->tboson_e);
+                int binnb = -1;
+                if (m_recoilCalibSysVar > RecoilCalibration::NOMINAL &&
+                    m_recoilCalibSysVar < RecoilCalibration::RESOLUTION_SYS_UP)
+                    m_recoilCalibTool->getBinResolution(genBos, m_treeOut->sumEtUE,
+                                                        binnb);
+                else if (m_recoilCalibSysVar >
+                            RecoilCalibration::RESOLUTION_EXTSYS_DOWN &&
+                        m_recoilCalibSysVar < RecoilCalibration::RESPONSE_SYS_UP)
+                    m_recoilCalibTool->getBinResponse(genBos, m_treeOut->sumEtUE,
+                                                    binnb);
 
-            //
-            // 2. calibrate uT
-            //
+                if (binnb == m_recoilCalibSysBinNb && m_recoilCalibSysBinNb > 0 &&
+                    m_recoilCalibSysVar < RecoilCalibration::RESPONSE_SYS_UP)
+                    m_recoilCalibTool->getCalibratedRecoil(
+                        genBos, m_treeOut->sumEtUE, m_treeOut->ut_tlv,
+                        m_recoilCalibSysVar);
+                else if (binnb == -1 &&
+                        m_recoilCalibSysVar > RecoilCalibration::NOMINAL)
+                    m_recoilCalibTool->getCalibratedRecoil(
+                        genBos, m_treeOut->sumEtUE, m_treeOut->ut_tlv,
+                        m_recoilCalibSysVar);
+                else
+                    m_recoilCalibTool->getCalibratedRecoil(
+                        genBos, m_treeOut->sumEtUE, m_treeOut->ut_tlv,
+                        RecoilCalibration::NOMINAL);
+            }
+            m_CalUt = m_treeOut->ut_tlv.Pt();
+            if (m_RecoilCalibExpertMode && !m_RecoilCalibInSitu &&
+                m_isMC)  // non-calibrated case
+                m_treeOut->ut_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_recoilAlg], 0.,
+                                            (*m_treeIn->u_phi)[m_recoilAlg], 0.);
 
-            map<string, vector<float>> onnx_in_ut;
-            // log_squash = sign(x) * Log (|x| +1)
-            vector<float> pt_setue{
-                (float)log_squash(m_treeOut->genBoson_tlv.Pt(), 1000.),
-                (float)log_squash(m_treeOut->sumEtUE, 1000.)};
-            vector<float> recoil{(float)log_squash(uPerp, 1000.),
-                                 (float)log_squash(uPar, 1000.)};
-            onnx_in_ut["conds"] = pt_setue;
-            onnx_in_ut["u_vec"] = recoil;
-            auto onnx_out_ut = m_OnnxWrapperTool_ut->Run(onnx_in_ut, 1);
-            // cout << "log_squash sumetUE in = " <<onnx_in["sumEtUE"][0] <<
-            // endl; cout << "log_squash sumetUE out = "
-            // <<onnx_out["sumEtUE_grad"][0] << endl; undo log_squash
-            float uPerp_out =
-                undo_log_squash(onnx_out_ut["u_vec_grad"][0], 1000.);
-            float uPar_out =
-                undo_log_squash(onnx_out_ut["u_vec_grad"][1], 1000.);
-            // cout << "uPerp in = " << uPerp << endl;
-            // cout << "uPerp out = " << uPerp_out << endl;
-            // cout << "uPar in = " << uPar << endl;
-            // cout << "uPar out = " << uPar_out << endl;
+            if (m_RecoilCalibExpertMode && m_RecoilCalibGenSys && m_isMC) {
+                m_GenSysCalibTool->getCalibratedRecoil(m_treeOut->genBoson_tlv,
+                                                    m_treeOut->ut_tlv);
+                // m_treeOut->ut_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_recoilAlg],
+                // 0., (*m_treeIn->u_phi)[m_recoilAlg], 0.);
+            }
 
-            TVector2 bos2V(m_treeOut->genBoson_tlv.Px(),
-                           m_treeOut->genBoson_tlv.Py());
-            TVector2 unitPar = bos2V.Unit();
-            TVector2 unitPerp = unitPar.Rotate(TMath::Pi() / 2.);
-            m_treeOut->ut_tlv.SetPx(unitPar.Px() * uPar_out +
-                                    unitPerp.Px() * uPerp_out);
-            m_treeOut->ut_tlv.SetPy(unitPar.Py() * uPar_out +
-                                    unitPerp.Py() * uPerp_out);
-        }
+            ///////// ONNX calibration
 
-        // ... add inclusive muons, if any
+            if (m_userRecoilCalib_onnx && m_isMC) {
+                // for (unsigned int i=0 ; i<m_OnnxWrapperTool->getNumInputs(); i++)
+                // std::vector<const char*> getOutputNames();
+                // int getNumOutputs();
 
-        if (m_recoilAddIncMuons)
-            for (int i = 0; i < m_treeOut->murem_n; i++)
-                m_treeOut->ut_tlv += m_treeOut->murem_tlv[i];
+                // get parallel an perpendicular components
+                double uPar, uPerp;
+                TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->genBoson_tlv,
+                                        uPar, uPerp);
 
-        // ... is go multijet, add the mis-removed lepton ptcone20 energies back
-        // to recoil
-        if (m_isMultiJet) {
-            TLorentzVector tcone20;  // ptcone20
-            TLorentzVector topo20;   // topoetcone20
+                //
+                // 1. calibrate setue
+                //
+                map<string, vector<float>> onnx_in_setue;
+                // log_squash = sign(x) * Log (|x| +1)
+                vector<float> pt(
+                    1, (float)log_squash(m_treeOut->genBoson_tlv.Pt(), 1000.));
+                vector<float> setue(1,
+                                    (float)log_squash(m_treeOut->sumEtUE, 1000.));
+                onnx_in_setue["pT_ll"] = pt;
+                onnx_in_setue["sumEtUE"] = setue;
+                auto onnx_out_setue =
+                    m_OnnxWrapperTool_setue->Run(onnx_in_setue, 1);
+                // cout << "sumetUE in = " <<m_treeOut->sumEtUE<< endl;
+                m_treeOut->sumEtUE =
+                    undo_log_squash(onnx_out_setue["sumEtUE_grad"][0], 1000.);
+                // cout << "sumetUE out = " <<m_treeOut->sumEtUE<< endl;
+
+                //
+                // 2. calibrate uT
+                //
+
+                map<string, vector<float>> onnx_in_ut;
+                // log_squash = sign(x) * Log (|x| +1)
+                vector<float> pt_setue{
+                    (float)log_squash(m_treeOut->genBoson_tlv.Pt(), 1000.),
+                    (float)log_squash(m_treeOut->sumEtUE, 1000.)};
+                vector<float> recoil{(float)log_squash(uPerp, 1000.),
+                                    (float)log_squash(uPar, 1000.)};
+                onnx_in_ut["conds"] = pt_setue;
+                onnx_in_ut["u_vec"] = recoil;
+                auto onnx_out_ut = m_OnnxWrapperTool_ut->Run(onnx_in_ut, 1);
+                // cout << "log_squash sumetUE in = " <<onnx_in["sumEtUE"][0] <<
+                // endl; cout << "log_squash sumetUE out = "
+                // <<onnx_out["sumEtUE_grad"][0] << endl; undo log_squash
+                float uPerp_out =
+                    undo_log_squash(onnx_out_ut["u_vec_grad"][0], 1000.);
+                float uPar_out =
+                    undo_log_squash(onnx_out_ut["u_vec_grad"][1], 1000.);
+                // cout << "uPerp in = " << uPerp << endl;
+                // cout << "uPerp out = " << uPerp_out << endl;
+                // cout << "uPar in = " << uPar << endl;
+                // cout << "uPar out = " << uPar_out << endl;
+
+                TVector2 bos2V(m_treeOut->genBoson_tlv.Px(),
+                            m_treeOut->genBoson_tlv.Py());
+                TVector2 unitPar = bos2V.Unit();
+                TVector2 unitPerp = unitPar.Rotate(TMath::Pi() / 2.);
+                m_treeOut->ut_tlv.SetPx(unitPar.Px() * uPar_out +
+                                        unitPerp.Px() * uPerp_out);
+                m_treeOut->ut_tlv.SetPy(unitPar.Py() * uPar_out +
+                                        unitPerp.Py() * uPerp_out);
+            }
+
+            // ... add inclusive muons, if any
+
+            if (m_recoilAddIncMuons)
+                for (int i = 0; i < m_treeOut->murem_n; i++)
+                    m_treeOut->ut_tlv += m_treeOut->murem_tlv[i];
+
+            // ... is go multijet, add the mis-removed lepton ptcone20 energies back
+            // to recoil
+            if (m_isMultiJet) {
+                TLorentzVector tcone20;  // ptcone20
+                TLorentzVector topo20;   // topoetcone20
+                for (int i = 0; i < m_treeOut->elcut_n;
+                    i++)  // loop over selected electrons
+                    if ((*m_treeIn->el_inrecoil)
+                            [m_treeOut->elcut_index[i]]) {  //   if inRecoil,
+                        tcone20 = m_treeOut->elcut_tlv[i];
+                        topo20 = m_treeOut->elcut_tlv[i];
+                        if (m_MJIsolationScale_maxcone) {  // use the maximum cone
+                            double recoil_maxcone =
+                                max(m_treeOut->elcut_ptcone20[i],
+                                    m_treeOut->elcut_topoetcone20[i]);
+                            tcone20.SetPtEtaPhiM(
+                                recoil_maxcone * m_MJIsolationScale_maxcone,
+                                tcone20.Eta(), tcone20.Phi(),
+                                0.);  // recoil correction, same direction of
+                                    // lepton, "0" mass->bias?
+                            m_treeOut->ut_tlv += tcone20;  //     add to uT
+                        } else {
+                            tcone20.SetPtEtaPhiM(
+                                m_treeOut->elcut_ptcone20[i] *
+                                    m_MJIsolationScale_ptcone,
+                                tcone20.Eta(), tcone20.Phi(),
+                                0.);  // recoil correction, same direction of
+                                    // lepton, "0" mass->bias?
+                            m_treeOut->ut_tlv += tcone20;  //     add to uT
+                            topo20.SetPtEtaPhiM(
+                                m_treeOut->elcut_topoetcone20[i] *
+                                    m_MJIsolationScale_topoetcone,
+                                topo20.Eta(), topo20.Phi(),
+                                0.);  // recoil correction, same direction of
+                                    // lepton, "0" mass->bias?
+                            m_treeOut->ut_tlv += topo20;  //     add to uT
+                        }
+                    }
+                for (int i = 0; i < m_treeOut->mucut_n;
+                    i++)  // loop over selected Muons
+                    if ((*m_treeIn->mu_inrecoil)[m_treeOut->mucut_index[i]]) {
+                        tcone20 = m_treeOut->mucut_tlv[i];
+                        topo20 = m_treeOut->mucut_tlv[i];
+                        if (m_MJIsolationScale_maxcone) {
+                            double recoil_maxcone =
+                                max(m_treeOut->mucut_ptcone20[i],
+                                    m_treeOut->mucut_topoetcone20[i]);
+                            tcone20.SetPtEtaPhiM(
+                                recoil_maxcone * m_MJIsolationScale_maxcone,
+                                tcone20.Eta(), tcone20.Phi(),
+                                0.);  // recoil correction, same direction of
+                                    // lepton, "0" mass->bias?
+                            m_treeOut->ut_tlv += tcone20;  //     add to uT
+                        } else {
+                            tcone20.SetPtEtaPhiM(
+                                m_treeOut->mucut_ptcone20[i] *
+                                    m_MJIsolationScale_ptcone,
+                                tcone20.Eta(), tcone20.Phi(),
+                                0.);  // recoil correction, same direction of
+                                    // lepton, "0" mass->bias?
+                            m_treeOut->ut_tlv += tcone20;  //     add to uT
+                            topo20.SetPtEtaPhiM(
+                                m_treeOut->mucut_topoetcone20[i] *
+                                    m_MJIsolationScale_topoetcone,
+                                topo20.Eta(), topo20.Phi(),
+                                0.);  // recoil correction, same direction of
+                                    // lepton, "0" mass->bias?
+                            m_treeOut->ut_tlv += topo20;  //     add to uT
+                        }
+                    }
+            }
+
+            // MJ corr only applied to recoil, but impacts all following terms
+
+            // Recalculate SumET
+            m_treeOut->sumEt = m_treeOut->sumEtUE + m_treeOut->ut_tlv.Pt();
+            // Determine whether to apply or not the uncertainty
+
+            if (m_userRecoilCalib && m_isMC &&
+                (m_recoilCalibSysVar == RecoilCalibration::SET_STAT_UP ||
+                m_recoilCalibSysVar == RecoilCalibration::SET_STAT_DOWN)) {
+                TLorentzVector genBos;
+                genBos.SetPtEtaPhiE(m_treeIn->tboson_pt, m_treeIn->tboson_eta,
+                                    m_treeIn->tboson_phi, m_treeIn->tboson_e);
+                std::vector<int> binnb;
+                m_applySetSys = false;
+                m_recoilCalibTool->getBinSumetSysStat(genBos, m_treeOut->sumEtUE,
+                                                    binnb);
+                for (auto b : binnb)
+                    if (b > 0 && b == m_recoilCalibSysBinNb)
+                        m_applySetSys = true;
+            }
+
+            // ... MET
+
+            if (m_DEBUG) {
+                cout << endl << "EventSelector : MET calculation" << endl;
+                cout << "  initial value : " << m_treeOut->met_tlv.Pt() << endl;
+            }
+            m_treeOut->met_tlv = -m_treeOut->ut_tlv;
+            m_treeOut->met_tlv.SetPtEtaPhiM(
+                m_treeOut->met_tlv.Pt() * m_recoilScaleMET,
+                m_treeOut->met_tlv.Eta(), m_treeOut->met_tlv.Phi(),
+                m_treeOut->met_tlv.M());
+            if (m_DEBUG)
+                cout << "  add recoil : " << m_treeOut->ut_tlv.Pt()
+                    << " with scale = " << m_recoilScaleMET
+                    << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
+
+            // ... add all electrons removed/replaced by the recoil reconstruction
+
+            TLorentzVector tlv;
+            vector<int> indices;
+
+            vector<bool> elInRecoil = (*m_treeIn->el_inrecoil_medium);
+            if (m_recoilRmLooseElectrons)
+                elInRecoil = (*m_treeIn->el_inrecoil_loose);
+
+            indices.clear();
             for (int i = 0; i < m_treeOut->elcut_n;
-                 i++)  // loop over selected electrons
-                if ((*m_treeIn->el_inrecoil)
-                        [m_treeOut->elcut_index[i]]) {  //   if inRecoil,
-                    tcone20 = m_treeOut->elcut_tlv[i];
-                    topo20 = m_treeOut->elcut_tlv[i];
-                    if (m_MJIsolationScale_maxcone) {  // use the maximum cone
-                        double recoil_maxcone =
-                            max(m_treeOut->elcut_ptcone20[i],
-                                m_treeOut->elcut_topoetcone20[i]);
-                        tcone20.SetPtEtaPhiM(
-                            recoil_maxcone * m_MJIsolationScale_maxcone,
-                            tcone20.Eta(), tcone20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
-                        m_treeOut->ut_tlv += tcone20;  //     add to uT
-                    } else {
-                        tcone20.SetPtEtaPhiM(
-                            m_treeOut->elcut_ptcone20[i] *
-                                m_MJIsolationScale_ptcone,
-                            tcone20.Eta(), tcone20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
-                        m_treeOut->ut_tlv += tcone20;  //     add to uT
-                        topo20.SetPtEtaPhiM(
-                            m_treeOut->elcut_topoetcone20[i] *
-                                m_MJIsolationScale_topoetcone,
-                            topo20.Eta(), topo20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
-                        m_treeOut->ut_tlv += topo20;  //     add to uT
-                    }
+                i++)  // loop over selected electrons
+                if (elInRecoil[m_treeOut->elcut_index[i]]) {  //   if inRecoil,
+                    indices.push_back(
+                        m_treeOut->elcut_index[i]);  //     store its minitree index
+                    m_treeOut->met_tlv -=
+                        m_treeOut->elcut_tlv[i];  //     add to MET
+                    if (m_DEBUG)
+                        cout << "  added selected electron : " << i << " / "
+                            << m_treeOut->elcut_tlv[i].Pt()
+                            << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
                 }
+
+            for (int i = 0; i < (int)m_treeIn->el_pt->size();
+                i++)                 // now loop over mintree electrons
+                if (elInRecoil[i]) {  //   if inRecoil,
+                    if (std::find(indices.begin(), indices.end(), i) !=
+                        indices.end())  //     if already added,
+                        continue;       //       skip
+                    tlv.SetPtEtaPhiM((*m_treeIn->el_pt)[i], (*m_treeIn->el_eta)[i],
+                                    (*m_treeIn->el_phi)[i],
+                                    0.);  //     add to MET (uncalibrated! OK?)
+                    m_treeOut->met_tlv -= tlv;
+                    if (m_DEBUG)
+                        cout << "  added minitree electron : " << i << " / "
+                            << (*m_treeIn->el_pt)[i]
+                            << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
+                }
+
+            // ... add all muons removed/replaced by the recoil reconstruction
+
+            indices.clear();
             for (int i = 0; i < m_treeOut->mucut_n;
-                 i++)  // loop over selected Muons
-                if ((*m_treeIn->mu_inrecoil)[m_treeOut->mucut_index[i]]) {
-                    tcone20 = m_treeOut->mucut_tlv[i];
-                    topo20 = m_treeOut->mucut_tlv[i];
-                    if (m_MJIsolationScale_maxcone) {
-                        double recoil_maxcone =
-                            max(m_treeOut->mucut_ptcone20[i],
-                                m_treeOut->mucut_topoetcone20[i]);
-                        tcone20.SetPtEtaPhiM(
-                            recoil_maxcone * m_MJIsolationScale_maxcone,
-                            tcone20.Eta(), tcone20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
-                        m_treeOut->ut_tlv += tcone20;  //     add to uT
-                    } else {
-                        tcone20.SetPtEtaPhiM(
-                            m_treeOut->mucut_ptcone20[i] *
-                                m_MJIsolationScale_ptcone,
-                            tcone20.Eta(), tcone20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
-                        m_treeOut->ut_tlv += tcone20;  //     add to uT
-                        topo20.SetPtEtaPhiM(
-                            m_treeOut->mucut_topoetcone20[i] *
-                                m_MJIsolationScale_topoetcone,
-                            topo20.Eta(), topo20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
-                        m_treeOut->ut_tlv += topo20;  //     add to uT
-                    }
+                i++)  // loop over selected muons
+                if ((*m_treeIn->mu_inrecoil)
+                        [m_treeOut->mucut_index[i]]) {  //   if inRecoil,
+                    indices.push_back(
+                        m_treeOut->mucut_index[i]);  //     store its minitree index
+                    m_treeOut->met_tlv -=
+                        m_treeOut->mucut_tlv[i];  //     add to MET
+                    if (m_DEBUG)
+                        cout << "  added selected muon :     " << i << " / "
+                            << m_treeOut->mucut_tlv[i].Pt()
+                            << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
                 }
-        }
 
-        // MJ corr only applied to recoil, but impacts all following terms
+            for (int i = 0; i < (int)m_treeIn->mu_pt->size();
+                i++)                               // now loop over mintree muons
+                if ((*m_treeIn->mu_inrecoil)[i]) {  //   if inRecoil,
+                    if (std::find(indices.begin(), indices.end(), i) !=
+                        indices.end())  //     if already added,
+                        continue;       //       skip
+                    tlv.SetPtEtaPhiM(
+                        (*m_treeIn->mu_pt)[i], (*m_treeIn->mu_eta)[i],
+                        (*m_treeIn->mu_phi)[i],
+                        105.658);  //     add to MET (uncalibrated! OK?)
+                    m_treeOut->met_tlv -= tlv;
+                    if (m_DEBUG)
+                        cout << "  added minitree muon :     " << i << " / "
+                            << (*m_treeIn->mu_pt)[i]
+                            << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
+                }
 
-        // Recalculate SumET
-        m_treeOut->sumEt = m_treeOut->sumEtUE + m_treeOut->ut_tlv.Pt();
-        // Determine whether to apply or not the uncertainty
-
-        if (m_userRecoilCalib && m_isMC &&
-            (m_recoilCalibSysVar == RecoilCalibration::SET_STAT_UP ||
-             m_recoilCalibSysVar == RecoilCalibration::SET_STAT_DOWN)) {
-            TLorentzVector genBos;
-            genBos.SetPtEtaPhiE(m_treeIn->tboson_pt, m_treeIn->tboson_eta,
-                                m_treeIn->tboson_phi, m_treeIn->tboson_e);
-            std::vector<int> binnb;
-            m_applySetSys = false;
-            m_recoilCalibTool->getBinSumetSysStat(genBos, m_treeOut->sumEtUE,
-                                                  binnb);
-            for (auto b : binnb)
-                if (b > 0 && b == m_recoilCalibSysBinNb)
-                    m_applySetSys = true;
-        }
-
-        // ... MET
-
-        if (m_DEBUG) {
-            cout << endl << "EventSelector : MET calculation" << endl;
-            cout << "  initial value : " << m_treeOut->met_tlv.Pt() << endl;
-        }
-        m_treeOut->met_tlv = -m_treeOut->ut_tlv;
-        m_treeOut->met_tlv.SetPtEtaPhiM(
-            m_treeOut->met_tlv.Pt() * m_recoilScaleMET,
-            m_treeOut->met_tlv.Eta(), m_treeOut->met_tlv.Phi(),
-            m_treeOut->met_tlv.M());
-        if (m_DEBUG)
-            cout << "  add recoil : " << m_treeOut->ut_tlv.Pt()
-                 << " with scale = " << m_recoilScaleMET
-                 << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
-
-        // ... add all electrons removed/replaced by the recoil reconstruction
-
-        TLorentzVector tlv;
-        vector<int> indices;
-
-        vector<bool> elInRecoil = (*m_treeIn->el_inrecoil_medium);
-        if (m_recoilRmLooseElectrons)
-            elInRecoil = (*m_treeIn->el_inrecoil_loose);
-
-        indices.clear();
-        for (int i = 0; i < m_treeOut->elcut_n;
-             i++)  // loop over selected electrons
-            if (elInRecoil[m_treeOut->elcut_index[i]]) {  //   if inRecoil,
-                indices.push_back(
-                    m_treeOut->elcut_index[i]);  //     store its minitree index
-                m_treeOut->met_tlv -=
-                    m_treeOut->elcut_tlv[i];  //     add to MET
-                if (m_DEBUG)
-                    cout << "  added selected electron : " << i << " / "
-                         << m_treeOut->elcut_tlv[i].Pt()
-                         << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
-            }
-
-        for (int i = 0; i < (int)m_treeIn->el_pt->size();
-             i++)                 // now loop over mintree electrons
-            if (elInRecoil[i]) {  //   if inRecoil,
-                if (std::find(indices.begin(), indices.end(), i) !=
-                    indices.end())  //     if already added,
-                    continue;       //       skip
-                tlv.SetPtEtaPhiM((*m_treeIn->el_pt)[i], (*m_treeIn->el_eta)[i],
-                                 (*m_treeIn->el_phi)[i],
-                                 0.);  //     add to MET (uncalibrated! OK?)
-                m_treeOut->met_tlv -= tlv;
-                if (m_DEBUG)
-                    cout << "  added minitree electron : " << i << " / "
-                         << (*m_treeIn->el_pt)[i]
-                         << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
-            }
-
-        // ... add all muons removed/replaced by the recoil reconstruction
-
-        indices.clear();
-        for (int i = 0; i < m_treeOut->mucut_n;
-             i++)  // loop over selected muons
-            if ((*m_treeIn->mu_inrecoil)
-                    [m_treeOut->mucut_index[i]]) {  //   if inRecoil,
-                indices.push_back(
-                    m_treeOut->mucut_index[i]);  //     store its minitree index
-                m_treeOut->met_tlv -=
-                    m_treeOut->mucut_tlv[i];  //     add to MET
-                if (m_DEBUG)
-                    cout << "  added selected muon :     " << i << " / "
-                         << m_treeOut->mucut_tlv[i].Pt()
-                         << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
-            }
-
-        for (int i = 0; i < (int)m_treeIn->mu_pt->size();
-             i++)                               // now loop over mintree muons
-            if ((*m_treeIn->mu_inrecoil)[i]) {  //   if inRecoil,
-                if (std::find(indices.begin(), indices.end(), i) !=
-                    indices.end())  //     if already added,
-                    continue;       //       skip
-                tlv.SetPtEtaPhiM(
-                    (*m_treeIn->mu_pt)[i], (*m_treeIn->mu_eta)[i],
-                    (*m_treeIn->mu_phi)[i],
-                    105.658);  //     add to MET (uncalibrated! OK?)
-                m_treeOut->met_tlv -= tlv;
-                if (m_DEBUG)
-                    cout << "  added minitree muon :     " << i << " / "
-                         << (*m_treeIn->mu_pt)[i]
-                         << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
-            }
-
-        if (m_DEBUG)
-            cout << "EventSelector : MET calculation done" << endl << endl;
+            if (m_DEBUG)
+                cout << "EventSelector : MET calculation done" << endl << endl;
+        } // if (!m_ignoreRecoil)
 
         // ... spam
 
@@ -740,54 +746,64 @@ bool EventSelector::fillAll() {
 
             WHEREAMI();
 
-            cout << endl << "Electrons in input tree" << endl;
-            for (unsigned int i = 0; i < m_treeIn->el_pt->size(); i++)
-                cout << (*m_treeIn->el_pt)[i]
-                     << " Is in recoil: " << elInRecoil[i] << endl;
-            cout << "          in transient tree:" << endl;
-            for (int i = 0; i < m_treeOut->elcut_n; i++)
-                cout << m_treeOut->elcut_tlv[i].Pt()
-                     << " El index in transient: " << m_treeOut->elcut_index[i]
-                     << endl;
+            if (!m_ignoreElectrons) {
+                cout << endl << "Electrons in input tree" << endl;
+                for (unsigned int i = 0; i < m_treeIn->el_pt->size(); i++)
+                    cout << (*m_treeIn->el_pt)[i]
+                        << " Is in recoil: " << (*m_treeIn->el_inrecoil)[i] << endl;
+                cout << "          in transient tree:" << endl;
+                for (int i = 0; i < m_treeOut->elcut_n; i++)
+                    cout << m_treeOut->elcut_tlv[i].Pt()
+                        << " El index in transient: " << m_treeOut->elcut_index[i]
+                        << endl;
+            }
 
-            cout << endl << "Muons in input tree" << endl;
-            for (unsigned int i = 0; i < m_treeIn->mu_pt->size(); i++)
-                cout << (*m_treeIn->mu_pt)[i]
-                     << " Is in recoil:  " << (*m_treeIn->mu_inrecoil)[i]
-                     << endl;
-            cout << "      in transient tree" << endl;
-            for (int i = 0; i < m_treeOut->mucut_n; i++)
-                cout << m_treeOut->mucut_tlv[i].Pt()
-                     << " Mu index in transient: " << m_treeOut->mucut_index[i]
-                     << endl;
+            if (!m_ignoreMuons) {
+                cout << endl << "Muons in input tree" << endl;
+                for (unsigned int i = 0; i < m_treeIn->mu_pt->size(); i++)
+                    cout << (*m_treeIn->mu_pt)[i]
+                        << " Is in recoil:  " << (*m_treeIn->mu_inrecoil)[i]
+                        << endl;
+                cout << "      in transient tree" << endl;
+                for (int i = 0; i < m_treeOut->mucut_n; i++)
+                    cout << m_treeOut->mucut_tlv[i].Pt()
+                        << " Mu index in transient: " << m_treeOut->mucut_index[i]
+                        << endl;
+            }
 
-            cout << endl << "Recoil / MET : " << endl;
-            cout << "  Recoil = " << m_treeOut->ut_tlv.Pt()
-                 << "  :: input tree::  " << (*m_treeIn->u_pt)[m_recoilAlg]
-                 << " truth pT::  " << m_treeOut->genBoson_tlv.Pt() << endl;
-            cout << "  MET    = " << m_treeOut->met_tlv.Pt() << endl;
+            if (!m_ignoreRecoil) {
+                cout << endl << "Recoil / MET : " << endl;
+                cout << "  Recoil = " << m_treeOut->ut_tlv.Pt()
+                    << "  :: input tree::  " << (*m_treeIn->u_pt)[m_recoilAlg]
+                    << " truth pT::  " << m_treeOut->genBoson_tlv.Pt() << endl;
+                cout << "  MET    = " << m_treeOut->met_tlv.Pt() << endl;
+            }
 
             cout << endl << "Lepton selection summary : " << endl;
-            cout << "Electrons: " << m_treeOut->elcut_n << endl;
-            for (int i = 0; i < m_treeOut->elcut_n; i++)
-                cout << " " << i << " " << m_treeOut->elcut_tlv[i].Pt() << " "
-                     << m_treeOut->elcut_tlv[i].Eta() << " "
-                     << m_treeOut->elcut_tlv[i].Phi() << endl;
-            cout << "Muons: " << m_treeOut->mucut_n << endl;
-            for (int i = 0; i < m_treeOut->mucut_n; i++)
-                cout << " " << i << " " << m_treeOut->mucut_tlv[i].Pt() << " "
-                     << m_treeOut->mucut_tlv[i].Eta() << " "
-                     << m_treeOut->mucut_tlv[i].Phi() << endl;
-            cout << "Soft muons: " << m_treeOut->murem_n << endl;
-            for (int i = 0; i < m_treeOut->murem_n; i++)
-                cout << " " << i << " " << m_treeOut->murem_tlv[i].Pt() << " "
-                     << m_treeOut->murem_tlv[i].Eta() << " "
-                     << m_treeOut->murem_tlv[i].Phi() << endl;
+            if (!m_ignoreElectrons) {
+                cout << "Electrons: " << m_treeOut->elcut_n << endl;
+                for (int i = 0; i < m_treeOut->elcut_n; i++)
+                    cout << " " << i << " " << m_treeOut->elcut_tlv[i].Pt() << " "
+                        << m_treeOut->elcut_tlv[i].Eta() << " "
+                        << m_treeOut->elcut_tlv[i].Phi() << endl;
+            }
+            if (!m_ignoreMuons) {
+                cout << "Muons: " << m_treeOut->mucut_n << endl;
+                for (int i = 0; i < m_treeOut->mucut_n; i++)
+                    cout << " " << i << " " << m_treeOut->mucut_tlv[i].Pt() << " "
+                        << m_treeOut->mucut_tlv[i].Eta() << " "
+                        << m_treeOut->mucut_tlv[i].Phi() << endl;
+                cout << "Soft muons: " << m_treeOut->murem_n << endl;
+                for (int i = 0; i < m_treeOut->murem_n; i++)
+                    cout << " " << i << " " << m_treeOut->murem_tlv[i].Pt() << " "
+                        << m_treeOut->murem_tlv[i].Eta() << " "
+                        << m_treeOut->murem_tlv[i].Phi() << endl;
+            }
         }
 
         // ... uT projections on truth (if defined)
 
-        if (m_treeOut->truthFilled)
+        if (!m_ignoreRecoil && m_treeOut->truthFilled)
             TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->genBoson_tlv,
                                      m_treeOut->uParGenBoson,
                                      m_treeOut->uPerpGenBoson);

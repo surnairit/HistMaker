@@ -124,6 +124,11 @@ class EventSelector : public Selector {
 
     double m_CalUt;  // used for the weight
 
+    // flags for ignoring some branches if we don't care about them
+    bool m_ignoreElectrons;
+    bool m_ignoreMuons;
+    bool m_ignoreRecoil;
+
     bool m_DEBUG;
 
     ParamsMC* m_mcpar = 0;
