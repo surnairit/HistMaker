@@ -1,2 +1,0 @@
-/sps/atlas/e/echapon/minitreesWZ/rel22_Summer2023/user.echapon.mc20_13TeV.PowhegPy8EG_CT10nloME_AZNLOCTEQ6L1_ZZllll_mll4.PHYS.e4475_s3681_r13167_p5631_v00_outTree.root/user.echapon.34296091._000001.outTree.root
-/sps/atlas/e/echapon/minitreesWZ/rel22_Summer2023/user.echapon.mc20_13TeV.PowhegPy8EG_CT10nloME_AZNLOCTEQ6L1_ZZllll_mll4.PHYS.e4475_s3681_r13167_p5631_v00_outTree.root/user.echapon.34296091._000002.outTree.root
