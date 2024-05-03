@@ -88,11 +88,18 @@ NPERJOB=2000000
 
 ## Jan24 calib...
 
+#genConfig.sh -c commands_${analysis}_nom_sigOTUT_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -v OT_${analysis}  -n ${NPERJOB} \
+#    -t OTUT \
+#    -r "USERANA_LIST : [MicroTreeMaker] ;  MICROTREE_BOSON : W ; MICROTREE_SIGNAL : true ;  USERANA_SEL : ${channel^}Selection ; RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_191_gradient_testing_for_onnx_meta.onnx ; RECOILCALIB_ONNXMODEL_SETUE : recoil/onnx/sumETUE_calibration.onnx"
+##    -r "RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_298_4d.onnx"
+
 genConfig.sh -c commands_${analysis}_nom_sigOTUT_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
     -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -v OT_${analysis}  -n ${NPERJOB} \
     -t OTUT \
-    -r "USERANA_LIST : [MicroTreeMaker] ;  MICROTREE_BOSON : W ; MICROTREE_SIGNAL : true ;  USERANA_SEL : ${channel^}Selection ; RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_191_gradient_testing_for_onnx_meta.onnx ; RECOILCALIB_ONNXMODEL_SETUE : recoil/onnx/sumETUE_calibration.onnx"
+    -r "RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_499_April2024_gradient.onnx ; RECOILCALIB_ONNXMODEL_SETUE : recoil/onnx/sumETUE_calibration.onnx"
 #    -r "RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_298_4d.onnx"
+
 
 launchConfig.sh -c commands_${analysis}_nom_sigOTUT_${channel}_${sqrts}TeV.list -q huge
 
