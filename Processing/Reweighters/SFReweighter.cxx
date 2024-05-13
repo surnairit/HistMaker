@@ -121,8 +121,8 @@ void SFReweighter::calculateWeights() {
             nomSFwgt = m_SF->WCalculateEl(&m_treeOut->elcut_tlv[0]);
             //   for(auto sys : m_weightNames){
             for (auto sys : elecSFsysts) {
-                double _shift = fabs(
-                    m_SF->WCalculateElSystDiff(&m_treeOut->elcut_tlv[0], sys));
+                double _shift =
+                    m_SF->WCalculateElSystDiff(&m_treeOut->elcut_tlv[0], sys);
                 if (_shift != 0) {
                     nontrivVariations[sys + "_up"] = _shift / nomSFwgt;
                     nontrivVariations[sys + "_down"] = -1. * _shift / nomSFwgt;
@@ -136,8 +136,8 @@ void SFReweighter::calculateWeights() {
             nomSFwgt = m_SF->ZCalculateEl(&m_treeOut->elcut_tlv[0],
                                           &m_treeOut->elcut_tlv[1]);
             for (auto sys : elecSFsysts) {
-                double _shift = fabs(m_SF->ZCalculateElSystDiff(
-                    &m_treeOut->elcut_tlv[0], &m_treeOut->elcut_tlv[1], sys));
+                double _shift = m_SF->ZCalculateElSystDiff(
+                    &m_treeOut->elcut_tlv[0], &m_treeOut->elcut_tlv[1], sys);
                 if (_shift != 0 && _shift < nomSFwgt) {
                     nontrivVariations[sys + "_up"] = _shift / nomSFwgt;
                     nontrivVariations[sys + "_down"] = -1. * _shift / nomSFwgt;
