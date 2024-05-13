@@ -1,6 +1,7 @@
 #ifndef SFREWEIGHTER_H
 #define SFREWEIGHTER_H
 
+#include <regex>
 #include <string>
 #include <vector>
 
@@ -48,6 +49,11 @@ class SFReweighter : public Reweighter {
     void readSystematicsList();
 
     void updateSFMaps();
+
+    void filterSysts(std::vector<std::string> patterns);
+    std::vector<std::string> filterNames(
+        const std::vector<std::string>& names,
+        const std::vector<std::string>& patterns);
 };
 
 #endif
