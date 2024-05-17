@@ -35,10 +35,10 @@ fill_unit_ptn = 'p_{T}^{#nu} [GeV]'
 
 fill_unit_ptlmT = 'm_{T} vs p_{T}^{e} [GeV]'
 fill_unit_ptlptn = 'p_{T}^{#nu} vs p_{T}^{e} [GeV]'
-fill_unit_ptluT  = 'u_{T} vs p_{T}^{e} [GeV]'
-fill_unit_mTptn  = 'p_{T}^{#nu} vs m_{T} [GeV]'
-fill_unit_mTuT   = 'u_{T} vs m_{T} [GeV]'
-fill_unit_ptnuT  = 'u_{T} vs p_{T}^{#nu} [GeV]'
+fill_unit_ptluT = 'u_{T} vs p_{T}^{e} [GeV]'
+fill_unit_mTptn = 'p_{T}^{#nu} vs m_{T} [GeV]'
+fill_unit_mTuT = 'u_{T} vs m_{T} [GeV]'
+fill_unit_ptnuT = 'u_{T} vs p_{T}^{#nu} [GeV]'
 
 if lepton == "mu":
     obs_lEta = 'abs(mucut_tlv.Eta())'
@@ -72,16 +72,30 @@ if lepton == "e":
         '- ["elEta;       #eta_{e}",                         "1>0",      "elcut_tlv.Eta()", "-2.47, -2.37, -2.01, -1.81, -1.52, -1.37, -1.15, -0.8, -0.6, -0.1, 0, 0.1, 0.6, 0.8, 1.15, 1.37, 1.52, 1.81, 2.01, 2.37, 2.47" ]\n'
     )
     cfgout.write('- ["elPt;        p_{T}^{e}",                        "1>0",      "elcut_tlv.Pt()/1000",  100, 0, 100 ]\n')
-    cfgout.write('- ["ptl_eta;     #eta_{e} vs p_{T}^{e}",            "1>0",      "elcut_tlv.Pt()/1000.", 100, 0, 100,  "elcut_tlv.Eta()",      50, -2.5, 2.5 ]\n')
+    cfgout.write(
+        '- ["ptl_eta;     #eta_{e} vs p_{T}^{e}",            "1>0",      "elcut_tlv.Pt()/1000.", 100, 0, 100,  "elcut_tlv.Eta()",      50, -2.5, 2.5 ]\n'
+    )
     cfgout.write('- ["uT;          u_{T} [GeV]",                      "1>0",      "ut_tlv.Pt()/1000",     100, 0, 100 ]\n')
     cfgout.write('- ["met;         p_{T}^{#nu} [GeV]",                "1>0",      "met_tlv.Pt()/1000",    100, 0, 100 ]\n')
     cfgout.write('- ["mT;          m_{T}^{W} [GeV]",                  "1>0",      "recoW_mT/1000.",       100, 0, 200 ]\n')
-    cfgout.write('- ["ptl_mT;      m_{T} vs p_{T}^{e} [GeV]",         "1>0",      "elcut_tlv.Pt()/1000",  100, 0, 100,  "recoW_mT/1000.",       100, 0, 200]\n')
-    cfgout.write('- ["ptl_met;     p_{T}^{#nu} vs p_{T}^{e} [GeV]",   "1>0",      "elcut_tlv.Pt()/1000",  100, 0, 100,  "met_tlv.Pt()/1000.",   100, 0, 100]\n')
-    cfgout.write('- ["ptl_uT;      u_{T} vs p_{T}^{e} [GeV]",         "1>0",      "elcut_tlv.Pt()/1000",  100, 0, 100,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n')
-    cfgout.write('- ["mT_met;      p_{T}^{#nu} vs m_{T} [GeV]",       "1>0",      "recoW_mT/1000",        100, 0, 200,  "met_tlv.Pt()/1000.",   100, 0, 100]\n')
-    cfgout.write('- ["mT_uT;       u_{T} vs m_{T} [GeV]",             "1>0",      "recoW_mT/1000",        100, 0, 200,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n')
-    cfgout.write('- ["met_uT;      u_{T} vs p_{T}^{#nu} [GeV]",       "1>0",      "met_tlv.Pt()/1000",    100, 0, 100,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n')
+    cfgout.write(
+        '- ["ptl_mT;      m_{T} vs p_{T}^{e} [GeV]",         "1>0",      "elcut_tlv.Pt()/1000",  100, 0, 100,  "recoW_mT/1000.",       100, 0, 200]\n'
+    )
+    cfgout.write(
+        '- ["ptl_met;     p_{T}^{#nu} vs p_{T}^{e} [GeV]",   "1>0",      "elcut_tlv.Pt()/1000",  100, 0, 100,  "met_tlv.Pt()/1000.",   100, 0, 100]\n'
+    )
+    cfgout.write(
+        '- ["ptl_uT;      u_{T} vs p_{T}^{e} [GeV]",         "1>0",      "elcut_tlv.Pt()/1000",  100, 0, 100,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n'
+    )
+    cfgout.write(
+        '- ["mT_met;      p_{T}^{#nu} vs m_{T} [GeV]",       "1>0",      "recoW_mT/1000",        100, 0, 200,  "met_tlv.Pt()/1000.",   100, 0, 100]\n'
+    )
+    cfgout.write(
+        '- ["mT_uT;       u_{T} vs m_{T} [GeV]",             "1>0",      "recoW_mT/1000",        100, 0, 200,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n'
+    )
+    cfgout.write(
+        '- ["met_uT;      u_{T} vs p_{T}^{#nu} [GeV]",       "1>0",      "met_tlv.Pt()/1000",    100, 0, 100,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n'
+    )
     cfgout.write('- ["SET;         #Sum E_{T} [GeV]",                 "1>0",      "sumEt/1000",           100, 0, 1000 ]\n')
     cfgout.write('- ["SETUE;       #Sum E_{T} - u_{T} [GeV]",         "1>0",      "sumEtUE/1000",         100, 0, 1000 ]\n')
 else:
@@ -90,16 +104,30 @@ else:
         '- ["muEta;       #eta_{#mu}",                       "1>0",      "mucut_tlv.Eta()", "-2.4, -1.918, -1.348, -1.1479, -1.05,  -0.908, -0.476, 0, 0.476, 0.908, 1.05, 1.1479, 1.348, 1.918, 2.4" ]\n'
     )
     cfgout.write('- ["muPt;        p_{T}^{#mu} [GeV]",                "1>0",      "mucut_tlv.Pt()/1000",  100, 0, 100 ]\n')
-    cfgout.write('- ["ptl_eta;     #eta_{#mu} vs p_{T}^{#mu}",        "1>0",      "mucut_tlv.Pt()/1000.", 100, 0, 100,  "mucut_tlv.Eta()",      50, -2.5, 2.5 ]\n')
+    cfgout.write(
+        '- ["ptl_eta;     #eta_{#mu} vs p_{T}^{#mu}",        "1>0",      "mucut_tlv.Pt()/1000.", 100, 0, 100,  "mucut_tlv.Eta()",      50, -2.5, 2.5 ]\n'
+    )
     cfgout.write('- ["uT;          u_{T} [GeV]",                      "1>0",      "ut_tlv.Pt()/1000",     100, 0, 100 ]\n')
     cfgout.write('- ["met;         p_{T}^{#nu} [GeV]",                "1>0",      "met_tlv.Pt()/1000",    100, 0, 100 ]\n')
     cfgout.write('- ["mT;          m_{T}^{W} [GeV]",                  "1>0",      "recoW_mT/1000",        100, 0, 200 ]\n')
-    cfgout.write('- ["ptl_mT;      m_{T} vs p_{T}^{#mu} [GeV]",       "1>0",      "mucut_tlv.Pt()/1000",  100, 0, 100,  "recoW_mT/1000.",       100, 0, 200]\n')
-    cfgout.write('- ["ptl_met;     p_{T}^{#nu} vs p_{T}^{#mu} [GeV]", "1>0",      "mucut_tlv.Pt()/1000",  100, 0, 100,  "met_tlv.Pt()/1000.",   100, 0, 100]\n')
-    cfgout.write('- ["ptl_uT;      u_{T} vs p_{T}^{#mu} [GeV]",       "1>0",      "mucut_tlv.Pt()/1000",  100, 0, 100,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n')
-    cfgout.write('- ["mT_met;      p_{T}^{#nu} vs m_{T} [GeV]",       "1>0",      "recoW_mT/1000",        100, 0, 200,  "met_tlv.Pt()/1000.",   100, 0, 100]\n')
-    cfgout.write('- ["mT_uT;       u_{T} vs m_{T} [GeV]",             "1>0",      "recoW_mT/1000",        100, 0, 200,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n')
-    cfgout.write('- ["met_uT;      u_{T} vs p_{T}^{#nu} [GeV]",       "1>0",      "met_tlv.Pt()/1000",    100, 0, 100,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n')
+    cfgout.write(
+        '- ["ptl_mT;      m_{T} vs p_{T}^{#mu} [GeV]",       "1>0",      "mucut_tlv.Pt()/1000",  100, 0, 100,  "recoW_mT/1000.",       100, 0, 200]\n'
+    )
+    cfgout.write(
+        '- ["ptl_met;     p_{T}^{#nu} vs p_{T}^{#mu} [GeV]", "1>0",      "mucut_tlv.Pt()/1000",  100, 0, 100,  "met_tlv.Pt()/1000.",   100, 0, 100]\n'
+    )
+    cfgout.write(
+        '- ["ptl_uT;      u_{T} vs p_{T}^{#mu} [GeV]",       "1>0",      "mucut_tlv.Pt()/1000",  100, 0, 100,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n'
+    )
+    cfgout.write(
+        '- ["mT_met;      p_{T}^{#nu} vs m_{T} [GeV]",       "1>0",      "recoW_mT/1000",        100, 0, 200,  "met_tlv.Pt()/1000.",   100, 0, 100]\n'
+    )
+    cfgout.write(
+        '- ["mT_uT;       u_{T} vs m_{T} [GeV]",             "1>0",      "recoW_mT/1000",        100, 0, 200,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n'
+    )
+    cfgout.write(
+        '- ["met_uT;      u_{T} vs p_{T}^{#nu} [GeV]",       "1>0",      "met_tlv.Pt()/1000",    100, 0, 100,  "ut_tlv.Pt()/1000.",    100, 0, 100]\n'
+    )
     cfgout.write('- ["SET;         #Sum E_{T} [GeV]",                 "1>0",      "sumEt/1000",           100, 0, 1000 ]\n')
     cfgout.write('- ["SETUE;       #Sum E_{T} - u_{T} [GeV]",         "1>0",      "sumEtUE/1000",         100, 0, 1000 ]\n')
 
