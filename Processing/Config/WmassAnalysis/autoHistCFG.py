@@ -35,17 +35,10 @@ fill_unit_ptn = 'p_{T}^{#nu} [GeV]'
 
 fill_unit_ptlmT = 'm_{T} vs p_{T}^{e} [GeV]'
 fill_unit_ptlptn = 'p_{T}^{#nu} vs p_{T}^{e} [GeV]'
-<<<<<<< HEAD
 fill_unit_ptluT  = 'u_{T} vs p_{T}^{e} [GeV]'
 fill_unit_mTptn  = 'p_{T}^{#nu} vs m_{T} [GeV]'
 fill_unit_mTuT   = 'u_{T} vs m_{T} [GeV]'
 fill_unit_ptnuT  = 'u_{T} vs p_{T}^{#nu} [GeV]'
-=======
-fill_unit_ptluT = 'u_{T} vs p_{T}^{e} [GeV]'
-fill_unit_mTptn = 'p_{T}^{#nu} vs m_{T} [GeV]'
-fill_unit_mTuT = 'u_{T} vs m_{T} [GeV]'
-fill_unit_ptnuT = 'u_{T} vs p_{T}^{%nu} [GeV]'
->>>>>>> b2b8a67b2b0a724bdee7f5a929156c6a0cb7644b
 
 if lepton == "mu":
     obs_lEta = 'abs(mucut_tlv.Eta())'
