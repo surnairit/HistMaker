@@ -1,1 +1,0 @@
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/cc/1d/user.echapon.34296093._000001.outTree.2.root
