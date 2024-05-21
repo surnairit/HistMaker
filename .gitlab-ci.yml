@@ -115,7 +115,7 @@ run_mc_wmunu:
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
-    - HistMaker --config ${WZDIR}/Config/pTWanalysis/wplusmunu_MC_13TeV.config --inputs ${WZDIR}/Inputs/Samples_CItests/mc16_13TeV.361101.txt --outfile wmunu_mc.root --last 100000
+    - HistMaker --config ${WZDIR}/Config/CI/wplusmunu_MC_13TeV_syst.config --inputs ${WZDIR}/Inputs/Samples_CItests/mc16_13TeV.361101.txt --outfile wmunu_mc.root --last 100000
   artifacts:
     paths:
       - wmunu_mc.root
@@ -131,7 +131,7 @@ run_mc_wenu:
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
-    - HistMaker --config ${WZDIR}/Config/pTWanalysis/wplusenu_MC_13TeV.config --inputs ${WZDIR}/Inputs/Samples_CItests/mc16_13TeV.361100.txt --outfile wenu_mc.root --last 100000
+    - HistMaker --config ${WZDIR}/Config/CI/wplusenu_MC_13TeV_syst.config --inputs ${WZDIR}/Inputs/Samples_CItests/mc16_13TeV.361100.txt --outfile wenu_mc.root --last 100000
   artifacts:
     paths:
       - wenu_mc.root
@@ -202,6 +202,40 @@ test_mc_wenu:
   artifacts:
     paths:
       - wenu_mc.pdf
+    expire_in: 1 week
+    when: always
+
+test_mc_sys_wmunu:
+  image: atlas/centos7-atlasos
+  stage: test
+  tags:
+    - cvmfs
+  dependencies:
+    - run_mc_wmunu
+  script:
+    - source setup.sh
+    - echo "$SERVICE_PASS" | kinit $CERN_USER
+    - root -l -b -q '${WZDIR}/Inputs/Samples_CItests/validation.C("wmunu_mc.root","${WZDIR}/Inputs/Samples_CItests/wmunu_mc.root","WplusmunuSelection_WeightVariations","wmunu_mc_sys.pdf",false)'
+  artifacts:
+    paths:
+      - wmunu_mc_sys.pdf
+    expire_in: 1 week
+    when: always
+
+test_mc_sys_wenu:
+  image: atlas/centos7-atlasos
+  stage: test
+  tags:
+    - cvmfs
+  dependencies:
+    - run_mc_wenu
+  script:
+    - source setup.sh
+    - echo "$SERVICE_PASS" | kinit $CERN_USER
+    - root -l -b -q '${WZDIR}/Inputs/Samples_CItests/validation.C("wenu_mc.root","${WZDIR}/Inputs/Samples_CItests/wenu_mc.root","WplusenuSelection_WeightVariations","wenu_mc_sys.pdf",false)'
+  artifacts:
+    paths:
+      - wenu_mc_sys.pdf
     expire_in: 1 week
     when: always
 

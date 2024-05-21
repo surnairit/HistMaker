@@ -88,6 +88,21 @@ SFReweighter::SFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_weightNames.push_back(sys + "_up");
         m_weightNames.push_back(sys + "_down");
     }
+
+    // Get whitelist of systematics patterns
+    // Can be used to reduce number of systematics for tests
+    // If no list given, all sytematics will be used
+    std::vector<std::string> sfSystPatterns =
+        m_config->getStringParamVec("SF_SYS_PATTERNS");
+    if (sfSystPatterns.size() > 0) {
+        std::cout << "limit SF systs to those with the following patterns: "
+                  << std::endl;
+        for (const auto& pat : sfSystPatterns) {
+            std::cout << pat + "(_up|_down)*" << std::endl;
+        }
+        filterSysts(sfSystPatterns);
+    }
+
     if (m_DEBUG) {
         std::cout << "Below is the list of SF vars..." << std::endl;
         for (auto const& var : m_weightNames)
@@ -101,6 +116,35 @@ SFReweighter::SFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         }
         file.close();
     }
+}
+
+void SFReweighter::filterSysts(std::vector<std::string> patterns) {
+    cout << "SFReweighter weight names before filtering" << m_weightNames.size()
+         << endl;
+    m_weightNames = filterNames(m_weightNames, patterns);
+    cout << "SFReweighter weight names after filtering" << m_weightNames.size()
+         << endl;
+    elecSFsysts = filterNames(elecSFsysts, patterns);
+    muonSFsysts = filterNames(muonSFsysts, patterns);
+}
+
+std::vector<std::string> SFReweighter::filterNames(
+    const std::vector<std::string>& names,
+    const std::vector<std::string>& patterns) {
+    std::vector<std::regex> res;
+    for (const auto& pat : patterns) {
+        res.push_back(std::regex(pat + "(_up|_down)*"));
+    }
+    std::vector<std::string> filtered_names;
+    for (auto name : names) {
+        for (const auto& re : res) {
+            if (std::regex_match(name, re)) {
+                filtered_names.push_back(name);
+                break;
+            }
+        }
+    }
+    return filtered_names;
 }
 
 void SFReweighter::calculateWeights() {
@@ -121,8 +165,8 @@ void SFReweighter::calculateWeights() {
             nomSFwgt = m_SF->WCalculateEl(&m_treeOut->elcut_tlv[0]);
             //   for(auto sys : m_weightNames){
             for (auto sys : elecSFsysts) {
-                double _shift = fabs(
-                    m_SF->WCalculateElSystDiff(&m_treeOut->elcut_tlv[0], sys));
+                double _shift =
+                    m_SF->WCalculateElSystDiff(&m_treeOut->elcut_tlv[0], sys);
                 if (_shift != 0) {
                     nontrivVariations[sys + "_up"] = _shift / nomSFwgt;
                     nontrivVariations[sys + "_down"] = -1. * _shift / nomSFwgt;
@@ -136,8 +180,8 @@ void SFReweighter::calculateWeights() {
             nomSFwgt = m_SF->ZCalculateEl(&m_treeOut->elcut_tlv[0],
                                           &m_treeOut->elcut_tlv[1]);
             for (auto sys : elecSFsysts) {
-                double _shift = fabs(m_SF->ZCalculateElSystDiff(
-                    &m_treeOut->elcut_tlv[0], &m_treeOut->elcut_tlv[1], sys));
+                double _shift = m_SF->ZCalculateElSystDiff(
+                    &m_treeOut->elcut_tlv[0], &m_treeOut->elcut_tlv[1], sys);
                 if (_shift != 0 && _shift < nomSFwgt) {
                     nontrivVariations[sys + "_up"] = _shift / nomSFwgt;
                     nontrivVariations[sys + "_down"] = -1. * _shift / nomSFwgt;

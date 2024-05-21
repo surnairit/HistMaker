@@ -64,6 +64,17 @@ class StdArg {
           _argc(argc),
           _argv(argv),
           _check_minus(check_minus) {}
+    void PrintHelp() {
+        cout << "Usage: " << endl;
+        cout << "List of available flags: " << endl;
+        for (auto it : flags)
+            cout << it.first << "  ";
+        cout << endl
+             << "List of available keys (each expecting a value)" << endl;
+        for (auto it : keys)
+            cout << it.first << "  ";
+        cout << endl;
+    }
     void Process() {
         int iarg = 0;
         while (++iarg < _argc) {

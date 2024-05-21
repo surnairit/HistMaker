@@ -24,6 +24,11 @@ add_executable(HistMaker EventLoop/HistMaker)
 target_link_libraries(HistMaker PUBLIC Corrections EventLoop Reweighters ReweightingTools UserAnalysis Utils Yaml ${CMAKE_CURRENT_SOURCE_DIR}/Corrections/onnx/lib/libonnxruntime.so)
 set_target_properties(HistMaker PROPERTIES LINKER_LANGUAGE CXX)
 
+# additional binaries
+add_executable(skim Utils/skim)
+target_link_libraries(skim PUBLIC ROOT::RIO ROOT::ROOTDataFrame)
+set_target_properties(skim PROPERTIES LINKER_LANGUAGE CXX)
+
 # add the individual libraries
 add_subdirectory(Corrections)
 add_subdirectory(EventLoop)
@@ -43,9 +48,13 @@ target_include_directories(HistMaker PUBLIC
    "${PROJECT_SOURCE_DIR}/Utils"
    "${PROJECT_SOURCE_DIR}/Yaml"
    )
+target_include_directories(skim PUBLIC
+   "${PROJECT_SOURCE_DIR}/Utils"
+   )
 
 # ROOT dictionary
 ROOT_GENERATE_DICTIONARY(HistMaker_dict TLorentzVector.h TCut.h map.h MODULE HistMaker LINKDEF EventLoop/LinkDef.h)
+ROOT_GENERATE_DICTIONARY(skim_dict skim.h MODULE skim LINKDEF EventLoop/LinkDef.h)
 
 #  # profiling with gprof
 #  SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pg")
@@ -53,5 +62,5 @@ ROOT_GENERATE_DICTIONARY(HistMaker_dict TLorentzVector.h TCut.h map.h MODULE His
 #  SET(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -pg")
 
 # install
-install(TARGETS HistMaker DESTINATION .)
+install(TARGETS HistMaker skim DESTINATION .)
 

@@ -25,7 +25,8 @@ int main(int argc, char **argv) {
              << "--outfile"
              << "--isMC"
              << "--sqrts";
-    ;
+    arg.flags << "--help"
+              << "-h";
     arg.Process();
 
     if (arg.Key("--config"))
@@ -42,6 +43,11 @@ int main(int argc, char **argv) {
         last = arg.Get<long long int>("--last");
     if (arg.Key("--outfile"))
         outfile = arg.Get<string>("--outfile");
+
+    if (argc == 1 || arg.Flag("-h") || arg.Flag("--help")) {
+        arg.PrintHelp();
+        return 0;
+    }
 
     // set path to configuration files
 
