@@ -29,7 +29,7 @@ class ConfigTool {
     virtual ~ConfigTool();
 
     static string substEnvironmentVariables(const string val);
-    static void setOptInclude(bool optinc=false);
+    static void setOptInclude(bool optinc = false);
 
     string getName() const;
 
@@ -71,11 +71,9 @@ class ConfigTool {
     void setParam(string name, T val);
 
    protected:
-
     static bool m_optinclude;
-    
-   private:
 
+   private:
     void includeYamlFile(const string& filename, string path = "",
                          int skiplines = 0);
 
