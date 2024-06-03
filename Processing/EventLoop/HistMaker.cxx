@@ -46,6 +46,11 @@ int main(int argc, char **argv) {
     if (arg.Key("--optincludes"))
         optinc = arg.Get<bool>("--optincludes");
 
+    if (argc == 1 || arg.Flag("-h") || arg.Flag("--help")) {
+        arg.PrintHelp();
+        return 0;
+    }
+
     // set path to configuration files
 
     if (confpath == "default") {

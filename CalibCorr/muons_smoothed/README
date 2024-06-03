@@ -1,0 +1,6 @@
+Smoothed muon SFs. To use them, update the path to the SF file in the config (Processing/Config/) *and* indicate that SFs are smoothed, for each type of SF (Iso and Trig):
+Example:
+MUONSF_USR_ISO		: muons_smoothed/MuonSF_Iso_13TeV_150119.root 
+MUONSF_USR_ISO_WP     	: Iso_SF_LowMuWZPtvarcone20_LooseProbes
+MUONSF_USR_ISO_SMOOTHED	: true
+The last line activates the statistical uncertainty treatment appropriate for smoothed SFs and turns of uncorrelated statistical uncertainties.
