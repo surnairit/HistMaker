@@ -1,3 +1,2 @@
 include: WmassAnalysis/Wenu.histos
-# truth histos after selection
 include: WmassAnalysis/Truth.histos 1
