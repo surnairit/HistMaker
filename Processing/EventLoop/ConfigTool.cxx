@@ -8,8 +8,9 @@
 #include "TString.h"
 #include "TSystem.h"
 
-ConfigTool::ConfigTool(string inputFile, string inputModifier, string path,
-                       bool debug)
+bool ConfigTool::m_optinclude = false;
+
+ConfigTool::ConfigTool(string inputFile, string inputModifier, string path, bool debug)
     : m_name(inputFile), m_debug(debug) {
 
     cout << inputFile << " " << inputModifier << " " << path << endl;
@@ -115,7 +116,11 @@ void ConfigTool::includeYamlFile(const string& filename, string path,
         if (skiplines >= 0)
             continue;
 
-        if (line.compare(0, 8, "include:") == 0) {
+        if (line.compare(0, 8, "include:") == 0 || line.compare(0, 12, "include_opt:") == 0) {
+
+	    if(line.compare(0, 12, "include_opt:") == 0 && !m_optinclude)
+  	        continue;
+
             istringstream iss(line);
             string include;
             iss >> include >> include;
@@ -129,35 +134,37 @@ void ConfigTool::includeYamlFile(const string& filename, string path,
             include = path + include;
 
             if (skip > 0) {
-                cout << "Including file '" << include << "' skipping first "
-                     << skip << " lines of file." << endl;
-            } else {
-                cout << "Including file '" << include << "'." << endl;
-            }
-            includeYamlFile(include, path, skip);
-            continue;
-        }
-        m_stream << line << endl;
+	        cout << "Including file '" << include << "' skipping first "
+		     << skip << " lines of file." << endl;
+	    } else {
+	        cout << "Including file '" << include << "'." << endl;
+	    }
+	    includeYamlFile(include, path, skip);
+	    continue;
+	}
+	m_stream << line << endl;
+
     }
+
 }
 
 ConfigTool::ConfigTool(string name, const YAML::Node& node, bool debug)
-    : m_stream(""), m_name(name), m_debug(debug) {
-
+  : m_stream(""), m_name(name), m_debug(debug) {
+  
     try {
         // first write a new document
         // whether the key does not exist yet
         YAML::Emitter emitter;
-        emitter << YAML::BeginMap;
-        for (YAML::Iterator it = node.begin(); it != node.end(); ++it) {
-            emitter << YAML::Key << it.first();
-            emitter << YAML::Value << it.second();
-        }
-        emitter << YAML::EndMap;
-        // then replace m_doc with the new document
-        stringstream stream(emitter.c_str());
-        YAML::Parser parser(stream);
-        parser.GetNextDocument(m_doc);
+	emitter << YAML::BeginMap;
+	for (YAML::Iterator it = node.begin(); it != node.end(); ++it) {
+	    emitter << YAML::Key << it.first();
+	    emitter << YAML::Value << it.second();
+	}
+	emitter << YAML::EndMap;
+	// then replace m_doc with the new document
+	stringstream stream(emitter.c_str());
+	YAML::Parser parser(stream);
+	parser.GetNextDocument(m_doc);
     } catch (YAML::ParserException& e) {
         std::cout << e.what() << endl;
     }
@@ -464,6 +471,12 @@ void ConfigTool::appendNode(string name, unique_ptr<YAML::Node> node) {
     } catch (YAML::ParserException& e) {
         std::cout << e.what() << endl;
     }
+}
+
+void ConfigTool::setOptInclude(bool optinc) {
+
+  m_optinclude = optinc;
+
 }
 
 #endif

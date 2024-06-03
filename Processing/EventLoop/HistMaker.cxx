@@ -12,6 +12,7 @@ int main(int argc, char **argv) {
     long long int last = -1;
     bool isMC = false;
     double sqrts = 5.;  // TeV!
+    bool optinc = false;
     string outfile = "output.root";
 
     // parse the command line
@@ -24,7 +25,8 @@ int main(int argc, char **argv) {
              << "--last"
              << "--outfile"
              << "--isMC"
-             << "--sqrts";
+             << "--sqrts"
+	     << "--optincludes";
     ;
     arg.Process();
 
@@ -42,6 +44,8 @@ int main(int argc, char **argv) {
         last = arg.Get<long long int>("--last");
     if (arg.Key("--outfile"))
         outfile = arg.Get<string>("--outfile");
+    if (arg.Key("--optincludes"))
+        optinc = arg.Get<bool>("--optincludes");
 
     // set path to configuration files
 
@@ -90,11 +94,13 @@ int main(int argc, char **argv) {
     cout << " - Last event :              " << last << endl;
     cout << " - isMC :                    " << isMC << endl;
     cout << " - sqrts :                   " << sqrts << " (in TeV!)" << endl;
+    cout << " - optincludes :             " << optinc << endl;
     cout << " - Output file :             " << outfile << endl;
     cout << endl;
 
     // process
     TH1::AddDirectory(false);
+    ConfigTool::setOptInclude(optinc);
 
     EventLoop hm(inputs);
 
