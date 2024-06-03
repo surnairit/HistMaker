@@ -27,7 +27,6 @@ int main(int argc, char **argv) {
              << "--isMC"
              << "--sqrts"
              << "--optincludes";
-    ;
     arg.Process();
 
     if (arg.Key("--config"))

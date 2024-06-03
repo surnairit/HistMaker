@@ -71,9 +71,11 @@ class ConfigTool {
     void setParam(string name, T val);
 
    protected:
+
     static bool m_optinclude;
 
    private:
+
     void includeYamlFile(const string& filename, string path = "",
                          int skiplines = 0);
 

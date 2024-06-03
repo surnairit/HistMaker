@@ -136,35 +136,37 @@ void ConfigTool::includeYamlFile(const string& filename, string path,
             include = path + include;
 
             if (skip > 0) {
-                cout << "Including file '" << include << "' skipping first "
-                     << skip << " lines of file." << endl;
-            } else {
-                cout << "Including file '" << include << "'." << endl;
-            }
-            includeYamlFile(include, path, skip);
-            continue;
-        }
-        m_stream << line << endl;
+	        cout << "Including file '" << include << "' skipping first "
+		     << skip << " lines of file." << endl;
+	    } else {
+	        cout << "Including file '" << include << "'." << endl;
+	    }
+	    includeYamlFile(include, path, skip);
+	    continue;
+	}
+	m_stream << line << endl;
+
     }
+
 }
 
 ConfigTool::ConfigTool(string name, const YAML::Node& node, bool debug)
-    : m_stream(""), m_name(name), m_debug(debug) {
-
+  : m_stream(""), m_name(name), m_debug(debug) {
+  
     try {
         // first write a new document
         // whether the key does not exist yet
         YAML::Emitter emitter;
-        emitter << YAML::BeginMap;
-        for (YAML::Iterator it = node.begin(); it != node.end(); ++it) {
-            emitter << YAML::Key << it.first();
-            emitter << YAML::Value << it.second();
-        }
-        emitter << YAML::EndMap;
-        // then replace m_doc with the new document
-        stringstream stream(emitter.c_str());
-        YAML::Parser parser(stream);
-        parser.GetNextDocument(m_doc);
+	emitter << YAML::BeginMap;
+	for (YAML::Iterator it = node.begin(); it != node.end(); ++it) {
+	    emitter << YAML::Key << it.first();
+	    emitter << YAML::Value << it.second();
+	}
+	emitter << YAML::EndMap;
+	// then replace m_doc with the new document
+	stringstream stream(emitter.c_str());
+	YAML::Parser parser(stream);
+	parser.GetNextDocument(m_doc);
     } catch (YAML::ParserException& e) {
         std::cout << e.what() << endl;
     }
@@ -476,6 +478,7 @@ void ConfigTool::appendNode(string name, unique_ptr<YAML::Node> node) {
 void ConfigTool::setOptInclude(bool optinc) {
 
     m_optinclude = optinc;
+
 }
 
 #endif
