@@ -8,10 +8,10 @@
 ####
 
 cmdlist=commands.list
-flavour=workday
+flavour=tomorrow
 queue=long
-jobtime="0-08:00"
-mem="4G"
+jobtime="1-00:00"
+mem="6G"
 nCPU="1"
 
 usage() {
@@ -46,13 +46,13 @@ fi
 # translate job flavour into time
 if [ "$flavour" != "workday" ] && [ "$jobtime" == "0-08:00" ] ; then
    case "$flavour" in
-      espresso) time="0-00-20";;
-      microcentury) time="0-01-00";;
-      longlunch) time="0-02-00";;
-      workday) time="0-08-00";;
-      tomorrow) time="1-00-00";;
-      testmatch) time="3-00-00";;
-      nextweek) time="7-00-00";;
+      espresso) time="0-00:20";;
+      microcentury) time="0-01:00";;
+      longlunch) time="0-02:00";;
+      workday) time="0-08:00";;
+      tomorrow) time="1-00:00";;
+      testmatch) time="3-00:00";;
+      nextweek) time="7-00:00";;
    esac
 fi
 
@@ -75,7 +75,7 @@ if [[ "$queue" == "huge" ]]; then
 fi
 
 echo "sbatch -t $jobtime -n $nCPU --mem ${mem} commands_${uuid}"
-sbatch -t $jobtime -n $nCPU --mem ${mem} commands_${uuid}
+sbatch -t $jobtime -n $nCPU --mem ${mem} -o slurm_${uuid}.out commands_${uuid}
 cd ..
 done
 
