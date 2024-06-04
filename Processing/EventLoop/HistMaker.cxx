@@ -27,6 +27,8 @@ int main(int argc, char **argv) {
              << "--isMC"
              << "--sqrts"
              << "--optincludes";
+    arg.flags << "--help"
+              << "-h";
     arg.Process();
 
     if (arg.Key("--config"))
