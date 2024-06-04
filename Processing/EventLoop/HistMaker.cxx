@@ -30,7 +30,7 @@ int main(int argc, char **argv) {
     arg.flags << "--help"
               << "-h";
     arg.Process();
-    
+
     if (arg.Key("--config"))
         config = arg.Get<string>("--config");
     if (arg.Key("--reconf"))
