@@ -8,6 +8,8 @@
 #include "TString.h"
 #include "TSystem.h"
 
+bool ConfigTool::m_optinclude = false;
+
 ConfigTool::ConfigTool(string inputFile, string inputModifier, string path,
                        bool debug)
     : m_name(inputFile), m_debug(debug) {
@@ -115,7 +117,12 @@ void ConfigTool::includeYamlFile(const string& filename, string path,
         if (skiplines >= 0)
             continue;
 
-        if (line.compare(0, 8, "include:") == 0) {
+        if (line.compare(0, 8, "include:") == 0 ||
+            line.compare(0, 12, "include_opt:") == 0) {
+
+            if (line.compare(0, 12, "include_opt:") == 0 && !m_optinclude)
+                continue;
+
             istringstream iss(line);
             string include;
             iss >> include >> include;
@@ -464,6 +471,11 @@ void ConfigTool::appendNode(string name, unique_ptr<YAML::Node> node) {
     } catch (YAML::ParserException& e) {
         std::cout << e.what() << endl;
     }
+}
+
+void ConfigTool::setOptInclude(bool optinc) {
+
+    m_optinclude = optinc;
 }
 
 #endif

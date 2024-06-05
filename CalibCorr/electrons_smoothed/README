@@ -1,0 +1,6 @@
+Smoothed electron SFs. To use them, update the path to the SF file in the config (Processing/Config/) *and* indicate that SFs are smoothed, for each type of SF (Reco, ID, Iso and Trig):
+Example:
+ELECSF_USR_RECO		:	electrons_smoothed/ElecSF_Reco_07092021.root
+ELECSF_USR_RECO_WP	:	highMu13TeVAddSyst
+ELECSF_USR_RECO_SMOOTHED:	true
+The last line activates the statistical uncertainty treatment appropriate for smoothed SFs and turns of uncorrelated statistical uncertainties.
