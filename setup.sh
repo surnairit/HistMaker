@@ -79,10 +79,12 @@ echo "Full LD_LIBRARY_PATH    " $LD_LIBRARY_PATH
 echo
 echo "X509_USER_PROXY         " $X509_USER_PROXY
 
-# check X509 proxy
-proxy_timeleft=`voms-proxy-info | grep timeleft | awk -F ' : ' '{print $2}'`
-if [ -z $proxy_timeleft -o $proxy_timeleft = "00:00:00" ]; then
-   echo "Warning, your X509 proxy ($X509_USER_PROXY) does not exist or credentials have expired. Please issue \"voms-proxy-init --voms atlas\" if you intend to run on files through XROOTD."
-else
-   echo "Remaining time for X509 proxy ($X509_USER_PROXY): $proxy_timeleft"
+# check X509 proxy (except for CI)
+if [ $USER != 'root' ]; then
+   proxy_timeleft=`voms-proxy-info | grep timeleft | awk -F ' : ' '{print $2}'`
+   if [ -z $proxy_timeleft -o $proxy_timeleft = "00:00:00" ]; then
+      echo "Warning, your X509 proxy ($X509_USER_PROXY) does not exist or credentials have expired. Please issue \"voms-proxy-init --voms atlas\" if you intend to run on files through XROOTD."
+   else
+      echo "Remaining time for X509 proxy ($X509_USER_PROXY): $proxy_timeleft"
+   fi
 fi
