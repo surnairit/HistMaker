@@ -12,7 +12,7 @@
 
 using namespace std;
 
-int main(int argc, const char** argv) {
+int main(int argc, const char **argv) {
     if (argc < 3) {  // print usage
         cout << "Usage: skim input.root[:treename] output.root [selection] "
                 "[variables,to,save]"
@@ -106,7 +106,7 @@ int main(int argc, const char** argv) {
 
 #if ROOT_VERSION_CODE >= ROOT_VERSION(6, 26, 0)
     // turn RVec's into std::vector's (need ROOT version >= 6.26 for Redefine)
-    for (auto&& colName : vars) {
+    for (auto &&colName : vars) {
         TString coltype(d.GetColumnType(colName));
         auto i = coltype.Index("RVec");
         if (i > 0) {
@@ -133,30 +133,33 @@ int main(int argc, const char** argv) {
 
     // copy the CutFlow histo if present
     TFile *f_in = TFile::Open(filenames[0]);
-    TH1D *h = (TH1D*) f_in->Get("CutFlow");
+    TH1D *h = (TH1D *)f_in->Get("CutFlow");
     if (h) {
-       h = NULL;
-       for (auto f : filenames) {
-          f_in = TFile::Open(f);
-          if (!h) h = (TH1D*) f_in->Get("CutFlow");
-          else h->Add((TH1D*) f_in->Get("CutFlow"));
-       }
+        h = NULL;
+        for (auto f : filenames) {
+            f_in = TFile::Open(f);
+            if (!h)
+                h = (TH1D *)f_in->Get("CutFlow");
+            else
+                h->Add((TH1D *)f_in->Get("CutFlow"));
+        }
 
-       TFile *f_out = TFile::Open(output, "UPDATE");
-       f_out->cd();
+        TFile *f_out = TFile::Open(output, "UPDATE");
+        f_out->cd();
 
-       // // add the skim to the cutflow histo
-       // for (int i=1; i<h->GetNbinsX(); i++) {
-       //    if (TString(h->GetXaxis()->GetBinLabel(i)) == "" && h->GetBinContent(i)==0) {
-       //       h->GetXaxis()->SetBinLabel(i,selection.Data());
-       //       h->SetBinContent(i,*n_pass);
-       //       break;
-       //    }
-       // }
+        // // add the skim to the cutflow histo
+        // for (int i=1; i<h->GetNbinsX(); i++) {
+        //    if (TString(h->GetXaxis()->GetBinLabel(i)) == "" &&
+        //    h->GetBinContent(i)==0) {
+        //       h->GetXaxis()->SetBinLabel(i,selection.Data());
+        //       h->SetBinContent(i,*n_pass);
+        //       break;
+        //    }
+        // }
 
-       // write the histo
-       h->Write();
-       f_out->Close();
-       cout << "Added CutFlow histo to " << output << endl;
+        // write the histo
+        h->Write();
+        f_out->Close();
+        cout << "Added CutFlow histo to " << output << endl;
     }
 }
