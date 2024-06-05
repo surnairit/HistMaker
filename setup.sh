@@ -52,19 +52,37 @@ export LD_LIBRARY_PATH=${LDADD}:${LD_LIBRARY_PATH}
 export PATHADD=${WZDIR}/Inputs:${WZDIR}/Scripts:${WZDIR}/Scripts/${HMSITE}:${WZDIR}/Scripts/Production:${WZDIR}/bin
 export PATH=${PATHADD}:${PATH}
 export WZCONF=`pwd`/Config
+export X509_USER_PROXY=~/MYPROXY
 
 echo "CALIBCORRPATH : `pwd`/" > ${WZDIR}/Config/Correction_PathTag.config
 echo "CALIBCORRTAG : CalibCorr/" >> ${WZDIR}/Config/Correction_PathTag.config
 
-echo
-echo "Site :                  " $HMSITE
-echo "Code location :         " $WZDIR
-echo "Configuration files :   " $WZCONF
-echo "Default output area :   " $HISTDIR
-echo
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+echo -e $RED
+echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+echo "!!!     PLEASE CHECK THE INFORMATION BELOW     !!!"
+echo "!!!    AND UPDATE THE ENVIRONMENT VARIABLES    !!!"
+echo "!!!               IF NOT CORRECT               !!!"
+echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+echo 
+echo "Site :                 HMSITE = " $HMSITE
+echo "Code location :         WZDIR = " $WZDIR
+echo "Configuration files :  WZCONF = " $WZCONF
+echo "Default output area : HISTDIR = " $HISTDIR
+echo -e $NC
 echo "PATH added              " $PATHADD
 echo "Full PATH               " $PATH
 echo
 echo "LD_LIBRARY_PATH added   " $LDADD
 echo "Full LD_LIBRARY_PATH    " $LD_LIBRARY_PATH
 echo
+echo "X509_USER_PROXY         " $X509_USER_PROXY
+
+# check X509 proxy
+proxy_timeleft=`voms-proxy-info | grep timeleft | awk -F ' : ' '{print $2}'`
+if [ -z $proxy_timeleft -o $proxy_timeleft = "00:00:00" ]; then
+   echo "Warning, your X509 proxy ($X509_USER_PROXY) does not exist or credentials have expired. Please issue \"voms-proxy-init --voms atlas\" if you intend to run on files through XROOTD."
+else
+   echo "Remaining time for X509 proxy ($X509_USER_PROXY): $proxy_timeleft"
+fi
