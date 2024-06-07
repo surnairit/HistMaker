@@ -3,7 +3,7 @@
 sqrts=13
 analysis=ZmassAnalysis
 channel=zmumu
-HMSITE=LYON_xrootd_r22
+listdir=${HMSITE}_xrootd_r22
 dryrun=
 
 usage() {
@@ -28,35 +28,35 @@ NPERJOB=10000000
 
 # Data
 genConfig.sh -c commands_${analysis}_nom_data15_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
-  -s ${WZDIR}/Inputs/Lists_${HMSITE}/data15.list -v prod_${analysis}  -n ${NPERJOB}
+  -s ${WZDIR}/Inputs/Lists_${listdir}/data15.list -v prod_${analysis}  -n ${NPERJOB}
 genConfig.sh -c commands_${analysis}_nom_data16_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
-  -s ${WZDIR}/Inputs/Lists_${HMSITE}/data16.list -v prod_${analysis}  -n ${NPERJOB}
+  -s ${WZDIR}/Inputs/Lists_${listdir}/data16.list -v prod_${analysis}  -n ${NPERJOB}
 genConfig.sh -c commands_${analysis}_nom_data17_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
-  -s ${WZDIR}/Inputs/Lists_${HMSITE}/data17.list -v prod_${analysis}  -n ${NPERJOB}
+  -s ${WZDIR}/Inputs/Lists_${listdir}/data17.list -v prod_${analysis}  -n ${NPERJOB}
 genConfig.sh -c commands_${analysis}_nom_data18_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
-  -s ${WZDIR}/Inputs/Lists_${HMSITE}/data18.list -v prod_${analysis}  -n ${NPERJOB}
+  -s ${WZDIR}/Inputs/Lists_${listdir}/data18.list -v prod_${analysis}  -n ${NPERJOB}
 
 # MC backgrounds
 genConfig.sh -c commands_${analysis}_nom_diboson_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${HMSITE}/diboson.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
 genConfig.sh -c commands_${analysis}_nom_hfjets_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${HMSITE}/hfjets.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/hfjets.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
 genConfig.sh -c commands_${analysis}_nom_ttbar_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${HMSITE}/ttbar.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
 genConfig.sh -c commands_${analysis}_nom_ztautau_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${HMSITE}/ztautau.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
 
 # MC signal (full Run2)
 # genConfig.sh -c commands_${analysis}_nom_zmumu_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   # -s ${WZDIR}/Inputs/Lists_${HMSITE}/zmumu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
+   # -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
 
 # MC signal (by year)
 genConfig.sh -c commands_${analysis}_nom_zmumu_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${HMSITE}/zmumu_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 36640"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 36640"
 genConfig.sh -c commands_${analysis}_nom_zmumu_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${HMSITE}/zmumu_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 44630"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 44630"
 genConfig.sh -c commands_${analysis}_nom_zmumu_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${HMSITE}/zmumu_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 58790"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 58790"
 
 
 # Submit
