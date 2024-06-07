@@ -326,9 +326,11 @@ bool EventSelector::fillAll() {
                 m_lst = new LineShapeTool(constants::Mw(), constants::Gw(),
                                           false, m_DEBUG);
 
-            // } else if (m_proctype == "Zee" || m_proctype == "Zmumu" ||
-            //            m_proctype == "Ztautau") {
-            } else if (m_proctype == "Zee" || m_proctype == "Zmumu") { // no special treatment for Ztautau
+                // } else if (m_proctype == "Zee" || m_proctype == "Zmumu" ||
+                //            m_proctype == "Ztautau") {
+            } else if (m_proctype == "Zee" ||
+                       m_proctype ==
+                           "Zmumu") {  // no special treatment for Ztautau
 
                 m_isMCZ = true;
                 if (m_ptymReweightingTool)

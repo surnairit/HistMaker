@@ -3,8 +3,12 @@
 import argparse
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--input', type=str, default="/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/PMGTools/PMGxsecDB_mc16.txt", help="Input xsec DB from PMG")
+parser.add_argument('--input',
+                    type=str,
+                    default="/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/dev/PMGTools/PMGxsecDB_mc16.txt",
+                    help="Input xsec DB from PMG")
 args = parser.parse_args()
+
 
 # a function
 def shortname(s):
@@ -58,11 +62,14 @@ def shortname(s):
 
 # main part
 import ROOT
-tr = ROOT.TTree('tr','')
+
+tr = ROOT.TTree('tr', '')
 tr.ReadFile(args.input, "", "\t")
 for e in tr:
     s = shortname(e.physics_short)
-    if s == "Unknown": # unknown / irrelevant process
+    if s == "Unknown":  # unknown / irrelevant process
         continue
     #  print(str(e.dataset_number) + " " + str(e.crossSection_pb/1000.) + " " + str(e.kFactor) + " " + str((float(e.relUncertUP)+float(e.relUncertDOWN))/2.) + " " + s + " " + e.physics_short)
-    print(str(e.dataset_number) + " " + str(e.crossSection_pb*e.kFactor/1000.) + " " + str(e.genFiltEff) + " " + str((float(e.relUncertUP)+float(e.relUncertDOWN))/2.) + " " + s + " " + e.physics_short)
+    print(
+        str(e.dataset_number) + " " + str(e.crossSection_pb * e.kFactor / 1000.) + " " + str(e.genFiltEff) + " " +
+        str((float(e.relUncertUP) + float(e.relUncertDOWN)) / 2.) + " " + s + " " + e.physics_short)
