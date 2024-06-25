@@ -27,7 +27,7 @@ NPERJOB=10000000
 # Nominal
 
 
-# Data
+# Data_oposite sign
 genConfig.sh -c commands_${analysis}_nom_data15_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${listdir}/data15.list -v prod_${analysis}  -n ${NPERJOB}
 genConfig.sh -c commands_${analysis}_nom_data16_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
@@ -39,7 +39,7 @@ genConfig.sh -c commands_${analysis}_nom_data18_${channel}_${sqrts}TeV.list -a $
 
 
 
-# Datasamesign
+# Data_samesign
 genConfig.sh -c commands_${analysis}_nom_data15_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${listdir}/data15.list -v prod_${analysis}  -n ${NPERJOB}
 genConfig.sh -c commands_${analysis}_nom_data16_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
