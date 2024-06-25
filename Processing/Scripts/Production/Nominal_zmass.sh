@@ -26,6 +26,7 @@ NPERJOB=10000000
 
 # Nominal
 
+
 # Data
 genConfig.sh -c commands_${analysis}_nom_data15_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${listdir}/data15.list -v prod_${analysis}  -n ${NPERJOB}
@@ -35,6 +36,20 @@ genConfig.sh -c commands_${analysis}_nom_data17_${channel}_${sqrts}TeV.list -a $
   -s ${WZDIR}/Inputs/Lists_${listdir}/data17.list -v prod_${analysis}  -n ${NPERJOB}
 genConfig.sh -c commands_${analysis}_nom_data18_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${listdir}/data18.list -v prod_${analysis}  -n ${NPERJOB}
+
+
+
+# Datasamesign
+genConfig.sh -c commands_${analysis}_nom_data15_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
+  -s ${WZDIR}/Inputs/Lists_${listdir}/data15.list -v prod_${analysis}  -n ${NPERJOB}
+genConfig.sh -c commands_${analysis}_nom_data16_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
+  -s ${WZDIR}/Inputs/Lists_${listdir}/data16.list -v prod_${analysis}  -n ${NPERJOB}
+genConfig.sh -c commands_${analysis}_nom_data17_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
+  -s ${WZDIR}/Inputs/Lists_${listdir}/data17.list -v prod_${analysis}  -n ${NPERJOB}
+genConfig.sh -c commands_${analysis}_nom_data18_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
+  -s ${WZDIR}/Inputs/Lists_${listdir}/data18.list -v prod_${analysis}  -n ${NPERJOB}
+
+
 
 # MC backgrounds
 genConfig.sh -c commands_${analysis}_nom_diboson_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
