@@ -27,7 +27,7 @@ NPERJOB=10000000
 # Nominal
 
 
-# Data
+# Data_oposite sign
 genConfig.sh -c commands_${analysis}_nom_data15_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${listdir}/data15.list -v prod_${analysis}  -n ${NPERJOB}
 genConfig.sh -c commands_${analysis}_nom_data16_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
@@ -39,14 +39,14 @@ genConfig.sh -c commands_${analysis}_nom_data18_${channel}_${sqrts}TeV.list -a $
 
 
 
-# Datasamesign
-genConfig.sh -c commands_${analysis}_nom_data15_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
+# Data_samesign
+genConfig.sh -c commands_${analysis}_nom_data15_ss_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${listdir}/data15.list -v prod_${analysis}  -n ${NPERJOB}
-genConfig.sh -c commands_${analysis}_nom_data16_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
+genConfig.sh -c commands_${analysis}_nom_data16_ss_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${listdir}/data16.list -v prod_${analysis}  -n ${NPERJOB}
-genConfig.sh -c commands_${analysis}_nom_data17_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
+genConfig.sh -c commands_${analysis}_nom_data17_ss_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${listdir}/data17.list -v prod_${analysis}  -n ${NPERJOB}
-genConfig.sh -c commands_${analysis}_nom_data18_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
+genConfig.sh -c commands_${analysis}_nom_data18_ss_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${listdir}/data18.list -v prod_${analysis}  -n ${NPERJOB}
 
 
@@ -82,6 +82,10 @@ if [ ! $dryrun ]; then
    launchConfig.sh -c commands_${analysis}_nom_data16_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_data17_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_data18_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_data15_ss_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_data16_ss_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_data17_ss_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_data18_ss_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_diboson_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_hfjets_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_ttbar_${channel}_${sqrts}TeV.list
