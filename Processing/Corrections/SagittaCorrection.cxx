@@ -102,7 +102,7 @@ void SagittaCorrection::applySagittaCorrection(std::vector<float> *mu_pt,
     mu_pt_corr->clear();
     for (unsigned int i = 0; i < mu_pt->size(); i++) {
         temp_pt = getSagittaCorrection((*mu_pt)[i], (*mu_eta)[i],
-                                       (*mu_phi)[i](int)(*mu_charge)[i]);
+                                       (*mu_phi)[i], (int)(*mu_charge)[i]);
         mu_pt_corr->push_back(temp_pt);
     }
 
