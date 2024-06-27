@@ -62,18 +62,18 @@ class MomentumCorrection {
                     ResolutionCorrectionType rtype, bool isMC);
     void finalize();
 
-    double getScale(double eta, VariationType var = Nominal, int binsyst = -1);
-    double getShift(double eta, VariationType var = Nominal, int binsyst = -1);
-    double getScaleCorrection(double pt, double eta,
+    double getScale(double eta, double phi, VariationType var = Nominal, int binsyst = -1);
+    double getShift(double eta, double phi, VariationType var = Nominal, int binsyst = -1);
+    double getScaleCorrection(double pt, double eta, double phi,
                               VariationType var = Nominal, int binsyst = -1);
 
-    double getResolution(double pt, double eta, VariationType var = Nominal,
+    double getResolution(double pt, double eta, double phi, VariationType var = Nominal,
                          int binsyst = -1);
-    double getResolutionCorrection(double pt, double eta,
+    double getResolutionCorrection(double pt, double eta, double phi,
                                    VariationType var = Nominal,
                                    int binsyst = -1, int seed = -1);
 
-    double getSystVariationWeight(double pt, double eta,
+    double getSystVariationWeight(double pt, double eta, double phi,
                                   VariationType var = Nominal,
                                   int binsyst = -1);
 
@@ -88,29 +88,29 @@ class MomentumCorrection {
     int getS1TrkNbins() { return m_s1TrkNbins; }
     int getS2TrkNbins() { return m_s2TrkNbins; }
 
-    int getAlphaBin(double eta);
-    int getCCaloBin(double eta);
+    int getAlphaBin(double eta, double phi);
+    int getCCaloBin(double eta, double phi);
 
    private:
     TFile* m_file;
 
-    TH1D* m_alpha;
+    TH2D* m_alpha;
     int m_alphaNbins = -1;
-    TH1D* m_shift;
+    TH2D* m_shift;
     int m_shiftNbins = -1;
 
-    TH1D* m_aCalo;
+    TH2D* m_aCalo;
     int m_aCaloNbins = -1;
-    TH1D* m_bCalo;
+    TH2D* m_bCalo;
     int m_bCaloNbins = -1;
-    TH1D* m_cCalo;
+    TH2D* m_cCalo;
     int m_cCaloNbins = -1;
 
-    TH1D* m_s0Trk;
+    TH2D* m_s0Trk;
     int m_s0TrkNbins = -1;
-    TH1D* m_s1Trk;
+    TH2D* m_s1Trk;
     int m_s1TrkNbins = -1;
-    TH1D* m_s2Trk;
+    TH2D* m_s2Trk;
     int m_s2TrkNbins = -1;
 
     ScaleCorrectionType m_scaleType;
