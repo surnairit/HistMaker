@@ -34,14 +34,15 @@ class SagittaCorrection {
     void finalize();
 
     double getSagittaBias(float eta);
-    float getSagittaCorrection(float pt, float eta, float charge,
+    float getSagittaCorrection(float pt, float eta, float phi,float charge,
                                bool isMC = false, VariationType var = Nominal,
                                int binsyst = -1);
     void applySagittaCorrection(std::vector<float>* mu_pt,
                                 std::vector<float>* mu_eta,
+                                std::vector<float>* mu_phi,
                                 std::vector<float>* mu_charge,
                                 std::vector<float>* mu_pt_corr);
-    int getDeltaBin(double eta);
+    int getDeltaBin(double eta, double phi);
 
    private:
     TFile* m_file;
