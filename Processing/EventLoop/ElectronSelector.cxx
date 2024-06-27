@@ -150,7 +150,8 @@ bool ElectronSelector::fillSelected() {
                 // m_elecCalibSysBinNb << endl;
 
                 pt = m_momcorr->getScaleCorrection(
-                    (*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it]);
+                    (*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it],
+                    (*m_treeIn->el_phi)[*it]);
 
                 //	cout << "Data2 "<< (*m_treeIn->el_uncalib_pt)[*it] << "
                 //" << pt << " " << m_elecCalibSysVar << " " <<
