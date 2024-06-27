@@ -45,6 +45,10 @@ class MuonSelector : public Selector {
 
     bool m_userMuonSFs, m_userMuonCalib, m_storeSoftMuons;
 
+    MomentumCorrection* m_momcorr;
+    MomentumCorrection::VariationType m_muonCalibSysVar; 
+    int m_muonCalibSysBinNb; 
+
     SagittaCorrection::VariationType m_muonSagittaBiasSysVar;
     int m_muonSagittaBiasSysBinNb;
 
