@@ -157,7 +157,7 @@ bool MuonSelector::fillSelected() {
                 SagittaCorrection::Nominal)  // in principle a bit useless to
                                              // separate Nominal from the rest
                 pt = m_sagcorr->getSagittaCorrection(
-                    pt, (*m_treeIn->mu_eta)[*it], charge, m_isMC);
+                    pt, (*m_treeIn->mu_eta)[*it], phi,charge, m_isMC);
             else if (m_muonSagittaBiasSysVar > SagittaCorrection::Nominal &&
                      m_muonSagittaBiasSysVar < SagittaCorrection::None) {
                 // cout << "applying syst " << m_muonSagittaBiasSysVar << " -> "
@@ -167,7 +167,7 @@ bool MuonSelector::fillSelected() {
                 // (*m_treeIn->mu_eta)[*it], charge, m_isMC)
                 //<< endl;
                 pt = m_sagcorr->getSagittaCorrection(
-                    pt, (*m_treeIn->mu_eta)[*it], charge, m_isMC,
+                    pt, (*m_treeIn->mu_eta)[*it], phi,charge, m_isMC,
                     m_muonSagittaBiasSysVar, m_muonSagittaBiasSysBinNb);
             }
             // cout << "after syst " << pt << endl;
