@@ -136,7 +136,7 @@ bool ElectronSelector::fillSelected() {
                      << " = " << pt << endl;
             }
             // User-calibrated pT
-   } else {
+        } else {
             if (m_DEBUG) {
                 cout << "User-calibrated pT:" << endl;
             }
@@ -170,9 +170,10 @@ bool ElectronSelector::fillSelected() {
                                10000001 +
                            ULong_t(selObjects.size()) * 123456;
                 pt = m_momcorr->getResolutionCorrection(
-                    (*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it],
-                    m_elecCalibSysVar, m_elecCalibSysBinNb, seed);
- 
+                    (*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it],
+                    (*m_treeIn->el_phi)[*it], m_elecCalibSysVar,
+                    m_elecCalibSysBinNb, seed);
+
                 //      cout << "MC2 - after resol " <<
                 //(*m_treeIn->el_uncalib_pt)[*it] << " -> " << pt << endl;
 
@@ -181,14 +182,14 @@ bool ElectronSelector::fillSelected() {
                     //    cout << "applying syst " << m_elecCalibSysVar << " ->
                     //" << pt << endl;
                     pt = m_momcorr->getScaleCorrection(
-                        pt, (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it],m_elecCalibSysVar,
-                        m_elecCalibSysBinNb);
+                        pt, (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it],
+                        m_elecCalibSysVar, m_elecCalibSysBinNb);
                 }
-                
+
                 //      cout << "after syst " << pt << endl;
             }
         }
-if (m_DEBUG) {
+        if (m_DEBUG) {
             cout << "Reading Electron Pt from NTuple:" << endl;
             cout << "Electron Pt= " << pt << endl;
         }
@@ -408,7 +409,6 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
     if (m_isTriggerMatched)
         weight *= weightTrig;
 
-
     if (m_DEBUG) {
 
         WHEREAMI();
@@ -447,4 +447,3 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
 }
 
 #endif  // ELECTRONSELECTOR_CXX
-
