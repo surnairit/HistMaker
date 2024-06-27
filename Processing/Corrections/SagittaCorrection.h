@@ -33,7 +33,7 @@ class SagittaCorrection {
     void initialize(TString File, bool applyOnData = true);
     void finalize();
 
-    double getSagittaBias(float eta);
+    double getSagittaBias(float eta, float phi);
     float getSagittaCorrection(float pt, float eta, float phi, float charge,
                                bool isMC = false, VariationType var = Nominal,
                                int binsyst = -1);
@@ -46,8 +46,8 @@ class SagittaCorrection {
 
    private:
     TFile* m_file;
-    TH1D* m_sagittaBias;
-    TH1D* m_uncOffset;
+    TH2D* m_sagittaBias;
+    TH2D* m_uncOffset;
     bool m_applyOnData;
 };
 
