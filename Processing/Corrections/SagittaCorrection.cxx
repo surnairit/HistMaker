@@ -45,9 +45,9 @@ double SagittaCorrection::getSagittaBias(float eta, float phi) {
     return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta, phi));
 }
 
-float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi, float charge,
-                                              bool isMC, VariationType var,
-                                              int binsyst) {
+float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
+                                              float charge, bool isMC,
+                                              VariationType var, int binsyst) {
 
     int bin = m_sagittaBias->FindBin(eta, phi);
     float deltaS =
@@ -101,8 +101,8 @@ void SagittaCorrection::applySagittaCorrection(std::vector<float> *mu_pt,
     float temp_pt;
     mu_pt_corr->clear();
     for (unsigned int i = 0; i < mu_pt->size(); i++) {
-        temp_pt = getSagittaCorrection((*mu_pt)[i], (*mu_eta)[i], (*mu_phi)[i]
-                                       (int)(*mu_charge)[i]);
+        temp_pt = getSagittaCorrection((*mu_pt)[i], (*mu_eta)[i],
+                                       (*mu_phi)[i](int)(*mu_charge)[i]);
         mu_pt_corr->push_back(temp_pt);
     }
 
