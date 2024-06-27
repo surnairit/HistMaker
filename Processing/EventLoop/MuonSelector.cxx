@@ -208,6 +208,13 @@ bool MuonSelector::fillSelected() {
                 pt = getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar,
                                              m_muonCalibSysBinNb, seed);
             }
+            if (m_isMC && m_muonCalibSysVar < MomentumCorrection::Nominal && m_muonCalibSysVar > MomentumCorrection::Nominal) {
+                   cout<<"pt before"<< pt <<endl;
+                   pt = getScaleCorrection(double pt, double eta, double phi, VariationType var, int binsyst);
+                   int seed = -1; // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO CHANGE THIS
+                   pt = getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed);
+                   cout<<"pt after"<< pt <<endl; 
+            }
         }
 
         bool passtopoetIso = passTopoEtConeIso(
