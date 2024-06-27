@@ -62,13 +62,15 @@ class MomentumCorrection {
                     ResolutionCorrectionType rtype, bool isMC);
     void finalize();
 
-    double getScale(double eta, double phi, VariationType var = Nominal, int binsyst = -1);
-    double getShift(double eta, double phi, VariationType var = Nominal, int binsyst = -1);
+    double getScale(double eta, double phi, VariationType var = Nominal,
+                    int binsyst = -1);
+    double getShift(double eta, double phi, VariationType var = Nominal,
+                    int binsyst = -1);
     double getScaleCorrection(double pt, double eta, double phi,
                               VariationType var = Nominal, int binsyst = -1);
 
-    double getResolution(double pt, double eta, double phi, VariationType var = Nominal,
-                         int binsyst = -1);
+    double getResolution(double pt, double eta, double phi,
+                         VariationType var = Nominal, int binsyst = -1);
     double getResolutionCorrection(double pt, double eta, double phi,
                                    VariationType var = Nominal,
                                    int binsyst = -1, int seed = -1);
