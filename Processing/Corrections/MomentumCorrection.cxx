@@ -86,7 +86,7 @@ double MomentumCorrection::getScale(double eta, double phi, VariationType var,
     if (!m_alpha || var == None)
         return scale;
 
-    int bin = m_alpha->FindBin(eta,phi);
+    int bin = m_alpha->FindBin(eta, phi);
 
     //  std::cout << " BIN " << eta << " " << bin <<  " / " <<
     //  m_alpha->GetBinCenter(binsyst) << " " << binsyst << std::endl;
@@ -167,7 +167,7 @@ double MomentumCorrection::getShift(double eta, double phi, VariationType var,
         return shift;
 
     // get value
-    int bin = m_shift->FindBin(eta,phi);
+    int bin = m_shift->FindBin(eta, phi);
     shift = m_shift->GetBinContent(bin);
 
     if (var == Nominal)
@@ -196,8 +196,8 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
     if (var == None)
         return ptcorr;
 
-    double scale = getScale(eta, phi,var, binsyst);
-    double shift = getShift(eta, phi,var, binsyst);
+    double scale = getScale(eta, phi, var, binsyst);
+    double shift = getShift(eta, phi, var, binsyst);
 
     if (m_scaleType == DataRel || DataAbs)
         ptcorr = (pt - shift) / scale;
@@ -220,7 +220,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
 
         double a = -9999.;
         if (m_aCalo) {
-            int bin = m_aCalo->FindBin(eta,phi);
+            int bin = m_aCalo->FindBin(eta, phi);
             a = m_aCalo->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == aUp)
@@ -232,7 +232,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
 
         double b = -9999.;
         if (m_bCalo) {
-            int bin = m_bCalo->FindBin(eta,phi);
+            int bin = m_bCalo->FindBin(eta, phi);
             b = m_bCalo->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == bUp)
@@ -244,7 +244,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
 
         double c = -9999.;
         if (m_cCalo) {
-            int bin = m_cCalo->FindBin(eta,phi);
+            int bin = m_cCalo->FindBin(eta, phi);
             c = m_cCalo->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == cUp)
@@ -255,9 +255,9 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
         }
 
         if (a > 0)
-            sigma2 += pow(a, 2) / (pt * cosh(eta,phi));
+            sigma2 += pow(a, 2) / (pt * cosh(eta, phi));
         if (b > 0)
-            sigma2 += pow(b / (pt * cosh(eta,phi)), 2);
+            sigma2 += pow(b / (pt * cosh(eta, phi)), 2);
         if (c > 0)
             sigma2 += pow(c, 2);
 
@@ -265,7 +265,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
 
         double s0 = -9999.;
         if (m_s0Trk) {
-            int bin = m_s0Trk->FindBin(eta,phi);
+            int bin = m_s0Trk->FindBin(eta, phi);
             s0 = m_s0Trk->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == s0Up)
@@ -277,7 +277,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
 
         double s1 = -9999.;
         if (m_s1Trk) {
-            int bin = m_s1Trk->FindBin(eta,phi);
+            int bin = m_s1Trk->FindBin(eta, phi);
             s1 = m_s1Trk->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == s1Up)
@@ -289,7 +289,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
 
         double s2 = -9999.;
         if (m_s2Trk) {
-            int bin = m_s2Trk->FindBin(eta,phi);
+            int bin = m_s2Trk->FindBin(eta, phi);
             s2 = m_s2Trk->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == s2Up)
@@ -313,7 +313,8 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
 // Convention  : Emc -> Emc + Gaus(0, sigma)
 // or (equiv.) : Emc -> Emc * (1 + sigma*Gaus(0, 1))
 
-double MomentumCorrection::getResolutionCorrection(double pt, double eta, double phi,
+double MomentumCorrection::getResolutionCorrection(double pt, double eta,
+                                                   double phi,
                                                    VariationType var,
                                                    int binsyst, int seed) {
 
@@ -323,13 +324,13 @@ double MomentumCorrection::getResolutionCorrection(double pt, double eta, double
     if (seed != -1)
         m_random->SetSeed(seed);
     m_rn = m_random->Gaus(0., 1.);
-    double sigma = getResolution(pt, eta, phi,var, binsyst);
+    double sigma = getResolution(pt, eta, phi, var, binsyst);
 
     return pt * (1. + m_rn * sigma);
 }
 
-double MomentumCorrection::getSystVariationWeight(double pt, double eta, double phi,
-                                                  VariationType var,
+double MomentumCorrection::getSystVariationWeight(double pt, double eta,
+                                                  double phi, VariationType var,
                                                   int binsyst) {
 
     double den = TMath::Gaus(m_rn, 0., 1.);
@@ -344,8 +345,8 @@ double MomentumCorrection::getSystVariationWeight(double pt, double eta, double 
 
     } else if (var <= s2Down) {  // resolution weight
 
-        double dc =
-            getResolution(pt, eta, phi, var, binsyst) / getResolution(pt, eta, phi);
+        double dc = getResolution(pt, eta, phi, var, binsyst) /
+                    getResolution(pt, eta, phi);
         num = TMath::Gaus(m_rn, 0., dc);
     }
 
@@ -356,7 +357,7 @@ int MomentumCorrection::getAlphaBin(double eta, double phi) {
 
     int bin = -1;
     if (m_alpha)
-        bin = m_alpha->FindBin(eta,phi);
+        bin = m_alpha->FindBin(eta, phi);
     return bin;
 }
 
@@ -364,7 +365,7 @@ int MomentumCorrection::getCCaloBin(double eta, double phi) {
 
     int bin = -1;
     if (m_cCalo)
-        bin = m_cCalo->FindBin(eta,phi);
+        bin = m_cCalo->FindBin(eta, phi);
     return bin;
 }
 
