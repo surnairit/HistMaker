@@ -29,8 +29,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     // ... user muon corrections
 
-    string correctionFile; // Calibration file for Sagitta
-    string correctionFile_calib; //Calibration file for scale and resolution
+    string correctionFile;        // Calibration file for Sagitta
+    string correctionFile_calib;  // Calibration file for scale and resolution
 
     m_userMuonSFs = m_config->getIntParam("MUONSF_USR", 0);
     if (m_userMuonSFs && m_isMC) {
@@ -64,18 +64,27 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         }
     }
 
-    //For Scale and resolution corrections
-    if(m_userMuonCalib) {
+    // For Scale and resolution corrections
+    if (m_userMuonCalib) {
         cout << endl << "Initializing Muon momentum corrections" << endl;
         m_momcorr = new MomentumCorrection();
-        correctionFile_calib = m_config->getStringParam("MUONCALIB_MOMCORR", "");
-        if(correctionFile != "") {
-            cout << endl << " - correction data(OR MC? I DONT KNOW DFAKOUDI) : " << m_calibPath+m_calibTag+correctionFile_calib << endl;
-            m_momcorr->initialize(m_calibPath+m_calibTag+correctionFile_calib, MomentumCorrection::MCRel, MomentumCorrection::Tracker, m_isMC);
+        correctionFile_calib =
+            m_config->getStringParam("MUONCALIB_MOMCORR", "");
+        if (correctionFile != "") {
+            cout << endl
+                 << " - correction data(OR MC? I DONT KNOW DFAKOUDI) : "
+                 << m_calibPath + m_calibTag + correctionFile_calib << endl;
+            m_momcorr->initialize(
+                m_calibPath + m_calibTag + correctionFile_calib,
+                MomentumCorrection::MCRel, MomentumCorrection::Tracker, m_isMC);
         }
     }
-    m_muonCalibSysVar   = MomentumCorrection::toEnum(m_config->getStringParam("MUONCALIB_USR_SYSVAR","Nominal")); // To the the variation, nominal up or down
-    m_muonCalibSysBinNb = m_config->getIntParam("MUONCALIB_USR_SYSBIN",-1); //************** Not sure about these lines. 
+    m_muonCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam(
+        "MUONCALIB_USR_SYSVAR",
+        "Nominal"));  // To the the variation, nominal up or down
+    m_muonCalibSysBinNb =
+        m_config->getIntParam("MUONCALIB_USR_SYSBIN",
+                              -1);  //************** Not sure about these lines.
 
     // isoWP = shortenIsoWP(m_config->getStringParam("MUONSF_USR_ISO_WP",
     // "FixedCutLoose"));
@@ -189,12 +198,8 @@ bool MuonSelector::fillSelected() {
 
             // ... momentum scale
             // TODO. Use MomentumCorrection class
-            if(m_isMC && m_muonCalibSysVar==MomentumCorrection::Nominal ) 
-            {
-                
+            if (m_isMC && m_muonCalibSysVar == MomentumCorrection::Nominal) {
             }
-
-
         }
 
         bool passtopoetIso = passTopoEtConeIso(
