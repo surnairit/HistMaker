@@ -199,11 +199,14 @@ bool MuonSelector::fillSelected() {
             // ... momentum scale
             // TODO. Use MomentumCorrection class
             if (m_isMC && m_muonCalibSysVar == MomentumCorrection::Nominal) {
-                   cout<<"pt before"<< pt <<endl;
-                   pt = getScaleCorrection(double pt, double eta, double phi, VariationType var, int binsyst);
-                   cout<<"pt after"<< pt <<endl; 
-                   int seed = -1; // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO CHANGE THIS
-                   pt = getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed);
+                cout << "pt before" << pt << endl;
+                pt = getScaleCorrection(double pt, double eta, double phi,
+                                        VariationType var, int binsyst);
+                cout << "pt after" << pt << endl;
+                int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
+                                // CHANGE THIS
+                pt = getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar,
+                                             m_muonCalibSysBinNb, seed);
             }
         }
 
