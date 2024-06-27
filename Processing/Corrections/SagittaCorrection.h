@@ -34,7 +34,7 @@ class SagittaCorrection {
     void finalize();
 
     double getSagittaBias(float eta);
-    float getSagittaCorrection(float pt, float eta, float phi,float charge,
+    float getSagittaCorrection(float pt, float eta, float phi, float charge,
                                bool isMC = false, VariationType var = Nominal,
                                int binsyst = -1);
     void applySagittaCorrection(std::vector<float>* mu_pt,
