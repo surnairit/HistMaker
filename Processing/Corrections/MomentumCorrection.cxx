@@ -255,9 +255,9 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
         }
 
         if (a > 0)
-            sigma2 += pow(a, 2) / (pt * cosh(eta, phi));
+            sigma2 += pow(a, 2) / (pt * cosh(eta);
         if (b > 0)
-            sigma2 += pow(b / (pt * cosh(eta, phi)), 2);
+            sigma2 += pow(b / (pt * cosh(eta), 2);
         if (c > 0)
             sigma2 += pow(c, 2);
 
