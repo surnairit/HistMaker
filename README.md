@@ -1,9 +1,24 @@
 
 # Versions
 
-## v20240629
+### TO do
 
-## v20240603
+- new minitrees
+- post-processing checks : PDF and SF variations
+- document commit, code, configuration used for a particular histogram production
+- "Precision" release 21 calibrations (EGamma, MCP) (update submission scripts)
+- DyTurbo predictions (pT, y, M, Ai)
+- MiNNLOPS predictions
+
+### v20240629
+
+Smooth efficiency scale factors.
+Developments for post-processing checks : electron and muon calibdation
+
+### v20240603
+
+Version from Zhibo's thesis, migrated to new repository.
+Added pTnu and 2D (pTl,mT), (pTl,pTn), (mT,pTn) histograms.
 
 # Installation
 
