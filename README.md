@@ -1,7 +1,7 @@
 
 # Versions
 
-### TO do
+### TO DO
 
 - new minitrees
 - post-processing checks : PDF and SF variations
