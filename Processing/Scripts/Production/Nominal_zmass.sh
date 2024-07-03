@@ -66,11 +66,11 @@ genConfig.sh -c commands_${analysis}_nom_ztautau_${channel}_${sqrts}TeV.list -a 
    # -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
 
 # MC signal (by year)
-genConfig.sh -c commands_${analysis}_nom_zmumu_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+genConfig.sh -c commands_${analysis}_nom_zmumu_mc20a_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 36640"
-genConfig.sh -c commands_${analysis}_nom_zmumu_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+genConfig.sh -c commands_${analysis}_nom_zmumu_mc20d_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 44630"
-genConfig.sh -c commands_${analysis}_nom_zmumu_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+genConfig.sh -c commands_${analysis}_nom_zmumu_mc20e_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 58790"
 
 
