@@ -23,11 +23,13 @@ set(CMAKE_CXX_FLAGS_DEBUG "-g")
 add_executable(HistMaker EventLoop/HistMaker)
 target_link_libraries(HistMaker PUBLIC Corrections EventLoop Reweighters ReweightingTools UserAnalysis Utils Yaml ${CMAKE_CURRENT_SOURCE_DIR}/Corrections/onnx/lib/libonnxruntime.so)
 set_target_properties(HistMaker PROPERTIES LINKER_LANGUAGE CXX)
+target_compile_options(HistMaker PUBLIC -Werror -Wall -Wextra)
 
 # additional binaries
 add_executable(skim Utils/skim)
 target_link_libraries(skim PUBLIC ROOT::RIO ROOT::ROOTDataFrame)
 set_target_properties(skim PROPERTIES LINKER_LANGUAGE CXX)
+target_compile_options(skim PUBLIC -Werror -Wall -Wextra)
 
 # add the individual libraries
 add_subdirectory(Corrections)

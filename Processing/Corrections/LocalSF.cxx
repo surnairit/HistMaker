@@ -803,16 +803,16 @@ double LocalSF::GetElecMCEff(TLorentzVector *lep, std::string pfx) {
 
 double LocalSF::CalculateMuVetoSF(TLorentzVector *lep) {
 
-    double reco_mceff = 1., reco_sf = 1., iso_mceff = 1., iso_sf = 1.,
-           ttva_sf = 1., ttva_mceff = 1.;
+    double reco_mceff = 1., reco_sf = 1.,  // iso_mceff = 1., iso_sf = 1.,
+        ttva_sf = 1., ttva_mceff = 1.;
     if (mureco_mceff)
         reco_mceff = GetMuonMCEff(lep, "reco");
     if (mureco_sf)
         reco_sf = GetMuonSF(lep, "reco");
-    if (muiso_mceff)
-        iso_mceff = GetMuonMCEff(lep, "iso");
-    if (muiso_sf)
-        iso_sf = GetMuonSF(lep, "iso");
+    // if (muiso_mceff)
+    //     iso_mceff = GetMuonMCEff(lep, "iso");
+    // if (muiso_sf)
+    //     iso_sf = GetMuonSF(lep, "iso");
     if (muttva_mceff)
         ttva_mceff = GetMuonMCEff(lep, "ttva");
     if (muttva_sf)
@@ -837,16 +837,16 @@ double LocalSF::CalculateMuVetoSF(TLorentzVector *lep) {
 
 double LocalSF::CalculateElVetoSF(TLorentzVector *lep) {
 
-    double reco_mceff = 1., reco_sf = 1., id_mceff = 1., id_sf = 1.,
-           iso_mceff = 1., iso_sf = 1.;
+    double reco_mceff = 1., reco_sf = 1., id_mceff = 1., id_sf = 1.;
+    // iso_mceff = 1., iso_sf = 1.;
     if (elreco_mceff)
         reco_mceff = GetElecMCEff(lep, "reco");
     if (elreco_sf)
         reco_sf = GetElecSF(lep, "reco");
-    if (eliso_mceff)
-        iso_mceff = GetElecMCEff(lep, "iso");
-    if (eliso_sf)
-        iso_sf = GetElecSF(lep, "iso");
+    // if (eliso_mceff)
+    //     iso_mceff = GetElecMCEff(lep, "iso");
+    // if (eliso_sf)
+    //     iso_sf = GetElecSF(lep, "iso");
     if (elid_mceff)
         id_mceff = GetElecMCEff(lep, "id");
     if (elid_sf)
@@ -1569,7 +1569,7 @@ double LocalSF::ZCalculateMuSyst(TLorentzVector *mu1, TLorentzVector *mu2,
 double LocalSF::GetMuonPtDepSys(TLorentzVector *lep, std::string updown) {
     // this syst is called PTDEPENDENCY by MCP
     TH1F *h_loss = h_mu_ptdep;
-    TH1F *h_flat;
+    TH1F *h_flat = NULL;
     if (updown == "up")
         h_flat = h_mu_flatness_up;
     if (updown == "down")
