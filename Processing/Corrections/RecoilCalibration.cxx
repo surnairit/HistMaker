@@ -26,11 +26,8 @@ RecoilCalibration::~RecoilCalibration() {}
 void RecoilCalibration::initialize(TString calibFile, TString chan, bool altSET,
                                    TString abFile, bool doAfterBurner,
                                    TString highpTfile, bool debug) {
-    bool m_isMu = false;
     m_doAfterBurner = doAfterBurner;
     m_chan = chan;
-    if (chan.Contains("mu"))
-        m_isMu = true;
     m_DEBUG = debug;
 
     std::cout << "Initialising  RecoilCalibration tool" << std::endl;
@@ -391,8 +388,7 @@ void RecoilCalibration::getCalibratedRecoil(TLorentzVector trueboson,
 
 void RecoilCalibration::getSETWeight(double UtCalib, double truebosonPt,
                                      double sumet, float& weight,
-                                     RecoilCalibration::SysVar var, bool do1D,
-                                     int np) {
+                                     RecoilCalibration::SysVar var, bool do1D) {
     applySumetReweighting(UtCalib, truebosonPt, sumet, weight, var, do1D);
 }
 
@@ -554,9 +550,8 @@ void RecoilCalibration::applyUY(double sumet, TLorentzVector& u,
     return;
 }
 
-void RecoilCalibration::applyResponseAndResolRapidity(
-    TLorentzVector trueboson, TLorentzVector& u,
-    RecoilCalibration::SysVar var) {
+void RecoilCalibration::applyResponseAndResolRapidity(TLorentzVector trueboson,
+                                                      TLorentzVector& u) {
 
     if (h_bias_corr_vs_y == NULL) {
         std::cout << "no calibration histogram h_bias_corr_vs_y found ! "
@@ -1030,8 +1025,7 @@ void RecoilCalibration::getBinResolution(TLorentzVector trueboson, double sumet,
     }
     return;
 }
-void RecoilCalibration::getBinResponse(TLorentzVector trueboson, double sumet,
-                                       int& bin) {
+void RecoilCalibration::getBinResponse(double sumet, int& bin) {
     if (p2_upar_data == NULL) {
         std::cout << "no histo p2_upar_data found ! " << std::endl;
         exit(10);
@@ -1078,7 +1072,6 @@ void RecoilCalibration::getNbinsResponse(int& nbins) {
 }
 
 void RecoilCalibration::getBinSumetSysStat(TLorentzVector trueboson,
-                                           double sumet,
                                            std::vector<int>& bin) {
     if (hSetUt_highUt_uncUp[0] == NULL) {
         std::cout << "no histo hSetUt_highUt_uncUp found ! " << std::endl;

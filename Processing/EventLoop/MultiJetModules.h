@@ -84,8 +84,8 @@ class MJmodules {
     void goWriteOut();
     void ObtainMJ(double Nmj, double err, std::string outpath,
                   std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso,
-                  std::map<std::string, std::vector<TH1D *>> hist_data_antiiso,
-                  bool doSmooth);
+                  std::map<std::string, std::vector<TH1D *>> hist_data_antiiso);
+    // bool doSmooth);
     // void SmoothHist(TH1D * hist);
     TH1D *SmoothHist(TH1D *hist, std::vector<TH1D *> hist_ParVar,
                      double input_yield);

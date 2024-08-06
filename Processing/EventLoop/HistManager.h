@@ -84,8 +84,7 @@ class HistManager {
                       bool DEBUG = false);
     void FillReplicas(int ivar, double weight, vector<double> reweights,
                       bool DEBUG = false);
-    void FillWeightHists(double weight, vector<double> reweights,
-                         bool DEBUG = false);
+    void FillWeightHists(vector<double> reweights);
 
     // write histograms to file
     void Write(string dirname = "", string substr = "", float scale = 1.,
@@ -109,8 +108,8 @@ class HistManager {
    private:
     int m_ncounts;
     TTree* m_ntuplePointer;
-    string m_path;
     string m_fileName;
+    string m_path;
     string m_nodeName;
 
     unsigned int m_nTH1, m_nTH2, m_nProf;

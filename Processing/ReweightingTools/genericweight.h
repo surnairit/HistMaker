@@ -16,7 +16,7 @@ using namespace std;
 class genericweight {
 
    public:
-    genericweight(string file, string hist, string var);
+    genericweight(string file, string hist);
     ~genericweight() {}
 
     double getWeight(double x);
