@@ -6,6 +6,10 @@ channel=zmumu
 listdir=${HMSITE}_xrootd_r22
 dryrun=
 
+lumi1516=36640
+lumi17=44630
+lumi18=58790
+
 usage() {
     echo
     echo "Usage $0: [-h] [-d]"
@@ -51,15 +55,32 @@ genConfig.sh -c commands_${analysis}_nom_data18_ss_${channel}_${sqrts}TeV.list -
 
 
 
-# MC backgrounds
-genConfig.sh -c commands_${analysis}_nom_diboson_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
-genConfig.sh -c commands_${analysis}_nom_hfjets_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/hfjets.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
-genConfig.sh -c commands_${analysis}_nom_ttbar_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
-genConfig.sh -c commands_${analysis}_nom_ztautau_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
+# MC backgrounds (per year)
+genConfig.sh -c commands_${analysis}_nom_diboson_mc20a_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}"
+genConfig.sh -c commands_${analysis}_nom_diboson_mc20d_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
+genConfig.sh -c commands_${analysis}_nom_diboson_mc20e_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
+
+genConfig.sh -c commands_${analysis}_nom_hfjets_mc20d_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/hfjets_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
+genConfig.sh -c commands_${analysis}_nom_hfjets_mc20e_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/hfjets_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
+
+genConfig.sh -c commands_${analysis}_nom_ttbar_mc20a_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}"
+genConfig.sh -c commands_${analysis}_nom_ttbar_mc20d_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
+genConfig.sh -c commands_${analysis}_nom_ttbar_mc20e_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
+
+genConfig.sh -c commands_${analysis}_nom_ztautau_mc20a_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}"
+genConfig.sh -c commands_${analysis}_nom_ztautau_mc20d_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
+genConfig.sh -c commands_${analysis}_nom_ztautau_mc20e_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
 
 # MC signal (full Run2)
 # genConfig.sh -c commands_${analysis}_nom_zmumu_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
@@ -67,11 +88,11 @@ genConfig.sh -c commands_${analysis}_nom_ztautau_${channel}_${sqrts}TeV.list -a 
 
 # MC signal (by year)
 genConfig.sh -c commands_${analysis}_nom_zmumu_mc20a_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 36640"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}"
 genConfig.sh -c commands_${analysis}_nom_zmumu_mc20d_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 44630"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
 genConfig.sh -c commands_${analysis}_nom_zmumu_mc20e_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : 58790"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
 
 
 # Submit
@@ -86,12 +107,23 @@ if [ ! $dryrun ]; then
    launchConfig.sh -c commands_${analysis}_nom_data16_ss_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_data17_ss_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_data18_ss_${channel}_${sqrts}TeV.list
-   launchConfig.sh -c commands_${analysis}_nom_diboson_${channel}_${sqrts}TeV.list
-   launchConfig.sh -c commands_${analysis}_nom_hfjets_${channel}_${sqrts}TeV.list
-   launchConfig.sh -c commands_${analysis}_nom_ttbar_${channel}_${sqrts}TeV.list
    # launchConfig.sh -c commands_${analysis}_nom_zmumu_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_zmumu_mc20a_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_zmumu_mc20d_${channel}_${sqrts}TeV.list
    launchConfig.sh -c commands_${analysis}_nom_zmumu_mc20e_${channel}_${sqrts}TeV.list
-   launchConfig.sh -c commands_${analysis}_nom_ztautau_${channel}_${sqrts}TeV.list
+   # launchConfig.sh -c commands_${analysis}_nom_diboson_${channel}_${sqrts}TeV.list
+   # launchConfig.sh -c commands_${analysis}_nom_hfjets_${channel}_${sqrts}TeV.list
+   # launchConfig.sh -c commands_${analysis}_nom_ttbar_${channel}_${sqrts}TeV.list
+   # launchConfig.sh -c commands_${analysis}_nom_ztautau_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_diboson_mc20a_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_ttbar_mc20a_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_ztautau_mc20a_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_diboson_mc20d_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_hfjets_mc20d_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_ttbar_mc20d_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_ztautau_mc20d_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_diboson_mc20e_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_hfjets_mc20e_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_ttbar_mc20e_${channel}_${sqrts}TeV.list
+   launchConfig.sh -c commands_${analysis}_nom_ztautau_mc20e_${channel}_${sqrts}TeV.list
 fi

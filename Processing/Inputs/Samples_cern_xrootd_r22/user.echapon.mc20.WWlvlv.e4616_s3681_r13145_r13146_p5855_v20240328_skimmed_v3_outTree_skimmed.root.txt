@@ -1,3 +1,0 @@
-root://eosuser.cern.ch//eos/user/e/echapon/data/rucio/user.echapon.mc20.WWlvlv.e4616_s3681_r13145_r13146_p5855_v20240328_skimmed_v3_outTree_skimmed.root/user.echapon.39614153._000001.outTree_skimmed.root
-root://eosuser.cern.ch//eos/user/e/echapon/data/rucio/user.echapon.mc20.WWlvlv.e4616_s3681_r13145_r13146_p5855_v20240328_skimmed_v3_outTree_skimmed.root/user.echapon.39614153._000002.outTree_skimmed.root
-root://eosuser.cern.ch//eos/user/e/echapon/data/rucio/user.echapon.mc20.WWlvlv.e4616_s3681_r13145_r13146_p5855_v20240328_skimmed_v3_outTree_skimmed.root/user.echapon.39614153._000003.outTree_skimmed.root
