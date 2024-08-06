@@ -121,27 +121,27 @@ bool MuonSelector::fillSelected() {
         bool triggerMatched = (*m_treeIn->mu_trigMatch)[*it];
 
         double pt = (*m_treeIn->mu_pt)[*it];
-        double eta = (*m_treeIn->mu_eta)[*it];
-        double phi = (*m_treeIn->mu_phi)[*it];
+        // double eta = (*m_treeIn->mu_eta)[*it];
+        // double phi = (*m_treeIn->mu_phi)[*it];
         if (m_kinType == MS) {
             pt = (*m_treeIn->mu_mspt)[*it];
-            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
-            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
+            // eta = (*m_treeIn->mu_uncalib_mseta)[*it];
+            // phi = (*m_treeIn->mu_uncalib_msphi)[*it];
         } else if (m_kinType == ID) {
             pt = (*m_treeIn->mu_idpt)[*it];
-            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
-            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
+            // eta = (*m_treeIn->mu_uncalib_ideta)[*it];
+            // phi = (*m_treeIn->mu_uncalib_idphi)[*it];
 
         } else if (m_kinType == CMB_uncalib) {
             pt = (*m_treeIn->mu_uncalib_pt)[*it];
         } else if (m_kinType == MS_uncalib) {
             pt = (*m_treeIn->mu_uncalib_mspt)[*it];
-            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
-            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
+            // eta = (*m_treeIn->mu_uncalib_mseta)[*it];
+            // phi = (*m_treeIn->mu_uncalib_msphi)[*it];
         } else if (m_kinType == ID_uncalib) {
             pt = (*m_treeIn->mu_uncalib_idpt)[*it];
-            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
-            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
+            // eta = (*m_treeIn->mu_uncalib_ideta)[*it];
+            // phi = (*m_treeIn->mu_uncalib_idphi)[*it];
         }
 
         if (m_muonPtSystCP.size() > 0)
@@ -337,7 +337,7 @@ double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
         m_weightsSet = true;
     }
 
-    double weightReco, weightIso, weightTrig;
+    double weightReco = 1., weightIso = 1., weightTrig = 1.;
 
     if (m_isReqMedium) {
 

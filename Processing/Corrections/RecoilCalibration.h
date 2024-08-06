@@ -88,13 +88,12 @@ class RecoilCalibration {
     virtual void getSETWeight(
         double UtCalib, double truebosonPt, double sumet, float& weight,
         RecoilCalibration::SysVar var = RecoilCalibration::NOMINAL,
-        bool do1D = true, int np = -1);  // last bool is to switch on/off the
-                                         // additional 1D pT-reweighting
+        bool do1D = true);  // last bool is to switch on/off the
+                            // additional 1D pT-reweighting
     virtual void getUtCorrWeight(double UtCalib, float& weight);
     virtual void getBinResolution(TLorentzVector trueboson, double sumet,
                                   int& bin);
-    virtual void getBinResponse(TLorentzVector trueboson, double sumet,
-                                int& bin);
+    virtual void getBinResponse(double sumet, int& bin);
     virtual void getNbinsResolution(int& nbins);
     virtual void getNbinsResponse(int& nbins);
     virtual void getUparWeight(
@@ -105,7 +104,7 @@ class RecoilCalibration {
         RecoilCalibration::SysVar var = RecoilCalibration::NOMINAL);
     virtual void finalize();
 
-    virtual void getBinSumetSysStat(TLorentzVector trueboson, double sumet,
+    virtual void getBinSumetSysStat(TLorentzVector trueboson,
                                     std::vector<int>& bin);
 
    private:
@@ -130,8 +129,7 @@ class RecoilCalibration {
                                      RecoilCalibration::SysVar var);
     void apply_ptTruth_corr(double ut_calib, float& weight);
     void applyResponseAndResolRapidity(TLorentzVector trueboson,
-                                       TLorentzVector& u,
-                                       RecoilCalibration::SysVar var);
+                                       TLorentzVector& u);
     void applyTailAfterburner(TLorentzVector trueboson, TLorentzVector& u);
 
     void getbinc(float valx, float valy, TH2* h, float& c);

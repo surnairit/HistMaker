@@ -1,0 +1,18 @@
+# Name                     Nbins 5TeV     Nbins 13TeV
+RESOLUTION_STAT0_UP           12             14
+RESOLUTION_STAT0_DOWN         12             14
+RESOLUTION_STAT1_UP           12             14
+RESOLUTION_STAT1_DOWN         12             14
+RESOLUTION_SYS_UP              1              1
+RESOLUTION_SYS_DOWN            1              1
+RESOLUTION_EXTSYS_UP           1              1
+RESOLUTION_EXTSYS_DOWN         1              1
+RESPONSE_STAT0_UP             20             15
+RESPONSE_STAT0_DOWN           20             15
+RESPONSE_STAT1_UP             20             15
+RESPONSE_STAT1_DOWN           20             15
+RESPONSE_SYS_UP                1              1
+RESPONSE_SYS_DOWN              1              1
+RESPONSE_EXTSYS_UP             1              1
+RESPONSE_EXTSYS_DOWN           1              1
+SET_SYS                        1              1

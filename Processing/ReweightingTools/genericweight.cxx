@@ -3,7 +3,7 @@
 
 #include "genericweight.h"
 
-genericweight::genericweight(string file, string hist, string var) {
+genericweight::genericweight(string file, string hist) {
 
     // var : interpret via TTreeFormula, at some point. For now usage is
     // hardcoded

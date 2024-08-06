@@ -1,5 +1,28 @@
 
-# Setup ATLAS environment (not needed on lxlpus before setupATLAS):
+# Versions
+
+### TO DO
+
+- new minitrees
+- post-processing checks : PDF and SF variations
+- document commit, code, configuration used for a particular histogram production
+- "Precision" release 21 calibrations (EGamma, MCP) (update submission scripts)
+- DyTurbo predictions (pT, y, M, Ai)
+- MiNNLOPS predictions
+
+### v20240629
+
+Smooth efficiency scale factors.
+Developments for post-processing checks : electron and muon calibdation
+
+### v20240603
+
+Version from Zhibo's thesis, migrated to new repository.
+Added pTnu and 2D (pTl,mT), (pTl,pTn), (mT,pTn) histograms.
+
+# Installation
+
+## Setup ATLAS environment (not needed on lxlpus before setupATLAS):
 
 ```
 export ATLAS_LOCAL_ROOT_BASE=/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
@@ -8,7 +31,7 @@ export ALRB_localConfigDir=$HOME/localConfig
 setupATLAS
 ```
 
-# Setup GIT:
+## Setup GIT:
 
 ```
 lsetup git
@@ -19,7 +42,7 @@ git config --global http.postBuffer 1048576000
 git config --global http.emptyAuth true # Required on CC7
 ```
 
-# Create ssh key (if not done already):
+## Create ssh key (if not done already):
 ```
 ssh-keygen -t rsa -b 4096 -C "your.name@cern.ch"
 ```
@@ -33,7 +56,7 @@ eval $(ssh-agent -s)
 ssh-add ~/id_rsa
 ```
 
-# Check out the package:
+## Check out the package:
 
 ```
 mkdir MotorHead
@@ -42,7 +65,7 @@ git clone --recursive ssh://git@gitlab.cern.ch:7999/atlas-physics/sm/wz/mw-lowmu
 ```
 
 
-# Setup:
+## Setup:
 
 ```
 cd HistMaker  
@@ -51,9 +74,9 @@ source setup.sh
 
 Proceed to directories `Processing` and `Plotting`, which have further intstructions.
 
-# Tips to develop with GIT
+## Tips to develop with GIT
 
-## Start a new project
+### Start a new project
 
 Bring you local clone up-to-date with the main repository to see what
 everybody else has been working on:

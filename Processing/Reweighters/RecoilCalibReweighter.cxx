@@ -75,8 +75,7 @@ void RecoilCalibReweighter::calculateWeights() {
     m_recoilCalibTool->getBinResolution(m_treeOut->genBoson_tlv,
                                         m_treeOut->sumEtUE, binresol);
     int binscale;
-    m_recoilCalibTool->getBinResponse(m_treeOut->genBoson_tlv,
-                                      m_treeOut->sumEtUE, binscale);
+    m_recoilCalibTool->getBinResponse(m_treeOut->sumEtUE, binscale);
 
     for (int ivar = RecoilCalibration::NOMINAL;
          ivar < RecoilCalibration::Unknown; ivar++) {

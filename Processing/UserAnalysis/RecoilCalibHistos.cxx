@@ -33,7 +33,6 @@ RecoilCalibHistos::RecoilCalibHistos(MiniTreeMakerCommon* treeIn,
 bool RecoilCalibHistos::ExecuteBeforeSelection() {
     m_eventCount++;
     float GeV = 1000.;
-    float sumEt = (*m_treeIn->u_sumet)["el_loose_pfoEM"];
     float sumEtUE = (*m_treeIn->u_sumet)["el_loose_pfoEM"] -
                     (*m_treeIn->u_pt)["el_loose_pfoEM"];
 
