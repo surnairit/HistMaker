@@ -6,7 +6,7 @@ RegEx::RegEx() : m_op(REGEX_EMPTY) {}
 
 RegEx::RegEx(REGEX_OP op) : m_op(op) {}
 
-RegEx::RegEx(char ch) : m_op(REGEX_MATCH), m_a(ch) {}
+RegEx::RegEx(char ch) : m_op(REGEX_MATCH), m_a(ch), m_z(' ') {}
 
 RegEx::RegEx(char a, char z) : m_op(REGEX_RANGE), m_a(a), m_z(z) {}
 

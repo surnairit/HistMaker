@@ -122,7 +122,7 @@ void SmearingTool::getPtVSmearing(TLorentzVector trueboson,
         double E_T_U_Y = (-(trueboson.Py()) / 1000.);
 
         double angular_turn = 15.;
-        double thetaU;
+        double thetaU = 0.;
         if (E_T_U <= angular_turn) {
             thetaU =
                 atan2(E_T_U_Y, E_T_U_X) + (r.Uniform() - 0.5) * sqrt(12) *

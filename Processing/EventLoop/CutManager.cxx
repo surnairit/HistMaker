@@ -43,7 +43,7 @@ CutManager::CutManager(TString cutname, TString filename, string type) {
         // ordered
         if (NodeFound) {
             for (unsigned int i = 0; i < node.size(); i++) {
-                if (!node[i].GetType() == YAML::CT_SEQUENCE)
+                if (!(node[i].GetType() == YAML::CT_SEQUENCE))
                     cout << "Bad formatting of cut entry ! Don't know what "
                             "will happen next..."
                          << endl;

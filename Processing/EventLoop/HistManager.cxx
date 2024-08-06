@@ -777,8 +777,7 @@ void HistManager::FillReplicas(double weight, vector<double> reweights,
     }
 }
 
-void HistManager::FillWeightHists(double weight, vector<double> reweights,
-                                  bool DEBUG) {
+void HistManager::FillWeightHists(vector<double> reweights) {
 
     for (unsigned int iwt = 0; iwt < reweights.size(); iwt++)
         m_histWeightArray1D[iwt]->Fill(reweights[iwt]);

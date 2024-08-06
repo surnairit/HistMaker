@@ -237,8 +237,8 @@ bool EventSelector::fillAll() {
                 m_mcpar->getGeneratorTypeByMCID(m_treeIn->mcChannelNumber);
 
             if (m_doGenericWeight)
-                m_genericWeightTool = new genericweight(
-                    m_genWeightFile, m_genWeightHist, m_genWeightVar);
+                m_genericWeightTool =
+                    new genericweight(m_genWeightFile, m_genWeightHist);
 
             if (m_proctype.find("Wminus") != std::string::npos) {
 
@@ -439,8 +439,7 @@ bool EventSelector::fillAll() {
             else if (m_recoilCalibSysVar >
                          RecoilCalibration::RESOLUTION_EXTSYS_DOWN &&
                      m_recoilCalibSysVar < RecoilCalibration::RESPONSE_SYS_UP)
-                m_recoilCalibTool->getBinResponse(genBos, m_treeOut->sumEtUE,
-                                                  binnb);
+                m_recoilCalibTool->getBinResponse(m_treeOut->sumEtUE, binnb);
 
             if (binnb == m_recoilCalibSysBinNb && m_recoilCalibSysBinNb > 0 &&
                 m_recoilCalibSysVar < RecoilCalibration::RESPONSE_SYS_UP)
@@ -628,8 +627,7 @@ bool EventSelector::fillAll() {
                                 m_treeIn->tboson_phi, m_treeIn->tboson_e);
             std::vector<int> binnb;
             m_applySetSys = false;
-            m_recoilCalibTool->getBinSumetSysStat(genBos, m_treeOut->sumEtUE,
-                                                  binnb);
+            m_recoilCalibTool->getBinSumetSysStat(genBos, binnb);
             for (auto b : binnb)
                 if (b > 0 && b == m_recoilCalibSysBinNb)
                     m_applySetSys = true;
