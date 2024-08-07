@@ -218,9 +218,9 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
     m_recoilAddIncMuons = m_config->getIntParam("ADDSOFTMU", 1);
 
     // ... "ignore" flags
-    m_ignoreElectrons = m_config->getBoolParam("IGNORE_ELECTRONS", false);
-    m_ignoreMuons = m_config->getBoolParam("IGNORE_MUONS", false);
-    m_ignoreRecoil = m_config->getBoolParam("IGNORE_RECOIL", false);
+    m_ignoreElectrons = (bool)m_config->getIntParam("IGNORE_ELECTRONS", 0);
+    m_ignoreMuons = (bool)m_config->getIntParam("IGNORE_MUONS", 0);
+    m_ignoreRecoil = (bool)m_config->getIntParam("IGNORE_RECOIL", 0);
 
     // ... spam
 
@@ -760,10 +760,13 @@ bool EventSelector::fillAll() {
 
             if (!m_ignoreElectrons) {
                 cout << endl << "Electrons in input tree" << endl;
-                for (unsigned int i = 0; i < m_treeIn->el_pt->size(); i++)
-                    cout << (*m_treeIn->el_pt)[i]
-                         << " Is in recoil: " << (*m_treeIn->el_inrecoil)[i]
-                         << endl;
+                for (unsigned int i = 0; i < m_treeIn->el_pt->size(); i++) {
+                    cout << (*m_treeIn->el_pt)[i];
+                    if (!m_ignoreRecoil)
+                        cout << " Is in recoil:  "
+                             << (*m_treeIn->el_inrecoil)[i];
+                    cout << endl;
+                }
                 cout << "          in transient tree:" << endl;
                 for (int i = 0; i < m_treeOut->elcut_n; i++)
                     cout << m_treeOut->elcut_tlv[i].Pt()
@@ -773,10 +776,13 @@ bool EventSelector::fillAll() {
 
             if (!m_ignoreMuons) {
                 cout << endl << "Muons in input tree" << endl;
-                for (unsigned int i = 0; i < m_treeIn->mu_pt->size(); i++)
-                    cout << (*m_treeIn->mu_pt)[i]
-                         << " Is in recoil:  " << (*m_treeIn->mu_inrecoil)[i]
-                         << endl;
+                for (unsigned int i = 0; i < m_treeIn->mu_pt->size(); i++) {
+                    cout << (*m_treeIn->mu_pt)[i];
+                    if (!m_ignoreRecoil)
+                        cout << " Is in recoil:  "
+                             << (*m_treeIn->mu_inrecoil)[i];
+                    cout << endl;
+                }
                 cout << "      in transient tree" << endl;
                 for (int i = 0; i < m_treeOut->mucut_n; i++)
                     cout << m_treeOut->mucut_tlv[i].Pt()
