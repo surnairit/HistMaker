@@ -14,6 +14,7 @@ BosonMassReweighter::BosonMassReweighter(MiniTreeMakerCommon* treeIn,
 
     bool blindMass = m_config->getIntParam("MW_BLINDMASS", 0);
     bool blindWidth = m_config->getIntParam("MW_BLINDWIDTH", 0);
+    TString bosontype = m_config->getStringParam("BOSONTYPE", "W");
     double massOffset = 0.;
     double widthOffset = 0.;
     if (blindMass || blindWidth) {
@@ -32,11 +33,17 @@ BosonMassReweighter::BosonMassReweighter(MiniTreeMakerCommon* treeIn,
         fSeeds >> iSeed1 >> iSeed2;
         if (blindMass) {
             gRandom->SetSeed(iSeed1);
-            massOffset = gRandom->Uniform(-500., 500.) / 1000.;
+            if (bosontype != "Z")
+                massOffset = gRandom->Uniform(-500., 500.) / 1000.;
+            else
+                massOffset = gRandom->Uniform(-100., 100.) / 1000.;
         }
         if (blindWidth) {
             gRandom->SetSeed(iSeed2);
-            widthOffset = gRandom->Uniform(-200, 200.) / 1000.;
+            if (bosontype != "Z")
+                widthOffset = gRandom->Uniform(-200, 200.) / 1000.;
+            else
+                widthOffset = gRandom->Uniform(-40, 40.) / 1000.;
         }
     }
 
