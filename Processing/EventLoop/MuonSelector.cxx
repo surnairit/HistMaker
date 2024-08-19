@@ -203,7 +203,6 @@ bool MuonSelector::fillSelected() {
             // TODO. Use MomentumCorrection class
             if (m_isMC && m_muonCalibSysVar == MomentumCorrection::Nominal) {
                 cout << "pt before" << pt << endl;
-<<<<<<< HEAD
                 pt = m_momcorr->getScaleCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
@@ -221,26 +220,9 @@ bool MuonSelector::fillSelected() {
                               pt, eta, phi, m_muonCalibSysVar,
                               m_muonCalibSysBinNb, seed);
                 std::cout << "VARIATION-->  " << m_muonCalibSysVar << std::endl;
-=======
-                pt = m_momcorr->getScaleCorrection(
-                    pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
-                cout << "pt after" << pt << endl;
-                int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
-                                // CHANGE THIS
-                // pt = m_momcorr -> getResolutionCorrection(pt, eta, phi,
-                // m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
+
             }
-            if (m_isMC && (m_muonCalibSysVar < MomentumCorrection::Nominal ||
-                           m_muonCalibSysVar > MomentumCorrection::Nominal)) {
-                pt = m_momcorr->getScaleCorrection(
-                    pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
-                std::cout << "VARIATION-->  " << m_muonCalibSysVar << std::endl;
-                int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
-                                // CHANGE THIS
-                // pt = m_momcorr -> getResolutionCorrection(pt, eta, phi,
-                // m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
->>>>>>> 2a25ff78331d503c84e69b63cc4eba5f42a68ee1
-            }
+
         }
 
         bool passtopoetIso = passTopoEtConeIso(
