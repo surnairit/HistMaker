@@ -98,6 +98,8 @@ class MomentumCorrection {
     TFile* m_file;
 
     TH2D* m_alpha;
+    TH2D* m_alpha_up;
+    TH2D* m_alpha_down;
     int m_alphaNbins = -1;
     TH2D* m_shift;
     int m_shiftNbins = -1;
@@ -112,8 +114,12 @@ class MomentumCorrection {
     TH2D* m_s0Trk;
     int m_s0TrkNbins = -1;
     TH2D* m_s1Trk;
+    TH2D* m_s1Trk_up;
+    TH2D* m_s1Trk_down;
     int m_s1TrkNbins = -1;
     TH2D* m_s2Trk;
+    TH2D* m_s2Trk_up;
+    TH2D* m_s2Trk_down;
     int m_s2TrkNbins = -1;
 
     ScaleCorrectionType m_scaleType;

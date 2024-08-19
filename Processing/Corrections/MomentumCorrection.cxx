@@ -26,6 +26,8 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     m_alpha = (TH2D*)m_file->Get("alpha");
     if (m_alpha)
         m_alphaNbins = m_alpha->GetNbinsX();
+    m_alpha_up = (TH2D*)m_file->Get("alpha_up");
+    m_alpha_down = (TH2D*)m_file->Get("alpha_down");   
 
     m_shift = (TH2D*)m_file->Get("shift");
     if (m_shift)
@@ -50,11 +52,15 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     m_s1Trk = (TH2D*)m_file->Get("s1Trk");
     if (m_s1Trk)
         m_s1TrkNbins = m_s1Trk->GetNbinsX();
+    m_s1Trk_up = (TH2D*)m_file->Get("s1Trk_up");
+    m_s1Trk_down = (TH2D*)m_file->Get("s1Trk_down");
 
     m_s2Trk = (TH2D*)m_file->Get("s2Trk");
     if (m_s2Trk)
         m_s2TrkNbins = m_s2Trk->GetNbinsX();
-
+    m_s2Trk_up = (TH2D*)m_file->Get("s2Trk_up");
+    m_s2Trk_down = (TH2D*)m_file->Get("s2Trk_down");
+    
     std::cout << " - from file : " << file << std::endl;
     std::cout << " - found histograms : " << std::endl;
     std::cout << "     alpha : " << m_alpha << std::endl;
@@ -88,8 +94,8 @@ double MomentumCorrection::getScale(double eta, double phi, VariationType var,
 
     int bin = m_alpha->FindBin(eta, phi);
 
-    //  std::cout << " BIN " << eta << " " << bin <<  " / " <<
-    //  m_alpha->GetBinCenter(binsyst) << " " << binsyst << std::endl;
+      //std::cout << " BIN " << eta << " " << bin <<  " / " << std::endl;
+     // m_alpha->GetBinCenter(binsyst) << " " << binsyst << std::endl;
 
     // correction defined as Edata = (1+alpha)*Emc; applied to data; systematics
     // on MC
@@ -131,11 +137,14 @@ double MomentumCorrection::getScale(double eta, double phi, VariationType var,
             scale = 1.;
         else {  // MC
             scale = 1. + m_alpha->GetBinContent(bin);
+            std::cout<<"Scale NOMINAL-->" <<   scale <<std::endl;
             if (var > Nominal && binsyst > 0 && bin == binsyst) {
-                if (var == scaleUp)
-                    scale += m_alpha->GetBinError(bin);
-                else if (var == scaleDown)
-                    scale -= m_alpha->GetBinError(bin);
+                if (var == scaleUp){
+                    scale = 1 + m_alpha_up->GetBinContent(bin);
+                    std::cout<<"SCALE UP -->  "<<scale <<  "  AND NOMINAL -->  " <<  1. + m_alpha->GetBinContent(bin)<<std::endl;}
+                else if (var == scaleDown){
+                    scale = 1 + m_alpha_down->GetBinContent(bin);
+                    std::cout<<"SCALE DOwn -->  "<<scale << "  AND NOMINAL -->  " <<  1. + m_alpha->GetBinContent(bin)<<std::endl;}
             }
         }
 
@@ -147,10 +156,10 @@ double MomentumCorrection::getScale(double eta, double phi, VariationType var,
         else {  // MC
             scale = m_alpha->GetBinContent(bin);
             if (var > Nominal && binsyst > 0 && bin == binsyst) {
-                if (var == scaleUp)
-                    scale += m_alpha->GetBinError(bin);
-                else if (var == scaleDown)
-                    scale -= m_alpha->GetBinError(bin);
+                if (var == scaleUp){
+                    scale = m_alpha_up->GetBinContent(bin);}
+                else if (var == scaleDown){ 
+                    scale = m_alpha_down->GetBinContent(bin);}
             }
         }
     }
@@ -195,15 +204,13 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
     double ptcorr = pt;
     if (var == None)
         return ptcorr;
-
     double scale = getScale(eta, phi, var, binsyst);
     double shift = getShift(eta, phi, var, binsyst);
-
+    //shift = pt;
     if (m_scaleType == DataRel || DataAbs)
         ptcorr = (pt - shift) / scale;
     else if (m_scaleType == MCRel || m_scaleType == MCAbs)
-        ptcorr = shift + pt * scale;
-
+        ptcorr =  pt * scale;
     return ptcorr;
 }
 
@@ -304,7 +311,7 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
         if (s1 > 0)
             sigma2 += pow(s1, 2);
         if (s2 > 0)
-            sigma2 += pow(s2 * pt, 2);
+            sigma2 += pow(s2 * pt/1000, 2);
     }
 
     return sqrt(sigma2);
@@ -338,7 +345,7 @@ double MomentumCorrection::getSystVariationWeight(double pt, double eta,
 
     if (var > Nominal && var < aUp) {  // scale weight
 
-        double da = getScaleCorrection(pt, eta, var, binsyst) /
+        double da = getScaleCorrection(pt, eta, phi, var, binsyst) /
                         getScaleCorrection(pt, eta, phi) -
                     1.;
         num = TMath::Gaus(m_rn, da, 1.);

@@ -16,13 +16,13 @@ void SagittaCorrection::initialize(TString File, bool applyOnData) {
         exit(10);
     }
 
-    m_sagittaBias = (TH2D *)m_file->Get("sagitta_bias");
+    m_sagittaBias = (TH2D *)m_file->Get("deltas_GeV_varmin_Data17_ID");
     if (m_sagittaBias == NULL) {
         std::cout << "Sagitta correction histogram not found!" << std::endl;
         exit(10);
     }
 
-    m_uncOffset = (TH2D *)m_file->Get("uncOffset");
+    m_uncOffset = (TH2D *)m_file->Get("deltas_GeV_varmin_Data17_CB");
     if (m_uncOffset == NULL) {
         std::cout << "Sagitta correction uncertainty histogram not found!"
                   << std::endl;
@@ -48,16 +48,18 @@ double SagittaCorrection::getSagittaBias(float eta, float phi) {
 float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
                                               float charge, bool isMC,
                                               VariationType var, int binsyst) {
-
+    //std::cout<<"Apply On Data " << m_applyOnData << std::endl;
     int bin = m_sagittaBias->FindBin(eta, phi);
     float deltaS =
-        m_sagittaBias->GetBinContent(bin) / 1000000.;  // unit TeV-1 to MeV -1
+        m_sagittaBias->GetBinContent(bin) / 1000;  // unit GeV-1 to MeV -1
 
-    if (!isMC && m_applyOnData)
-        return pt * (1. - deltaS * charge * pt);
+    if (!isMC && m_applyOnData){
+     //   std::cout<<"THIS WHAT I CHOOSE " << std::endl;
+        return pt / (1. + deltaS * charge * pt);
+    }
     else if (isMC && !m_applyOnData) {
         if (var == Nominal)
-            return pt / (1. - deltaS * charge * pt);
+            return pt / (1. + deltaS * charge * pt);
         else if (var == OffsetUp) {
             deltaS += m_uncOffset->GetBinContent(bin) / 1000000.;
             return pt / (1. - deltaS * charge * pt);
