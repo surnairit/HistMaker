@@ -6,8 +6,8 @@
 #include <vector>
 
 #include "Corrections/LocalSF.h"
-#include "Corrections/SagittaCorrection.h"
 #include "Corrections/MomentumCorrection.h"
+#include "Corrections/SagittaCorrection.h"
 #include "Selector.h"
 
 class MuonSelector : public Selector {
@@ -47,8 +47,8 @@ class MuonSelector : public Selector {
     bool m_userMuonSFs, m_userMuonCalib, m_storeSoftMuons;
 
     MomentumCorrection* m_momcorr;
-    MomentumCorrection::VariationType m_muonCalibSysVar;  
-    int m_muonCalibSysBinNb; 
+    MomentumCorrection::VariationType m_muonCalibSysVar;
+    int m_muonCalibSysBinNb;
 
     SagittaCorrection::VariationType m_muonSagittaBiasSysVar;
     int m_muonSagittaBiasSysBinNb;

@@ -82,7 +82,9 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     m_muonCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam(
         "MUONCALIB_USR_SYSVAR",
         "Nominal"));  // To the the variation, nominal up or down
-    m_muonCalibSysBinNb = m_config->getIntParam("MUONCALIB_USR_SYSBIN", -1);  //************** Not sure about these lines.
+    m_muonCalibSysBinNb =
+        m_config->getIntParam("MUONCALIB_USR_SYSBIN",
+                              -1);  //************** Not sure about these lines.
 
     // isoWP = shortenIsoWP(m_config->getStringParam("MUONSF_USR_ISO_WP",
     // "FixedCutLoose"));
@@ -174,18 +176,17 @@ bool MuonSelector::fillSelected() {
             // if(!m_isMC)
             // 	pt = m_sagcorr->getSagittaCorrection(pt,
             // (*m_treeIn->mu_eta)[*it], charge);
-            if (m_muonSagittaBiasSysVar ==
-                SagittaCorrection::Nominal && !m_isMC)
-               { 
-                                              // in principle a bit useless to
-                                             // separate Nominal from the rest
-             //   cout << "pt Sagitta before  " << pt << endl;
+            if (m_muonSagittaBiasSysVar == SagittaCorrection::Nominal &&
+                !m_isMC) {
+                // in principle a bit useless to
+                // separate Nominal from the rest
+                //   cout << "pt Sagitta before  " << pt << endl;
                 pt = m_sagcorr->getSagittaCorrection(
                     pt, (*m_treeIn->mu_eta)[*it], phi, charge, m_isMC);
-               // cout << "pt Sagitta after  " << pt << endl;   
-               }
-             else if (m_muonSagittaBiasSysVar > SagittaCorrection::Nominal &&
-                     m_muonSagittaBiasSysVar < SagittaCorrection::None && !m_isMC ) {
+                // cout << "pt Sagitta after  " << pt << endl;
+            } else if (m_muonSagittaBiasSysVar > SagittaCorrection::Nominal &&
+                       m_muonSagittaBiasSysVar < SagittaCorrection::None &&
+                       !m_isMC) {
                 // cout << "applying syst " << m_muonSagittaBiasSysVar << " -> "
                 // << pt << endl; cout << "muon eta =  " <<
                 // (*m_treeIn->mu_eta)[*it] << endl; cout << "Nominal correction
@@ -202,19 +203,23 @@ bool MuonSelector::fillSelected() {
             // TODO. Use MomentumCorrection class
             if (m_isMC && m_muonCalibSysVar == MomentumCorrection::Nominal) {
                 cout << "pt before" << pt << endl;
-                pt = m_momcorr -> getScaleCorrection(pt, eta,  phi, m_muonCalibSysVar,m_muonCalibSysBinNb);
+                pt = m_momcorr->getScaleCorrection(
+                    pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
                 cout << "pt after" << pt << endl;
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
                                 // CHANGE THIS
-                //pt = m_momcorr -> getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
+                // pt = m_momcorr -> getResolutionCorrection(pt, eta, phi,
+                // m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
             }
-            if (m_isMC && (m_muonCalibSysVar < MomentumCorrection::Nominal || 
-                m_muonCalibSysVar > MomentumCorrection::Nominal)) {
-                pt = m_momcorr -> getScaleCorrection(pt, eta,  phi, m_muonCalibSysVar,m_muonCalibSysBinNb);
-                std::cout<<"VARIATION-->  "<< m_muonCalibSysVar <<std::endl;
+            if (m_isMC && (m_muonCalibSysVar < MomentumCorrection::Nominal ||
+                           m_muonCalibSysVar > MomentumCorrection::Nominal)) {
+                pt = m_momcorr->getScaleCorrection(
+                    pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
+                std::cout << "VARIATION-->  " << m_muonCalibSysVar << std::endl;
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
                                 // CHANGE THIS
-                //pt = m_momcorr -> getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
+                // pt = m_momcorr -> getResolutionCorrection(pt, eta, phi,
+                // m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
             }
         }
 
