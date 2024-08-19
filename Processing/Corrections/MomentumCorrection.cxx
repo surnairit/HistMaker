@@ -288,9 +288,9 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
             s1 = m_s1Trk->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == s1Up)
-                    s1 = m_s1Trk_up->GetBinError(bin);
+                    s1 = m_s1Trk_up->GetBinContent(bin);
                 else if (var == s1Down)
-                    s1 = m_s1Trk_down->GetBinError(bin);
+                    s1 = m_s1Trk_down->GetBinContent(bin);
             }
         }
 
@@ -300,9 +300,9 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
             s2 = m_s2Trk->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == s2Up)
-                    s2 = m_s2Trk_up->GetBinError(bin);
+                    s2 = m_s2Trk_up->GetBinContent(bin);
                 else if (var == s2Down)
-                    s2 = m_s2Trk_down->GetBinError(bin);
+                    s2 = m_s2Trk_down->GetBinContent(bin);
             }
         }
 
