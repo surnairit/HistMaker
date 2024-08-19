@@ -220,9 +220,7 @@ bool MuonSelector::fillSelected() {
                               pt, eta, phi, m_muonCalibSysVar,
                               m_muonCalibSysBinNb, seed);
                 std::cout << "VARIATION-->  " << m_muonCalibSysVar << std::endl;
-
             }
-
         }
 
         bool passtopoetIso = passTopoEtConeIso(
