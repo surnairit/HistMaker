@@ -203,18 +203,15 @@ bool MuonSelector::fillSelected() {
             if (m_isMC && m_muonCalibSysVar == MomentumCorrection::Nominal) {
                 cout << "pt before" << pt << endl;
                 pt = m_momcorr -> getScaleCorrection(pt, eta,  phi, m_muonCalibSysVar,m_muonCalibSysBinNb);
+                int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
+                pt = pt/m_momcorr -> getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
                 cout << "pt after" << pt << endl;
-                int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
-                                // CHANGE THIS
-                //pt = m_momcorr -> getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
             }
-            if (m_isMC && (m_muonCalibSysVar < MomentumCorrection::Nominal || 
-                m_muonCalibSysVar > MomentumCorrection::Nominal)) {
+            if (m_isMC && (m_muonCalibSysVar < MomentumCorrection::Nominal || m_muonCalibSysVar > MomentumCorrection::Nominal)) {
                 pt = m_momcorr -> getScaleCorrection(pt, eta,  phi, m_muonCalibSysVar,m_muonCalibSysBinNb);
+                int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO 
+                pt = pt/m_momcorr -> getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
                 std::cout<<"VARIATION-->  "<< m_muonCalibSysVar <<std::endl;
-                int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
-                                // CHANGE THIS
-                //pt = m_momcorr -> getResolutionCorrection(pt, eta, phi, m_muonCalibSysVar,m_muonCalibSysBinNb, seed);
             }
         }
 
