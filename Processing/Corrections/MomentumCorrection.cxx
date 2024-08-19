@@ -318,8 +318,6 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
             sigma2 += pow(s1, 2);
         if (s2 > 0)
             sigma2 += pow(s2 * pt, 2);
-
-
     }
 
     return sqrt(sigma2);
