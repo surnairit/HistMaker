@@ -82,10 +82,10 @@ void ElecCalibReweighter::calculateWeights() {
 
     for (int i = 0; i < m_treeOut->elcut_n; i++) {
 
-        binalpha.push_back(
-            m_momcorr->getAlphaBin(m_treeOut->elcut_tlv[i].Eta(), m_treeOut->elcut_tlv[i].Phi()));
-        binccalo.push_back(
-            m_momcorr->getCCaloBin(m_treeOut->elcut_tlv[i].Eta(), m_treeOut->elcut_tlv[i].Phi()));
+        binalpha.push_back(m_momcorr->getAlphaBin(
+            m_treeOut->elcut_tlv[i].Eta(), m_treeOut->elcut_tlv[i].Phi()));
+        binccalo.push_back(m_momcorr->getCCaloBin(
+            m_treeOut->elcut_tlv[i].Eta(), m_treeOut->elcut_tlv[i].Phi()));
 
         for (int ivar = MomentumCorrection::Nominal;
              ivar < MomentumCorrection::None; ivar++) {
@@ -99,25 +99,29 @@ void ElecCalibReweighter::calculateWeights() {
                 m_weightValues[binalpha[i]] *=
                     m_momcorr->getSystVariationWeight(
                         m_treeOut->elcut_tlv[i].Pt(),
-                        m_treeOut->elcut_tlv[i].Eta(), m_treeOut->elcut_tlv[i].Phi(), var, binalpha[i]) -
+                        m_treeOut->elcut_tlv[i].Eta(),
+                        m_treeOut->elcut_tlv[i].Phi(), var, binalpha[i]) -
                     1.;
             else if (var == MomentumCorrection::scaleDown)
                 m_weightValues[m_nBinsAlpha + binalpha[i]] *=
                     m_momcorr->getSystVariationWeight(
                         m_treeOut->elcut_tlv[i].Pt(),
-                        m_treeOut->elcut_tlv[i].Eta(), m_treeOut->elcut_tlv[i].Phi(),var, binalpha[i]) -
+                        m_treeOut->elcut_tlv[i].Eta(),
+                        m_treeOut->elcut_tlv[i].Phi(), var, binalpha[i]) -
                     1.;
             else if (var == MomentumCorrection::cUp)
                 m_weightValues[2 * m_nBinsAlpha + binccalo[i]] *=
                     m_momcorr->getSystVariationWeight(
                         m_treeOut->elcut_tlv[i].Pt(),
-                        m_treeOut->elcut_tlv[i].Eta(), m_treeOut->elcut_tlv[i].Phi(),var, binccalo[i]) -
+                        m_treeOut->elcut_tlv[i].Eta(),
+                        m_treeOut->elcut_tlv[i].Phi(), var, binccalo[i]) -
                     1.;
             else if (var == MomentumCorrection::cDown)
                 m_weightValues[2 * m_nBinsAlpha + m_nBinsCCalo + binccalo[i]] *=
                     m_momcorr->getSystVariationWeight(
                         m_treeOut->elcut_tlv[i].Pt(),
-                        m_treeOut->elcut_tlv[i].Eta(), m_treeOut->elcut_tlv[i].Phi(),var, binccalo[i]) -
+                        m_treeOut->elcut_tlv[i].Eta(),
+                        m_treeOut->elcut_tlv[i].Phi(), var, binccalo[i]) -
                     1.;
         }
     }
