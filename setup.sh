@@ -88,3 +88,5 @@ if [ $USER != 'root' ]; then
       echo "Remaining time for X509 proxy ($X509_USER_PROXY): $proxy_timeleft"
    fi
 fi
+echo "Current git branch :    " `git rev-parse --abbrev-ref HEAD`
+echo

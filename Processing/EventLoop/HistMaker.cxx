@@ -1,7 +1,28 @@
 #include "EventLoop.h"
 #include "StdArg.hpp"
 
+// git info (defined in the CMakeLists.txt)
+#ifndef GIT_COMMIT_HASH
+#define GIT_COMMIT_HASH "?"
+#endif
+#ifndef GIT_BRANCH
+#define GIT_BRANCH "?"
+#endif
+#ifndef GIT_TAG
+#define GIT_TAG "?"
+#endif
+
 int main(int argc, char **argv) {
+    // welcome message
+    cout << "Welcome to HistMaker." << endl;
+    string git_tag(GIT_TAG);
+    string git_commit(GIT_COMMIT_HASH);
+    if (git_tag != git_commit) {
+        cout << "git tag: " << git_tag << endl;
+    }
+    cout << "git info: commit " << git_commit << " (from branch "
+         << string(GIT_BRANCH) << ")" << endl;
+    cout << "Compiled on " << __DATE__ << " at " << __TIME__ << endl;
 
     // default options
 
