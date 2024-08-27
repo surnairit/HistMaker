@@ -258,7 +258,7 @@ void MJmodules::goFit() {  // do the fit in all CRs and store result in
                            // val_fit_vec
 
     for (unsigned int i = 0; i < hist_data_CR_tight_vec.size(); i++) {
-        std::map<std::string, float> *_tempfit;
+        std::map<std::string, float> *_tempfit = NULL;
         if (isRooFit)
             _tempfit =
                 doRooFit(hist_data_FR, hist_ew_FR, hist_mj_CR_loose_vec.at(i),
