@@ -333,7 +333,7 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
     }
 
     double weightReco = (*m_treeIn->el_recosf)[idx];
-    double weightID, weightIso, weightTrig;
+    double weightID = 1., weightIso = 1., weightTrig = 1.;
 
     if (m_isReqMedium) {
 
