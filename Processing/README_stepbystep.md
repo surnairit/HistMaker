@@ -17,10 +17,10 @@ cd Zmass
 git clone --recursive ssh://git@gitlab.cern.ch:7999/atlas-physics/sm/wz/mw-lowmu/HistMaker.git
 
 # check out the Z mass branch
+cd HistMaker
 git checkout ana_zmass
 
 # setup the environment
-cd HistMaker
 source setup.sh
 
 # if at CERN, you may want to have HISTDIR (default destination for batch jobs)
