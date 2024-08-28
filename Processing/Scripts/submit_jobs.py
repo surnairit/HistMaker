@@ -265,6 +265,8 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     os.system("mkdir -p " + tmpdir + "/ReweightingTools; cp ${WZDIR}/ReweightingTools/donteventhinkaboutit " + tmpdir + "/ReweightingTools")
     os.makedirs(tmpdir + '/Corrections/onnx')
     os.system("cp -r ${WZDIR}/Corrections/onnx/lib " + tmpdir + "/Corrections/onnx/lib")
+    os.makedirs(tmpdir + '/Utils')
+    os.system("cp ${WZDIR}/Utils/list_data.txt " + tmpdir + "/Utils")
     tarfilename = "archive_" + thedate + ".tgz"
     os.system("cd " + tmpdir + "; tar -czf " + tarfilename + " ./*; cp " + tarfilename + " " + cwd + "; cd -")
     os.system("rm -rf " + tmpdir)
