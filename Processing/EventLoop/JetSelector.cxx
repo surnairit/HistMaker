@@ -104,8 +104,7 @@ bool JetSelector::fillSelected() {
     return true;
 }
 
-double JetSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
-                              int mode) {
+double JetSelector::getWeight() {
 
     return 1.;
 }

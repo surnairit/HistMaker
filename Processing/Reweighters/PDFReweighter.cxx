@@ -41,7 +41,7 @@ PDFReweighter::PDFReweighter(MiniTreeMakerCommon* treeIn,
 
     m_doPtConstraint = m_config->getIntParam("PTCONSTR_APPLY", 0);
     string filepath;
-    TFile* fptw;
+    TFile* fptw = NULL;
 
     if (m_doPtConstraint) {
 

@@ -17,12 +17,11 @@ class JetSelector : public Selector {
 
     void clear() { m_treeOut->clearJets(); }
 
-    // calculate object weights
+    // calculate object weights (UNIMPLEMENTED)
     // - idx : jet index
     // - wtype : type of weight; see Selector.h
     // - mode : 0 = scale factor; 1 = MC efficiency
-    double getWeight(Selector::WeightType wtype = Selector::Total,
-                     unsigned int idx = 0, int mode = 0);
+    double getWeight();
 
     // fill transient tree with selected jets
     bool fillSelected();

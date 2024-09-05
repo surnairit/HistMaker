@@ -291,7 +291,7 @@ bool Selector::selectionLoop() {
                                 false);  // 1 object -> one weighted entry
                             if (m_drawVariations)
                                 m_histmgr[ihist]->FillWeightHists(
-                                    weight, m_weightVariations, false);
+                                    m_weightVariations);
                         }
 
                     } else

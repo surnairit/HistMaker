@@ -258,7 +258,7 @@ void MJmodules::goFit() {  // do the fit in all CRs and store result in
                            // val_fit_vec
 
     for (unsigned int i = 0; i < hist_data_CR_tight_vec.size(); i++) {
-        std::map<std::string, float> *_tempfit;
+        std::map<std::string, float> *_tempfit = NULL;
         if (isRooFit)
             _tempfit =
                 doRooFit(hist_data_FR, hist_ew_FR, hist_mj_CR_loose_vec.at(i),
@@ -338,7 +338,7 @@ void MJmodules::goUncertainty() {  // do the uncertainty calculation
         float total_ew_CR_tight = (hist_ew_CR_tight_vec.at(i))->Integral(0, -1);
         float total_mj_CR_tight = (hist_mj_CR_tight_vec.at(i))->Integral(0, -1);
 
-        float data_stat_err_CR_loose = sqrt(total_data_CR_loose);
+        // float data_stat_err_CR_loose = sqrt(total_data_CR_loose);
         // float ew_stat_err_CR_loose = sqrt( total_ew_CR_loose );
         // //error(MC stat)=\frac{\Sigma
         // content}{Sqrt(\Sigma\frac{content^2}{error^2})} is an approximate
@@ -360,7 +360,7 @@ void MJmodules::goUncertainty() {  // do the uncertainty calculation
             total_ew_CR_loose *
             eff_err;  // I would suggest eff_err to calculate outside this tool?
 
-        float data_stat_err_CR_tight = sqrt(total_data_CR_tight);
+        // float data_stat_err_CR_tight = sqrt(total_data_CR_tight);
         // float ew_stat_err_CR_tight = sqrt( total_ew_CR_tight );
         // //error(MC stat)=\frac{\Sigma
         // content}{Sqrt(\Sigma\frac{content^2}{error^2})} is an approximate
@@ -451,7 +451,7 @@ float MJmodules::DivideUnc_Calculator(float ctr1, float err1, float ctr2,
 
 void MJmodules::goScan() {  // do the Scan
 
-    int n = val_fit_vec.size();
+    unsigned int n = val_fit_vec.size();
     Float_t *_x = new Float_t[n];
     Float_t *_y = new Float_t[n];
     Float_t *_e = new Float_t[n];
@@ -1197,10 +1197,10 @@ std::map<std::string, float> *MJmodules::doTFractionFit(TH1D *hdata, TH1D *hew,
 }
 
 vector<TH1D *> doShapeCorrection(
-    vector<TH1D *> vec_input, vector<double> vec_IsoData,
-    vector<double>
-        vec_IsoMC) {  // vec_input is of size 4 (CR1 slices), range of vec_Iso
-                      // 10 (2 SR + 8 iso slices, binning = 0.05)
+    vector<TH1D *> vec_input  //, vector<double> vec_IsoData,
+    // vector<double> vec_IsoMC
+) {  // vec_input is of size 4 (CR1 slices), range of vec_Iso
+     // 10 (2 SR + 8 iso slices, binning = 0.05)
     vector<TH1D *> vec_output;
     vector<double> vec_integral;
 
@@ -1217,11 +1217,11 @@ vector<TH1D *> doShapeCorrection(
     */
 
     if (vec_input.size() == 4) {
-        for (int ii = 0; ii < vec_input.size(); ii++) {
+        for (unsigned int ii = 0; ii < vec_input.size(); ii++) {
             vec_integral.push_back(vec_input[ii]->Integral(0, -1));
             vec_input[ii]->Scale(1. / vec_input[ii]->Integral(0, -1));
         }
-        for (int ii = 0; ii < vec_input.size(); ii++) {
+        for (unsigned int ii = 0; ii < vec_input.size(); ii++) {
             TH1D *h_output = (TH1D *)vec_input[ii]->Clone();
             h_output->Reset();
             // double
@@ -1264,7 +1264,7 @@ void MJmodules::MJ_extraction_CR_tight() {
     }
 #if ShapeCorrection == 1
     hist_mj_CR_tight_vec = doShapeCorrection(
-        hist_mj_CR_tight_vec, vec_datatight_finebin, vec_MCtight_finebin);
+        hist_mj_CR_tight_vec);  //, vec_datatight_finebin, vec_MCtight_finebin);
 #endif
     return;
 }
@@ -1286,7 +1286,7 @@ void MJmodules::MJ_extraction_CR_loose() {
     }
 #if ShapeCorrection == 1
     hist_mj_CR_loose_vec = doShapeCorrection(
-        hist_mj_CR_loose_vec, vec_dataloose_finebin, vec_MCloose_finebin);
+        hist_mj_CR_loose_vec);  //, vec_dataloose_finebin, vec_MCloose_finebin);
 #endif
     return;
 }
@@ -1295,14 +1295,13 @@ void MJmodules::MJ_extraction_CR_loose() {
 
 void MJmodules::ObtainMJ(double Nmj, double err, string outpath,
                          map<string, vector<TH1D *>> hist_mc_antiiso,
-                         map<string, vector<TH1D *>> hist_data_antiiso,
-                         bool doSmooth) {
+                         map<string, vector<TH1D *>> hist_data_antiiso) {
+    // bool doSmooth) {
     ROOT::Math::MinimizerOptions::SetDefaultMinimizer("Minuit2");
     ROOT::Math::MinimizerOptions::SetDefaultStrategy(1);
     // ROOT::Math::MinimizerOptions::SetDefaultPrecision(1.e-8);
     ROOT::Math::MinimizerOptions::SetDefaultPrintLevel(2);
-    double n_mj_antiiso;
-    double T;
+    // double T;
     vector<int> bin = {0, 2, 4, 6,
                        8, 10};  // not used in this function? default 0.1, 0.2,
                                 // 0.3, 0.4 0.5 of ptcone20topT
@@ -1323,7 +1322,7 @@ void MJmodules::ObtainMJ(double Nmj, double err, string outpath,
         std::cout << var_temp << " number = " << Nmj << ", err=" << err
                   << std::endl;
         // end debug
-        for (int j = 0; j < (itr->second).size(); j++) {
+        for (unsigned int j = 0; j < (itr->second).size(); j++) {
             hist_mj_antiiso[var_temp].push_back(
                 (TH1D *)(hist_data_antiiso[var_temp])
                     .at(j)
@@ -1410,7 +1409,7 @@ void MJmodules::ObtainMJ(double Nmj, double err, string outpath,
     // TDirectory * dir13 = fout->mkdir("ref_hist");
     // TDirectory * dir14 = fout->mkdir("ref_shape");
 
-    for (int i = 0; i < fitvar.size(); i++) {
+    for (unsigned int i = 0; i < fitvar.size(); i++) {
         TH1D *central_fit;
         TH1D *shapevar_fit;
         string var_temp = fitvar[i];
@@ -1582,12 +1581,12 @@ TH1D *MJmodules::SmoothHist(
     double central_scale = 1.;
     h_copy->Fit("uTSmoothing", "R", "", 0, 100);
     // save the fit results
-    double arr_par[3];
-    double arr_err[3];
-    for (int ii = 0; ii < 3; ii++) {
-        // arr_par[ii]=uTSmoothFunc->GetParameter(ii);
-        // arr_err[ii]=uTSmoothFunc->GetParError(ii);
-    }
+    // double arr_par[3];
+    // double arr_err[3];
+    // for (int ii = 0; ii < 3; ii++) {
+    // arr_par[ii]=uTSmoothFunc->GetParameter(ii);
+    // arr_err[ii]=uTSmoothFunc->GetParError(ii);
+    // }
     // smoothed central value
     for (int ibin = 1; ibin <= hist->GetNbinsX(); ibin++) {
         double bin_center = h_fit->GetBinCenter(ibin);
@@ -1598,7 +1597,7 @@ TH1D *MJmodules::SmoothHist(
     central_scale = input_yield / h_fit->Integral(0, -1);
     h_fit->Scale(central_scale);
     // variations
-    for (int ii = 0; ii < hist_ParVar.size(); ii++) {
+    for (unsigned int ii = 0; ii < hist_ParVar.size(); ii++) {
     }
     // return the central value
     return h_fit;
@@ -1641,7 +1640,7 @@ void MJmodules::fitLinear(string pt, int nbin, vector<string> var,
     double yield_mT_uTbins = 0;
     int count_color = 0;
     // end hard code
-    for (int i = 0; i < var.size(); i++) {
+    for (unsigned int i = 0; i < var.size(); i++) {
         TGraphErrors *_p =
             new TGraphErrors(nbin, x->at(i), y->at(i), 0, e->at(i));
         TF1 *_fl = new TF1(var[i].c_str(), "x ++ 1", 0, 100.);
@@ -1729,11 +1728,11 @@ void MJmodules::fitLinear(string pt, int nbin, vector<string> var,
     // oftxt << "Err: "<< (p1_up-p1_down)/2 << std::endl;
     double output_CenVal = 0.;
     double output_Err = 0.;
-    for (int i_vec = 0; i_vec < vec_CentralValue.size(); i_vec++) {
+    for (unsigned int i_vec = 0; i_vec < vec_CentralValue.size(); i_vec++) {
         output_CenVal += vec_CentralValue[i_vec];
     }
     output_CenVal /= vec_CentralValue.size();
-    for (int i_vec = 0; i_vec < vec_InterceptErr.size(); i_vec++) {
+    for (unsigned int i_vec = 0; i_vec < vec_InterceptErr.size(); i_vec++) {
         if (fabs(vec_CentralValue[i_vec] - vec_InterceptErr[i_vec]) >
             output_Err)
             output_Err =
@@ -1758,7 +1757,7 @@ void MJmodules::fitLinear(string pt, int nbin, vector<string> var,
     TLegend *leg = new TLegend(0.7, 0.12, 0.9, 0.32);
     leg->SetBorderSize(0);
     leg->SetFillStyle(0);
-    for (int i = 0; i < var.size(); i++) {
+    for (unsigned int i = 0; i < var.size(); i++) {
         if (var[i] == "met" || var[i] == "muPt" || var[i] == "elPt" ||
             var[i] == "mT") {
             leg->AddEntry(fl->at(i), var[i].c_str(), "L");
@@ -1766,7 +1765,7 @@ void MJmodules::fitLinear(string pt, int nbin, vector<string> var,
     }
 
     // for(int i = 0; i< n_var; i++){
-    for (int i = 0; i < var.size(); i++) {
+    for (unsigned int i = 0; i < var.size(); i++) {
         if (var[i] == "met" || var[i] == "muPt" || var[i] == "elPt" ||
             var[i] == "mT") {
             fl->at(i)->Draw("same");
@@ -1803,7 +1802,7 @@ void MJmodules::fitLinearND(string pt, int n,
     int n_var = 3;
     // int Color[]={2,3,4,6};
     int Color[] = {1, 2, 3, 4, 28};
-    int Style[] = {24, 26, 34, 27, 28, 29, 30};
+    // int Style[] = {24, 26, 34, 27, 28, 29, 30};
     int Style2[] = {10, 9, 3, 2, 1, 4};
     TCanvas *myc =
         new TCanvas("myc", "Fitting 3 TGraphErrors with linear functions");
