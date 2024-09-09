@@ -154,7 +154,7 @@ bool ElectronSelector::fillSelected() {
                 std::cout << "DATA: ELECTRON SELECTOR AFTER CORRECTION -> "
                           << pt << std::endl;
 
-                if (it == 1000 || it == 100 || it == 15000)
+                if (*it == 1000 || *it == 100 || *it == 15000)
                     std::cout << "DATA: ELECTRON SELECTOR AFTER CORRECTION -> "
                               << pt << std::endl;
 
