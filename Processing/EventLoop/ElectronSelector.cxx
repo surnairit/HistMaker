@@ -151,6 +151,7 @@ bool ElectronSelector::fillSelected() {
 
                 pt = m_momcorr->getScaleCorrection(
                     (*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it]);
+                std::cout << "DATA: ELECTRON SELECTOR AFTER CORRECTION -> " <<  pt << std::endl;
 
                 //	cout << "Data2 "<< (*m_treeIn->el_uncalib_pt)[*it] << "
                 //" << pt << " " << m_elecCalibSysVar << " " <<
