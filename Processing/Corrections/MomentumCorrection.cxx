@@ -3,12 +3,44 @@
 
 #include "MomentumCorrection.h"
 
+#include "Utils/HistUtils.h"
+
+using namespace HistUtils;
+
 MomentumCorrection::MomentumCorrection() {}
 
-MomentumCorrection::~MomentumCorrection() {}
+MomentumCorrection::~MomentumCorrection() {
+    if (m_shift)
+        delete m_shift;
+    if (m_alpha)
+        delete m_alpha;
+    if (m_alpha_up)
+        delete m_alpha_up;
+    if (m_alpha_down)
+        delete m_alpha_down;
+    if (m_s1Trk)
+        delete m_s1Trk;
+    if (m_s1Trk_down)
+        delete m_s1Trk_down;
+    if (m_s1Trk_up)
+        delete m_s1Trk_up;
+    if (m_s2Trk)
+        delete m_s2Trk;
+    if (m_s2Trk_down)
+        delete m_s2Trk_down;
+    if (m_s2Trk_up)
+        delete m_s2Trk_up;
+    if (m_cCalo)
+        delete m_cCalo;
+    if (m_aCalo)
+        delete m_aCalo;
+    if (m_bCalo)
+        delete m_bCalo;
+}
 
 void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
-                                    ResolutionCorrectionType rtype, bool isMC) {
+                                    ResolutionCorrectionType rtype, bool isMC,
+                                    std::string CalibrationStyle) {
 
     m_random = new TRandom3();
     m_scaleType = stype;
@@ -22,38 +54,61 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
         std::cout << "Calibration file " << file << " not found!" << std::endl;
         exit(10);
     }
+    m_CalibrationStyle = CalibrationStyle;
+    if (CalibrationStyle == "Wmass") {
 
-    m_alpha = (TH1D*)m_file->Get("alpha");
-    if (m_alpha)
+        m_alpha = Convert1DTo2D(m_file, "alpha");
+        m_shift = Convert1DTo2D(m_file, "shift");
+        m_aCalo = Convert1DTo2D(m_file, "aCalo");
+        m_bCalo = Convert1DTo2D(m_file, "bCalo");
+        m_cCalo = Convert1DTo2D(m_file, "cCalo");
+        m_s0Trk = Convert1DTo2D(m_file, "s0Trk");
+        m_s1Trk = Convert1DTo2D(m_file, "s1Trk");
+        m_s2Trk = Convert1DTo2D(m_file, "s2Trk");
+    } else if (CalibrationStyle == "MCP") {
+        m_alpha = (TH2D*)m_file->Get("alpha");
+        m_shift = (TH2D*)m_file->Get("shift");
+        m_aCalo = (TH2D*)m_file->Get("aCalo");
+        m_bCalo = (TH2D*)m_file->Get("bCalo");
+        m_cCalo = (TH2D*)m_file->Get("cCalo");
+        m_s0Trk = (TH2D*)m_file->Get("s0Trk");
+        m_s1Trk = (TH2D*)m_file->Get("s1Trk");
+        m_s2Trk = (TH2D*)m_file->Get("s2Trk");
+    }
+
+    if (m_alpha) {
         m_alphaNbins = m_alpha->GetNbinsX();
-
-    m_shift = (TH1D*)m_file->Get("shift");
+        m_alpha_up = (TH2D*)m_file->Get("alpha_up");
+        m_alpha_down = (TH2D*)m_file->Get("alpha_down");
+    }
     if (m_shift)
         m_shiftNbins = m_shift->GetNbinsX();
-
-    m_aCalo = (TH1D*)m_file->Get("aCalo");
     if (m_aCalo)
         m_aCaloNbins = m_aCalo->GetNbinsX();
-
-    m_bCalo = (TH1D*)m_file->Get("bCalo");
     if (m_bCalo)
         m_bCaloNbins = m_bCalo->GetNbinsX();
-
-    m_cCalo = (TH1D*)m_file->Get("cCalo");
     if (m_cCalo)
         m_cCaloNbins = m_cCalo->GetNbinsX();
-
-    m_s0Trk = (TH1D*)m_file->Get("s0Trk");
     if (m_s0Trk)
         m_s0TrkNbins = m_s0Trk->GetNbinsX();
-
-    m_s1Trk = (TH1D*)m_file->Get("s1Trk");
-    if (m_s1Trk)
+    if (m_s1Trk) {
         m_s1TrkNbins = m_s1Trk->GetNbinsX();
-
-    m_s2Trk = (TH1D*)m_file->Get("s2Trk");
-    if (m_s2Trk)
+        m_s1Trk_up = (TH2D*)m_file->Get("s1Trk_up");
+        m_s1Trk_down = (TH2D*)m_file->Get("s1Trk_down");
+    }
+    if (m_s2Trk) {
         m_s2TrkNbins = m_s2Trk->GetNbinsX();
+        m_s2Trk_up = (TH2D*)m_file->Get("s2Trk_up");
+        m_s2Trk_down = (TH2D*)m_file->Get("s2Trk_down");
+    }
+
+    if (CalibrationStyle != "Wmass" && CalibrationStyle != "MCP") {
+        std::cout << "Momentum Correction :: Calibration Style --> "
+                  << CalibrationStyle
+                  << " is not correctly set up, the options are MCP or Wmass"
+                  << std::endl;
+        // exit(10);
+    }
 
     std::cout << " - from file : " << file << std::endl;
     std::cout << " - found histograms : " << std::endl;
@@ -65,6 +120,7 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     std::cout << "     s0Trk : " << m_s0Trk << std::endl;
     std::cout << "     s1Trk : " << m_s1Trk << std::endl;
     std::cout << "     s2Trk : " << m_s2Trk << std::endl;
+    std::cout << " - calibration style : " << CalibrationStyle << std::endl;
     std::cout << " - scale type : " << m_scaleType << std::endl;
     std::cout << " - resolution type : " << m_resolType << std::endl;
     std::cout << " - MC/Data (1/0)   : " << m_isMC << std::endl;
@@ -78,7 +134,7 @@ void MomentumCorrection::finalize() {
     return;
 }
 
-double MomentumCorrection::getScale(double eta, VariationType var,
+double MomentumCorrection::getScale(double eta, double phi, VariationType var,
                                     int binsyst) {
 
     // set default and exit if there nothing to do
@@ -86,10 +142,10 @@ double MomentumCorrection::getScale(double eta, VariationType var,
     if (!m_alpha || var == None)
         return scale;
 
-    int bin = m_alpha->FindBin(eta);
+    int bin = m_alpha->FindBin(eta, phi);
 
-    //  std::cout << " BIN " << eta << " " << bin <<  " / " <<
-    //  m_alpha->GetBinCenter(binsyst) << " " << binsyst << std::endl;
+    // std::cout << " BIN " << eta << " " << bin <<  " / " << std::endl;
+    // m_alpha->GetBinCenter(binsyst) << " " << binsyst << std::endl;
 
     // correction defined as Edata = (1+alpha)*Emc; applied to data; systematics
     // on MC
@@ -125,7 +181,21 @@ double MomentumCorrection::getScale(double eta, VariationType var,
         }
 
         // correction defined as Edata = (1+alpha)*Emc; everything applied on MC
-    } else if (m_scaleType == MCRel) {
+    } else if (m_scaleType == MCRel && m_CalibrationStyle == "MCP") {
+
+        if (!m_isMC)  // data
+            scale = 1.;
+        else {  // MC
+            scale = 1. + m_alpha->GetBinContent(bin);
+            if (var > Nominal && binsyst > 0 && bin == binsyst) {
+                if (var == scaleUp) {
+                    scale = 1 + m_alpha_up->GetBinContent(bin);
+                } else if (var == scaleDown) {
+                    scale = 1 + m_alpha_down->GetBinContent(bin);
+                }
+            }
+        }
+    } else if (m_scaleType == MCRel && m_CalibrationStyle == "Wmass") {
 
         if (!m_isMC)  // data
             scale = 1.;
@@ -138,9 +208,8 @@ double MomentumCorrection::getScale(double eta, VariationType var,
                     scale -= m_alpha->GetBinError(bin);
             }
         }
-
         // correction defined as Edata = alpha*Emc; everything applied on MC
-    } else if (m_scaleType == MCAbs) {
+    } else if (m_scaleType == MCAbs && m_CalibrationStyle == "Wmass") {
 
         if (!m_isMC)  // data
             scale = 1.;
@@ -158,7 +227,7 @@ double MomentumCorrection::getScale(double eta, VariationType var,
     return scale;
 }
 
-double MomentumCorrection::getShift(double eta, VariationType var,
+double MomentumCorrection::getShift(double eta, double phi, VariationType var,
                                     int binsyst) {
 
     // set default and exit if there nothing to do
@@ -167,7 +236,7 @@ double MomentumCorrection::getShift(double eta, VariationType var,
         return shift;
 
     // get value
-    int bin = m_shift->FindBin(eta);
+    int bin = m_shift->FindBin(eta, phi);
     shift = m_shift->GetBinContent(bin);
 
     if (var == Nominal)
@@ -189,21 +258,22 @@ double MomentumCorrection::getShift(double eta, VariationType var,
 // - correction on Data : E --> (E - shift) / scale
 // - correction on MC   : E --> shift + scale * Emc
 
-double MomentumCorrection::getScaleCorrection(double pt, double eta,
+double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
                                               VariationType var, int binsyst) {
 
     double ptcorr = pt;
     if (var == None)
         return ptcorr;
-
-    double scale = getScale(eta, var, binsyst);
-    double shift = getShift(eta, var, binsyst);
-
-    if (m_scaleType == DataRel || DataAbs)
+    double scale = getScale(eta, phi, var, binsyst);
+    double shift = getShift(eta, phi, var, binsyst);
+    if (m_scaleType == DataRel || DataAbs) {
         ptcorr = (pt - shift) / scale;
-    else if (m_scaleType == MCRel || m_scaleType == MCAbs)
-        ptcorr = shift + pt * scale;
-
+    } else if (m_scaleType == MCRel || m_scaleType == MCAbs) {
+        if (m_CalibrationStyle == "MCP")
+            ptcorr = pt * scale;
+        if (m_CalibrationStyle == "Wmass")
+            ptcorr = shift + pt * scale;
+    }
     return ptcorr;
 }
 
@@ -211,7 +281,7 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta,
 // - Calo : sigma/E = a/sqrt(E) ++ b/E ++ c
 // - Tracker : sigma/pT = s0/pT ++ s1 ++ s2*pT
 
-double MomentumCorrection::getResolution(double pt, double eta,
+double MomentumCorrection::getResolution(double pt, double eta, double phi,
                                          VariationType var, int binsyst) {
 
     double sigma2 = 0.;
@@ -220,7 +290,7 @@ double MomentumCorrection::getResolution(double pt, double eta,
 
         double a = -9999.;
         if (m_aCalo) {
-            int bin = m_aCalo->FindBin(eta);
+            int bin = m_aCalo->FindBin(eta, phi);
             a = m_aCalo->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == aUp)
@@ -232,7 +302,7 @@ double MomentumCorrection::getResolution(double pt, double eta,
 
         double b = -9999.;
         if (m_bCalo) {
-            int bin = m_bCalo->FindBin(eta);
+            int bin = m_bCalo->FindBin(eta, phi);
             b = m_bCalo->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == bUp)
@@ -244,7 +314,7 @@ double MomentumCorrection::getResolution(double pt, double eta,
 
         double c = -9999.;
         if (m_cCalo) {
-            int bin = m_cCalo->FindBin(eta);
+            int bin = m_cCalo->FindBin(eta, phi);
             c = m_cCalo->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == cUp)
@@ -264,8 +334,10 @@ double MomentumCorrection::getResolution(double pt, double eta,
     } else if (m_resolType == Tracker) {
 
         double s0 = -9999.;
+        double s1 = -9999.;
+        double s2 = -9999.;
         if (m_s0Trk) {
-            int bin = m_s0Trk->FindBin(eta);
+            int bin = m_s0Trk->FindBin(eta, phi);
             s0 = m_s0Trk->GetBinContent(bin);
             if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
                 if (var == s0Up)
@@ -274,37 +346,62 @@ double MomentumCorrection::getResolution(double pt, double eta,
                     s0 -= m_s0Trk->GetBinError(bin);
             }
         }
+        if (m_CalibrationStyle == "MCP") {
+            if (m_s1Trk) {
+                int bin = m_s1Trk->FindBin(eta, phi);
+                s1 = m_s1Trk->GetBinContent(bin);
+                if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
+                    if (var == s1Up)
+                        s1 = m_s1Trk_up->GetBinContent(bin);
+                    else if (var == s1Down)
+                        s1 = m_s1Trk_down->GetBinContent(bin);
+                }
+            }
 
-        double s1 = -9999.;
-        if (m_s1Trk) {
-            int bin = m_s1Trk->FindBin(eta);
-            s1 = m_s1Trk->GetBinContent(bin);
-            if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
-                if (var == s1Up)
-                    s1 += m_s1Trk->GetBinError(bin);
-                else if (var == s1Down)
-                    s1 -= m_s1Trk->GetBinError(bin);
+            if (m_s2Trk) {
+                int bin = m_s2Trk->FindBin(eta, phi);
+                s2 = m_s2Trk->GetBinContent(bin);
+                if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
+                    if (var == s2Up)
+                        s2 = m_s2Trk_up->GetBinContent(bin);
+                    else if (var == s2Down)
+                        s2 = m_s2Trk_down->GetBinContent(bin);
+                }
             }
         }
+        if (m_CalibrationStyle == "Wmass") {
+            if (m_s1Trk) {
+                int bin = m_s1Trk->FindBin(eta, phi);
+                s1 = m_s1Trk->GetBinContent(bin);
+                if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
+                    if (var == s1Up)
+                        s1 += m_s1Trk->GetBinError(bin);
+                    else if (var == s1Down)
+                        s1 -= m_s1Trk->GetBinError(bin);
+                }
+            }
 
-        double s2 = -9999.;
-        if (m_s2Trk) {
-            int bin = m_s2Trk->FindBin(eta);
-            s2 = m_s2Trk->GetBinContent(bin);
-            if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
-                if (var == s2Up)
-                    s2 += m_s2Trk->GetBinError(bin);
-                else if (var == s2Down)
-                    s2 -= m_s2Trk->GetBinError(bin);
+            if (m_s2Trk) {
+                int bin = m_s2Trk->FindBin(eta, phi);
+                s2 = m_s2Trk->GetBinContent(bin);
+                if (binsyst < 0 || (binsyst > 0 && bin == binsyst)) {
+                    if (var == s2Up)
+                        s2 += m_s2Trk->GetBinError(bin);
+                    else if (var == s2Down)
+                        s2 -= m_s2Trk->GetBinError(bin);
+                }
             }
         }
-
         if (s0 > 0)
             sigma2 += pow(s0 / pt, 2);
         if (s1 > 0)
             sigma2 += pow(s1, 2);
-        if (s2 > 0)
-            sigma2 += pow(s2 * pt, 2);
+        if (s2 > 0) {
+            if (m_CalibrationStyle == "Wmass")
+                sigma2 += pow(s2 * pt, 2);
+            else if (m_CalibrationStyle == "MCP")
+                sigma2 += pow(s2 * pt / 1000, 2);
+        }
     }
 
     return sqrt(sigma2);
@@ -314,22 +411,28 @@ double MomentumCorrection::getResolution(double pt, double eta,
 // or (equiv.) : Emc -> Emc * (1 + sigma*Gaus(0, 1))
 
 double MomentumCorrection::getResolutionCorrection(double pt, double eta,
+                                                   double phi,
                                                    VariationType var,
                                                    int binsyst, int seed) {
 
+    double ptcorr = pt;
     if (var == None)
         return pt;
 
     if (seed != -1)
         m_random->SetSeed(seed);
     m_rn = m_random->Gaus(0., 1.);
-    double sigma = getResolution(pt, eta, var, binsyst);
+    double sigma = getResolution(pt, eta, phi, var, binsyst);
+    if (m_CalibrationStyle == "MCP")
+        ptcorr = pt / (1. + m_rn * sigma);
+    if (m_CalibrationStyle == "Wmass")
+        ptcorr = pt * (1. + m_rn * sigma);
 
-    return pt * (1. + m_rn * sigma);
+    return ptcorr;
 }
 
 double MomentumCorrection::getSystVariationWeight(double pt, double eta,
-                                                  VariationType var,
+                                                  double phi, VariationType var,
                                                   int binsyst) {
 
     double den = TMath::Gaus(m_rn, 0., 1.);
@@ -337,34 +440,34 @@ double MomentumCorrection::getSystVariationWeight(double pt, double eta,
 
     if (var > Nominal && var < aUp) {  // scale weight
 
-        double da = getScaleCorrection(pt, eta, var, binsyst) /
-                        getScaleCorrection(pt, eta) -
+        double da = getScaleCorrection(pt, eta, phi, var, binsyst) /
+                        getScaleCorrection(pt, eta, phi) -
                     1.;
         num = TMath::Gaus(m_rn, da, 1.);
 
     } else if (var <= s2Down) {  // resolution weight
 
-        double dc =
-            getResolution(pt, eta, var, binsyst) / getResolution(pt, eta);
+        double dc = getResolution(pt, eta, phi, var, binsyst) /
+                    getResolution(pt, eta, phi);
         num = TMath::Gaus(m_rn, 0., dc);
     }
 
     return num / den;
 }
 
-int MomentumCorrection::getAlphaBin(double eta) {
+int MomentumCorrection::getAlphaBin(double eta, double phi) {
 
     int bin = -1;
     if (m_alpha)
-        bin = m_alpha->FindBin(eta);
+        bin = m_alpha->FindBin(eta, phi);
     return bin;
 }
 
-int MomentumCorrection::getCCaloBin(double eta) {
+int MomentumCorrection::getCCaloBin(double eta, double phi) {
 
     int bin = -1;
     if (m_cCalo)
-        bin = m_cCalo->FindBin(eta);
+        bin = m_cCalo->FindBin(eta, phi);
     return bin;
 }
 

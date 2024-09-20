@@ -28,7 +28,7 @@ ElecCalibReweighter::ElecCalibReweighter(MiniTreeMakerCommon* treeIn,
         bool isMC = true;  // always, for syst variations
         m_momcorr->initialize(calibPath + calibTag + correctionFile,
                               MomentumCorrection::DataRel,
-                              MomentumCorrection::Calo, isMC);
+                              MomentumCorrection::Calo, isMC, "Wmass");
     }
 
     // construct weight names
