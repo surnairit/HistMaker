@@ -3,6 +3,7 @@
 
 #include <TFile.h>
 #include <TH1.h>
+#include <TH2.h>
 #include <TRandom3.h>
 
 #include <cmath>
@@ -59,23 +60,52 @@ class MomentumCorrection {
     virtual ~MomentumCorrection();
 
     void initialize(std::string file, ScaleCorrectionType stype,
-                    ResolutionCorrectionType rtype, bool isMC);
+                    ResolutionCorrectionType rtype, bool isMC,
+                    std::string name = "Wmass");
     void finalize();
 
-    double getScale(double eta, VariationType var = Nominal, int binsyst = -1);
-    double getShift(double eta, VariationType var = Nominal, int binsyst = -1);
-    double getScaleCorrection(double pt, double eta,
+    double getScale(double eta, double phi, VariationType var = Nominal,
+                    int binsyst = -1);
+    double getShift(double eta, double phi, VariationType var = Nominal,
+                    int binsyst = -1);
+    double getScaleCorrection(double pt, double eta, double phi,
                               VariationType var = Nominal, int binsyst = -1);
 
-    double getResolution(double pt, double eta, VariationType var = Nominal,
-                         int binsyst = -1);
-    double getResolutionCorrection(double pt, double eta,
+    double getResolution(double pt, double eta, double phi,
+                         VariationType var = Nominal, int binsyst = -1);
+    double getResolutionCorrection(double pt, double eta, double phi,
                                    VariationType var = Nominal,
                                    int binsyst = -1, int seed = -1);
 
-    double getSystVariationWeight(double pt, double eta,
+    double getSystVariationWeight(double pt, double eta, double phi,
                                   VariationType var = Nominal,
                                   int binsyst = -1);
+
+    // Versions without phi
+    double getScale(double eta, VariationType var = Nominal, int binsyst = -1) {
+        return getScale(eta, 0., var, binsyst);
+    }
+    double getShift(double eta, VariationType var = Nominal, int binsyst = -1) {
+        return getShift(eta, 0., var, binsyst);
+    }
+    double getScaleCorrection(double pt, double eta,
+                              VariationType var = Nominal, int binsyst = -1) {
+        return getScaleCorrection(pt, eta, 0., var, binsyst);
+    }
+    double getResolution(double pt, double eta, VariationType var = Nominal,
+                         int binsyst = -1) {
+        return getResolution(pt, eta, 0., var, binsyst);
+    }
+    double getResolutionCorrection(double pt, double eta,
+                                   VariationType var = Nominal,
+                                   int binsyst = -1, int seed = -1) {
+        return getResolutionCorrection(pt, eta, 0., var, binsyst, seed);
+    }
+    double getSystVariationWeight(double pt, double eta,
+                                  VariationType var = Nominal,
+                                  int binsyst = -1) {
+        return getSystVariationWeight(pt, eta, 0., var, binsyst);
+    }
 
     void setSeed(int seed) { m_random->SetSeed(seed); }
 
@@ -88,30 +118,40 @@ class MomentumCorrection {
     int getS1TrkNbins() { return m_s1TrkNbins; }
     int getS2TrkNbins() { return m_s2TrkNbins; }
 
-    int getAlphaBin(double eta);
-    int getCCaloBin(double eta);
+    int getAlphaBin(double eta, double phi);
+    int getCCaloBin(double eta, double phi);
+    int getAlphaBin(double eta) { return getAlphaBin(eta, 0.); }
+    int getCCaloBin(double eta) { return getCCaloBin(eta, 0.); }
 
    private:
     TFile* m_file;
 
-    TH1D* m_alpha;
+    TH2D* m_alpha = NULL;
+    TH2D* m_alpha_up = NULL;
+    TH2D* m_alpha_down = NULL;
     int m_alphaNbins = -1;
-    TH1D* m_shift;
+    TH2D* m_shift = NULL;
     int m_shiftNbins = -1;
 
-    TH1D* m_aCalo;
+    TH2D* m_aCalo = NULL;
     int m_aCaloNbins = -1;
-    TH1D* m_bCalo;
+    TH2D* m_bCalo = NULL;
     int m_bCaloNbins = -1;
-    TH1D* m_cCalo;
+    TH2D* m_cCalo = NULL;
     int m_cCaloNbins = -1;
 
-    TH1D* m_s0Trk;
+    TH2D* m_s0Trk = NULL;
     int m_s0TrkNbins = -1;
-    TH1D* m_s1Trk;
+    TH2D* m_s1Trk = NULL;
+    TH2D* m_s1Trk_up = NULL;
+    TH2D* m_s1Trk_down = NULL;
     int m_s1TrkNbins = -1;
-    TH1D* m_s2Trk;
+    TH2D* m_s2Trk = NULL;
+    TH2D* m_s2Trk_up = NULL;
+    TH2D* m_s2Trk_down = NULL;
     int m_s2TrkNbins = -1;
+
+    std::string m_CalibrationStyle;
 
     ScaleCorrectionType m_scaleType;
     ResolutionCorrectionType m_resolType;

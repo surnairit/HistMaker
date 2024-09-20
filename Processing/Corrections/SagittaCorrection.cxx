@@ -7,7 +7,12 @@ SagittaCorrection::SagittaCorrection() {}
 
 SagittaCorrection::~SagittaCorrection() {}
 
-void SagittaCorrection::initialize(TString File, bool applyOnData) {
+using namespace HistUtils;
+
+void SagittaCorrection::initialize(TString File, std::string histo_name_sagitta,
+                                   std::string histo_name_uncOffset,
+                                   std::string CalibrationStyle,
+                                   bool applyOnData) {
 
     m_file = TFile::Open(File);
     if (m_file == NULL) {
@@ -15,14 +20,23 @@ void SagittaCorrection::initialize(TString File, bool applyOnData) {
                   << std::endl;
         exit(10);
     }
-
-    m_sagittaBias = (TH1D *)m_file->Get("sagitta_bias");
+    if (CalibrationStyle == "Wmass") {
+        m_sagittaBias = Convert1DTo2D(m_file, histo_name_sagitta);
+        m_uncOffset = Convert1DTo2D(m_file, histo_name_uncOffset);
+    } else if (CalibrationStyle == "MCP") {
+        m_sagittaBias = (TH2D *)m_file->Get(histo_name_sagitta.c_str());
+        m_uncOffset = (TH2D *)m_file->Get(histo_name_uncOffset.c_str());
+    } else {
+        std::cout << "Sagitta Correction :: Calibration Style --> "
+                  << CalibrationStyle
+                  << " is not correctly set up, the options are MCP or Wmass"
+                  << std::endl;
+        exit(10);
+    }
     if (m_sagittaBias == NULL) {
         std::cout << "Sagitta correction histogram not found!" << std::endl;
         exit(10);
     }
-
-    m_uncOffset = (TH1D *)m_file->Get("uncOffset");
     if (m_uncOffset == NULL) {
         std::cout << "Sagitta correction uncertainty histogram not found!"
                   << std::endl;
@@ -30,6 +44,7 @@ void SagittaCorrection::initialize(TString File, bool applyOnData) {
     }
 
     m_applyOnData = applyOnData;
+    m_CalibrationStyle = CalibrationStyle;
 
     return;
 }
@@ -40,22 +55,30 @@ void SagittaCorrection::finalize() {
     return;
 }
 
-double SagittaCorrection::getSagittaBias(float eta) {
+double SagittaCorrection::getSagittaBias(float eta, float phi) {
 
-    return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta));
+    return m_sagittaBias->GetBinContent(m_sagittaBias->FindBin(eta, phi));
 }
 
-float SagittaCorrection::getSagittaCorrection(float pt, float eta, float charge,
-                                              bool isMC, VariationType var,
-                                              int binsyst) {
+float SagittaCorrection::getSagittaCorrection(float pt, float eta, float phi,
+                                              float charge, bool isMC,
+                                              VariationType var, int binsyst) {
+    // std::cout<<"Apply On Data " << m_applyOnData << std::endl;
+    int bin = m_sagittaBias->FindBin(eta, phi);
+    float deltaS = 0;
+    if (m_CalibrationStyle == "MCP")
+        deltaS =
+            m_sagittaBias->GetBinContent(bin) / 1000;  // unit GeV-1 to MeV -1
+    if (m_CalibrationStyle == "Wmass")
+        deltaS = m_sagittaBias->GetBinContent(bin) /
+                 1000000;  // unit TeV-1 to MeV -1
 
-    int bin = m_sagittaBias->FindBin(eta);
-    float deltaS =
-        m_sagittaBias->GetBinContent(bin) / 1000000.;  // unit TeV-1 to MeV -1
-
-    if (!isMC && m_applyOnData)
-        return pt * (1. - deltaS * charge * pt);
-    else if (isMC && !m_applyOnData) {
+    if (!isMC && m_applyOnData) {
+        if (m_CalibrationStyle == "MCP")
+            return pt / (1. + deltaS * charge * pt);
+        if (m_CalibrationStyle == "Wmass")
+            return pt * (1. - deltaS * charge * pt);
+    } else if (isMC && !m_applyOnData) {
         if (var == Nominal)
             return pt / (1. - deltaS * charge * pt);
         else if (var == OffsetUp) {
@@ -94,24 +117,25 @@ float SagittaCorrection::getSagittaCorrection(float pt, float eta, float charge,
 
 void SagittaCorrection::applySagittaCorrection(std::vector<float> *mu_pt,
                                                std::vector<float> *mu_eta,
+                                               std::vector<float> *mu_phi,
                                                std::vector<float> *mu_charge,
                                                std::vector<float> *mu_pt_corr) {
 
     float temp_pt;
     mu_pt_corr->clear();
     for (unsigned int i = 0; i < mu_pt->size(); i++) {
-        temp_pt = getSagittaCorrection((*mu_pt)[i], (*mu_eta)[i],
+        temp_pt = getSagittaCorrection((*mu_pt)[i], (*mu_eta)[i], (*mu_phi)[i],
                                        (int)(*mu_charge)[i]);
         mu_pt_corr->push_back(temp_pt);
     }
 
     return;
 }
-int SagittaCorrection::getDeltaBin(double eta) {
+int SagittaCorrection::getDeltaBin(double eta, double phi) {
 
     int bin = -1;
     if (m_sagittaBias)
-        bin = m_sagittaBias->FindBin(eta);
+        bin = m_sagittaBias->FindBin(eta, phi);
     return bin;
 }
 
