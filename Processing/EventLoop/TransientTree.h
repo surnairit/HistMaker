@@ -76,6 +76,8 @@ class TransientTree {
     vector<double>               jetcut_weight;
     vector<double>               jetcut_drmu;
     vector<double>               jetcut_drel;
+    vector<double>       	 jetcut_Ptraw;
+    vector<int>       	         jetcut_status;
     vector<TLorentzVector>       jetcut_tlv;
     vector<TLorentzVector>*      jetcut_tlv_branch;
 

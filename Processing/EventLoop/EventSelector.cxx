@@ -538,19 +538,8 @@ bool EventSelector::fillAll() {
     	  cout << "  added minitree muon :     " << i << " / " << (*m_treeIn->mu_pt)[i] << " ; MET = " << m_treeOut->met_tlv.Pt() << endl; 
       }
    
-    if(m_MetAlg == "TSTMet"){
+    if (m_MetAlg.find("TSTMet") != std::string::npos) {
       m_treeOut->met_tlv.SetPtEtaPhiM((*m_treeIn->u_pt)[m_MetAlg], 0., (*m_treeIn->u_phi)[m_MetAlg], 0.);
-      // Subtract jet pT, then add varied syst, this is for systematics
-      for(unsigned int iJ = 0 ; iJ < m_treeOut->jetcut_n ; iJ++){
-	if( (*m_treeIn->jet_pt)[m_treeOut->jetcut_index[iJ]] > 20000){
-	  TLorentzVector jettlv;
-	  jettlv.SetPtEtaPhiM(  (*m_treeIn->jet_pt)[m_treeOut->jetcut_index[iJ]], (*m_treeIn->jet_eta)[m_treeOut->jetcut_index[iJ]], (*m_treeIn->jet_phi)[m_treeOut->jetcut_index[iJ]], 0);
-	  m_treeOut->met_tlv = m_treeOut->met_tlv -  jettlv;
-	}
-	if( m_treeOut->jetcut_tlv[iJ].Pt() > 20000){
-	  m_treeOut->met_tlv = m_treeOut->met_tlv + m_treeOut->jetcut_tlv[iJ];
-	}
-      }
     }
 
  

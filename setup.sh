@@ -10,7 +10,7 @@ lsetup git || echo 'git : ignore'
 # setup recent gcc version and boost libraries
 
 ###source /cvmfs/sft.cern.ch/lcg/views/LCG_92/x86_64-centos7-gcc62-opt/setup.sh
-localSetupROOT 6.18.04-x86_64-centos7-gcc8-opt || echo 'localSetupROOT : ignore'
+localSetupROOT "6.32.02-x86_64-el9-gcc13-opt" || echo 'localSetupROOT : ignore'
 
 # LHAPDF data
 

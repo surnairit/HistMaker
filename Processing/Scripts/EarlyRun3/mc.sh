@@ -44,7 +44,7 @@ genConfig.sh -c commands_${analysis}_nom_mc23c_sig_${channel}_${sqrts}TeV.list -
 
 # Submit
 
-#launchConfig.sh -c commands_${analysis}_nom_mc23a_sig_${channel}_${sqrts}TeV.list
+launchConfig.sh -c commands_${analysis}_nom_mc23a_sig_${channel}_${sqrts}TeV.list
 launchConfig.sh -c commands_${analysis}_nom_mc23c_sig_${channel}_${sqrts}TeV.list
 #launchConfig.sh -c commands_${analysis}_jer_mc23c_sig_${channel}_${sqrts}TeV.list
 #launchConfig.sh -c commands_${analysis}_nom_bkg_${channel}_${sqrts}TeV.list

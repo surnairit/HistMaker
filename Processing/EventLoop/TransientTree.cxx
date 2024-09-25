@@ -130,6 +130,8 @@ void TransientTree::branchJets() {
   m_tree->Branch("jetcut_weight",     &jetcut_weight); 
   m_tree->Branch("jetcut_drmu",       &jetcut_drmu); 
   m_tree->Branch("jetcut_drel",       &jetcut_drel); 
+  m_tree->Branch("jetcut_status",       &jetcut_status); 
+  m_tree->Branch("jetcut_Ptraw",       &jetcut_Ptraw); 
 
   jetcut_tlv_branch = &jetcut_tlv;
   m_tree->Branch("jetcut_tlv",    "vector<TLorentzVector>", &jetcut_tlv_branch, 32000, 0);
@@ -145,6 +147,8 @@ void TransientTree::clearJets() {
   jetcut_weight.clear();
   jetcut_drmu.clear();
   jetcut_drel.clear();
+  jetcut_status.clear();
+  jetcut_Ptraw.clear();
   jetcut_tlv.clear();
 
 }

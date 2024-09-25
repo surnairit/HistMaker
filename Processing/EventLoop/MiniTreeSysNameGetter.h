@@ -4,6 +4,7 @@
 #include <vector>
 #include <iostream>
 #include <fstream>
+#include <set>
 
 #include "MiniTreeMakerCommon.h"
 #include "TransientTree.h"

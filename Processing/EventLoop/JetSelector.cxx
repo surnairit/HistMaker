@@ -73,17 +73,17 @@ bool JetSelector::fillSelected() {
       drel = min(drel,selObjects[i].tlv.DeltaR(m_treeOut->elcut_tlv[j]));
     for(int j=0; j<m_treeOut->mucut_n; j++)
       drmu = min(drmu,selObjects[i].tlv.DeltaR(m_treeOut->mucut_tlv[j]));
-    
     m_treeOut->jetcut_index.push_back( selObjects[i].index );
     m_treeOut->jetcut_weight.push_back( selObjects[i].offlineWeight );
     m_treeOut->jetcut_drel.push_back( drel );
     m_treeOut->jetcut_drmu.push_back( drmu );
+    m_treeOut->jetcut_Ptraw.push_back(  (*m_treeIn->jet_pt_raw)[selObjects[i].index]  );
+    m_treeOut->jetcut_status.push_back(  (int)((*m_treeIn->jet_status)[selObjects[i].index]) );
     m_treeOut->jetcut_tlv.push_back( selObjects[i].tlv );
     if( fabs(selObjects[i].tlv.Eta() > 2.5 ) )
       m_treeOut->jetcut_nFwd ++ ;
 
   }  
-  
   // ... spam
   
   if( m_DEBUG ) {

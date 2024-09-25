@@ -19,6 +19,9 @@
 #pragma link C++ class map<string,int>+;
 #pragma link C++ class vector<TLorentzVector>+;
 #pragma link C++ class vector<int>+;
+#pragma link C++ class vector<vector<int>>+;
+#pragma link C++ class vector<vector<float>>+;
+#pragma link C++ class vector<map<string,float>>+;
 #pragma link C++ class vector<TCut>+;
 
 #endif
