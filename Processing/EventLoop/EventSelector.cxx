@@ -397,8 +397,8 @@ bool EventSelector::fillAll() {
       //
       // 3. get calibrated SumET_UE vs uT - only for W
       //
-      if(!m_isMCZ){
-      //if(1<0){
+      //if(!m_isMCZ){
+      if(1<0){
         map<string, vector<float>> onnx_in_setue_w;
         vector<float>ut(1,(float) log_squash(m_treeOut->ut_tlv.Pt(), 1000.) ) ;
         setue[0] = (float) log_squash(m_treeOut->sumEtUE, 1000.);

@@ -8,6 +8,7 @@
 #include "MiniTreeMakerCommon.h"
 #include "TransientTree.h"
 #include "ConfigTool.h"
+#include <set>
 
 using namespace std;
 

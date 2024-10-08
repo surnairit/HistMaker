@@ -94,12 +94,25 @@ NPERJOB=2000000
 #    -r "USERANA_LIST : [MicroTreeMaker] ;  MICROTREE_BOSON : W ; MICROTREE_SIGNAL : true ;  USERANA_SEL : ${channel^}Selection ; RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_191_gradient_testing_for_onnx_meta.onnx ; RECOILCALIB_ONNXMODEL_SETUE : recoil/onnx/sumETUE_calibration.onnx"
 ##    -r "RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_298_4d.onnx"
 
-genConfig.sh -c commands_${analysis}_nom_sigOTUT_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+#genConfig.sh -c commands_${analysis}_nom_sigOTUT_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -v OT_${analysis}  -n ${NPERJOB} \
+#    -t OTUT \
+#    -r "RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_499_April2024_gradient.onnx ; RECOILCALIB_ONNXMODEL_SETUE : recoil/onnx/sumETUE_calibration.onnx"
+##    -r "RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_298_4d.onnx"
+
+
+#launchConfig.sh -c commands_${analysis}_nom_sigOTUT_${channel}_${sqrts}TeV.list -q huge
+
+#October 2024
+
+genConfig.sh -c commands_${analysis}_nom_sigOTUT_NoSETUEW_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
     -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -v OT_${analysis}  -n ${NPERJOB} \
-    -t OTUT \
-    -r "RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_499_April2024_gradient.onnx ; RECOILCALIB_ONNXMODEL_SETUE : recoil/onnx/sumETUE_calibration.onnx"
-#    -r "RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/cvx_potential_298_4d.onnx"
+    -t OTUT_NoSETUEW \
+    -r "RECOILCALIB_ONNX : 1 ; RECOILCALIB_ONNXMODEL : recoil/onnx/recoil_5TeV_massive_w_resample_no_trans_249.onnx ; RECOILCALIB_ONNXMODEL_SETUE : recoil/onnx/sumetue_5tev_500.onnx"
 
 
-launchConfig.sh -c commands_${analysis}_nom_sigOTUT_${channel}_${sqrts}TeV.list -q huge
+launchConfig.sh -c commands_${analysis}_nom_sigOTUT_NoSETUEW_${channel}_${sqrts}TeV.list -q huge
+
+
+
 
