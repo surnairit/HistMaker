@@ -1,4 +1,8 @@
 Event:
+- ["actual mu;  #mu",  "1>0",  "actual_mu", 100,0,100 ]
+- [ "Z_phi;   #phi(Z)",        "1>0",  "recoZ_tlv.Phi()",  80,  -4,   4]
+- [ "mu1_phi;   #phi(mu1)",        "mucut_n > 1",  "mucut_tlv[0].Phi()",  80,  -4,   4]
+- [ "mu2_phi;   #phi(mu2)",        "mucut_n > 1",  "mucut_tlv[1].Phi()",  80,  -4,   4]
 - [ "jet_eta_v_phi;   #eta ; #phi",        "jetcut_n >0",     "jetcut_tlv[0].Eta()",100, -5, 5 , "jetcut_tlv[0].Phi()",  80,  -4,   4]
 - [ "jet_eta_v_phi_pt20;   #eta ; #phi",        "jetcut_n >0&& jetcut_tlv[0].Pt() > 20000",     "jetcut_tlv[0].Eta()",100, -5, 5 , "jetcut_tlv[0].Phi()",  80,  -4,   4]
 - [ "jet_status;  status (TC) ",        "jetcut_n >0 ",     "jetcut_status[0]", 4, 0, 4]
