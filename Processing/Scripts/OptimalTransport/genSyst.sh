@@ -46,10 +46,10 @@ echo $chan
 
 genConfig.sh -c commands_${analysis}_sherpa_noCalib_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
   -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_sherpa_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB} -t GenSyst \
-  -r "PTYM_REWEIGHT : 1 ; PTYM_RWTMODE : Dim2_pTY ; PTYM_TARGET :  Powheg_${sqrts}TeV ; PTYM_SOURCE : ${ptysrc_sherpa} ; PVLEPWEIGHT_USR : 1 ; PVLEPWEIGHT_SOURCE : sherpa ; PVLEPWEIGHT_TARGET : powheg ; AI_TARGET : Powheg_profileYPT ; AI_SOURCE : ${aisrc_sherpa} ; AI_CORRFILE : ai/Ai_ReweightInput_${sqrts}TeV_WZ_NNLO_DYNNLO_POWHEG_test.root ; RECOILCALIB_USR : 0 ; USERANA_LIST : [MicroTreeMaker] ;  MICROTREE_BOSON : W ; MICROTREE_SIGNAL : true ;  USERANA_SEL : ${channel^}Selection"
+  -r "PTYM_CORRFILE : wzkin/PtY_ReweightInput_WZ_test.root ; PTYM_REWEIGHT : 1 ; PTYM_RWTMODE : Dim2_pTY ; PTYM_TARGET :  Powheg_${sqrts}TeV ; PTYM_SOURCE : ${ptysrc_sherpa} ; PVLEPWEIGHT_USR : 1 ; PVLEPWEIGHT_SOURCE : sherpa ; PVLEPWEIGHT_TARGET : powheg ; AI_TARGET : Powheg_profileYPT ; AI_SOURCE : ${aisrc_sherpa} ; AI_CORRFILE : ai/Ai_ReweightInput_${sqrts}TeV_WZ_NNLO_DYNNLO_POWHEG_test.root ; RECOILCALIB_USR : 0 ; USERANA_LIST : [MicroTreeMaker] ;  MICROTREE_BOSON : W ; MICROTREE_SIGNAL : true ;  USERANA_SEL : ${channel^}Selection"
 
 
 # Submit
 
-#launchConfig.sh -c commands_${analysis}_sherpa_noCalib_${channel}_${sqrts}TeV.list
+launchConfig.sh -c commands_${analysis}_sherpa_noCalib_${channel}_${sqrts}TeV.list
 
