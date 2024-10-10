@@ -77,8 +77,12 @@ bool JetSelector::fillSelected() {
     m_treeOut->jetcut_weight.push_back( selObjects[i].offlineWeight );
     m_treeOut->jetcut_drel.push_back( drel );
     m_treeOut->jetcut_drmu.push_back( drmu );
-    m_treeOut->jetcut_Ptraw.push_back(  (*m_treeIn->jet_pt_raw)[selObjects[i].index]  );
-    m_treeOut->jetcut_status.push_back(  (int)((*m_treeIn->jet_status)[selObjects[i].index]) );
+    TBranch* br = (TBranch*)m_treeIn->getTree()->GetListOfBranches()->FindObject("jet_pt_raw");
+    if(br)
+      m_treeOut->jetcut_Ptraw.push_back(  (*m_treeIn->jet_pt_raw)[selObjects[i].index]  );
+    br = (TBranch*)m_treeIn->getTree()->GetListOfBranches()->FindObject("jet_status");
+    if(br)
+      m_treeOut->jetcut_status.push_back(  (int)((*m_treeIn->jet_status)[selObjects[i].index]) );
     m_treeOut->jetcut_tlv.push_back( selObjects[i].tlv );
     if( fabs(selObjects[i].tlv.Eta() > 2.5 ) )
       m_treeOut->jetcut_nFwd ++ ;
