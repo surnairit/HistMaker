@@ -428,6 +428,22 @@ float MuonCor(TFile* m_file, float pt, float eta, float phi, string var, int bin
         m_alpha = (TH2F*)m_file->Get("alpha_down");
     }
 
+    // Check for systematic shifts
+    if (binsyst == bin_alpha && var == "s1Trk_Up") {
+        m_s1Trk = (TH2F*)m_file->Get("s1Trk_up");
+    } else if (binsyst == bin_alpha && var == "s1Trk_down") {
+        m_s1Trk = (TH2F*)m_file->Get("s1Trk_down");
+    }
+
+    // Check for systematic shifts
+    if (binsyst == bin_alpha && var == "s2Trk_Up") {
+        m_s2Trk = (TH2F*)m_file->Get("s2Trk_up");
+    } else if (binsyst == bin_alpha && var == "s2Trk_down") {
+        m_s2Trk = (TH2F*)m_file->Get("s2Trk_down");
+    }
+
+    
+
     //double pt_cor = (pt + pt * m_alpha->GetBinContent(bin_alpha) /1000)/(1 + m_random.Gaus(0., 1.) * std::hypot(m_s1Trk->GetBinContent(bin_s1Trk)/1000, m_s2Trk->GetBinContent(bin_s2Trk) * (pt / 10000)));
     double pt_cor = (pt + pt * m_alpha->GetBinContent(bin_alpha))/(1 + m_random.Gaus(0., 1.) * std::hypot(m_s1Trk->GetBinContent(bin_s1Trk), m_s2Trk->GetBinContent(bin_s2Trk) * (pt)));
 
