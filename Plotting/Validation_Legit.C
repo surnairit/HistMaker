@@ -422,23 +422,23 @@ float MuonCor(TFile* m_file, float pt, float eta, float phi, string var, int bin
     int bin_s2Trk = m_s2Trk->FindBin(eta, phi);
     
     // Check for systematic shifts
-    if (binsyst == bin_alpha && var == "Scale_Up") {
+    if (binsyst == bin_alpha && var == "alpha_Up") {
         m_alpha = (TH2F*)m_file->Get("alpha_up");
-    } else if (binsyst == bin_alpha && var == "Scale_Down") {
+    } else if (binsyst == bin_alpha && var == "alpha_Down") {
         m_alpha = (TH2F*)m_file->Get("alpha_down");
     }
 
     // Check for systematic shifts
     if (binsyst == bin_alpha && var == "s1Trk_Up") {
         m_s1Trk = (TH2F*)m_file->Get("s1Trk_up");
-    } else if (binsyst == bin_alpha && var == "s1Trk_down") {
+    } else if (binsyst == bin_alpha && var == "s1Trk_Down") {
         m_s1Trk = (TH2F*)m_file->Get("s1Trk_down");
     }
 
     // Check for systematic shifts
     if (binsyst == bin_alpha && var == "s2Trk_Up") {
         m_s2Trk = (TH2F*)m_file->Get("s2Trk_up");
-    } else if (binsyst == bin_alpha && var == "s2Trk_down") {
+    } else if (binsyst == bin_alpha && var == "s2Trk_Down") {
         m_s2Trk = (TH2F*)m_file->Get("s2Trk_down");
     }
 
