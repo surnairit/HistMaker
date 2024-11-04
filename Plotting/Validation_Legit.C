@@ -278,109 +278,109 @@ void Plots_Results(vector<TH1D*>& m_SignalHists, vector<TH1D*>& m_BackgroundHist
 
 
     // Create a canvas with two pads
-TCanvas c2("c2", "Data/MC Ratio Plot", 800, 800);
+    TCanvas c2("c2", "Data/MC Ratio Plot", 800, 800);
 
-// Create two pads: one for the main plot, one for the ratio
-TPad *pad1 = new TPad("pad1", "Pad for histograms", 0, 0.3, 1, 1);
-TPad *pad2 = new TPad("pad2", "Pad for ratio", 0, 0.05, 1, 0.3);
+    // Create two pads: one for the main plot, one for the ratio
+    TPad *pad1 = new TPad("pad1", "Pad for histograms", 0, 0.3, 1, 1);
+    TPad *pad2 = new TPad("pad2", "Pad for ratio", 0, 0.05, 1, 0.3);
 
-pad1->SetBottomMargin(0); // No bottom margin for top pad
-pad2->SetTopMargin(0);    // No top margin for bottom pad
-pad2->SetBottomMargin(0.3); // Add space for x-axis labels in the ratio pad
+    pad1->SetBottomMargin(0); // No bottom margin for top pad
+    pad2->SetTopMargin(0);    // No top margin for bottom pad
+    pad2->SetBottomMargin(0.3); // Add space for x-axis labels in the ratio pad
 
-// Draw the pads on the canvas
-pad1->Draw();
-pad2->Draw();
+    // Draw the pads on the canvas
+    pad1->Draw();
+    pad2->Draw();
 
-// ----- Top Pad: Draw data and MC histograms -----
-pad1->cd();
-h_mean_over_var_data->GetYaxis()->SetRangeUser(3.09,3.14);
-h_mean_over_var_data->SetMarkerStyle(21);       // Set marker style for data
-h_mean_over_var_data->Draw("P");                // Draw data points
-h_mean_over_var_mc->SetLineColor(kBlue);        // Set MC histogram color
-h_mean_over_var_mc->Draw("HIST SAME");          // Draw MC histogram on same pad
+    // ----- Top Pad: Draw data and MC histograms -----
+    pad1->cd();
+    h_mean_over_var_data->GetYaxis()->SetRangeUser(3.09,3.14);
+    h_mean_over_var_data->SetMarkerStyle(21);       // Set marker style for data
+    h_mean_over_var_data->Draw("P");                // Draw data points
+    h_mean_over_var_mc->SetLineColor(kBlue);        // Set MC histogram color
+    h_mean_over_var_mc->Draw("HIST SAME");          // Draw MC histogram on same pad
 
-// ----- Bottom Pad: Draw ratio plot -----
-pad2->cd();
-pad2->SetGridy();
-// Create a ratio histogram (Data / MC)
-TH1F *ratioHist = (TH1F*)h_mean_over_var_data->Clone("ratioHist");
-ratioHist->Add(h_mean_over_var_mc,-1);          // Divide data histogram by MC histogram
-ratioHist->SetMarkerStyle(21);                  // Set marker style for ratio plot
-ratioHist->SetMarkerColor(kBlack);              // Set marker color
-ratioHist->SetTitle("");                        // Remove title for the ratio plot
+    // ----- Bottom Pad: Draw ratio plot -----
+    pad2->cd();
+    pad2->SetGridy();
+    // Create a ratio histogram (Data / MC)
+    TH1F *ratioHist = (TH1F*)h_mean_over_var_data->Clone("ratioHist");
+    ratioHist->Add(h_mean_over_var_mc,-1);          // Divide data histogram by MC histogram
+    ratioHist->SetMarkerStyle(21);                  // Set marker style for ratio plot
+    ratioHist->SetMarkerColor(kBlack);              // Set marker color
+    ratioHist->SetTitle("");                        // Remove title for the ratio plot
 
-// Customize y-axis range and labels for the ratio plot
-ratioHist->GetYaxis()->SetRangeUser(-0.005, 0.005); // Set y-axis range for ratio
-ratioHist->GetYaxis()->SetNdivisions(505);       // Nice divisions on y-axis
-ratioHist->GetYaxis()->SetTitle("Data / MC");    // Set y-axis title for ratio
-ratioHist->GetYaxis()->SetTitleSize(0.1);
-ratioHist->GetYaxis()->SetTitleOffset(0.5);
-ratioHist->GetYaxis()->SetLabelSize(0.08);
+    // Customize y-axis range and labels for the ratio plot
+    ratioHist->GetYaxis()->SetRangeUser(-0.005, 0.005); // Set y-axis range for ratio
+    ratioHist->GetYaxis()->SetNdivisions(505);       // Nice divisions on y-axis
+    ratioHist->GetYaxis()->SetTitle("Data / MC");    // Set y-axis title for ratio
+    ratioHist->GetYaxis()->SetTitleSize(0.1);
+    ratioHist->GetYaxis()->SetTitleOffset(0.5);
+    ratioHist->GetYaxis()->SetLabelSize(0.08);
 
-// Customize x-axis labels for ratio plot
-ratioHist->GetXaxis()->SetLabelSize(0.1);
-ratioHist->GetXaxis()->SetTitleSize(0.1);
-ratioHist->GetXaxis()->SetTitleOffset(1.2);
+    // Customize x-axis labels for ratio plot
+    ratioHist->GetXaxis()->SetLabelSize(0.1);
+    ratioHist->GetXaxis()->SetTitleSize(0.1);
+    ratioHist->GetXaxis()->SetTitleOffset(1.2);
 
-// Draw the ratio histogram
-ratioHist->Draw("P");   // Draw points only for ratio
+    // Draw the ratio histogram
+    ratioHist->Draw("P");   // Draw points only for ratio
 
-// ----- Save the canvas -----
-c2.SaveAs("Combined_Mean_over_var.png");
+    // ----- Save the canvas -----
+    c2.SaveAs("Combined_Mean_over_var.png");
 
-// Create a canvas with two pads
-TCanvas c3("c3", "Data/MC Ratio Plot for Sigma", 800, 800);
+    // Create a canvas with two pads
+    TCanvas c3("c3", "Data/MC Ratio Plot for Sigma", 800, 800);
 
-// Create two pads: one for the main plot, one for the ratio
-TPad *pad3 = new TPad("pad3", "Pad for histograms", 0, 0.3, 1, 1);
-TPad *pad4 = new TPad("pad4", "Pad for ratio", 0, 0.05, 1, 0.3);
+    // Create two pads: one for the main plot, one for the ratio
+    TPad *pad3 = new TPad("pad3", "Pad for histograms", 0, 0.3, 1, 1);
+    TPad *pad4 = new TPad("pad4", "Pad for ratio", 0, 0.05, 1, 0.3);
 
-pad3->SetBottomMargin(0); // No bottom margin for top pad
-pad4->SetTopMargin(0);    // No top margin for bottom pad
-pad4->SetBottomMargin(0.3); // Add space for x-axis labels in the ratio pad
+    pad3->SetBottomMargin(0); // No bottom margin for top pad
+    pad4->SetTopMargin(0);    // No top margin for bottom pad
+    pad4->SetBottomMargin(0.3); // Add space for x-axis labels in the ratio pad
 
-// Draw the pads on the canvas
-pad3->Draw();
-pad4->Draw();
+    // Draw the pads on the canvas
+    pad3->Draw();
+    pad4->Draw();
 
-// ----- Top Pad: Draw sigma data and MC histograms -----
-pad3->cd();
-h_sigma_gauss_data->GetYaxis()->SetRangeUser(0.01, 0.1);  // Adjust y-axis range if necessary
-h_sigma_gauss_data->SetMarkerStyle(21);                    // Set marker style for data
-h_sigma_gauss_data->Draw("P");                             // Draw data points
+    // ----- Top Pad: Draw sigma data and MC histograms -----
+    pad3->cd();
+    h_sigma_gauss_data->GetYaxis()->SetRangeUser(0.01, 0.1);  // Adjust y-axis range if necessary
+    h_sigma_gauss_data->SetMarkerStyle(21);                    // Set marker style for data
+    h_sigma_gauss_data->Draw("P");                             // Draw data points
 
-h_sigma_gauss_mc->SetLineColor(kBlue);                     // Set MC histogram color
-h_sigma_gauss_mc->Draw("HIST SAME");                       // Draw MC histogram on same pad
+    h_sigma_gauss_mc->SetLineColor(kBlue);                     // Set MC histogram color
+    h_sigma_gauss_mc->Draw("HIST SAME");                       // Draw MC histogram on same pad
 
-// ----- Bottom Pad: Draw residual plot -----
-pad4->cd();
-pad4->SetGridy();
-// Create a residual histogram (Data - MC)
-TH1F *residualHist = (TH1F*)h_sigma_gauss_data->Clone("residualHist");
-residualHist->Add(h_sigma_gauss_mc, -1);                   // Subtract MC histogram from data
-residualHist->SetMarkerStyle(21);                          // Set marker style for residual plot
-residualHist->SetMarkerColor(kBlack);                      // Set marker color
-residualHist->SetTitle("");                                // Remove title for the residual plot
+    // ----- Bottom Pad: Draw residual plot -----
+    pad4->cd();
+    pad4->SetGridy();
+    // Create a residual histogram (Data - MC)
+    TH1F *residualHist = (TH1F*)h_sigma_gauss_data->Clone("residualHist");
+    residualHist->Add(h_sigma_gauss_mc, -1);                   // Subtract MC histogram from data
+    residualHist->SetMarkerStyle(21);                          // Set marker style for residual plot
+    residualHist->SetMarkerColor(kBlack);                      // Set marker color
+    residualHist->SetTitle("");                                // Remove title for the residual plot
 
-// Customize y-axis range and labels for the residual plot
-residualHist->GetYaxis()->SetRangeUser(-0.005, 0.005);       // Set y-axis range for residual
-residualHist->GetYaxis()->SetNdivisions(505);              // Nice divisions on y-axis
-residualHist->GetYaxis()->SetTitle("Data - MC");           // Set y-axis title for residual
-residualHist->GetYaxis()->SetTitleSize(0.1);
-residualHist->GetYaxis()->SetTitleOffset(0.5);
-residualHist->GetYaxis()->SetLabelSize(0.08);
+    // Customize y-axis range and labels for the residual plot
+    residualHist->GetYaxis()->SetRangeUser(-0.005, 0.005);       // Set y-axis range for residual
+    residualHist->GetYaxis()->SetNdivisions(505);              // Nice divisions on y-axis
+    residualHist->GetYaxis()->SetTitle("Data - MC");           // Set y-axis title for residual
+    residualHist->GetYaxis()->SetTitleSize(0.1);
+    residualHist->GetYaxis()->SetTitleOffset(0.5);
+    residualHist->GetYaxis()->SetLabelSize(0.08);
 
-// Customize x-axis labels for residual plot
-residualHist->GetXaxis()->SetLabelSize(0.1);
-residualHist->GetXaxis()->SetTitleSize(0.1);
-residualHist->GetXaxis()->SetTitleOffset(1.2);
+    // Customize x-axis labels for residual plot
+    residualHist->GetXaxis()->SetLabelSize(0.1);
+    residualHist->GetXaxis()->SetTitleSize(0.1);
+    residualHist->GetXaxis()->SetTitleOffset(1.2);
 
-// Draw the residual histogram
-residualHist->Draw("P");   // Draw points only for residual
+    // Draw the residual histogram
+    residualHist->Draw("P");   // Draw points only for residual
 
-// ----- Save the canvas -----
-c3.SaveAs("Combined_Sigma_over_var.png");
+    // ----- Save the canvas -----
+    c3.SaveAs("Combined_Sigma_over_var.png");
 
 
 
@@ -399,7 +399,7 @@ c3.SaveAs("Combined_Sigma_over_var.png");
 
 TRandom3  m_random;
 // Standalone function to calculate corrected pt
-float MuonCor(TFile* m_file, float pt, float eta, float phi, int var, int binsyst) {
+float MuonCor(TFile* m_file, float pt, float eta, float phi, string var, int binsyst) {
     if (!m_file) {
         std::cerr << "Calibration file not found!" << std::endl;
         return pt; // Return original pt if file is null
@@ -410,12 +410,7 @@ float MuonCor(TFile* m_file, float pt, float eta, float phi, int var, int binsys
     TH2F* m_s1Trk = (TH2F*)m_file->Get("s1Trk");
     TH2F* m_s2Trk = (TH2F*)m_file->Get("s2Trk");
 
-    // Check for systematic shifts
-    if (binsyst > 0 && binsyst == 1) {
-        m_alpha = (TH2F*)m_file->Get("alpha_up");
-    } else if (binsyst > 0 && binsyst == 2) {
-        m_alpha = (TH2F*)m_file->Get("alpha_down");
-    }
+    
 
     if (!m_alpha || !m_s1Trk || !m_s2Trk) {
         std::cerr << "Calibration histograms not found!" << std::endl;
@@ -425,6 +420,13 @@ float MuonCor(TFile* m_file, float pt, float eta, float phi, int var, int binsys
     int bin_alpha = m_alpha->FindBin(eta, phi);
     int bin_s1Trk = m_s1Trk->FindBin(eta, phi);
     int bin_s2Trk = m_s2Trk->FindBin(eta, phi);
+    
+    // Check for systematic shifts
+    if (binsyst == bin_alpha && var == "Scale_Up") {
+        m_alpha = (TH2F*)m_file->Get("alpha_up");
+    } else if (binsyst == bin_alpha && var == "Scale_Down") {
+        m_alpha = (TH2F*)m_file->Get("alpha_down");
+    }
 
     //double pt_cor = (pt + pt * m_alpha->GetBinContent(bin_alpha) /1000)/(1 + m_random.Gaus(0., 1.) * std::hypot(m_s1Trk->GetBinContent(bin_s1Trk)/1000, m_s2Trk->GetBinContent(bin_s2Trk) * (pt / 10000)));
     double pt_cor = (pt + pt * m_alpha->GetBinContent(bin_alpha))/(1 + m_random.Gaus(0., 1.) * std::hypot(m_s1Trk->GetBinContent(bin_s1Trk), m_s2Trk->GetBinContent(bin_s2Trk) * (pt)));
@@ -478,6 +480,18 @@ float leadingMuonpT(float muon_pt1, float muon_pt2) {
     return std::max(muon_pt1, muon_pt2);
 }
 
+
+
+float leadingMuonPhi(float muon_pt1, float muon_pt2, float muon_phi1, float muon_phi2) {
+           float leading_phi=0;
+           if(muon_pt1 > muon_pt2) {leading_phi =  muon_phi1;}
+           if(muon_pt1 < muon_pt2) {leading_phi =  muon_phi2;}
+
+           return leading_phi;
+}
+
+
+
 float leadingMuonEta(float muon_pt1, float muon_pt2, float muon_eta1, float muon_eta2) {
            float leading_eta=0;
            if(muon_pt1 > muon_pt2) {leading_eta =  muon_eta1;}
@@ -507,10 +521,8 @@ int Validation_better() {
 
 
     // Define the correction parameters
-    int var = 0;         // Set the variable index as needed
+    std::string var = "dummy";         // Set the variable index as needed
     int binsyst = 0;     // Set the systematic uncertainty option as needed
-
-
 
     // Create an RDataFrame from the TTree in the ROOT file
     ROOT::RDataFrame rdf("MuonMomentumCalibrationTree", "Correct_Files_For_Calib/MERGED_DATA_2017.root");
@@ -518,40 +530,47 @@ int Validation_better() {
     // Define new columns using the C++ functions
     auto rdf_defined = rdf
            .Filter("abs(Neg_ID_Eta)<1.05 && abs(Pos_ID_Eta)<1.05")
-            .Define("JpsiMass", reconstructJPsiMass,
-        {"Pos_ID_Eta", "Pos_ID_Phi", "Pos_ID_Pt",
-         "Neg_ID_Eta", "Neg_ID_Phi", "Neg_ID_Pt"})
-         .Define("JPsipT", "reconstructJPsipT(Pos_ID_Eta, Pos_ID_Phi, Pos_ID_Pt, Neg_ID_Eta, Neg_ID_Phi, Neg_ID_Pt)")
-        .Define("Leading_ID_Pt",leadingMuonpT,{"Pos_ID_Pt","Neg_ID_Pt"} )
-        .Define("Leading_ID_Eta",leadingMuonEta,{"Pos_ID_Pt","Neg_ID_Pt","Pos_ID_Eta","Neg_ID_Eta"});
+           .Define("JpsiMass", reconstructJPsiMass,
+            {"Pos_ID_Eta", "Pos_ID_Phi", "Pos_ID_Pt",
+            "Neg_ID_Eta", "Neg_ID_Phi", "Neg_ID_Pt"})
+           .Define("DiMuon_pT", "reconstructJPsipT(Pos_ID_Eta, Pos_ID_Phi, Pos_ID_Pt, Neg_ID_Eta, Neg_ID_Phi, Neg_ID_Pt)")
+           .Define("Leading_ID_Pt",leadingMuonpT,{"Pos_ID_Pt","Neg_ID_Pt"} )
+           .Define("Leading_ID_Eta",leadingMuonEta,{"Pos_ID_Pt","Neg_ID_Pt","Pos_ID_Eta","Neg_ID_Eta"})
+           .Define("Leading_ID_Phi",leadingMuonPhi,{"Pos_ID_Pt","Neg_ID_Pt","Pos_ID_Phi","Neg_ID_Phi"});
 
     // Create an RDataFrame from the TTree in the ROOT file
     ROOT::RDataFrame rdf_MC("MuonMomentumCalibrationTree", "Correct_Files_For_Calib/MERGED_MC_2017.root");
 
     // Define new columns using the C++ functions
     auto rdf_MC_defined = rdf_MC
-        .Filter("abs(Neg_ID_Eta)<1.05 && abs(Pos_ID_Eta)<1.05")
-        .Define("JPsipT", "reconstructJPsipT(Pos_ID_Eta, Pos_ID_Phi, Pos_ID_Pt, Neg_ID_Eta, Neg_ID_Phi, Neg_ID_Pt)")
-        .Define("Pos_ID_Pt_Cor", [m_file, var, binsyst](float pt, float eta, float phi) {
-        return MuonCor(m_file, pt, eta, phi, var, binsyst);
-    }, {"Pos_ID_Pt", "Pos_ID_Eta", "Pos_ID_Phi"})
-        .Define("Neg_ID_Pt_Cor", [m_file, var, binsyst](float pt, float eta, float phi) {
-        return MuonCor(m_file, pt, eta, phi, var, binsyst);
-    }, {"Neg_ID_Pt", "Neg_ID_Eta", "Neg_ID_Phi"})
-        .Define("Leading_ID_Pt",leadingMuonpT,{"Pos_ID_Pt_Cor","Neg_ID_Pt_Cor"} )
-        .Define("Leading_ID_Eta",leadingMuonEta,{"Pos_ID_Pt_Cor","Neg_ID_Pt_Cor","Pos_ID_Eta","Neg_ID_Eta"} )
-         .Define("JpsiMass", reconstructJPsiMass,
-        {"Pos_ID_Eta", "Pos_ID_Phi", "Pos_ID_Pt_Cor",
-         "Neg_ID_Eta", "Neg_ID_Phi", "Neg_ID_Pt_Cor"});
+            .Filter("abs(Neg_ID_Eta)<1.05 && abs(Pos_ID_Eta)<1.05")
+            .Define("Pos_ID_Pt_Cor", [m_file, var, binsyst](float pt, float eta, float phi) {
+            return MuonCor(m_file, pt, eta, phi, var, binsyst);
+             }, {"Pos_ID_Pt", "Pos_ID_Eta", "Pos_ID_Phi"})
+            .Define("Neg_ID_Pt_Cor", [m_file, var, binsyst](float pt, float eta, float phi) {
+            return MuonCor(m_file, pt, eta, phi, var, binsyst);
+             }, {"Neg_ID_Pt", "Neg_ID_Eta", "Neg_ID_Phi"})
+            .Define("Leading_ID_Pt",leadingMuonpT,{"Pos_ID_Pt_Cor","Neg_ID_Pt_Cor"} )
+            .Define("Leading_ID_Eta",leadingMuonEta,{"Pos_ID_Pt_Cor","Neg_ID_Pt_Cor","Pos_ID_Eta","Neg_ID_Eta"} )
+            .Define("Leading_ID_Phi",leadingMuonPhi,{"Pos_ID_Pt_Cor","Neg_ID_Pt_Cor","Pos_ID_Phi","Neg_ID_Phi"} )
+            .Define("JpsiMass", reconstructJPsiMass,
+            {"Pos_ID_Eta", "Pos_ID_Phi", "Pos_ID_Pt_Cor",
+            "Neg_ID_Eta", "Neg_ID_Phi", "Neg_ID_Pt_Cor"})
+            .Define("DiMuon_pT", "reconstructJPsipT(Pos_ID_Eta, Pos_ID_Phi, Pos_ID_Pt_Cor, Neg_ID_Eta, Neg_ID_Phi, Neg_ID_Pt_Cor)");
+
 
 
  //**************************************************************************
 
     std::string string_eta="eta";
+    std::string string_phi="phi";
     std::string string_pT="pT";
+    std::string string_jpsipT="jpsipT";
     // Define pT bins
     std::vector<double> pt_bins;
     if(Var==string_pT)  pt_bins = {6.3, 7, 9, 13,16,20,30,100}; // Example bin edges
+    if(Var==string_jpsipT) pt_bins = {10, 15, 20, 30 ,40 , 100};
+    if(Var==string_phi) pt_bins = {-3.14,-2.6,-2.2,-1.8, -1.4,-1.0,-0.6,-0.2,0.2,0.6,1.0,1.4,1.8,2.2,2.6,3.14};
     if(Var==string_eta) pt_bins = {-1.05, -0.8, -0.4,  0,0.4,0.8,1.05};    //{-2.5, -2.2, -1.9, -1.6, -1.3, -1.05, -0.8, -0.4,  0,0.4,0.8,1.05,1.3,1.6,1.9,2.2,2.5};
     std::sort(pt_bins.begin(), pt_bins.end());
     //double pt_bins_array[] = {-2.5, -2.2, -1.9, -1.6, -1.3, -1.05, -0.8, -0.4,  0,0.4,0.8,1.05,1.3,1.6,1.9,2.2,2.5};
@@ -565,32 +584,38 @@ int Validation_better() {
 
 
 
+
+
     //******************************************************************************
 
 
     // Create histograms for each combination of pT bins
-for (size_t i = 0; i < pt_bins.size() - 1; ++i) {
-        std::string bin_name = "bin_" + std::to_string(i);
-        string cut_leading;
-        // Define the cuts for the current bin combination
-        if(Var==string_pT) {cut_leading = "Leading_ID_Pt> " + std::to_string(pt_bins[i]) + " && Leading_ID_Pt <= " + std::to_string(pt_bins[i + 1]);}
-        else if(Var==string_eta) {cut_leading = "Leading_ID_Eta > " + std::to_string(pt_bins[i]) + " && Leading_ID_Eta <= " + std::to_string(pt_bins[i + 1]);}
-        else { cout<<"Wrong Variable Insirted"<<endl; exit(10);}
-        std::string full_cut = "(" + cut_leading + ")";
+    for (size_t i = 0; i < pt_bins.size() - 1; ++i) {
+            std::string bin_name = "bin_" + std::to_string(i);
+            string cut_leading;
+            // Define the cuts for the current bin combination
+            if(Var==string_pT) {cut_leading = "Leading_ID_Pt> " + std::to_string(pt_bins[i]) + " && Leading_ID_Pt <= " + std::to_string(pt_bins[i + 1]);}
+            else if(Var==string_eta) {cut_leading = "Leading_ID_Eta > " + std::to_string(pt_bins[i]) + " && Leading_ID_Eta <= " + std::to_string(pt_bins[i + 1]);}
+            else if(Var==string_phi) {cut_leading = "Leading_ID_Phi > " + std::to_string(pt_bins[i]) + " && Leading_ID_Phi <= " + std::to_string(pt_bins[i + 1]);}
+            else if(Var==string_jpsipT) { cut_leading = "DiMuon_pT > " + std::to_string(pt_bins[i]) + " && DiMuon_pT <= " + std::to_string(pt_bins[i + 1]); }
+            else { cout<<"Wrong Variable Insirted"<<endl; exit(10);}
+            std::string full_cut = "(" + cut_leading + ")";
 
 
-        // Filter the dataframe
-        auto rdf_filtered = rdf_defined.Filter(full_cut);
-        auto rdf_MC_filtered = rdf_MC_defined.Filter(full_cut);
-        // Create and fill the histogram for the filtered dataframe
-        auto hist1D = rdf_filtered.Histo1D({"DASD", "Histogram " , 100, 2.8,3.4},"JpsiMass","weight");
-        auto hist1D_MC = rdf_MC_filtered.Histo1D({"DASD_MC", "Histogram " , 100, 2.8,3.4},"JpsiMass","weight");
-        //auto hist1D_MC_corrected = rdf_MC_filtered.Histo1D({"DASD_MC_corrected", "Histogram " , 100, 2.7,3.5},"JpsiMass_corrected","weight");
-        hist_handles_data.push_back(hist1D);
-        hist_handles.push_back(hist1D_MC);
-        hist_names.push_back(bin_name);
+            // Filter the dataframe
+            auto rdf_filtered = rdf_defined.Filter(full_cut);
+            auto rdf_MC_filtered = rdf_MC_defined.Filter(full_cut);
+            // Create and fill the histogram for the filtered dataframe
+            auto hist1D = rdf_filtered.Histo1D({"DASD", "Histogram " , 100, 2.8,3.4},"JpsiMass","weight");
+            auto hist1D_MC = rdf_MC_filtered.Histo1D({"DASD_MC", "Histogram " , 100, 2.8,3.4},"JpsiMass","weight");
+            //auto hist1D_MC_corrected = rdf_MC_filtered.Histo1D({"DASD_MC_corrected", "Histogram " , 100, 2.7,3.5},"JpsiMass_corrected","weight");
+            hist_handles_data.push_back(hist1D);
+            hist_handles.push_back(hist1D_MC);
+            hist_names.push_back(bin_name);
 
-}
+        }
+
+
 
 
 
@@ -598,46 +623,46 @@ for (size_t i = 0; i < pt_bins.size() - 1; ++i) {
 
  //********************************************************
 
-auto total_count = rdf_MC.Count();
-cout << "TOTAL EVENNTS ->" << *total_count<<endl;
-auto count = AddProgressBar(rdf_MC);
+    auto total_count = rdf_MC.Count();
+    cout << "TOTAL EVENNTS ->" << *total_count<<endl;
+    auto count = AddProgressBar(rdf_MC);
 
 
 
 
-std::vector<TH1D*> m_SignalHists;
-std::vector<TH1D*> m_BackgroundHists;
+    std::vector<TH1D*> m_SignalHists;
+    std::vector<TH1D*> m_BackgroundHists;
 
 
-for(int a = 0; a <hist_handles.size(); a ++)
-{
- auto hist = hist_handles.at(a);
- hist->Draw("SAME");
- m_SignalHists.push_back(hist.GetPtr());
- TH1D* bkg = new TH1D(hist_names.at(a).c_str(), "Histogram ", 100, 2.8, 3.4);
- m_BackgroundHists.push_back(bkg);
- hist->SetTitle(hist_names.at(a).c_str());
- hist->SetName(hist_names.at(a).c_str());
-}
+    for(int a = 0; a <hist_handles.size(); a ++)
+    {
+    auto hist = hist_handles.at(a);
+    hist->Draw("SAME");
+    m_SignalHists.push_back(hist.GetPtr());
+    TH1D* bkg = new TH1D(hist_names.at(a).c_str(), "Histogram ", 100, 2.8, 3.4);
+    m_BackgroundHists.push_back(bkg);
+    hist->SetTitle(hist_names.at(a).c_str());
+    hist->SetName(hist_names.at(a).c_str());
+    }
 
 
-std::vector<TH1D*> m_DataHists;
-for(int a = 0; a <hist_handles_data.size(); a ++)
-{
- auto hist = hist_handles_data.at(a);
- hist->Draw("SAME");
- m_DataHists.push_back(hist.GetPtr());
- hist->SetTitle(hist_names.at(a).c_str());
- hist->SetName(hist_names.at(a).c_str());
-}
+    std::vector<TH1D*> m_DataHists;
+    for(int a = 0; a <hist_handles_data.size(); a ++)
+    {
+    auto hist = hist_handles_data.at(a);
+    hist->Draw("SAME");
+    m_DataHists.push_back(hist.GetPtr());
+    hist->SetTitle(hist_names.at(a).c_str());
+    hist->SetName(hist_names.at(a).c_str());
+    }
 
 
 
 
-//*******************************
-auto end = std::chrono::high_resolution_clock::now();
-std::chrono::duration<double> duration = end - start;
-std::cout << "Execution time: " << duration.count() << " seconds" << std::endl;
+    //*******************************
+    auto end = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> duration = end - start;
+    std::cout << "Execution time: " << duration.count() << " seconds" << std::endl;
 
     return 0;
 }
