@@ -1,6 +1,7 @@
 # OT calibration of HR
 
 ## Nominal calibrations
+---
 ### Z: (SumETUE | $p_T^{ll}$)
 #### Transformations:
 * SumETUE: LogSquash
@@ -11,7 +12,7 @@
     - MC (sig/bkg): `v20230411_fballi_OT_pTZanalysis_bkg_not_working / v20230423_fballi_OT_pTZanalysis`
     - Data: `v20230411_fballi_OT_pTZanalysis_bkg_not_working`
 
-
+---
 ### Z: ($u_{perp}$, bias | $p_T^{ll}$, OT(SumETUE))
 #### Transformations:
 * $u_{perp}$: None
@@ -25,6 +26,7 @@
     - Data: `v20230411_fballi_OT_pTZanalysis_bkg_not_working`
 #### Requirements
    - Calibration for SumETUE
+---
 
 ### W: (SumET | $u_T$ (truth $u_T$))
 #### Transformations:
@@ -34,8 +36,10 @@
 `/home/users/a/algren/work/HistMaker/CalibCorr/recoil/onnx/######.onnx`
 #### Requirements
    - Calibration for $u_T$ from the recoil calibration
+---
 
 ## Sherpa calibrations
+---
 ### Z: (SumETUE | $p_T^{ll}$)
 #### Transformations:
 * SumETUE: LogSquash
@@ -44,6 +48,8 @@
 - Model: `/home/users/a/algren/work/HistMaker/CalibCorr/recoil/onnx/######.onnx`
 - Samples: 
     - MC (sig): v20230824_fballi_prod_pTZanalysis
+
+---
 
 ### Z: ($u_{perp}$, bias | $p_T^{ll}$, OT(SumETUE))
 #### Transformations:
@@ -54,12 +60,18 @@
 #### Path:
 `/home/users/a/algren/work/HistMaker/CalibCorr/recoil/onnx/######.onnx`
 
+---
+
 ### W: (SumET | $u_T$ (truth $u_T$))
 #### Transformations:
 * SumET: None
 * $u_T$: None
 #### Path:
 `/home/users/a/algren/work/HistMaker/CalibCorr/recoil/onnx/######.onnx`
+
+---
+---
+
 
 # Data
 
