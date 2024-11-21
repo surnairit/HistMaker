@@ -3,6 +3,8 @@
 
 #include <TLorentzVector.h>
 
+#include <optional>
+
 using namespace std;
 
 namespace TLVUtils {
@@ -89,6 +91,16 @@ struct smaller {
         return p2.second > p1.second;
     }
 };
+
+float deltaR2(const float& eta1, const float& phi1, const float& eta2,
+              const float& phi2);
+
+// a function for reco-truth matching
+std::optional<TLorentzVector> getMatchedTruthTLV(
+    const std::vector<float>& tlep_pt, const std::vector<float>& tlep_eta,
+    const std::vector<float>& tlep_phi, const std::vector<int>& tlep_pdgId,
+    const float& rec_eta, const float& rec_phi, const int& pdgId,
+    float maxDR = 0.1);
 
 }  // namespace TLVUtils
 
