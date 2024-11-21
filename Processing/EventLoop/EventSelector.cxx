@@ -293,10 +293,11 @@ bool EventSelector::fillAll() {
       for ( const auto &p : model_output ){
         std::cout <<"Outputs: " << p.first << '\t' << p.second.at(0)<<","<< p.second.at(1) << std::endl;
       } 
-      //std::map<std::string, std::string>meta_data = m_OnnxWrapperTool->GetMETAData();
-      //for ( const auto &p : meta_data ){
-      //  std::cout <<"META data: "<< p.first << '\t' << p.second.at(0) << std::endl;
-      //} 
+      /*std::map<std::string, std::string>meta_data = m_OnnxWrapperTool_ut->GetMETAData();
+      for ( const auto &p : meta_data ){
+        std::cout <<"META data: "<< p.first << '\t' << p.second.at(0) << std::endl;
+      }
+      */
     }
     m_firstevt = false;
 
@@ -381,17 +382,19 @@ bool EventSelector::fillAll() {
       //vector<float>pt_setue {(float) log_squash(m_treeOut->genBoson_tlv.Pt(), 1000.), (float) log_squash(m_treeOut->sumEtUE, 1000.)};
       //vector<float>recoil {(float) log_squash(fabs(uPerp), 1000.), (float) log_squash(Bias, 1000.)};
       //version without log_squash
-      vector<float>pt_setue {(float) (m_treeOut->genBoson_tlv.Pt()), (float) m_treeOut->sumEtUE};
-      vector<float>recoil {(float) (fabs(uPerp)), (float) Bias};
+      vector<float>pt_setue {(float) (m_treeOut->genBoson_tlv.Pt())/1000., (float) m_treeOut->sumEtUE/1000.};
+      vector<float>recoil {(float) (fabs(uPerp))/1000., (float) Bias/1000.};
       onnx_in_ut["conds"] = pt_setue;
       onnx_in_ut["u_vec"] = recoil;
+      //cout << "onnx in = " <<m_treeOut->sumEtUE<< endl;
       auto onnx_out_ut = m_OnnxWrapperTool_ut->Run(onnx_in_ut, 1);	 
+      //cout << "onnx out = " <<m_treeOut->sumEtUE<< endl;
       //undo log_squash
       //float uPerp_out = ( uPerp / fabs(uPerp) ) * undo_log_squash( onnx_out_ut["u_vec_grad"][0], 1000. );
       //float Bias_out = undo_log_squash( onnx_out_ut["u_vec_grad"][1], 1000. );
       //without log_squash
-      float uPerp_out = ( uPerp / fabs(uPerp) ) * onnx_out_ut["u_vec_grad"][0];
-      float Bias_out =  onnx_out_ut["u_vec_grad"][1];
+      float uPerp_out = ( uPerp / fabs(uPerp) ) * onnx_out_ut["u_vec_grad"][0] * 1000;
+      float Bias_out =  onnx_out_ut["u_vec_grad"][1] * 1000;
       float uPar_out = Bias_out - m_treeOut->genBoson_tlv.Pt();
 
       TVector2 bos2V(m_treeOut->genBoson_tlv.Px(), m_treeOut->genBoson_tlv.Py());

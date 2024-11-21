@@ -77,7 +77,7 @@ NPERJOB=2000000
 ## new calib, October 2024
 genConfig.sh -c commands_${analysis}_nom_sigOT_calib_${channel}_${sqrts}TeV.list -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
     -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -v OT_${analysis}  -n ${NPERJOB} \
-    -r "RECOILCALIB_ONNX : 1 ;RECOILCALIB_ONNXMODEL : recoil/onnx/recoil_5TeV_massive_w_resample_no_trans_249.onnx ; RECOILCALIB_ONNXMODEL_SETUE : recoil/onnx/sumetue_5tev_500.onnx ; USERANA_LIST : [MicroTreeMaker] ;  MICROTREE_BOSON : Z ; MICROTREE_SIGNAL : true ;  USERANA_SEL : ${channel^}Selection"
+    -r "RECOILCALIB_ONNX : 1 ;RECOILCALIB_ONNXMODEL : recoil/onnx/recoil_5TeV_massive_w_resample_no_trans_2024_Oct_29_11_27_14_943689_249_gradient_testing_for_onnx_meta.onnx ; RECOILCALIB_ONNXMODEL_SETUE : recoil/onnx/sumetue_5tev_2024_Oct_24_16_56_12_452450_499_gradient_testing_for_onnx_meta.onnx ; USERANA_LIST : [MicroTreeMaker] ;  MICROTREE_BOSON : Z ; MICROTREE_SIGNAL : true ;  USERANA_SEL : ${channel^}Selection"
 
 
 
@@ -85,7 +85,7 @@ genConfig.sh -c commands_${analysis}_nom_sigOT_calib_${channel}_${sqrts}TeV.list
 
 #launchConfig.sh -c commands_${analysis}_nom_data_${channel}_${sqrts}TeV.list -q huge
 #launchConfig.sh -c commands_${analysis}_nom_sig_calib_${channel}_${sqrts}TeV.list -q huge
-###launchConfig.sh -c commands_${analysis}_nom_sigOT_calib_${channel}_${sqrts}TeV.list -q huge
+launchConfig.sh -c commands_${analysis}_nom_sigOT_calib_${channel}_${sqrts}TeV.list -q huge
 #launchConfig.sh -c commands_${analysis}_nom_sigSETUEOT_calib_${channel}_${sqrts}TeV.list
 #launchConfig.sh -c commands_${analysis}_nom_sig_Nomcalib_${channel}_${sqrts}TeV.list -q huge
 #launchConfig.sh -c commands_${analysis}_nom_sig_NoAB_${channel}_${sqrts}TeV.list -q huge

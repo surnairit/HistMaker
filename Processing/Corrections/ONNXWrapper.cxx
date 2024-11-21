@@ -37,6 +37,7 @@ ONNXWrapper::ONNXWrapper(std::string model_path) {
       m_input_names.push_back(input_name);
 
       m_input_dims[input_name] = getShape(m_onnxSession->GetInputTypeInfo(i));
+      std::cout <<"(In Init): Inputs [name, dimensions]: "<< input_name << '\t' << m_input_dims[input_name].at(0) <<","<< m_input_dims[input_name].at(1) << std::endl;
     }
     // init input tensor
     // std::vector<Ort::Value> input_tensor(m_nr_inputs);
@@ -49,8 +50,8 @@ ONNXWrapper::ONNXWrapper(std::string model_path) {
 
       m_output_dims[output_name] = getShape(m_onnxSession->GetOutputTypeInfo(i));
 
-      // std::vector<float> output(m_output_dims[i][1], 0.0);
-      // m_outputs.push_back(output);
+      std::cout <<"(In Init): Outputs [name, dimensions]: "<< output_name << '\t' << m_output_dims[output_name].at(0)<<","<< m_output_dims[output_name].at(1) << std::endl;
+
     }
     std::cout << "------- ONNXWrapper: new tool----finished" << std::endl;
 }
@@ -73,24 +74,6 @@ std::map<std::string, std::vector<int64_t>> ONNXWrapper::GetModelOutputs() {
   return ModelOutputINFO_map;
 }
 
-// std::map<std::string, std::string> ONNXWrapper::GetMETAData() {
-//   std::map<std::string, std::string> METAData_map;
-//   // Ort::Session& session ATLAS_THREAD_SAFE = *m_onnxSession;
-//   auto metadata = m_onnxSession->GetModelMetadata();
-//   int64_t nkeys = 0;
-//   char** keys = metadata.GetCustomMetadataMapKeys(m_allocator, nkeys);
-
-//   for (int64_t i = 0; i < nkeys; i++) {
-//     METAData_map[keys[i]]=this->GetMETADataByKey(keys[i]);
-//   }
-
-//   return METAData_map;
-// }
-// std::vector<std::vector<float>> ONNXWrapper::Run(
-//   std::map<std::string, std::vector<float>> inputs,
-//   int n_batches) { 
-//   }
-
 std::map<std::string, std::vector<float>> ONNXWrapper::Run(
   std::map<std::string, std::vector<float>> inputs, int n_batches) { // ADDD custom input size
     for ( const auto &p : inputs ) // check for valid dimensions between batches and inputs
@@ -104,6 +87,7 @@ std::map<std::string, std::vector<float>> ONNXWrapper::Run(
       throw std::invalid_argument("length of vector of inputs not compatible with model. Expect a multiple of n, got m");
     }
     else if (  p.second.size()!=(n_batches*n)){
+      std::cout <<"issue with: "<< p.first << '\t' << m_input_dims[p.first].at(0) <<","<< m_input_dims[p.first].at(1) << std::endl;
       throw std::invalid_argument("number of batches not compatible with length of vector");
     }
 
@@ -118,13 +102,15 @@ std::map<std::string, std::vector<float>> ONNXWrapper::Run(
 
     // add the inputs to vector
     // for(std::size_t i = 0; i < m_nr_inputs; i++ ){
-    for ( const auto &p : m_input_dims )   
+    for ( const auto &p : m_input_names )   
     {        
-      std::vector<int64_t> in_dims = p.second;
+      std::vector<int64_t> in_dims = m_input_dims[p];
       in_dims.at(0) = n_batches;
+//      std::cout <<"(In Run): inputs [name, dimensions]: "<< p << '\t' << in_dims.at(0)<<","<< in_dims.at(1) << std::endl;
+
       input_tensor.push_back(Ort::Value::CreateTensor<float>(memory_info,
-                                                            inputs[p.first].data(),
-                                                            inputs[p.first].size(),
+                                                            inputs[p].data(),
+                                                            inputs[p].size(),
                                                             in_dims.data(),
                                                             in_dims.size()));
     }
@@ -139,8 +125,9 @@ std::map<std::string, std::vector<float>> ONNXWrapper::Run(
       int length = 1;
       for(auto i : out_dims){ length*=i; }
       std::vector<float> output(length,0);
-      // std::vector<float> output(m_output_dims[i][1], 0.0);
       outputs[p.first] = output;
+
+//      std::cout <<"(In Run): Outputs [name, dimensions]: "<< p.first << '\t' << out_dims.at(0)<<","<< out_dims.at(1) << std::endl;
       output_tensor.push_back(Ort::Value::CreateTensor<float>(memory_info,
                                                             outputs[p.first].data(),
                                                             outputs[p.first].size(),
