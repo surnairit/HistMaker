@@ -1,5 +1,0 @@
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/63/99/user.echapon.40764101._000001.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/de/ce/user.echapon.40764101._000002.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/57/52/user.echapon.40764101._000003.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/46/5b/user.echapon.40764101._000004.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/b1/74/user.echapon.40764101._000005.outTree_skimmed.root

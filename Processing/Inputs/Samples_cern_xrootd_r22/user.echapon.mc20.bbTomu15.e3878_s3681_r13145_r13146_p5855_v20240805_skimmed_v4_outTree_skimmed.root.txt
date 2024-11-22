@@ -1,1 +1,0 @@
-root://eosuser.cern.ch//eos/user/e/echapon/data/rucio/user.echapon.mc20.bbTomu15.e3878_s3681_r13145_r13146_p5855_v20240805_skimmed_v4_outTree_skimmed.root/user.echapon.40764095._000001.outTree_skimmed.root
