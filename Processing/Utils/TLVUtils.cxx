@@ -7,6 +7,10 @@
 
 namespace TLVUtils {
 
+// masses in MeV
+constexpr double ELE_MASS = 0.51099895069;
+constexpr double MU_MASS = 105.6583755;
+
 double deltaPhimin(const TLorentzVector &tlv,
                    const vector<TLorentzVector> &vtlv, int &index) {
 
@@ -252,6 +256,46 @@ double AiPolSum(const std::vector<double> &ai,
     for (int imom = 0; imom < 8; imom++)
         xsec += ((imom == 2) ? 0.5 : 1) * ai[imom] * aimom[imom];
     return xsec * norm;
+}
+
+float deltaR2(const float &eta1, const float &phi1, const float &eta2,
+              const float &phi2) {
+    float deta = eta1 - eta2;
+    float dphi = TVector2::Phi_mpi_pi(phi1 - phi2);
+    return deta * deta + dphi * dphi;
+}
+
+std::optional<TLorentzVector> getMatchedTruthTLV(
+    const std::vector<float> &tlep_pt, const std::vector<float> &tlep_eta,
+    const std::vector<float> &tlep_phi, const std::vector<int> &tlep_pdgId,
+    const float &rec_eta, const float &rec_phi, const int &pdgId, float maxDR) {
+    // check that all vectors are of the same size
+    assert(tlep_pt.size() == tlep_eta.size() &&
+           tlep_pt.size() == tlep_phi.size() &&
+           tlep_pt.size() == tlep_pdgId.size());
+
+    float minDR = 999.;
+    int i_minDR = -1;
+    for (unsigned int i = 0; i < tlep_pt.size(); i++) {
+        if (tlep_pdgId[i] != pdgId)
+            continue;
+        float dr2 = deltaR2(rec_eta, rec_phi, tlep_eta[i], tlep_phi[i]);
+        if (dr2 < minDR) {
+            i_minDR = i;
+            minDR = dr2;
+        }
+    }
+
+    minDR = sqrt(minDR);
+    if (i_minDR >= 0 && minDR < maxDR) {
+        TLorentzVector tlv_truth;
+        int i = i_minDR;
+        float tlep_m = (fabs(tlep_pdgId[i]) == 11) ? ELE_MASS : MU_MASS;
+        tlv_truth.SetPtEtaPhiM(tlep_pt[i], tlep_eta[i], tlep_phi[i], tlep_m);
+        return tlv_truth;
+    } else {
+        return {};
+    }
 }
 
 }  // namespace TLVUtils
