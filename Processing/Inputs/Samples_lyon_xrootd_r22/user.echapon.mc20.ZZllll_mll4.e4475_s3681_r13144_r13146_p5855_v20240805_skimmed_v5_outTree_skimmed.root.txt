@@ -1,0 +1,2 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/a1/10/user.echapon.42152704._000001.outTree_skimmed.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/d1/e4/user.echapon.42152704._000002.outTree_skimmed.root

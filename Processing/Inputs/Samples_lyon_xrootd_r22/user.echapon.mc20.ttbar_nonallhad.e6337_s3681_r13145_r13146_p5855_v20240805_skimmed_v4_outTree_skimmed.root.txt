@@ -1,9 +1,0 @@
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/2d/e7/user.echapon.40764127._000001.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/dc/cb/user.echapon.40764127._000002.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/f2/2c/user.echapon.40764127._000003.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/21/6e/user.echapon.40764127._000004.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/a8/9a/user.echapon.40764127._000005.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/10/ea/user.echapon.40764127._000006.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/62/06/user.echapon.40764127._000007.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/0c/31/user.echapon.40764127._000008.outTree_skimmed.root
-root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/03/62/user.echapon.40764127._000010.outTree_skimmed.root
