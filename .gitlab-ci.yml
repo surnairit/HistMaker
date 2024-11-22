@@ -4,13 +4,19 @@ stages:
   - build
   - run
   - test
+  - stat_analysis_prep
+  - stat_analysis
+  - mw_history
 
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
 
-# disable pipelines for merge requests
-include:
-  - template: 'Workflows/Branch-Pipelines.gitlab-ci.yml'
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "history-mw"
+      when: never
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH
   
 format_code:
  stage: format_code
@@ -35,26 +41,6 @@ format_code:
    - if: $CI_COMMIT_AUTHOR == "$CERN_USER" # do not try to format_code if CI just pushed a commit
      when: manual
    - when: on_success
-
-# ## Build docker image used for tests
-# build_docker:
-#   stage: build
-#   variables:
-#     IMAGE_DESTINATION: ${CI_REGISTRY_IMAGE}:$CI_COMMIT_REF_NAME
-#     # all submodules will be cloned recursively upon start of CI job
-#     GIT_SUBMODULE_STRATEGY: recursive
-#     GIT_SSL_NO_VERIFY: "true"
-#   image: 
-#       name: gcr.io/kaniko-project/executor:debug
-#       entrypoint: [""]
-#   script:
-#     - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CERN_USER\",\"password\":\"$SERVICE_PASS\"}}}" > /kaniko/.docker/config.json
-#     # Build and push the image from the Dockerfile at the root of the project.
-#     - /kaniko/executor --context $CI_PROJECT_DIR --dockerfile $CI_PROJECT_DIR/Dockerfile --build-arg CERN_USER=${CERN_USER} --build-arg SERVICE_PASS=${SERVICE_PASS} --destination $IMAGE_DESTINATION
-#     # Print the full registry path of the pushed image
-#     - echo "Image pushed successfully to ${IMAGE_DESTINATION}"
-#   interruptible: true
-
 
 compile:
   image: atlas/centos7-atlasos
@@ -82,7 +68,7 @@ run_data_wmunu:
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
-    - HistMaker --config ${WZDIR}/Config/pTWanalysis/wplusmunu_DATA_13TeV.config --inputs ${WZDIR}/Inputs/Samples_CItests/data18_WZ_lowMu_13TeV.txt --outfile wmunu_data.root --last 100000
+    - HistMaker --config ${WZDIR}/Config/pTWanalysis/wplusmunu_DATA_13TeV.config --inputs ${WZDIR}/Inputs/Samples_CItests/data18_WZ_lowMu_13TeV.txt --outfile wmunu_data.root --last 400000
   artifacts:
     paths:
       - wmunu_data.root
@@ -98,7 +84,7 @@ run_data_wenu:
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
-    - HistMaker --config ${WZDIR}/Config/pTWanalysis/wplusenu_DATA_13TeV.config --inputs ${WZDIR}/Inputs/Samples_CItests/data18_WZ_lowMu_13TeV.txt --outfile wenu_data.root --last 100000
+    - HistMaker --config ${WZDIR}/Config/pTWanalysis/wplusenu_DATA_13TeV.config --inputs ${WZDIR}/Inputs/Samples_CItests/data18_WZ_lowMu_13TeV.txt --outfile wenu_data.root --last 400000
   artifacts:
     paths:
       - wenu_data.root
@@ -141,7 +127,7 @@ test_data_wmunu:
   stage: test
   tags:
     - cvmfs
-  dependencies:
+  needs:
     - run_data_wmunu
   script:
     - source setup.sh
@@ -158,7 +144,7 @@ test_data_wenu:
   stage: test
   tags:
     - cvmfs
-  dependencies:
+  needs:
     - run_data_wenu
   script:
     - source setup.sh
@@ -175,7 +161,7 @@ test_mc_wmunu:
   stage: test
   tags:
     - cvmfs
-  dependencies:
+  needs:
     - run_mc_wmunu
   script:
     - source setup.sh
@@ -192,7 +178,7 @@ test_mc_wenu:
   stage: test
   tags:
     - cvmfs
-  dependencies:
+  needs:
     - run_mc_wenu
   script:
     - source setup.sh
@@ -209,7 +195,7 @@ test_mc_sys_wmunu:
   stage: test
   tags:
     - cvmfs
-  dependencies:
+  needs:
     - run_mc_wmunu
   script:
     - source setup.sh
@@ -226,7 +212,7 @@ test_mc_sys_wenu:
   stage: test
   tags:
     - cvmfs
-  dependencies:
+  needs:
     - run_mc_wenu
   script:
     - source setup.sh
@@ -237,4 +223,128 @@ test_mc_sys_wenu:
       - wenu_mc_sys.pdf
     expire_in: 1 week
     when: always
+  
+prepare_inputs:
+  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
+  stage: stat_analysis_prep
+  tags:
+    - cvmfs
+  dependencies:
+    - run_data_wenu
+    - run_data_wmunu
+    - run_mc_wenu
+    - run_mc_wmunu
+  script:
+    - source /release_setup.sh
+    - python3 Processing/Inputs/Samples_CItests/prepare_trf_inputs.py
+  artifacts:
+    paths:
+      - wenu_data_trf.root
+      - wmunu_data_trf.root
+      - wenu_mc_trf.root
+      - wmunu_mc_trf.root
+    expire_in: 1 week
+    when: always
 
+trf_mt_el:
+  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
+  stage: stat_analysis
+  tags:
+    - cvmfs
+  dependencies:
+    - prepare_inputs
+  script:
+    - source /release_setup.sh
+    - trex-fitter h Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
+    - trex-fitter t Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config # templates
+    - trex-fitter w Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
+    - trex-fitter d Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
+    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
+    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config StatOnlyFit=TRUE
+    - trex-fitter p Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
+    - trex-fitter r Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config # rankings
+    - trex-fitter i Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config # impacts
+  artifacts:
+    paths:
+      - Wmass_mt_el
+    expire_in: 1 week
+    when: always
+
+trf_mt_mu:
+  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
+  stage: stat_analysis
+  tags:
+    - cvmfs
+  dependencies:
+    - prepare_inputs
+  script:
+    - source /release_setup.sh
+    - trex-fitter h Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
+    - trex-fitter t Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config # templates
+    - trex-fitter w Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
+    - trex-fitter d Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
+    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
+    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config StatOnlyFit=TRUE
+    - trex-fitter p Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
+    - trex-fitter r Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config # rankings
+    - trex-fitter i Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config # impacts
+  artifacts:
+    paths:
+      - Wmass_mt_mu
+    expire_in: 1 week
+    when: always
+
+trf_mt_comb:
+  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
+  stage: stat_analysis
+  tags:
+    - cvmfs
+  dependencies:
+    - prepare_inputs
+  script:
+    - source /release_setup.sh
+    - trex-fitter h Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
+    - trex-fitter t Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config # templates
+    - trex-fitter w Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
+    - trex-fitter d Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
+    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
+    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config StatOnlyFit=TRUE
+    - trex-fitter p Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
+    - trex-fitter r Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config # rankings
+    - trex-fitter i Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config # impacts
+  artifacts:
+    paths:
+      - Wmass_mt_comb
+    expire_in: 1 week
+    when: always
+
+metrics_history:
+  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
+  stage: mw_history
+  dependencies:
+    - trf_mt_el
+    - trf_mt_mu
+    - trf_mt_comb
+  before_script:
+   - git config --global user.name "$CERN_USER" && git config --global user.email "${CERN_USER}@CERN.CH"
+   - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker
+   - rm .git/hooks/post-checkout # disable git LFS, we don't need it
+   - rm .git/hooks/post-commit # also need to remove this one for git LFS
+   - rm .git/hooks/pre-push # also need to remove this one for git LFS
+   - for file in `git status | grep modified | awk -F ':' '{print $2}'`; do git checkout --force $file; done # clean the weird checkout mess with LFS files
+   - git status
+  script:
+    - source /release_setup.sh
+    - source Processing/Inputs/Samples_CItests/extract_mw.sh > metrics.csv
+    - cp Processing/Inputs/Samples_CItests/plot_mw.py .
+    - source Processing/Inputs/Samples_CItests/git_commit_history.sh
+    - python3 plot_mw.py Processing/Inputs/Samples_CItests/mw_history.csv
+  artifacts:
+    paths:
+      - mw_plot.pdf
+    expire_in: 1 week
+    when: always
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master" # history only for master
+      when: on_success
+    - when: never
