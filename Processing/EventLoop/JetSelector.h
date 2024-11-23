@@ -29,7 +29,7 @@ class JetSelector : public Selector {
    private:
     long m_jetcounter;
     static int m_counter;
-    bool m_DEBUG;
+    int m_DEBUG;
 };
 
 #endif  // JETSELECTOR_H

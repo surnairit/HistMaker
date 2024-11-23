@@ -64,7 +64,7 @@ class TruthSelector : public Selector {
     bool m_aiReweight;
     AiReweightingTool* m_aiReweightingTool = 0;
 
-    bool m_DEBUG;
+    int m_DEBUG;
 };
 
 #endif  // EVENTSELECTOR_H

@@ -73,7 +73,7 @@ class EventLoop {
     bool m_isSherpaMC;
     double m_sqrts;
 
-    bool m_DEBUG;
+    int m_DEBUG;
 
    public:
     EventLoop(string inputfile);

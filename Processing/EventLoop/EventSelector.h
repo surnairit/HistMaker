@@ -124,7 +124,7 @@ class EventSelector : public Selector {
 
     double m_CalUt;  // used for the weight
 
-    bool m_DEBUG;
+    int m_DEBUG;
 
     ParamsMC* m_mcpar = 0;
     bool m_isMCWm, m_isMCWp, m_isMCZ;
