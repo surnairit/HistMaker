@@ -87,10 +87,13 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
 
     // ... spam
 
-    m_DEBUG = (bool)m_config->getIntParam("DEBUGELEC", 0);
+    m_DEBUG = abs(m_config->getIntParam("DEBUGELEC", 0));
 }
 
 bool ElectronSelector::fillSelected() {
+
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
 
     m_treeOut->clearElectrons();
 
@@ -116,7 +119,7 @@ bool ElectronSelector::fillSelected() {
         // CP-calibrated pT (nominal or syst variation)
 
         if (!m_userElecCalib) {
-            if (m_DEBUG) {
+            if (print_debug) {
                 cout << "start Debugging :: Mengran" << endl;
                 cout << "m_userElecCalib = 0" << endl;
                 cout << "m_elecPtSystCP.size() = " << m_elecPtSystCP.size()
@@ -131,7 +134,7 @@ bool ElectronSelector::fillSelected() {
                     pt = (*m_treeIn->el_syspt_vec)[*it][m_elecPtSystCP];
                 }
             }
-            if (m_DEBUG) {
+            if (print_debug) {
                 cout << "CP-calibrated pT:" << endl;
                 cout << "pT "
                      << " = " << pt << endl;
@@ -139,7 +142,7 @@ bool ElectronSelector::fillSelected() {
             // User-calibrated pT
 
         } else {
-            if (m_DEBUG) {
+            if (print_debug) {
                 cout << "User-calibrated pT:" << endl;
             }
 
@@ -190,7 +193,7 @@ bool ElectronSelector::fillSelected() {
             }
         }
 
-        if (m_DEBUG) {
+        if (print_debug) {
             cout << "Reading Electron Pt from NTuple:" << endl;
             cout << "Electron Pt= " << pt << endl;
         }
@@ -256,7 +259,7 @@ bool ElectronSelector::fillSelected() {
 
     // ... spam
 
-    if (m_DEBUG) {
+    if (print_debug) {
 
         WHEREAMI();
 
@@ -293,6 +296,9 @@ bool ElectronSelector::fillSelected() {
 double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
                                    int mode) {
 
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
+
     if (!m_isMC)
         return 1.;
 
@@ -326,7 +332,7 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
         cout << "    - Isolation :       " << m_isIsolated << endl;
         cout << "    - Trigger matched : " << m_isTriggerMatched << endl;
         cout << "  Applying corresponding scale factors." << endl;
-        if (m_DEBUG)
+        if (print_debug)
             cout << "Cut : " << cut << endl;
 
         m_weightsSet = true;
@@ -413,7 +419,7 @@ double ElectronSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
     if (m_isTriggerMatched)
         weight *= weightTrig;
 
-    if (m_DEBUG) {
+    if (print_debug) {
 
         WHEREAMI();
 

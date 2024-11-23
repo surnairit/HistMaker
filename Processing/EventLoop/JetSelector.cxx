@@ -25,10 +25,13 @@ JetSelector::JetSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     // spam
 
-    m_DEBUG = (bool)m_config->getIntParam("DEBUGJET", 0);
+    m_DEBUG = abs(m_config->getIntParam("DEBUGJET", 0));
 }
 
 bool JetSelector::fillSelected() {
+
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
 
     m_treeOut->clearJets();
 
@@ -81,7 +84,7 @@ bool JetSelector::fillSelected() {
 
     // ... spam
 
-    if (m_DEBUG) {
+    if (print_debug) {
 
         WHEREAMI();
 
