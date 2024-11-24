@@ -239,8 +239,8 @@ double AiReweightingTool::GetPolarisationWeight(
 
         sstr.str("");
         sstr << imom;
-        //        if (m_runoverai == 5 && imom == 5) {
-        if (imom == 5) {
+	if (m_runoverai == 5 && imom == 5) {
+	//        if (imom == 5) {
             ai_source[5] = 0;
             ai_source[6] = 0;
             ai_source[7] = 0;
