@@ -9,10 +9,12 @@ void drawHistos(TCanvas& c, TH1* hold, TH1* hnew, string pdfname) {
     hnew->SetTitle((hnew->GetName() + string(" new")).c_str());
     hold->SetLineColor(kRed);
     hold->SetMarkerColor(kRed);
-    hnew->SetMarkerStyle(20);
+    hold->SetMarkerStyle(20);
+    hold->SetMarkerSize(1);
     hnew->SetLineColor(kBlue);
     hnew->SetMarkerColor(kBlue);
     hnew->SetMarkerStyle(24);
+    hnew->SetMarkerSize(1);
     hnew->SetLineStyle(2);
     c.cd(1);
     c.cd(1)->SetTopMargin(0);
