@@ -141,7 +141,8 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     // ...... (M)
 
-    m_h_Mweights = 0;  // to be implemented. Potentially useful, eg. QCD/EW K-factors
+    m_h_Mweights =
+        0;  // to be implemented. Potentially useful, eg. QCD/EW K-factors
     sss = (TH1 *)weightsFile->Get((m_source + "/m" + bname).c_str());
     ddd = (TH1 *)weightsFile->Get((m_target + "/m" + bname).c_str());
 
@@ -168,8 +169,10 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
     // ...... (pT,y)
 
     m_h_PtYweights.clear();
-    m_h_PtY_source = (TH2 *)weightsFile->Get((m_source + "/pty" + bname).c_str());
-    m_h_PtY_target = (TH2 *)weightsFile->Get((m_target + "/pty" + bname).c_str());
+    m_h_PtY_source =
+        (TH2 *)weightsFile->Get((m_source + "/pty" + bname).c_str());
+    m_h_PtY_target =
+        (TH2 *)weightsFile->Get((m_target + "/pty" + bname).c_str());
 
     if (m_h_PtY_source && m_h_PtY_target && m_mode == Dim2_pTY) {
 

@@ -31,7 +31,8 @@ class AiMoments {
    private:
     vector<double> m_Corr;
 
-    vector<TProfile*> aimomTruthCS_vs_pt, aimomTruthCS_vs_y, aimomTruthZD_vs_pt, aimomTruthZD_vs_y;
+    vector<TProfile*> aimomTruthCS_vs_pt, aimomTruthCS_vs_y, aimomTruthZD_vs_pt,
+        aimomTruthZD_vs_y;
     vector<TProfile2D*> aimomTruthCS_vs_pty, aimomTruthZD_vs_pty;
 
     TH2D *m_yvspt, *m_yvsm;

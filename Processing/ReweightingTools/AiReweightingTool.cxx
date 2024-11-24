@@ -65,7 +65,7 @@ AiReweightingTool::AiReweightingTool(
 
     TH1 *buffersource, *buffertarget;
     bool NoNLOTerms = false;
-    //bool NoNLOTerms = true;
+    // bool NoNLOTerms = true;
     std::stringstream ss;
     for (unsigned int ivariable = 0; ivariable < varnames.size(); ivariable++) {
 
@@ -106,20 +106,20 @@ AiReweightingTool::AiReweightingTool(
                 }
 
                 if (buffersource && buffertarget) {
-		  
+
                     m_h_aimom_source.push_back(buffersource);
                     m_h_aimom_source.back()->SetDirectory(gROOT);
                     m_h_aimom_target.push_back(buffertarget);
                     m_h_aimom_target.back()->SetDirectory(gROOT);
 
-		    //cout << m_h_aimom_source.size() << " " << buffersource->GetName() << " " << m_h_aimom_target.size() << " " << buffertarget->GetName() << endl;
-		    
+                    // cout << m_h_aimom_source.size() << " " <<
+                    // buffersource->GetName() << " " << m_h_aimom_target.size()
+                    // << " " << buffertarget->GetName() << endl;
                 }
-		
             }
         }
 
-	//	cout << isok << " " << ivariable << " " << m_ipolvar << endl;
+        //	cout << isok << " " << ivariable << " " << m_ipolvar << endl;
 
         if (isok && m_ipolvar == -99) {
             m_ipolvar = ivariable;
@@ -178,7 +178,7 @@ double AiReweightingTool::GetPolarisationWeight(
     }
 
     //    cout << "boson " << boson << " ipolvar " << m_ipolvar << endl;
-    
+
     int bin_source = 0, bin_target = 0, binx = 0, biny = 0;
 
     double ayGen = yGen;
@@ -239,7 +239,7 @@ double AiReweightingTool::GetPolarisationWeight(
 
         sstr.str("");
         sstr << imom;
-	//        if (m_runoverai == 5 && imom == 5) {
+        //        if (m_runoverai == 5 && imom == 5) {
         if (imom == 5) {
             ai_source[5] = 0;
             ai_source[6] = 0;
@@ -261,8 +261,9 @@ double AiReweightingTool::GetPolarisationWeight(
 
         } else {
 
-	  //	  cout << boson << " " << m_runoverai << " " << imom << " " << boson * m_runoverai + imom << endl;
-	  
+            //	  cout << boson << " " << m_runoverai << " " << imom << " " <<
+            //boson * m_runoverai + imom << endl;
+
             if (!m_interpolateAi) {
                 ai_source[imom] =
                     m_h_aimom_source[boson * m_runoverai + imom]->GetBinContent(

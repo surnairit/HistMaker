@@ -18,12 +18,13 @@ bool AiMoments::Execute(TLorentzVector lep1, int type1, TLorentzVector lep2,
                         int type2, int qtype1, int qtype2, double ebeam,
                         double weight) {
 
-  //  cout << "AiMom Exec " << lep1.Pt() << " " << lep2.Pt() << " " << ebeam << endl;
-  
+    //  cout << "AiMom Exec " << lep1.Pt() << " " << lep2.Pt() << " " << ebeam
+    //  << endl;
+
     TLorentzVector boson = lep1 + lep2;
-    if(boson.M()<1.)
-      return false;
-    
+    if (boson.M() < 1.)
+        return false;
+
     if (type1 > 0 && type2 < 0) {
         m_ptlp->Fill(lep1.Pt(), weight);
         m_ptlm->Fill(lep2.Pt(), weight);
@@ -40,7 +41,8 @@ bool AiMoments::Execute(TLorentzVector lep1, int type1, TLorentzVector lep2,
 
     double costhcs, phics;
     vector<double> aimomcs;
-    TLVUtils::getCSFAngles(lep1, ((type1 > 0) ? -1 : 1), lep2, ebeam, costhcs, phics);
+    TLVUtils::getCSFAngles(lep1, ((type1 > 0) ? -1 : 1), lep2, ebeam, costhcs,
+                           phics);
     TLVUtils::getAiPolynoms(costhcs, phics, aimomcs);
 
     // std::cout << std::endl << "AiMon Execute" << std::endl;
@@ -57,7 +59,7 @@ bool AiMoments::Execute(TLorentzVector lep1, int type1, TLorentzVector lep2,
     // std::cout << " - phi   = " << phics << std::endl;
     // for(int i=0; i<8; i++)
     //   std::cout << " - aimom " << i << " = " << aimomcs[i] << std::endl;
-    
+
     // Z Direction (ZD)
 
     double costhzd, phizd;
@@ -71,8 +73,7 @@ bool AiMoments::Execute(TLorentzVector lep1, int type1, TLorentzVector lep2,
     // std::cout << " - phi   = " << phizd << std::endl;
     // for(int i=0; i<8; i++)
     //   std::cout << " - aimom " << i << " = " << aimomzd[i] << std::endl;
-    
-    
+
     // fill
 
     m_costhcs_vs_pt->Fill(boson.Pt(), costhcs, weight);
@@ -91,10 +92,12 @@ bool AiMoments::Execute(TLorentzVector lep1, int type1, TLorentzVector lep2,
         aimomTruthZD_vs_pt.at(ii)->Fill(
             boson.Pt(), m_Corr.at(ii) * aimomzd[ii] + A0shift, weight);
 
-        aimomTruthCS_vs_y.at(ii)->Fill(
-            fabs(boson.Rapidity()), m_Corr.at(ii) * aimomcs[ii] + A0shift, weight);
-        aimomTruthZD_vs_y.at(ii)->Fill(
-            fabs(boson.Rapidity()), m_Corr.at(ii) * aimomzd[ii] + A0shift, weight);
+        aimomTruthCS_vs_y.at(ii)->Fill(fabs(boson.Rapidity()),
+                                       m_Corr.at(ii) * aimomcs[ii] + A0shift,
+                                       weight);
+        aimomTruthZD_vs_y.at(ii)->Fill(fabs(boson.Rapidity()),
+                                       m_Corr.at(ii) * aimomzd[ii] + A0shift,
+                                       weight);
 
         aimomTruthCS_vs_pty.at(ii)->Fill(fabs(boson.Rapidity()), boson.Pt(),
                                          m_Corr.at(ii) * aimomcs[ii] + A0shift,
@@ -173,43 +176,51 @@ bool AiMoments::Initialize() {
     int nqtbins = 66;
     vector<double> qtbins;
     qtbins.push_back(0.);
-    for(int i=0; i<nqtbins; i++)
-      qtbins.push_back(2.5+i*97.5/(nqtbins-1));
+    for (int i = 0; i < nqtbins; i++)
+        qtbins.push_back(2.5 + i * 97.5 / (nqtbins - 1));
 
     int nqtfine = 200;
     vector<double> qtfine;
-    for(int i=0; i<=nqtfine; i++)
-      qtfine.push_back(i*100./nqtfine);
+    for (int i = 0; i <= nqtfine; i++)
+        qtfine.push_back(i * 100. / nqtfine);
 
     int nmbins = 5;
     double mbins[6] = {1., 70., 80.4, 90., 160., 260.};
 
-    int nybins =28;
+    int nybins = 28;
     vector<double> ybins;
-    for(int i=0; i<=nybins; i++)
-      ybins.push_back(i*5.6/nybins);
+    for (int i = 0; i <= nybins; i++)
+        ybins.push_back(i * 5.6 / nybins);
 
     int ncosbins = 50;
     vector<double> cosbins;
-    for(int i=0; i<=ncosbins; i++)
-      cosbins.push_back(-1+i*2./ncosbins);
+    for (int i = 0; i <= ncosbins; i++)
+        cosbins.push_back(-1 + i * 2. / ncosbins);
 
     int nphibins = 50;
     vector<double> phibins;
-    for(int i=0; i<=nphibins; i++)
-      phibins.push_back(-TMath::Pi()+i*2*TMath::Pi()/nphibins);
-    
+    for (int i = 0; i <= nphibins; i++)
+        phibins.push_back(-TMath::Pi() + i * 2 * TMath::Pi() / nphibins);
+
     // Initializing truth plots
     stringstream sstr, tit;
 
-    m_costhcs_vs_pt  = new TH2D("m_costhcs_vs_pt",  "m_costhcs_vs_pt",  nqtbins, &qtbins[0],  100, -1., 1.);
-    m_phics_vs_pt    = new TH2D("m_phics_vs_pt",    "m_phics_vs_pt",    nqtbins, &qtbins[0],  100, -TMath::Pi(), TMath::Pi());
+    m_costhcs_vs_pt = new TH2D("m_costhcs_vs_pt", "m_costhcs_vs_pt", nqtbins,
+                               &qtbins[0], 100, -1., 1.);
+    m_phics_vs_pt = new TH2D("m_phics_vs_pt", "m_phics_vs_pt", nqtbins,
+                             &qtbins[0], 100, -TMath::Pi(), TMath::Pi());
 
-    m_costhcs_vs_y   = new TH2D("m_costhcs_vs_y",   "m_costhcs_vs_y",    nybins,  &ybins[0],  100, -1., 1.);
-    m_phics_vs_y     = new TH2D("m_phics_vs_y",      "m_phics_vs_y",     nybins,  &ybins[0],  100, -TMath::Pi(), TMath::Pi());
+    m_costhcs_vs_y = new TH2D("m_costhcs_vs_y", "m_costhcs_vs_y", nybins,
+                              &ybins[0], 100, -1., 1.);
+    m_phics_vs_y = new TH2D("m_phics_vs_y", "m_phics_vs_y", nybins, &ybins[0],
+                            100, -TMath::Pi(), TMath::Pi());
 
-    m_costhcs_vs_pty = new TH3D("m_costhcs_vs_pty", "m_costhcs_vs_pty", nqtbins, &qtbins[0], nybins, &ybins[0], ncosbins, &cosbins[0]);
-    m_phics_vs_pty   = new TH3D("m_phics_vs_pty", "m_phics_vs_pty",     nqtbins, &qtbins[0], nybins, &ybins[0], nphibins, &phibins[0]);
+    m_costhcs_vs_pty =
+        new TH3D("m_costhcs_vs_pty", "m_costhcs_vs_pty", nqtbins, &qtbins[0],
+                 nybins, &ybins[0], ncosbins, &cosbins[0]);
+    m_phics_vs_pty =
+        new TH3D("m_phics_vs_pty", "m_phics_vs_pty", nqtbins, &qtbins[0],
+                 nybins, &ybins[0], nphibins, &phibins[0]);
 
     for (unsigned int ii = 0; ii < 8; ii++) {
 
@@ -217,21 +228,25 @@ bool AiMoments::Initialize() {
         tit.str("");
         sstr << "a" << ii << "TruthCS_vs_pt";
         tit << "; p_{T}^{W,Z} [GeV]; A_{" << ii << "}";
-        aimomTruthCS_vs_pt.push_back( new TProfile(sstr.str().c_str(), tit.str().c_str(), 100, 0, 100) );
+        aimomTruthCS_vs_pt.push_back(
+            new TProfile(sstr.str().c_str(), tit.str().c_str(), 100, 0, 100));
         aimomTruthCS_vs_pt.back()->Sumw2();
 
         sstr.str("");
         tit.str("");
         sstr << "a" << ii << "TruthCS_vs_y";
         tit << "; y_{W,Z}; A_{" << ii << "}";
-        aimomTruthCS_vs_y.push_back( new TProfile(sstr.str().c_str(), tit.str().c_str(), 56, 0., 5.6) );
+        aimomTruthCS_vs_y.push_back(
+            new TProfile(sstr.str().c_str(), tit.str().c_str(), 56, 0., 5.6));
         aimomTruthCS_vs_y.back()->Sumw2();
 
         sstr.str("");
         tit.str("");
         sstr << "a" << ii << "TruthCS_vs_pty";
         tit << "; y_{W,Z}; p_{T}^{W,Z} [GeV]; A_{" << ii << "}";
-        aimomTruthCS_vs_pty.push_back( new TProfile2D(sstr.str().c_str(), tit.str().c_str(), nybins, &ybins[0], nqtbins, &qtbins[0]) );
+        aimomTruthCS_vs_pty.push_back(
+            new TProfile2D(sstr.str().c_str(), tit.str().c_str(), nybins,
+                           &ybins[0], nqtbins, &qtbins[0]));
         aimomTruthCS_vs_pty.back()->Sumw2();
         aimomTruthCS_vs_pty.back()->SetOption("colZ");
 
@@ -239,21 +254,25 @@ bool AiMoments::Initialize() {
         tit.str("");
         sstr << "a" << ii << "TruthZD_vs_pt";
         tit << "; p_{T}^{W,Z} [GeV]; A_{" << ii << "}";
-        aimomTruthZD_vs_pt.push_back( new TProfile(sstr.str().c_str(), tit.str().c_str(), 100, 0, 100) );
+        aimomTruthZD_vs_pt.push_back(
+            new TProfile(sstr.str().c_str(), tit.str().c_str(), 100, 0, 100));
         aimomTruthZD_vs_pt.back()->Sumw2();
 
         sstr.str("");
         tit.str("");
         sstr << "a" << ii << "TruthZD_vs_y";
         tit << "; y_{W,Z}; A_{" << ii << "}";
-        aimomTruthZD_vs_y.push_back( new TProfile(sstr.str().c_str(), tit.str().c_str(), 56, 0., 5.6) );
+        aimomTruthZD_vs_y.push_back(
+            new TProfile(sstr.str().c_str(), tit.str().c_str(), 56, 0., 5.6));
         aimomTruthZD_vs_y.back()->Sumw2();
 
         sstr.str("");
         tit.str("");
         sstr << "a" << ii << "TruthZD_vs_pty";
         tit << "; y_{W,Z}; p_{T}^{W,Z} [GeV]; A_{" << ii << "}";
-        aimomTruthZD_vs_pty.push_back( new TProfile2D(sstr.str().c_str(), tit.str().c_str(), nybins, &ybins[0], nqtbins, &qtbins[0]) );
+        aimomTruthZD_vs_pty.push_back(
+            new TProfile2D(sstr.str().c_str(), tit.str().c_str(), nybins,
+                           &ybins[0], nqtbins, &qtbins[0]));
         aimomTruthZD_vs_pty.back()->Sumw2();
         aimomTruthZD_vs_pty.back()->SetOption("colZ");
     }
@@ -277,13 +296,17 @@ bool AiMoments::Initialize() {
     m_mass->Sumw2();
     m_pt = new TH1D("pt", "pt; p_{T}^{W,Z} [GeV]", 200, 0, 100);
     m_pt->Sumw2();
-    m_yvspt = new TH2D("yvspt", "yvspt; p_{T}^{W,Z} [GeV]; y_{W,Z}", nqtfine, &qtfine[0], nybins, &ybins[0]);
+    m_yvspt = new TH2D("yvspt", "yvspt; p_{T}^{W,Z} [GeV]; y_{W,Z}", nqtfine,
+                       &qtfine[0], nybins, &ybins[0]);
     m_yvspt->SetOption("colZ");
     m_yvspt->Sumw2();
-    m_yvsm = new TH2D("yvsm", "yvsm; m_{W,Z} [GeV]; y_{W,Z}", 200, 0, 200, 28, 0, 5.6);
+    m_yvsm = new TH2D("yvsm", "yvsm; m_{W,Z} [GeV]; y_{W,Z}", 200, 0, 200, 28,
+                      0, 5.6);
     m_yvsm->SetOption("colZ");
     m_yvsm->Sumw2();
-    m_yvsptvsm = new TH3D("yvsptvsm", "yvsptvsm; m_{W,Z} [GeV]; p_{T}^{W,Z} [GeV]; y_{W,Z}", nmbins, &mbins[0], nqtfine, &qtfine[0], nybins, &ybins[0]);
+    m_yvsptvsm = new TH3D(
+        "yvsptvsm", "yvsptvsm; m_{W,Z} [GeV]; p_{T}^{W,Z} [GeV]; y_{W,Z}",
+        nmbins, &mbins[0], nqtfine, &qtfine[0], nybins, &ybins[0]);
     m_yvsptvsm->Sumw2();
 
     // m_ptfid_inc    = new TH1D("ptfid_inc", "ptfid_inc; p_{T}^{Z} [GeV]", 26,
