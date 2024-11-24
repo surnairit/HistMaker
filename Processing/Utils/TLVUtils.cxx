@@ -165,9 +165,6 @@ void getCSFAngles(const TLorentzVector &lep1, const int &charge1,
     costh /= (boson.Mag() * boson.Pz());
     costh /= TMath::Sqrt(boson.Mag2() + boson.Pt() * boson.Pt());
 
-    if(costh>1) costh=1.;
-    if(costh<-1) costh=-1.;
-    
     TVector3 boostV = -boson.BoostVector();
     TLorentzVector lep1_boosted = (charge1 < 0) ? lep1 : lep2;
     lep1_boosted.Boost(boostV);
@@ -188,10 +185,8 @@ void getCSFAngles(const TLorentzVector &lep1, const int &charge1,
     xAxis = yAxis.Cross(CSAxis);
     xAxis = xAxis.Unit();
 
-    phi = TMath::ATan2(lep1_boosted.Vect() * yAxis, lep1_boosted.Vect() * xAxis);
-
-    //    std::cout << TMath::ACos(CSAxis) << std::endl;
-    
+    phi =
+        TMath::ATan2(lep1_boosted.Vect() * yAxis, lep1_boosted.Vect() * xAxis);
 }
 
 void getProjections(const TLorentzVector &proj, const TLorentzVector &axis,
