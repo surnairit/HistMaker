@@ -9,8 +9,11 @@ LHAPDFHelper lh;
 
 vector<TH1*> getHistVariations(TFile* f, string hdir, string hname, string pattern) {
 
+  
   TH1* hnom = (TH1*) f->Get((hdir+"/"+hname).c_str());
 
+  cout << hdir << " " << hnom << endl;
+  
   f->cd((hdir+"_WeightVariations").c_str());
   TList* list = gDirectory->GetListOfKeys() ;
   TIter next(list) ;
@@ -21,7 +24,8 @@ vector<TH1*> getHistVariations(TFile* f, string hdir, string hname, string patte
     
     string histoname = key->GetName();
 
-    if (histoname.find(hname)==std::string::npos)
+    //    if (histoname.find(hname)==std::string::npos)
+    if (histoname.find(hname)!=0)
       continue;
     
     if (histoname.find(pattern)==std::string::npos)
@@ -168,10 +172,10 @@ void getHistPosError(TH1* hnom, vector<TH1*> hvar, TH1* herr, VariationType vtyp
     vector<double> verr;
     for(unsigned int j=0; j<hvar.size(); j++) {
       verr.push_back( hvar[j]->GetBinContent(i) );
-      cout << j << " " << verr[j] << endl;
+      //      cout << j << " " << verr[j] << endl;
     }
-    double err = getPosError(0, verr, kOffset, scale);
-    cout << err << endl;
+    double err = getPosError(hnom->GetBinContent(i), verr, kOffset, scale);
+    //    cout << "tot pos " << err << endl;
 
     herr->SetBinContent(i,hnom->GetBinContent(i)+err);
 
@@ -210,12 +214,12 @@ void getHistNegError(TH1* hnom, vector<TH1*> hvar, TH1* herr, VariationType vtyp
     vector<double> verr;
     for(unsigned int j=0; j<hvar.size(); j++) {
       verr.push_back( hvar[j]->GetBinContent(i) );
-      cout << j << " " << verr[j] << endl;
+      //      cout << j << " " << verr[j] << endl;
     }
-    double err = getNegError(0, verr, kOffset, scale);
-    cout << err << endl;
+    double err = getNegError(hnom->GetBinContent(i), verr, kOffset, scale);
+    //    cout << "tot neg " << err << endl;
 
-    herr->SetBinContent(i,hnom->GetBinContent(i)+err);
+    herr->SetBinContent(i,hnom->GetBinContent(i)-err);
 
   }
 
