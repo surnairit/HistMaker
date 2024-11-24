@@ -8,11 +8,15 @@ void drawHistos(TCanvas& c, TH1* hold, TH1* hnew, string pdfname) {
     hold->SetTitle((hold->GetName() + string(" old")).c_str());
     hnew->SetTitle((hnew->GetName() + string(" new")).c_str());
     hold->SetLineColor(kRed);
-    hnew->SetLineColor(kGreen);
+    hold->SetMarkerColor(kRed);
+    hnew->SetMarkerStyle(20);
+    hnew->SetLineColor(kBlue);
+    hnew->SetMarkerColor(kBlue);
+    hnew->SetMarkerStyle(24);
+    hnew->SetLineStyle(2);
     c.cd(1);
     c.cd(1)->SetTopMargin(0);
     hold->Draw();
-    hnew->SetLineStyle(2);
     hnew->Draw("same");
     c.cd(1)->BuildLegend();
     c.cd(2);
@@ -47,7 +51,7 @@ int validation(string newname, string oldname, string dirname, string pdfname,
         cout << "Histogram comparisons:" << endl;
         cout << " - " << setw(40) << oldCF->GetName() << "   "
              << (newCF->GetSumOfWeights() / oldCF->GetSumOfWeights()) * 100.
-             << " %" << endl;
+             << " %     iok = " << iok << endl;
     }
 
     fNew->cd(dirname.c_str());
@@ -69,7 +73,7 @@ int validation(string newname, string oldname, string dirname, string pdfname,
         cout << "Histogram comparisons:" << endl;
         cout << " - " << setw(40) << hOld->GetName() << "   "
              << (hNew->GetSumOfWeights() / hOld->GetSumOfWeights()) * 100.
-             << " %" << endl;
+             << " %     iok = " << iok << endl;
     }
 
     c.Print((pdfname + "]").c_str());
