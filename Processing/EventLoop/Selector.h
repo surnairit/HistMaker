@@ -143,7 +143,7 @@ class Selector {
 
     // ... general debugging
 
-    bool m_DEBUG;
+    int m_DEBUG;
 
    public:
     Selector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,

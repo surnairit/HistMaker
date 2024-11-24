@@ -96,10 +96,13 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     // ... spam
 
-    m_DEBUG = (bool)m_config->getIntParam("DEBUGMUON", 0);
+    m_DEBUG = abs(m_config->getIntParam("DEBUGMUON", 0));
 }
 
 bool MuonSelector::fillSelected() {
+
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
 
     m_treeOut->clearMuons();
 
@@ -121,27 +124,27 @@ bool MuonSelector::fillSelected() {
         bool triggerMatched = (*m_treeIn->mu_trigMatch)[*it];
 
         double pt = (*m_treeIn->mu_pt)[*it];
-        // double eta = (*m_treeIn->mu_eta)[*it];
-        // double phi = (*m_treeIn->mu_phi)[*it];
+        double eta = (*m_treeIn->mu_eta)[*it];
+        double phi = (*m_treeIn->mu_phi)[*it];
         if (m_kinType == MS) {
             pt = (*m_treeIn->mu_mspt)[*it];
-            // eta = (*m_treeIn->mu_uncalib_mseta)[*it];
-            // phi = (*m_treeIn->mu_uncalib_msphi)[*it];
+            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
+            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
         } else if (m_kinType == ID) {
             pt = (*m_treeIn->mu_idpt)[*it];
-            // eta = (*m_treeIn->mu_uncalib_ideta)[*it];
-            // phi = (*m_treeIn->mu_uncalib_idphi)[*it];
+            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
+            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
 
         } else if (m_kinType == CMB_uncalib) {
             pt = (*m_treeIn->mu_uncalib_pt)[*it];
         } else if (m_kinType == MS_uncalib) {
             pt = (*m_treeIn->mu_uncalib_mspt)[*it];
-            // eta = (*m_treeIn->mu_uncalib_mseta)[*it];
-            // phi = (*m_treeIn->mu_uncalib_msphi)[*it];
+            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
+            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
         } else if (m_kinType == ID_uncalib) {
             pt = (*m_treeIn->mu_uncalib_idpt)[*it];
-            // eta = (*m_treeIn->mu_uncalib_ideta)[*it];
-            // phi = (*m_treeIn->mu_uncalib_idphi)[*it];
+            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
+            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
         }
 
         if (m_muonPtSystCP.size() > 0)
@@ -192,8 +195,7 @@ bool MuonSelector::fillSelected() {
         // end: isolation for MJ estimation
 
         TLorentzVector tlv;
-        tlv.SetPtEtaPhiM(pt, (*m_treeIn->mu_eta)[*it], (*m_treeIn->mu_phi)[*it],
-                         105.658);
+        tlv.SetPtEtaPhiM(pt, eta, phi, 105.658);
 
         // isolation for MJ estimation 2/3
         // selObject sel = {(*it), charge, offlineWeight, offlineMCEff,
@@ -249,15 +251,38 @@ bool MuonSelector::fillSelected() {
 
     // ... spam
 
-    if (m_DEBUG) {
+    if (print_debug) {
 
         WHEREAMI();
 
         std::cout << " - Preselected muon candidates (mu_*):" << std::endl;
         for (unsigned int i = 0; i < m_treeIn->mu_pt->size(); i++) {
-            std::cout << "  " << i << "  pT = " << (*m_treeIn->mu_pt)[i]
-                      << "  eta = " << (*m_treeIn->mu_eta)[i]
-                      << "  phi = " << (*m_treeIn->mu_phi)[i]
+            double pt = (*m_treeIn->mu_pt)[i];
+            double eta = (*m_treeIn->mu_eta)[i];
+            double phi = (*m_treeIn->mu_phi)[i];
+            if (m_kinType == MS) {
+                pt = (*m_treeIn->mu_mspt)[i];
+                eta = (*m_treeIn->mu_uncalib_mseta)[i];
+                phi = (*m_treeIn->mu_uncalib_msphi)[i];
+            } else if (m_kinType == ID) {
+                pt = (*m_treeIn->mu_idpt)[i];
+                eta = (*m_treeIn->mu_uncalib_ideta)[i];
+                phi = (*m_treeIn->mu_uncalib_idphi)[i];
+
+            } else if (m_kinType == CMB_uncalib) {
+                pt = (*m_treeIn->mu_uncalib_pt)[i];
+            } else if (m_kinType == MS_uncalib) {
+                pt = (*m_treeIn->mu_uncalib_mspt)[i];
+                eta = (*m_treeIn->mu_uncalib_mseta)[i];
+                phi = (*m_treeIn->mu_uncalib_msphi)[i];
+            } else if (m_kinType == ID_uncalib) {
+                pt = (*m_treeIn->mu_uncalib_idpt)[i];
+                eta = (*m_treeIn->mu_uncalib_ideta)[i];
+                phi = (*m_treeIn->mu_uncalib_idphi)[i];
+            }
+
+            std::cout << "  " << i << "  pT = " << pt << "  eta = " << eta
+                      << "  phi = " << phi
                       << "  removed/replaced : " << (*m_treeIn->mu_inrecoil)[i]
                       << "  ID : " << (*m_treeIn->mu_isTight)[i] << std::endl;
             std::cout << "     Isolation : " << std::endl;
@@ -298,6 +323,9 @@ bool MuonSelector::fillSelected() {
 double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
                                int mode) {
 
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
+
     if (!m_isMC)
         return 1.;
 
@@ -331,7 +359,7 @@ double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
         cout << "    - Isolation :       " << m_isIsolated << endl;
         cout << "    - Trigger matched : " << m_isTriggerMatched << endl;
         cout << "  Applying corresponding scale factors." << endl;
-        if (m_DEBUG)
+        if (print_debug)
             cout << "Cut : " << cut << endl;
 
         m_weightsSet = true;
@@ -421,7 +449,7 @@ double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
     if (m_isTriggerMatched)
         weight *= weightTrig;
 
-    if (m_DEBUG) {
+    if (print_debug) {
 
         WHEREAMI();
 

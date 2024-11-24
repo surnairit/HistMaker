@@ -52,7 +52,7 @@ Selector::Selector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     // ... spam
 
-    m_DEBUG = (bool)m_config->getIntParam("DEBUG");
+    m_DEBUG = abs(m_config->getIntParam("DEBUG"));
 }
 
 Selector::~Selector() {
@@ -222,6 +222,9 @@ bool Selector::checkNdata(int n_obj) {
 
 bool Selector::selectionLoop() {
 
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
+
     if (!fillAll()) {
         WHEREAMI();
         std::cout << "\t fillAll() returned FALSE - shouldn't happen, check!"
@@ -235,7 +238,7 @@ bool Selector::selectionLoop() {
     // Get cut size
     int partmax = 0;
 
-    if (m_DEBUG) {
+    if (print_debug) {
         WHEREAMI();
         std::cout << "  Selector type: " << m_selectorType
                   << "; name: " << m_cutName << "; looping over cuts"
@@ -248,7 +251,7 @@ bool Selector::selectionLoop() {
         //      Run over all particles remaining
         partmax = m_objectTTFs[icut]->GetNdata();
 
-        if (m_DEBUG)
+        if (print_debug)
             std::cout << "  - cut: " << icut
                       << "; description: " << m_objectCuts.getDescription(icut)
                       << "; " << partmax << " instances" << std::endl;
@@ -265,7 +268,7 @@ bool Selector::selectionLoop() {
                 nselObject[icut] += weight;
                 nselObjectSW2[icut] += weight * weight;
 
-                if (m_DEBUG) {
+                if (print_debug) {
                     std::cout << "    Instance nb: " << ipart << " / "
                               << partmax << " -> selected for this cut"
                               << std::endl;
@@ -304,7 +307,7 @@ bool Selector::selectionLoop() {
 
                 if (icut == cutsize - 1) {
 
-                    if (m_DEBUG) {
+                    if (print_debug) {
                         std::cout << "    Instance " << ipart
                                   << " -> fully selected " << std::endl;
                         std::cout << "    Event : " << m_treeIn->RunNumber
@@ -317,7 +320,7 @@ bool Selector::selectionLoop() {
 
             } else {
 
-                if (m_DEBUG)
+                if (print_debug)
                     std::cout << "    Instance " << ipart << " / " << partmax
                               << " -> rejected for this cut" << std::endl;
 

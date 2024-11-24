@@ -43,7 +43,7 @@ class ElectronSelector : public Selector {
     int m_elecCalibSysBinNb;
 
     static int m_counter;
-    bool m_DEBUG;
+    int m_DEBUG;
 };
 
 #endif  // ELECTRONSELECTOR_H

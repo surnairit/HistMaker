@@ -49,7 +49,7 @@ class MuonSelector : public Selector {
     int m_muonSagittaBiasSysBinNb;
 
     static int m_counter;
-    bool m_DEBUG;
+    int m_DEBUG;
 };
 
 #endif  // MUONSELECTOR_H
