@@ -1,0 +1,8 @@
+/sps/atlas/f/fballi/minitree_lowmu_June2024/wz_signal/mc16_5TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.deriv.DAOD_STDM4.e8552_s3238_r10243_p3665/dir_1_1/outTree.root
+/sps/atlas/f/fballi/minitree_lowmu_June2024/wz_signal/mc16_5TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.deriv.DAOD_STDM4.e8552_s3238_r10243_p3665/dir_2_2/outTree.root
+/sps/atlas/f/fballi/minitree_lowmu_June2024/wz_signal/mc16_5TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.deriv.DAOD_STDM4.e8552_s3238_r10243_p3665/dir_3_3/outTree.root
+/sps/atlas/f/fballi/minitree_lowmu_June2024/wz_signal/mc16_5TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.deriv.DAOD_STDM4.e8552_s3238_r10243_p3665/dir_4_4/outTree.root
+/sps/atlas/f/fballi/minitree_lowmu_June2024/wz_signal/mc16_5TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.deriv.DAOD_STDM4.e8552_s3238_r10243_p3665/dir_5_5/outTree.root
+/sps/atlas/f/fballi/minitree_lowmu_June2024/wz_signal/mc16_5TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.deriv.DAOD_STDM4.e8552_s3238_r10243_p3665/dir_6_6/outTree.root
+/sps/atlas/f/fballi/minitree_lowmu_June2024/wz_signal/mc16_5TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.deriv.DAOD_STDM4.e8552_s3238_r10243_p3665/dir_7_7/outTree.root
+/sps/atlas/f/fballi/minitree_lowmu_June2024/wz_signal/mc16_5TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.deriv.DAOD_STDM4.e8552_s3238_r10243_p3665/dir_8_8/outTree.root
