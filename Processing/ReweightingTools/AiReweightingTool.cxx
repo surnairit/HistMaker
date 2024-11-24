@@ -57,7 +57,7 @@ AiReweightingTool::AiReweightingTool(
     std::vector<std::string> polnames;
     polnames.push_back("wminus");
     polnames.push_back("wplus");
-    polnames.push_back("ztight");
+    //    polnames.push_back("ztight");
 
     m_ipolvar = -99;
     m_ainb = 8;
@@ -65,6 +65,7 @@ AiReweightingTool::AiReweightingTool(
 
     TH1 *buffersource, *buffertarget;
     bool NoNLOTerms = false;
+    //bool NoNLOTerms = true;
     std::stringstream ss;
     for (unsigned int ivariable = 0; ivariable < varnames.size(); ivariable++) {
 
@@ -105,15 +106,20 @@ AiReweightingTool::AiReweightingTool(
                 }
 
                 if (buffersource && buffertarget) {
+		  
                     m_h_aimom_source.push_back(buffersource);
                     m_h_aimom_source.back()->SetDirectory(gROOT);
                     m_h_aimom_target.push_back(buffertarget);
                     m_h_aimom_target.back()->SetDirectory(gROOT);
+
+		    //cout << m_h_aimom_source.size() << " " << buffersource->GetName() << " " << m_h_aimom_target.size() << " " << buffertarget->GetName() << endl;
+		    
                 }
+		
             }
         }
 
-        //    cout << isok << " " << ivariable << " " << m_ipolvar << endl;
+	//	cout << isok << " " << ivariable << " " << m_ipolvar << endl;
 
         if (isok && m_ipolvar == -99) {
             m_ipolvar = ivariable;
@@ -171,6 +177,8 @@ double AiReweightingTool::GetPolarisationWeight(
         return 1.;
     }
 
+    //    cout << "boson " << boson << " ipolvar " << m_ipolvar << endl;
+    
     int bin_source = 0, bin_target = 0, binx = 0, biny = 0;
 
     double ayGen = yGen;
@@ -187,14 +195,18 @@ double AiReweightingTool::GetPolarisationWeight(
             biny = TMath::Range(
                 1, m_h_aimom_source[0]->GetYaxis()->GetNbins(),
                 m_h_aimom_source[0]->GetYaxis()->FindBin(ptGen / 1000.));
+
             bin_source = m_h_aimom_source[0]->GetBin(binx, biny);
+
             binx =
                 TMath::Range(1, m_h_aimom_target[0]->GetXaxis()->GetNbins(),
                              m_h_aimom_target[0]->GetXaxis()->FindBin(ayGen));
             biny = TMath::Range(
                 1, m_h_aimom_target[0]->GetYaxis()->GetNbins(),
                 m_h_aimom_target[0]->GetYaxis()->FindBin(ptGen / 1000.));
+
             bin_target = m_h_aimom_target[0]->GetBin(binx, biny);
+
             break;
 
         case 1:  // Pt
@@ -216,9 +228,9 @@ double AiReweightingTool::GetPolarisationWeight(
             break;
     }
 
-    //  cout << m_ipolvar << " " << biny << " " << binx << endl;
-    //  cout << "pt / y  " << ptGen/1000 << " / " << yGen << " == bin (" <<
-    //  bin_source << "," << bin_target << ") " << endl; cout << endl;
+    // cout << m_ipolvar << " " << biny << " " << binx << endl;
+    // cout << "pt / y  " << ptGen/1000 << " / " << yGen << " == bin (" <<
+    //   bin_source << "," << bin_target << ") " << endl; cout << endl;
 
     static std::vector<double> ai_source(m_ainb, 0.);
     static std::vector<double> ai_target(m_ainb, 0.);
@@ -227,7 +239,8 @@ double AiReweightingTool::GetPolarisationWeight(
 
         sstr.str("");
         sstr << imom;
-        if (m_runoverai == 5 && imom == 5) {
+	//        if (m_runoverai == 5 && imom == 5) {
+        if (imom == 5) {
             ai_source[5] = 0;
             ai_source[6] = 0;
             ai_source[7] = 0;
@@ -248,6 +261,8 @@ double AiReweightingTool::GetPolarisationWeight(
 
         } else {
 
+	  //	  cout << boson << " " << m_runoverai << " " << imom << " " << boson * m_runoverai + imom << endl;
+	  
             if (!m_interpolateAi) {
                 ai_source[imom] =
                     m_h_aimom_source[boson * m_runoverai + imom]->GetBinContent(
@@ -275,12 +290,12 @@ double AiReweightingTool::GetPolarisationWeight(
     // cout << " - Ai : " << endl;
     // for(unsigned int imom = 0; imom < m_ainb; imom++)
     //   cout << "   " << imom << " " << ai_source[imom] << " / " <<
-    //   ai_target[imom] << endl;
+    // 	ai_target[imom] << endl;
     // cout << " - polynoms : " << endl;
     // for(unsigned int imom = 0; imom < m_ainb; imom++)
     //   cout << "   " << imom << " " << aimom[imom] << endl;
     // cout << " - weight : " << target/source << " = " << target << " / " <<
-    // source << endl;
+    //   source << endl;
 
     // calculated cross section should in principle be positive!
     if (source < 0.)

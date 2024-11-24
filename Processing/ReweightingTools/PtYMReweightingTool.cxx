@@ -91,9 +91,12 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     // ... 1D pT, Y and M histograms
 
+    // ...... (pT)
+
     m_h_Ptweights = 0;
     TH1 *sss = (TH1 *)weightsFile->Get((m_source + "/pt" + bname).c_str());
     TH1 *ddd = (TH1 *)weightsFile->Get((m_target + "/pt" + bname).c_str());
+
     if (sss && ddd && m_mode == Dim1_pT) {
 
         sss->Scale(1. / sss->Integral(0, -1));
@@ -112,9 +115,12 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
         exit(10);
     }
 
+    // ...... (y)
+
     m_h_Yweights = 0;
     sss = (TH1 *)weightsFile->Get((m_source + "/y" + bname).c_str());
     ddd = (TH1 *)weightsFile->Get((m_target + "/y" + bname).c_str());
+
     if (sss && ddd && m_mode == Dim1_Y) {
 
         sss->Scale(1. / sss->Integral(0, -1));
@@ -133,10 +139,12 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
         exit(10);
     }
 
-    m_h_Mweights =
-        0;  // to be implemented. Potentially useful, eg. QCD/EW K-factors
+    // ...... (M)
+
+    m_h_Mweights = 0;  // to be implemented. Potentially useful, eg. QCD/EW K-factors
     sss = (TH1 *)weightsFile->Get((m_source + "/m" + bname).c_str());
     ddd = (TH1 *)weightsFile->Get((m_target + "/m" + bname).c_str());
+
     if (sss && ddd && m_mode == Dim1_M) {
 
         sss->Scale(1. / sss->Integral(0, -1));
@@ -160,13 +168,10 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
     // ...... (pT,y)
 
     m_h_PtYweights.clear();
-    m_h_PtY_source =
-        (TH2 *)weightsFile->Get((m_source + "/pty" + bname).c_str());
-    m_h_PtY_target =
-        (TH2 *)weightsFile->Get((m_target + "/pty" + bname).c_str());
+    m_h_PtY_source = (TH2 *)weightsFile->Get((m_source + "/pty" + bname).c_str());
+    m_h_PtY_target = (TH2 *)weightsFile->Get((m_target + "/pty" + bname).c_str());
 
-    if (m_h_PtY_source && m_h_PtY_target &&
-        (m_mode == Dim1_pTvsY || m_mode == Dim2_pTY)) {
+    if (m_h_PtY_source && m_h_PtY_target && m_mode == Dim2_pTY) {
 
         m_h_PtY_source->Scale(1. / m_h_PtY_source->Integral(0, -1, 0, -1));
         m_h_PtY_target->Scale(1. / m_h_PtY_target->Integral(0, -1, 0, -1));
@@ -174,38 +179,11 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
                   << m_h_PtY_source->Integral(0, -1, 0, -1) << " / "
                   << m_h_PtY_target->Integral(0, -1, 0, -1) << std::endl;
 
-        TH1 *test_source;
-        TH1 *test_target;
-        stringstream buf;
-
-        for (int ibin = 1; ibin <= m_h_PtY_source->GetNbinsY(); ibin++) {
-
-            buf.str("");
-            buf << "proj_source_wminus_" << ibin << endl;
-            test_source = (TH1 *)m_h_PtY_source->ProjectionX(buf.str().c_str(),
-                                                             ibin, ibin);
-            if (m_mode == Dim1_pTvsY) {
-                test_source->Scale(1 / test_source->Integral(0, -1));
-            }
-
-            buf.str("");
-            buf << "proj_target_wminus_" << ibin << endl;
-            test_target = (TH1 *)m_h_PtY_target->ProjectionX(buf.str().c_str(),
-                                                             ibin, ibin);
-            if (m_mode == Dim1_pTvsY) {
-                test_target->Scale(1 / test_target->Integral(0, -1));
-            }
-
-            m_h_PtYweights.push_back(test_target);
-            m_h_PtYweights.back()->Divide(test_source);
-            m_h_PtYweights.back()->SetDirectory(gROOT);
-        }
-
         m_h_PtY_source->SetDirectory(gROOT);
         m_h_PtY_target->SetDirectory(gROOT);
         m_h_PtY_target->Divide(m_h_PtY_source);
 
-    } else if (m_mode == Dim1_pTvsY || m_mode == Dim2_pTY) {
+    } else if (m_mode == Dim2_pTY) {
         std::cout << " Histogram(s) " << m_source + "/pty" + bname << " or "
                   << m_target + "/pty" + bname << " not found. Exiting!!"
                   << std::endl;
