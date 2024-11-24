@@ -510,7 +510,8 @@ double TruthSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
             m_aiReweightingTool->SetAiList(aiListZ);
             weight_truth *= m_aiReweightingTool->GetPolarisationWeightZ(
                 m_treeOut->genLeptons_tlv[0], m_treeOut->genLeptons_tlv[1],
-                ((m_treeOut->genLeptons_type[0] > 0) ? -1 : 1), m_sqrts * 1e6 / 2.);
+                ((m_treeOut->genLeptons_type[0] > 0) ? -1 : 1),
+                m_sqrts * 1e6 / 2.);
         } else if (m_isMCWp && m_treeOut->genLeptons_tlv.size() != 0 &&
                    m_treeOut->genNeutrinos_tlv.size() != 0) {
             const int cLepPlusCarge = 1;
