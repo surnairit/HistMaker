@@ -262,7 +262,7 @@ double AiReweightingTool::GetPolarisationWeight(
         } else {
 
             //	  cout << boson << " " << m_runoverai << " " << imom << " " <<
-            //boson * m_runoverai + imom << endl;
+            // boson * m_runoverai + imom << endl;
 
             if (!m_interpolateAi) {
                 ai_source[imom] =
