@@ -21,18 +21,22 @@ for f in args.input:
     else:
         lines = []
         with open(f) as file:
-            lines = files.readlines()
+            lines = file.readlines()
         for l in lines:
             l = l.strip()
             if len(l) == 0: continue
-            if l.startswidth('#'): continue
-            tch.Add(l)
+            if l.startswith('#'): continue
+            tf = ROOT.TFile.Open(l)
+            if tf.Get(args.treename):
+                tch.Add(l)
+            else:
+                print("Could not find tree " + args.treename + " in file " + l)
 
 # the data frame
 df = ROOT.RDataFrame(tch)
 
 # progress bar
-ROOT.RDF.Experimental.AddProgressBar(df)
+#  ROOT.RDF.Experimental.AddProgressBar(df)
 
 # sanity check on the variables
 vars_toprint = []
