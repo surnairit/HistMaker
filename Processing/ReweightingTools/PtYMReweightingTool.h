@@ -64,7 +64,7 @@ class PtYMReweightingTool {
         m_interpolate = in;
         cout << "PtYM Reweighting : m_interpolate = " << m_interpolate << endl;
     }
-  
+
    private:
     // initialization parameters
     bool m_interpolate, m_useAbsY, m_useNorm;

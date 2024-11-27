@@ -92,7 +92,8 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
               << std::endl;
     std::cout << "  UseNorm:                         " << m_useNorm
               << std::endl;
-    std::cout << "  Interpolate:                     " << m_interpolate << std::endl;
+    std::cout << "  Interpolate:                     " << m_interpolate
+              << std::endl;
     std::cout << "  Check integrals" << std::endl;
 
     // Initialize histogram pointers
@@ -268,13 +269,14 @@ double PtYMReweightingTool::GetPtWeight(double ptGen) const {
         return 1.;
 
     double weight;
-    if(!m_interpolate) {
-      int bin = m_h_Ptweights->FindBin(ptGen/1000.);  // weight histo is in GeV
-      weight = m_h_Ptweights->GetBinContent(bin);
+    if (!m_interpolate) {
+        int bin =
+            m_h_Ptweights->FindBin(ptGen / 1000.);  // weight histo is in GeV
+        weight = m_h_Ptweights->GetBinContent(bin);
     } else {
-      weight = m_h_Ptweights->Interpolate(ptGen/1000.);      
+        weight = m_h_Ptweights->Interpolate(ptGen / 1000.);
     }
-    
+
     return weight;
 }
 
@@ -291,22 +293,24 @@ double PtYMReweightingTool::GetPtYWeight(double mGen, double ptGen,
 
     if (m_mode == Dim2_pTY) {
 
-      if(!m_interpolate) {
-        unsigned int bin_source = m_h_PtY_source->FindBin(ptGen/1000., ayGen);
-        weight = m_h_PtY_target->GetBinContent(bin_source);
-      } else {
-	weight = m_h_PtY_target->Interpolate(ptGen/1000., ayGen);
-      }
-      
+        if (!m_interpolate) {
+            unsigned int bin_source =
+                m_h_PtY_source->FindBin(ptGen / 1000., ayGen);
+            weight = m_h_PtY_target->GetBinContent(bin_source);
+        } else {
+            weight = m_h_PtY_target->Interpolate(ptGen / 1000., ayGen);
+        }
+
     } else if (m_mode == Dim3_pTYM) {
 
-      if(!m_interpolate) {
-        unsigned int bin_source =
-            m_h_PtYM_source->FindBin(mGen/1000., ptGen/1000., ayGen);
-        weight = m_h_PtYM_target->GetBinContent(bin_source);
-      } else {
-	weight = m_h_PtYM_target->Interpolate(mGen/1000.,ptGen/1000., ayGen);
-      }
+        if (!m_interpolate) {
+            unsigned int bin_source =
+                m_h_PtYM_source->FindBin(mGen / 1000., ptGen / 1000., ayGen);
+            weight = m_h_PtYM_target->GetBinContent(bin_source);
+        } else {
+            weight = m_h_PtYM_target->Interpolate(mGen / 1000., ptGen / 1000.,
+                                                  ayGen);
+        }
     }
 
     if (weight <= 0 || weight > 100. || TMath::IsNaN(weight))
@@ -327,22 +331,22 @@ double PtYMReweightingTool::GetRapidityWeight(double mGen, double yGen) {
 
     if (m_mode == Dim1_Y) {
 
-      if(!m_interpolate) {
-        unsigned int bin_source = m_h_Yweights->FindBin(ayGen);
-        weight = m_h_Yweights->GetBinContent(bin_source);
-      } else {
-        weight = m_h_Yweights->Interpolate(ayGen);
-      }
-      
+        if (!m_interpolate) {
+            unsigned int bin_source = m_h_Yweights->FindBin(ayGen);
+            weight = m_h_Yweights->GetBinContent(bin_source);
+        } else {
+            weight = m_h_Yweights->Interpolate(ayGen);
+        }
+
     } else if (m_mode == Dim2_YM) {
 
-      if(!m_interpolate) {
-        unsigned int bin_source = m_h_YM_source->FindBin(mGen / 1000, ayGen);
-        weight = m_h_YM_target->GetBinContent(bin_source);
-      } else {
-        weight = m_h_YM_target->Interpolate(mGen / 1000., ayGen);
-      }
-
+        if (!m_interpolate) {
+            unsigned int bin_source =
+                m_h_YM_source->FindBin(mGen / 1000, ayGen);
+            weight = m_h_YM_target->GetBinContent(bin_source);
+        } else {
+            weight = m_h_YM_target->Interpolate(mGen / 1000., ayGen);
+        }
     }
 
     if (weight <= 0 || weight > 100. || TMath::IsNaN(weight))
@@ -364,73 +368,74 @@ double PtYMReweightingTool::GetWeight(double mGen, double ptGen, double yGen) {
         if (!m_h_Ptweights)
             return weight;
 
-	if(!m_interpolate) {
-	  int bin = m_h_Ptweights->FindBin(ptGen / 1000.);
-	  weight = m_h_Ptweights->GetBinContent(bin);
-	} else {
-	  weight = m_h_Ptweights->Interpolate(ptGen/1000.);
-	}
+        if (!m_interpolate) {
+            int bin = m_h_Ptweights->FindBin(ptGen / 1000.);
+            weight = m_h_Ptweights->GetBinContent(bin);
+        } else {
+            weight = m_h_Ptweights->Interpolate(ptGen / 1000.);
+        }
 
     } else if (m_mode == Dim1_Y) {
 
         if (!m_h_Yweights)
             return weight;
 
-	if(!m_interpolate) {
-	  int bin = m_h_Yweights->FindBin(ayGen);
-	  weight = m_h_Yweights->GetBinContent(bin);
-	} else {
-	  weight = m_h_Yweights->Interpolate(ayGen);
-	}	
+        if (!m_interpolate) {
+            int bin = m_h_Yweights->FindBin(ayGen);
+            weight = m_h_Yweights->GetBinContent(bin);
+        } else {
+            weight = m_h_Yweights->Interpolate(ayGen);
+        }
 
     } else if (m_mode == Dim1_M) {
 
         if (!m_h_Mweights)
             return weight;
 
-	if(!m_interpolate) {
-	  int bin = m_h_Mweights->FindBin(mGen/1000.);
-	  weight = m_h_Mweights->GetBinContent(bin);
-	} else {
-	  weight = m_h_Mweights->Interpolate(mGen/1000.);
-	}	
+        if (!m_interpolate) {
+            int bin = m_h_Mweights->FindBin(mGen / 1000.);
+            weight = m_h_Mweights->GetBinContent(bin);
+        } else {
+            weight = m_h_Mweights->Interpolate(mGen / 1000.);
+        }
 
     } else if (m_mode == Dim2_pTY) {
 
         if (!m_h_PtY_target)
             return weight;
 
-	if(!m_interpolate) {
-	  int bin = m_h_PtY_target->FindBin(ptGen / 1000, ayGen);
-	  weight = m_h_PtY_target->GetBinContent(bin);
-	} else {
-	  weight = m_h_PtY_target->Interpolate(ptGen / 1000., ayGen);
-	}
-	
+        if (!m_interpolate) {
+            int bin = m_h_PtY_target->FindBin(ptGen / 1000, ayGen);
+            weight = m_h_PtY_target->GetBinContent(bin);
+        } else {
+            weight = m_h_PtY_target->Interpolate(ptGen / 1000., ayGen);
+        }
+
     } else if (m_mode == Dim2_YM) {
 
         if (!m_h_YM_target)
             return weight;
-	
-	if(!m_interpolate) {
-	  int bin = m_h_YM_target->FindBin(mGen / 1000., ayGen);
-	  weight = m_h_YM_target->GetBinContent(bin);
-	} else {
-	  weight = m_h_YM_target->Interpolate(mGen / 1000., ayGen);
-	}
-	
+
+        if (!m_interpolate) {
+            int bin = m_h_YM_target->FindBin(mGen / 1000., ayGen);
+            weight = m_h_YM_target->GetBinContent(bin);
+        } else {
+            weight = m_h_YM_target->Interpolate(mGen / 1000., ayGen);
+        }
+
     } else if (m_mode == Dim3_pTYM) {
 
         if (!m_h_PtYM_target)
             return weight;
 
-	if(!m_interpolate) {
-	  int bin = m_h_PtYM_target->FindBin(mGen / 1000., ptGen / 1000., ayGen);
-	  weight = m_h_PtYM_target->GetBinContent(bin);
-	} else {
-	  weight = m_h_PtYM_target->Interpolate(mGen / 1000., ptGen / 1000., ayGen);
-	}
-	
+        if (!m_interpolate) {
+            int bin =
+                m_h_PtYM_target->FindBin(mGen / 1000., ptGen / 1000., ayGen);
+            weight = m_h_PtYM_target->GetBinContent(bin);
+        } else {
+            weight = m_h_PtYM_target->Interpolate(mGen / 1000., ptGen / 1000.,
+                                                  ayGen);
+        }
     }
 
     if (weight <= 0 || weight > 100. || TMath::IsNaN(weight))
