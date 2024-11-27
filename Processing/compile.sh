@@ -16,7 +16,7 @@ mkdir -p build
 cmake -S . -B build/ -Wno-dev # -DCMAKE_BUILD_TYPE=Debug
 cd build
 make -j4
-mkdir $PWD/../bin
+mkdir -p $PWD/../bin
 cmake --install . --prefix $PWD/../bin
 cd -
 # cp build/EventLoop/libEventLoop_rdict.pcm EventLoop # the ROOT dictionary needs to be copied by hand for now

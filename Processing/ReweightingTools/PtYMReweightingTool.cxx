@@ -23,6 +23,7 @@ PtYMReweightingTool::PtYMReweightingTool(std::string source, std::string target,
     m_weightsFileName = weightsFileName;
     m_mode = mode;  // see header file for enum definitions
     m_useAbsY = true;
+    m_useNorm = true;
 }
 
 PtYMReweightingTool::~PtYMReweightingTool() {
@@ -84,7 +85,9 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
     std::cout << "  File:                            " << m_weightsFileName
               << std::endl;
     std::cout << "  Boson type:                      " << btype << std::endl;
-    std::cout << "  Mode:                            " << m_mode << std::endl;
+    std::cout << "  Mode:                            " << toString(m_mode) << std::endl;
+    std::cout << "  UseAbsY:                         " << m_useAbsY << std::endl;
+    std::cout << "  UseNorm:                         " << m_useNorm << std::endl;
     std::cout << "  Check integrals" << std::endl;
 
     // Initialize histogram pointers
@@ -99,20 +102,22 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     if (sss && ddd && m_mode == Dim1_pT) {
 
-        sss->Scale(1. / sss->Integral(0, -1));
-        ddd->Scale(1. / ddd->Integral(0, -1));
-        std::cout << "    pT source/target: " << sss->Integral(0, -1) << " / "
-                  << ddd->Integral(0, -1) << std::endl;
-
-        m_h_Ptweights = (TH1 *)ddd->Clone((m_source + "_pt" + bname).c_str());
-        m_h_Ptweights->Divide(sss);
-        m_h_Ptweights->SetDirectory(gROOT);
-
+      if(!m_useNorm) {
+        sss->Scale(1. / sss->Integral());
+        ddd->Scale(1. / ddd->Integral());
+      }
+      std::cout << "    pT source/target: " << sss->Integral() << " / "
+		<< ddd->Integral() << std::endl;
+      
+      m_h_Ptweights = (TH1 *)ddd->Clone((m_source + "_pt" + bname).c_str());
+      m_h_Ptweights->Divide(sss);
+      m_h_Ptweights->SetDirectory(gROOT);
+      
     } else if (m_mode == Dim1_pT) {
-        std::cout << " Histogram(s) " << m_source + "/pt" + bname << " or "
-                  << m_target + "/pt" + bname << " not found. Exiting!!"
-                  << std::endl;
-        exit(10);
+      std::cout << " Histogram(s) " << m_source + "/pt" + bname << " or "
+		<< m_target + "/pt" + bname << " not found. Exiting!!"
+		<< std::endl;
+      exit(10);
     }
 
     // ...... (y)
@@ -123,10 +128,12 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     if (sss && ddd && m_mode == Dim1_Y) {
 
-        sss->Scale(1. / sss->Integral(0, -1));
-        ddd->Scale(1. / ddd->Integral(0, -1));
-        std::cout << "    y source/target: " << sss->Integral(0, -1) << " / "
-                  << ddd->Integral(0, -1) << std::endl;
+      if(!m_useNorm) {
+        sss->Scale(1. / sss->Integral());
+        ddd->Scale(1. / ddd->Integral());
+      }
+        std::cout << "    y source/target: " << sss->Integral() << " / "
+                  << ddd->Integral() << std::endl;
 
         m_h_Yweights = (TH1 *)ddd->Clone((m_source + "_y" + bname).c_str());
         m_h_Yweights->Divide(sss);
@@ -148,10 +155,12 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     if (sss && ddd && m_mode == Dim1_M) {
 
-        sss->Scale(1. / sss->Integral(0, -1));
-        ddd->Scale(1. / ddd->Integral(0, -1));
-        std::cout << "    M source/target: " << sss->Integral(0, -1) << " / "
-                  << ddd->Integral(0, -1) << std::endl;
+      if(!m_useNorm) {
+        sss->Scale(1. / sss->Integral());
+        ddd->Scale(1. / ddd->Integral());
+      }
+        std::cout << "    M source/target: " << sss->Integral() << " / "
+                  << ddd->Integral() << std::endl;
 
         m_h_Mweights = (TH1 *)ddd->Clone((m_source + "_m" + bname).c_str());
         m_h_Mweights->Divide(sss);
@@ -176,11 +185,13 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     if (m_h_PtY_source && m_h_PtY_target && m_mode == Dim2_pTY) {
 
-        m_h_PtY_source->Scale(1. / m_h_PtY_source->Integral(0, -1, 0, -1));
-        m_h_PtY_target->Scale(1. / m_h_PtY_target->Integral(0, -1, 0, -1));
+      if(!m_useNorm) {
+        m_h_PtY_source->Scale(1. / m_h_PtY_source->Integral());
+        m_h_PtY_target->Scale(1. / m_h_PtY_target->Integral());
+      }
         std::cout << "    pT,Y source/target: "
-                  << m_h_PtY_source->Integral(0, -1, 0, -1) << " / "
-                  << m_h_PtY_target->Integral(0, -1, 0, -1) << std::endl;
+                  << m_h_PtY_source->Integral() << " / "
+                  << m_h_PtY_target->Integral() << std::endl;
 
         m_h_PtY_source->SetDirectory(gROOT);
         m_h_PtY_target->SetDirectory(gROOT);
@@ -200,11 +211,13 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     if (m_h_YM_source && m_h_YM_target && m_mode == Dim2_YM) {
 
-        m_h_YM_source->Scale(1. / m_h_YM_source->Integral(0, -1, 0, -1));
-        m_h_YM_target->Scale(1. / m_h_YM_target->Integral(0, -1, 0, -1));
+      if(!m_useNorm) {
+        m_h_YM_source->Scale(1. / m_h_YM_source->Integral());
+        m_h_YM_target->Scale(1. / m_h_YM_target->Integral());
+      }
         std::cout << "    Y,M source/target: "
-                  << m_h_YM_source->Integral(0, -1, 0, -1) << " / "
-                  << m_h_YM_target->Integral(0, -1, 0, -1) << std::endl;
+                  << m_h_YM_source->Integral() << " / "
+                  << m_h_YM_target->Integral() << std::endl;
 
         m_h_YM_source->SetDirectory(gROOT);
         m_h_YM_target->SetDirectory(gROOT);
@@ -226,11 +239,13 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     if (m_h_YM_source && m_h_YM_target && m_mode == Dim2_pTM) {
 
-        m_h_YM_source->Scale(1. / m_h_YM_source->Integral(0, -1, 0, -1));
-        m_h_YM_target->Scale(1. / m_h_YM_target->Integral(0, -1, 0, -1));
+      if(!m_useNorm) {
+        m_h_YM_source->Scale(1. / m_h_YM_source->Integral());
+        m_h_YM_target->Scale(1. / m_h_YM_target->Integral());
+      }
         std::cout << "   pT,M source/target: "
-                  << m_h_YM_source->Integral(0, -1, 0, -1) << " / "
-                  << m_h_YM_target->Integral(0, -1, 0, -1) << std::endl;
+                  << m_h_YM_source->Integral() << " / "
+                  << m_h_YM_target->Integral() << std::endl;
 
         m_h_YM_source->SetDirectory(gROOT);
         m_h_YM_target->SetDirectory(gROOT);
@@ -252,13 +267,15 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     if (m_h_PtYM_source && m_h_PtYM_target && m_mode == Dim3_pTYM) {
 
+      if(!m_useNorm) {
         m_h_PtYM_source->Scale(1. /
-                               m_h_PtYM_source->Integral(0, -1, 0, -1, 0, -1));
+                               m_h_PtYM_source->Integral());
         m_h_PtYM_target->Scale(1. /
-                               m_h_PtYM_target->Integral(0, -1, 0, -1, 0, -1));
+                               m_h_PtYM_target->Integral());
+      }
         std::cout << "    pT,Y,M source/target: "
-                  << m_h_PtYM_source->Integral(0, -1, 0, -1, 0, -1) << " / "
-                  << m_h_PtYM_target->Integral(0, -1, 0, -1, 0, -1)
+                  << m_h_PtYM_source->Integral() << " / "
+                  << m_h_PtYM_target->Integral()
                   << std::endl;
 
         m_h_PtYM_source->SetDirectory(gROOT);
@@ -449,4 +466,25 @@ PtYMReweightingTool::RwtMode PtYMReweightingTool::toEnum(std::string mode) {
     if (mode == "Dim3_pTYM")
         return Dim3_pTYM;
     return Unknown;
+}
+
+std::string PtYMReweightingTool::toString(PtYMReweightingTool::RwtMode mode) {
+
+    if (mode == Dim1_pT)
+        return "Dim1_pT";
+    if (mode == Dim1_Y)
+        return "Dim1_Y";
+    if (mode == Dim1_M)
+        return "Dim1_M";
+    if (mode == Dim1_pTvsY)
+        return "Dim1_pTvsY";;
+    if (mode == Dim2_pTY)
+        return "Dim2_pTY";
+    if (mode == Dim2_YM)
+        return "Dim2_YM";
+    if (mode == Dim2_pTM)
+        return "Dim2_pTM";
+    if (mode == Dim3_pTYM)
+        return "Dim3_pTYM";
+    return "Unknown. This is bad!!";
 }

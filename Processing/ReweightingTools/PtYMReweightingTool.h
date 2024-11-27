@@ -37,6 +37,7 @@ class PtYMReweightingTool {
     };
 
     static RwtMode toEnum(std::string mode);
+    static std::string toString(RwtMode mode);
 
     PtYMReweightingTool(std::string source, std::string target,
                         std::string filename, RwtMode mode);
@@ -56,9 +57,14 @@ class PtYMReweightingTool {
         cout << "PtYM Reweighting : m_useAbsY = " << m_useAbsY << endl;
     }
 
+    void setUseNorm(bool in) {
+        m_useNorm = in;
+        cout << "PtYM Reweighting : m_useNorm = " << m_useNorm << endl;
+    }
+
    private:
     // initialization parameters
-    bool m_useAbsY;
+    bool m_useAbsY, m_useNorm;
     RwtMode m_mode;
     std::string m_source;
     std::string m_target;
