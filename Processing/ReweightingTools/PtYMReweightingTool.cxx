@@ -24,6 +24,7 @@ PtYMReweightingTool::PtYMReweightingTool(std::string source, std::string target,
     m_mode = mode;  // see header file for enum definitions
     m_useAbsY = true;
     m_useNorm = true;
+    m_interpolate = false;
 }
 
 PtYMReweightingTool::~PtYMReweightingTool() {
@@ -88,6 +89,7 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
     std::cout << "  Mode:                            " << toString(m_mode) << std::endl;
     std::cout << "  UseAbsY:                         " << m_useAbsY << std::endl;
     std::cout << "  UseNorm:                         " << m_useNorm << std::endl;
+    std::cout << "  Interpolate:                     " << m_interpolate << std::endl;
     std::cout << "  Check integrals" << std::endl;
 
     // Initialize histogram pointers
@@ -177,7 +179,6 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     // ...... (pT,y)
 
-    m_h_PtYweights.clear();
     m_h_PtY_source =
         (TH2 *)weightsFile->Get((m_source + "/pty" + bname).c_str());
     m_h_PtY_target =
@@ -230,34 +231,6 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
         exit(10);
     }
 
-    // ...... (pT,M)
-
-    m_h_YM_source =
-        (TH2 *)weightsFile->Get((m_source + "/ptm" + bname).c_str());
-    m_h_YM_target =
-        (TH2 *)weightsFile->Get((m_target + "/ptm" + bname).c_str());
-
-    if (m_h_YM_source && m_h_YM_target && m_mode == Dim2_pTM) {
-
-      if(!m_useNorm) {
-        m_h_YM_source->Scale(1. / m_h_YM_source->Integral());
-        m_h_YM_target->Scale(1. / m_h_YM_target->Integral());
-      }
-        std::cout << "   pT,M source/target: "
-                  << m_h_YM_source->Integral() << " / "
-                  << m_h_YM_target->Integral() << std::endl;
-
-        m_h_YM_source->SetDirectory(gROOT);
-        m_h_YM_target->SetDirectory(gROOT);
-        m_h_YM_target->Divide(m_h_YM_source);
-
-    } else if (m_mode == Dim2_pTM) {
-        std::cout << " Histogram(s) " << m_source + "/ptm" + bname << " or "
-                  << m_target + "/ptm" + bname << " not found. Exiting!!"
-                  << std::endl;
-        exit(10);
-    }
-
     // ...... (pT,y,M)
 
     m_h_PtYM_source =
@@ -297,9 +270,14 @@ double PtYMReweightingTool::GetPtWeight(double ptGen) const {
     if (!m_h_Ptweights)
         return 1.;
 
-    int bin = m_h_Ptweights->FindBin(ptGen / 1000);  // weight histo is in GeV
-    double weight = m_h_Ptweights->GetBinContent(bin);
-
+    double weight;
+    if(!m_interpolate) {
+      int bin = m_h_Ptweights->FindBin(ptGen/1000.);  // weight histo is in GeV
+      weight = m_h_Ptweights->GetBinContent(bin);
+    } else {
+      weight = m_h_Ptweights->Interpolate(ptGen/1000.);      
+    }
+    
     return weight;
 }
 
@@ -312,26 +290,26 @@ double PtYMReweightingTool::GetPtYWeight(double mGen, double ptGen,
 
     double weight = 1.;
     if (!m_h_PtY_source && !m_h_PtY_target)
-        return 1.;
+        return weight;
 
-    if (m_mode == Dim1_pTvsY) {
+    if (m_mode == Dim2_pTY) {
 
-        unsigned int bin_source = m_h_PtY_source->GetYaxis()->FindBin(ayGen);
-        if (bin_source <= m_h_PtYweights.size()) {
-            int bin = m_h_PtYweights.at(bin_source - 1)->FindBin(ptGen / 1000);
-            weight = m_h_PtYweights.at(bin_source - 1)->GetBinContent(bin);
-        }
-
-    } else if (m_mode == Dim2_pTY) {
-
-        unsigned int bin_source = m_h_PtY_source->FindBin(ptGen / 1000, ayGen);
+      if(!m_interpolate) {
+        unsigned int bin_source = m_h_PtY_source->FindBin(ptGen/1000., ayGen);
         weight = m_h_PtY_target->GetBinContent(bin_source);
-
+      } else {
+	weight = m_h_PtY_target->Interpolate(ptGen/1000., ayGen);
+      }
+      
     } else if (m_mode == Dim3_pTYM) {
 
+      if(!m_interpolate) {
         unsigned int bin_source =
-            m_h_PtYM_source->FindBin(mGen / 1000, ptGen / 1000, ayGen);
+            m_h_PtYM_source->FindBin(mGen/1000., ptGen/1000., ayGen);
         weight = m_h_PtYM_target->GetBinContent(bin_source);
+      } else {
+	weight = m_h_PtYM_target->Interpolate(mGen/1000.,ptGen/1000., ayGen);
+      }
     }
 
     if (weight <= 0 || weight > 100. || TMath::IsNaN(weight))
@@ -352,13 +330,22 @@ double PtYMReweightingTool::GetRapidityWeight(double mGen, double yGen) {
 
     if (m_mode == Dim1_Y) {
 
+      if(!m_interpolate) {
         unsigned int bin_source = m_h_Yweights->FindBin(ayGen);
         weight = m_h_Yweights->GetBinContent(bin_source);
-
+      } else {
+        weight = m_h_Yweights->Interpolate(ayGen);
+      }
+      
     } else if (m_mode == Dim2_YM) {
 
+      if(!m_interpolate) {
         unsigned int bin_source = m_h_YM_source->FindBin(mGen / 1000, ayGen);
         weight = m_h_YM_target->GetBinContent(bin_source);
+      } else {
+        weight = m_h_YM_target->Interpolate(mGen / 1000., ayGen);
+      }
+
     }
 
     if (weight <= 0 || weight > 100. || TMath::IsNaN(weight))
@@ -380,65 +367,73 @@ double PtYMReweightingTool::GetWeight(double mGen, double ptGen, double yGen) {
         if (!m_h_Ptweights)
             return weight;
 
-        int bin = m_h_Ptweights->FindBin(ptGen / 1000);
-        weight = m_h_Ptweights->GetBinContent(bin);
+	if(!m_interpolate) {
+	  int bin = m_h_Ptweights->FindBin(ptGen / 1000.);
+	  weight = m_h_Ptweights->GetBinContent(bin);
+	} else {
+	  weight = m_h_Ptweights->Interpolate(ptGen/1000.);
+	}
 
     } else if (m_mode == Dim1_Y) {
 
         if (!m_h_Yweights)
             return weight;
 
-        int bin = m_h_Yweights->FindBin(ayGen);
-        weight = m_h_Yweights->GetBinContent(bin);
-
-        //    cout << "ptym " << m_useAbsY << " " << yGen << " " << ayGen << " "
-        //    << bin << " " << weight << endl;
+	if(!m_interpolate) {
+	  int bin = m_h_Yweights->FindBin(ayGen);
+	  weight = m_h_Yweights->GetBinContent(bin);
+	} else {
+	  weight = m_h_Yweights->Interpolate(ayGen);
+	}	
 
     } else if (m_mode == Dim1_M) {
 
-        // to do
-
-    } else if (m_mode == Dim1_pTvsY) {
-
-        if (!m_h_PtY_target)
+        if (!m_h_Mweights)
             return weight;
 
-        int biny = m_h_PtY_target->GetYaxis()->FindBin(ayGen);
-        if (biny <= (int)m_h_PtYweights.size()) {
-            int binpt = m_h_PtYweights.at(biny - 1)->FindBin(ptGen / 1000);
-            weight = m_h_PtYweights.at(biny - 1)->GetBinContent(binpt);
-        }
+	if(!m_interpolate) {
+	  int bin = m_h_Mweights->FindBin(mGen/1000.);
+	  weight = m_h_Mweights->GetBinContent(bin);
+	} else {
+	  weight = m_h_Mweights->Interpolate(mGen/1000.);
+	}	
 
     } else if (m_mode == Dim2_pTY) {
 
         if (!m_h_PtY_target)
             return weight;
 
-        int bin = m_h_PtY_target->FindBin(ptGen / 1000, ayGen);
-        weight = m_h_PtY_target->GetBinContent(bin);
-
-        //    cout << "ptym " << m_useAbsY << " " << yGen << " " << ayGen << " "
-        //    << bin << " " << weight << endl;
-
+	if(!m_interpolate) {
+	  int bin = m_h_PtY_target->FindBin(ptGen / 1000, ayGen);
+	  weight = m_h_PtY_target->GetBinContent(bin);
+	} else {
+	  weight = m_h_PtY_target->Interpolate(ptGen / 1000., ayGen);
+	}
+	
     } else if (m_mode == Dim2_YM) {
 
         if (!m_h_YM_target)
             return weight;
-
-        int bin = m_h_YM_target->FindBin(mGen / 1000, ayGen);
-        weight = m_h_YM_target->GetBinContent(bin);
-
-    } else if (m_mode == Dim2_pTM) {
-
-        // to do
-
+	
+	if(!m_interpolate) {
+	  int bin = m_h_YM_target->FindBin(mGen / 1000., ayGen);
+	  weight = m_h_YM_target->GetBinContent(bin);
+	} else {
+	  weight = m_h_YM_target->Interpolate(mGen / 1000., ayGen);
+	}
+	
     } else if (m_mode == Dim3_pTYM) {
 
         if (!m_h_PtYM_target)
             return weight;
 
-        int bin = m_h_PtYM_target->FindBin(mGen / 1000, ptGen / 1000, ayGen);
-        weight = m_h_PtYM_target->GetBinContent(bin);
+	if(!m_interpolate) {
+	  int bin = m_h_PtYM_target->FindBin(mGen / 1000., ptGen / 1000., ayGen);
+	  weight = m_h_PtYM_target->GetBinContent(bin);
+	} else {
+	  weight = m_h_PtYM_target->Interpolate(mGen / 1000., ptGen / 1000., ayGen);
+	}
+	
     }
 
     if (weight <= 0 || weight > 100. || TMath::IsNaN(weight))
@@ -455,14 +450,10 @@ PtYMReweightingTool::RwtMode PtYMReweightingTool::toEnum(std::string mode) {
         return Dim1_Y;
     if (mode == "Dim1_M")
         return Dim1_M;
-    if (mode == "Dim1_pTvsY")
-        return Dim1_pTvsY;
     if (mode == "Dim2_pTY")
         return Dim2_pTY;
     if (mode == "Dim2_YM")
         return Dim2_YM;
-    if (mode == "Dim2_pTM")
-        return Dim2_pTM;
     if (mode == "Dim3_pTYM")
         return Dim3_pTYM;
     return Unknown;
@@ -476,14 +467,10 @@ std::string PtYMReweightingTool::toString(PtYMReweightingTool::RwtMode mode) {
         return "Dim1_Y";
     if (mode == Dim1_M)
         return "Dim1_M";
-    if (mode == Dim1_pTvsY)
-        return "Dim1_pTvsY";;
     if (mode == Dim2_pTY)
         return "Dim2_pTY";
     if (mode == Dim2_YM)
         return "Dim2_YM";
-    if (mode == Dim2_pTM)
-        return "Dim2_pTM";
     if (mode == Dim3_pTYM)
         return "Dim3_pTYM";
     return "Unknown. This is bad!!";

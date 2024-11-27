@@ -28,10 +28,8 @@ class PtYMReweightingTool {
         Dim1_pT,
         Dim1_Y,
         Dim1_M,
-        Dim1_pTvsY,
         Dim2_pTY,
         Dim2_YM,
-        Dim2_pTM,
         Dim3_pTYM,
         Unknown
     };
@@ -62,9 +60,14 @@ class PtYMReweightingTool {
         cout << "PtYM Reweighting : m_useNorm = " << m_useNorm << endl;
     }
 
+    void setAiInterpolation(bool in) {
+        m_interpolate = in;
+        cout << "PtYM Reweighting : m_interpolate = " << m_interpolate << endl;
+    }
+  
    private:
     // initialization parameters
-    bool m_useAbsY, m_useNorm;
+    bool m_interpolate, m_useAbsY, m_useNorm;
     RwtMode m_mode;
     std::string m_source;
     std::string m_target;
@@ -78,7 +81,6 @@ class PtYMReweightingTool {
 
     // 2D and 3D weights
 
-    std::vector<TH1*> m_h_PtYweights;
     TH2* m_h_PtY_source;
     TH2* m_h_PtY_target;
 
