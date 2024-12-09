@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "Corrections/MomentumCorrection.h"
+#include "Common/include/MomentumCorrection.h"
 #include "Reweighter.h"
 
 class ElecCalibReweighter : public Reweighter {
