@@ -36,6 +36,10 @@ MomentumCorrection::~MomentumCorrection() {
         delete m_aCalo;
     if (m_bCalo)
         delete m_bCalo;
+    if (m_pCritTrk)
+        delete m_pCritTrk;
+    if (m_auxSigmaScatTrk)
+        delete m_auxSigmaScatTrk;
 }
 
 void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
@@ -74,6 +78,12 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
         m_s0Trk = (TH2D*)m_file->Get("s0Trk");
         m_s1Trk = (TH2D*)m_file->Get("s1Trk");
         m_s2Trk = (TH2D*)m_file->Get("s2Trk");
+    } else if (CalibrationStyle == "ErrorScaling") {
+        m_alpha = Convert1DTo2D(m_file, "SCALEBIAS");
+        m_s1Trk = Convert1DTo2D(m_file, "RESSCALESCAT");
+        m_s2Trk = Convert1DTo2D(m_file, "RESSCALEINTRINSIC");
+        m_pCritTrk = Convert1DTo2D(m_file, "RESSCALEMCTERM");
+        m_auxSigmaScatTrk = Convert1DTo2D(m_file, "RESSCALEMCSIGMASCAT");
     }
 
     if (m_alpha) {
@@ -101,11 +111,19 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
         m_s2Trk_up = (TH2D*)m_file->Get("s2Trk_up");
         m_s2Trk_down = (TH2D*)m_file->Get("s2Trk_down");
     }
+    if (m_pCritTrk) {
+        m_pCritTrkNbins = m_pCritTrk->GetNbinsX();
+    }
+    if (m_auxSigmaScatTrk) {
+        m_pCritTrkNbins = m_auxSigmaScatTrk->GetNbinsX();
+    }
 
-    if (CalibrationStyle != "Wmass" && CalibrationStyle != "MCP") {
+    if (CalibrationStyle != "Wmass" && CalibrationStyle != "MCP" &&
+        CalibrationStyle != "ErrorScaling") {
         std::cout << "Momentum Correction :: Calibration Style --> "
                   << CalibrationStyle
-                  << " is not correctly set up, the options are MCP or Wmass"
+                  << " is not correctly set up, the options are 'MCP' or "
+                     "'Wmass' or 'ErrorScaling'"
                   << std::endl;
         // exit(10);
     }
@@ -120,6 +138,7 @@ void MomentumCorrection::initialize(std::string file, ScaleCorrectionType stype,
     std::cout << "     s0Trk : " << m_s0Trk << std::endl;
     std::cout << "     s1Trk : " << m_s1Trk << std::endl;
     std::cout << "     s2Trk : " << m_s2Trk << std::endl;
+    std::cout << "     pCritTrk : " << m_pCritTrk << std::endl;
     std::cout << " - calibration style : " << CalibrationStyle << std::endl;
     std::cout << " - scale type : " << m_scaleType << std::endl;
     std::cout << " - resolution type : " << m_resolType << std::endl;
@@ -269,7 +288,7 @@ double MomentumCorrection::getScaleCorrection(double pt, double eta, double phi,
     if (m_scaleType == DataRel || DataAbs) {
         ptcorr = (pt - shift) / scale;
     } else if (m_scaleType == MCRel || m_scaleType == MCAbs) {
-        if (m_CalibrationStyle == "MCP")
+        if (m_CalibrationStyle == "MCP" || m_CalibrationStyle == "ErrorScaling")
             ptcorr = pt * scale;
         if (m_CalibrationStyle == "Wmass")
             ptcorr = shift + pt * scale;
@@ -392,12 +411,43 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
                 }
             }
         }
+        /// here we read back the error scaling constants
+        /// and reinterpret them as smearing factors.
+        /// Used when no truth match is available.
+        if (m_CalibrationStyle == "ErrorScaling") {
+            double pCrit = -9999.;
+            if (m_pCritTrk) {
+                int bin = m_pCritTrk->FindBin(eta, 0);
+                pCrit = m_pCritTrk->GetBinContent(bin) * 1000.;
+                /// TODO: Sys variations.
+                /// Need to think how to best encode eigenvec. variations
+            }
+            double k = 0;
+            if (m_s1Trk) {
+                int bin = m_s1Trk->FindBin(eta, 0);
+                k = m_s1Trk->GetBinContent(bin);
+            }
+            double l = 0;
+            if (m_s2Trk) {
+                int bin = m_s2Trk->FindBin(eta, 0);
+                l = m_s2Trk->GetBinContent(bin);
+            }
+            double sigmaScatMC = 0;
+            if (m_auxSigmaScatTrk) {
+                int bin = m_auxSigmaScatTrk->FindBin(eta, 0);
+                sigmaScatMC = m_auxSigmaScatTrk->GetBinContent(bin);
+            }
+            s1 = sigmaScatMC * std::sqrt(std::pow(1 + k, 2) - 1);
+            s2 = sigmaScatMC / pCrit *
+                 std::sqrt(std::pow(1 + k, 2) * std::pow(1 + l, 2) - 1);
+        }
         if (s0 > 0)
             sigma2 += pow(s0 / pt, 2);
         if (s1 > 0)
             sigma2 += pow(s1, 2);
         if (s2 > 0) {
-            if (m_CalibrationStyle == "Wmass")
+            if (m_CalibrationStyle == "Wmass" ||
+                m_CalibrationStyle == "ErrorScaling")
                 sigma2 += pow(s2 * pt, 2);
             else if (m_CalibrationStyle == "MCP")
                 sigma2 += pow(s2 * pt / 1000, 2);
@@ -407,13 +457,56 @@ double MomentumCorrection::getResolution(double pt, double eta, double phi,
     return sqrt(sigma2);
 }
 
+double MomentumCorrection::getErrorScaleCorr(double pt, double eta,
+                                             VariationType, int,
+                                             double ptTrue) {
+    if (ptTrue < 0) {
+        /// no truth: Fallback to smearing
+        return -1;
+    }
+    double pCrit = -9999.;
+    if (m_pCritTrk) {
+        int bin = m_pCritTrk->FindBin(eta, 0);
+        if (m_pCritTrk->IsBinUnderflow(bin) || m_pCritTrk->IsBinOverflow(bin)) {
+            std::cerr << " attempting to calibrate a muon at eta = " << eta
+                      << ", outside the calibrated range of "
+                      << m_pCritTrk->GetXaxis()->GetXmin() << " - "
+                      << m_pCritTrk->GetXaxis()->GetXmax()
+                      << ". Will not do anything. " << std::endl;
+            return 0.;
+        }
+        pCrit = m_pCritTrk->GetBinContent(bin) * 1000.;
+        /// TODO: Sys variations.
+        /// Need to think how to best encode eigenvec. variations
+    }
+    double k = 0;
+    if (m_s1Trk) {
+        int bin = m_s1Trk->FindBin(eta, 0);
+        k = m_s1Trk->GetBinContent(bin);
+    }
+    double l = 0;
+    if (m_s2Trk) {
+        int bin = m_s2Trk->FindBin(eta, 0);
+        l = m_s2Trk->GetBinContent(bin);
+    }
+    return (1. - ptTrue / pt) *
+           ((k + 1) * std::sqrt(1. + (std::pow(l + 1, 2) - 1) *
+                                         std::pow(ptTrue / pCrit, 2) /
+                                         (1. + std::pow(ptTrue / pCrit, 2))) -
+            1.);
+}
+
 // Convention  : Emc -> Emc + Gaus(0, sigma)
 // or (equiv.) : Emc -> Emc * (1 + sigma*Gaus(0, 1))
 
 double MomentumCorrection::getResolutionCorrection(double pt, double eta,
                                                    double phi,
                                                    VariationType var,
-                                                   int binsyst, int seed) {
+                                                   int binsyst, int seed,
+                                                   double ptTrue) {
+    // only correct reso on MC.
+    if (!m_isMC)
+        return pt;
 
     double ptcorr = pt;
     if (var == None)
@@ -421,13 +514,18 @@ double MomentumCorrection::getResolutionCorrection(double pt, double eta,
 
     if (seed != -1)
         m_random->SetSeed(seed);
-    m_rn = m_random->Gaus(0., 1.);
-    double sigma = getResolution(pt, eta, phi, var, binsyst);
-    if (m_CalibrationStyle == "MCP")
-        ptcorr = pt / (1. + m_rn * sigma);
-    if (m_CalibrationStyle == "Wmass")
-        ptcorr = pt * (1. + m_rn * sigma);
-
+    if (m_CalibrationStyle == "ErrorScaling" && ptTrue > 0) {
+        double corr = getErrorScaleCorr(pt, eta, var, binsyst, ptTrue);
+        ptcorr = pt * (1. + corr);
+    } else {
+        m_rn = m_random->Gaus(0., 1.);
+        double sigma = getResolution(pt, eta, phi, var, binsyst);
+        if (m_CalibrationStyle == "MCP")
+            ptcorr = pt / (1. + m_rn * sigma);
+        if (m_CalibrationStyle == "Wmass" ||
+            m_CalibrationStyle == "ErrorScaling")
+            ptcorr = pt * (1. + m_rn * sigma);
+    }
     return ptcorr;
 }
 

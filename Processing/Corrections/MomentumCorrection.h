@@ -73,9 +73,12 @@ class MomentumCorrection {
 
     double getResolution(double pt, double eta, double phi,
                          VariationType var = Nominal, int binsyst = -1);
+    double getErrorScaleCorr(double pt, double eta, VariationType var = Nominal,
+                             int binsyst = -1, double ptTrue = -1);
     double getResolutionCorrection(double pt, double eta, double phi,
                                    VariationType var = Nominal,
-                                   int binsyst = -1, int seed = -1);
+                                   int binsyst = -1, int seed = -1,
+                                   double ptTrue = -1);
 
     double getSystVariationWeight(double pt, double eta, double phi,
                                   VariationType var = Nominal,
@@ -98,8 +101,9 @@ class MomentumCorrection {
     }
     double getResolutionCorrection(double pt, double eta,
                                    VariationType var = Nominal,
-                                   int binsyst = -1, int seed = -1) {
-        return getResolutionCorrection(pt, eta, 0., var, binsyst, seed);
+                                   int binsyst = -1, int seed = -1,
+                                   double ptTrue = -1) {
+        return getResolutionCorrection(pt, eta, 0., var, binsyst, seed, ptTrue);
     }
     double getSystVariationWeight(double pt, double eta,
                                   VariationType var = Nominal,
@@ -150,6 +154,10 @@ class MomentumCorrection {
     TH2D* m_s2Trk_up = NULL;
     TH2D* m_s2Trk_down = NULL;
     int m_s2TrkNbins = -1;
+    TH2D* m_pCritTrk = NULL;
+    int m_pCritTrkNbins = -1;
+    TH2D* m_auxSigmaScatTrk = NULL;
+    int m_auxSigmaScatTrkNbins = -1;
 
     std::string m_CalibrationStyle;
 
