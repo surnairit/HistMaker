@@ -3,6 +3,8 @@
 
 #include "MuonSelector.h"
 
+#include "Utils/TLVUtils.h"
+
 int MuonSelector::m_counter = 0;
 
 MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
@@ -29,8 +31,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     // ... user muon corrections
 
-    string correctionFile;        // Calibration file for Sagitta
-    string correctionFile_calib;  // Calibration file for scale and resolution
+    string correctionFile_sagitta;  // Calibration file for Sagitta
+    string correctionFile_calib;    // Calibration file for scale and resolution
 
     m_userMuonSFs = m_config->getIntParam("MUONSF_USR", 0);
     if (m_userMuonSFs && m_isMC) {
@@ -53,25 +55,27 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             m_config->getIntParam("MUONCALIB_SAGCORR_SYSBIN", -1);
 
         bool ondata = m_config->getIntParam("MUONCALIB_ONDATA", 1);
-        correctionFile = m_config->getStringParam("MUONCALIB_SAGCORR", "");
+        correctionFile_sagitta =
+            m_config->getStringParam("MUONCALIB_SAGCORR", "");
         m_histo_name_sagitta = m_config->getStringParam(
             "MUONCALIB_SAGCORR_HISTONAME_SAG", "sagitta_bias");
         m_histo_name_uncoffset = m_config->getStringParam(
             "MUONCALIB_SAGCORR_HISTONAME_UNC", "uncOffset");
         m_CalibrationStyle =
             m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
-        if (correctionFile != "") {
+        if (correctionFile_sagitta != "") {
             cout << endl
                  << " - correction data : "
-                 << m_calibPath + m_calibTag + correctionFile
+                 << m_calibPath + m_calibTag + correctionFile_sagitta
                  << "  read Sagitta Histogram : " << m_histo_name_sagitta
                  << "  and Unc histogram(if you dont have uncertainties just "
                     "put a dummy histogram here in the file) : "
                  << m_histo_name_uncoffset << endl;
             cout << endl << " - apply on data : " << ondata << endl;
-            m_sagcorr->initialize(m_calibPath + m_calibTag + correctionFile,
-                                  m_histo_name_sagitta, m_histo_name_uncoffset,
-                                  m_CalibrationStyle, ondata);
+            m_sagcorr->initialize(
+                m_calibPath + m_calibTag + correctionFile_sagitta,
+                m_histo_name_sagitta, m_histo_name_uncoffset,
+                m_CalibrationStyle, ondata);
         }
     }
 
@@ -85,14 +89,16 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             m_config->getStringParam("MUONCALIB_MOMCORR", "");
         m_CalibrationStyle =
             m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
-        if (correctionFile != "") {
+        if (correctionFile_calib != "") {
             cout << endl
                  << " - correction data(OR MC? I DONT KNOW DFAKOUDI) : "
                  << m_calibPath + m_calibTag + correctionFile_calib << endl;
             m_momcorr->initialize(
                 m_calibPath + m_calibTag + correctionFile_calib,
-                MomentumCorrection::MCRel, MomentumCorrection::Tracker, m_isMC,
-                m_CalibrationStyle);
+                (m_CalibrationStyle == "ErrorScaling"
+                     ? MomentumCorrection::DataRel
+                     : MomentumCorrection::MCRel),
+                MomentumCorrection::Tracker, m_isMC, m_CalibrationStyle);
             std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
         }
     }
@@ -182,10 +188,8 @@ bool MuonSelector::fillSelected() {
             eta = (*m_treeIn->mu_uncalib_ideta)[*it];
             phi = (*m_treeIn->mu_uncalib_idphi)[*it];
         }
-
         if (m_muonPtSystCP.size() > 0)
             pt = (*m_treeIn->mu_syspt_vec)[*it][m_muonPtSystCP];
-        // std::cout<< "IS IT MC OR DATA" << m_isMC << std:: endl;
         if (m_userMuonCalib) {
 
             // ... sagitta bias
@@ -213,29 +217,34 @@ bool MuonSelector::fillSelected() {
                     charge, m_isMC, m_muonSagittaBiasSysVar,
                     m_muonSagittaBiasSysBinNb);
             }
-            // cout << "after syst " << pt << endl;
         }
         if (m_userMuonCalib_scale_res) {
+            auto p4_truth = TLVUtils::getMatchedTruthTLV(
+                *m_treeIn->tlep_bare_pt, *m_treeIn->tlep_bare_eta,
+                *m_treeIn->tlep_bare_phi, *m_treeIn->tlep_bare_pdgId, eta, phi,
+                charge * int(-13));
+            double ptTrue = -1;  ///  value of -1 when using Error Scaling
+                                 ///  will trigger fallback to gaussian smearing
+            if (p4_truth.has_value())
+                ptTrue = p4_truth.value().Pt();
             // ... momentum scale
             // TODO. Use MomentumCorrection class
-            if (m_isMC && m_muonCalibSysVar == MomentumCorrection::Nominal) {
+            if (m_muonCalibSysVar == MomentumCorrection::Nominal) {
                 if (m_DEBUG)
                     cout << "pt before" << pt << endl;
                 pt = m_momcorr->getScaleCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
                 pt = m_momcorr->getResolutionCorrection(
-                    pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed);
-                if (m_DEBUG)
-                    cout << "pt after" << pt << endl;
-            }
-            if (m_isMC && (m_muonCalibSysVar < MomentumCorrection::Nominal ||
-                           m_muonCalibSysVar > MomentumCorrection::Nominal)) {
+                    pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed,
+                    ptTrue);
+            } else {
                 pt = m_momcorr->getScaleCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
                 pt = m_momcorr->getResolutionCorrection(
-                    pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed);
+                    pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed,
+                    ptTrue);
                 if (m_DEBUG)
                     std::cout << "VARIATION-->  " << m_muonCalibSysVar
                               << std::endl;
