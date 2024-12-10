@@ -96,7 +96,7 @@ void EventLoop::Initialise(string configfile, string reconf, string confpath,
 
     // ... spam
 
-    m_DEBUG = (bool)m_config->getIntParam("DEBUG", 0);
+    m_DEBUG = abs(m_config->getIntParam("DEBUG", 0));
 }
 
 void EventLoop::Finalise(string outfile) {
@@ -162,6 +162,9 @@ void EventLoop::Finalise(string outfile) {
 
 void EventLoop::Process(long long int firstEvt, long long int lastEvt) {
 
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
+
     int ifirst = 0;
     if (firstEvt > 0)
         ifirst = firstEvt;
@@ -190,7 +193,7 @@ void EventLoop::Process(long long int firstEvt, long long int lastEvt) {
         }
 
         m_chain->GetEntry(jentry);
-        if (jentry % 1000 == 0)
+        if (jentry % 10000 == 0)
             std::cout << "Event  " << jentry << " / " << nentries << std::endl;
 
         if (m_isSherpaMC && fabs((*m_treeIn->EventWeight)["gen"]) > 100.) {
@@ -199,12 +202,14 @@ void EventLoop::Process(long long int firstEvt, long long int lastEvt) {
             continue;
         }
 
-        if (m_DEBUG) {
+        if (print_debug) {
             WHEREAMI();
             std::cout << std::endl
                       << std::endl
                       << "  Start processing ientry/jentry = " << ientry << "/"
                       << jentry << std::endl;
+            std::cout << "Run: " << m_treeIn->RunNumber
+                      << " Event: " << m_treeIn->EvtNumber << std::endl;
         }
 
         if (m_isMC) {
@@ -265,7 +270,7 @@ void EventLoop::Process(long long int firstEvt, long long int lastEvt) {
             else
                 m_userAnalyses[ialg]->ExecuteAfterSelectionFail();
 
-        if (m_DEBUG) {
+        if (print_debug) {
             WHEREAMI();
             std::cout << "  Done processing ientry/jentry = " << ientry << "/"
                       << jentry << std::endl;
@@ -274,6 +279,9 @@ void EventLoop::Process(long long int firstEvt, long long int lastEvt) {
 }
 
 void EventLoop::setupSelectors() {
+
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
 
     m_selectors.clear();
 
@@ -373,7 +381,7 @@ void EventLoop::setupSelectors() {
                     << "[31m  is an unrecognised selector type. Skipping[0m"
                     << std::endl;
 
-            if (m_DEBUG) {
+            if (print_debug) {
                 WHEREAMI();
                 std::cout << "Creating selector " << selname
                           << " of type: " << seltype << std::endl
@@ -456,6 +464,9 @@ void EventLoop::setupAnalyses() {
 
 void EventLoop::setupReweighters() {
 
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
+
     m_reweighters.clear();
 
     // Read reweighters to be applied
@@ -521,7 +532,7 @@ void EventLoop::setupReweighters() {
                 << "[31m  is an unrecognised Reweighter type. Skipping[0m"
                 << std::endl;
 
-        if (m_DEBUG)
+        if (print_debug)
             WHEREAMI();
         std::cout << "Creating reweighter of type: " << *iname << std::endl;
     }

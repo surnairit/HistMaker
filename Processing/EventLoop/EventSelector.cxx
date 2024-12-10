@@ -224,11 +224,14 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
 
     // ... spam
 
-    m_DEBUG = (bool)m_config->getIntParam("DEBUGEVENT", 0);
+    m_DEBUG = abs(m_config->getIntParam("DEBUGEVENT", 0));
     m_firstevt = true;
 }
 
 bool EventSelector::fillAll() {
+
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
 
     if (m_firstevt) {
 
@@ -287,7 +290,7 @@ bool EventSelector::fillAll() {
                         (TString)m_PvLepWeightSource,
                         (TString)m_PvLepWeightTarget, (TString)m_proctype);
                 m_lst = new LineShapeTool(constants::Mw(), constants::Gw(),
-                                          false, m_DEBUG);
+                                          false, print_debug);
 
             } else if (m_proctype.find("Wplus") != std::string::npos) {
 
@@ -324,7 +327,7 @@ bool EventSelector::fillAll() {
                         (TString)m_PvLepWeightSource,
                         (TString)m_PvLepWeightTarget, (TString)m_proctype);
                 m_lst = new LineShapeTool(constants::Mw(), constants::Gw(),
-                                          false, m_DEBUG);
+                                          false, print_debug);
 
                 // } else if (m_proctype == "Zee" || m_proctype == "Zmumu" ||
                 //            m_proctype == "Ztautau") {
@@ -370,7 +373,7 @@ bool EventSelector::fillAll() {
                 //                                          (TString)m_proctype
                 //                                          );
                 m_lst = new LineShapeTool(constants::Mz(), constants::Gz(),
-                                          true, m_DEBUG);
+                                          true, print_debug);
 
             } else
 
@@ -390,7 +393,7 @@ bool EventSelector::fillAll() {
 
         // spam
 
-        if (!m_ignoreRecoil && m_DEBUG) {
+        if (!m_ignoreRecoil && print_debug) {
             WHEREAMI();
             cout << " Available recoil definitions:" << endl;
             std::map<std::string, float>::iterator it;
@@ -400,7 +403,7 @@ bool EventSelector::fillAll() {
             cout << endl;
         }
         if (m_userRecoilCalib_onnx) {
-            // if(m_DEBUG && m_userRecoilCalib_onnx){
+            // if(print_debug && m_userRecoilCalib_onnx){
             std::map<std::string, std::vector<int64_t>> model_inputs =
                 m_OnnxWrapperTool_ut->GetModelInputs();
             for (const auto& p : model_inputs) {
@@ -657,7 +660,7 @@ bool EventSelector::fillAll() {
 
             // ... MET
 
-            if (m_DEBUG) {
+            if (print_debug) {
                 cout << endl << "EventSelector : MET calculation" << endl;
                 cout << "  initial value : " << m_treeOut->met_tlv.Pt() << endl;
             }
@@ -666,7 +669,7 @@ bool EventSelector::fillAll() {
                 m_treeOut->met_tlv.Pt() * m_recoilScaleMET,
                 m_treeOut->met_tlv.Eta(), m_treeOut->met_tlv.Phi(),
                 m_treeOut->met_tlv.M());
-            if (m_DEBUG)
+            if (print_debug)
                 cout << "  add recoil : " << m_treeOut->ut_tlv.Pt()
                      << " with scale = " << m_recoilScaleMET
                      << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
@@ -690,7 +693,7 @@ bool EventSelector::fillAll() {
                             ->elcut_index[i]);  //     store its minitree index
                     m_treeOut->met_tlv -=
                         m_treeOut->elcut_tlv[i];  //     add to MET
-                    if (m_DEBUG)
+                    if (print_debug)
                         cout << "  added selected electron : " << i << " / "
                              << m_treeOut->elcut_tlv[i].Pt()
                              << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
@@ -707,7 +710,7 @@ bool EventSelector::fillAll() {
                                      (*m_treeIn->el_phi)[i],
                                      0.);  //     add to MET (uncalibrated! OK?)
                     m_treeOut->met_tlv -= tlv;
-                    if (m_DEBUG)
+                    if (print_debug)
                         cout << "  added minitree electron : " << i << " / "
                              << (*m_treeIn->el_pt)[i]
                              << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
@@ -725,7 +728,7 @@ bool EventSelector::fillAll() {
                             ->mucut_index[i]);  //     store its minitree index
                     m_treeOut->met_tlv -=
                         m_treeOut->mucut_tlv[i];  //     add to MET
-                    if (m_DEBUG)
+                    if (print_debug)
                         cout << "  added selected muon :     " << i << " / "
                              << m_treeOut->mucut_tlv[i].Pt()
                              << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
@@ -742,19 +745,19 @@ bool EventSelector::fillAll() {
                         (*m_treeIn->mu_phi)[i],
                         105.658);  //     add to MET (uncalibrated! OK?)
                     m_treeOut->met_tlv -= tlv;
-                    if (m_DEBUG)
+                    if (print_debug)
                         cout << "  added minitree muon :     " << i << " / "
                              << (*m_treeIn->mu_pt)[i]
                              << " ; MET = " << m_treeOut->met_tlv.Pt() << endl;
                 }
 
-            if (m_DEBUG)
+            if (print_debug)
                 cout << "EventSelector : MET calculation done" << endl << endl;
         }  // if (!m_ignoreRecoil)
 
         // ... spam
 
-        if (m_DEBUG) {
+        if (print_debug) {
 
             WHEREAMI();
 

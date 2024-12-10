@@ -106,7 +106,7 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
 
     // ... spam
 
-    m_DEBUG = (bool)m_config->getIntParam("DEBUGTRUTH", 0);
+    m_DEBUG = abs(m_config->getIntParam("DEBUGTRUTH", 0));
     m_firstevt = true;
 }
 
@@ -114,6 +114,9 @@ bool TruthSelector::fillAll() {
 
     if (m_treeOut->truthFilled)
         return true;
+
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
 
     // MC event weight
 
@@ -374,7 +377,7 @@ bool TruthSelector::fillAll() {
 
     // Spam
 
-    if (m_DEBUG) {
+    if (print_debug) {
 
         WHEREAMI();
 

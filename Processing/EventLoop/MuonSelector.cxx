@@ -142,10 +142,13 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     // ... spam
 
-    m_DEBUG = (bool)m_config->getIntParam("DEBUGMUON", 0);
+    m_DEBUG = abs(m_config->getIntParam("DEBUGMUON", 0));
 }
 
 bool MuonSelector::fillSelected() {
+
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
 
     m_treeOut->clearMuons();
 
@@ -193,30 +196,44 @@ bool MuonSelector::fillSelected() {
         if (m_userMuonCalib) {
 
             // ... sagitta bias
-            // if(!m_isMC)
+            // if(!m_isMC) { // apply only on MC
             // 	pt = m_sagcorr->getSagittaCorrection(pt,
             // (*m_treeIn->mu_eta)[*it], charge);
             if (m_muonSagittaBiasSysVar == SagittaCorrection::Nominal) {
                 // in principle a bit useless to
                 // separate Nominal from the rest
-                //   cout << "pt Sagitta before  " << pt << endl;
-                pt = m_sagcorr->getSagittaCorrection(
-                    pt, (*m_treeIn->mu_eta)[*it], (*m_treeIn->mu_phi)[*it],
-                    charge, m_isMC);
-                // cout << "pt Sagitta after  " << pt << endl;
+                if (print_debug)
+                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                         << m_treeIn->EvtNumber << " pt Sagitta before:  " << pt
+                         << endl;
+                pt = m_sagcorr->getSagittaCorrection(pt, eta, phi, charge,
+                                                     m_isMC);
+                if (print_debug)
+                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                         << m_treeIn->EvtNumber << " pt Sagitta after:  " << pt
+                         << endl;
+
             } else if (m_muonSagittaBiasSysVar > SagittaCorrection::Nominal &&
                        m_muonSagittaBiasSysVar < SagittaCorrection::None) {
-                // cout << "applying syst " << m_muonSagittaBiasSysVar << " -> "
-                // << pt << endl; cout << "muon eta =  " <<
-                // (*m_treeIn->mu_eta)[*it] << endl; cout << "Nominal correction
-                // = " << m_sagcorr->getSagittaCorrection(pt,
-                // (*m_treeIn->mu_eta)[*it], charge, m_isMC)
-                //<< endl;
+                if (print_debug)
+                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                         << m_treeIn->EvtNumber << " applying syst "
+                         << m_muonSagittaBiasSysVar << "muon eta =  " << eta
+                         << endl
+                         << "Nominal correction = "
+                         << m_sagcorr->getSagittaCorrection(pt, eta, phi,
+                                                            charge, m_isMC)
+                         << " -> pt after: " << pt << endl
+                         << endl;
                 pt = m_sagcorr->getSagittaCorrection(
-                    pt, (*m_treeIn->mu_eta)[*it], (*m_treeIn->mu_phi)[*it],
-                    charge, m_isMC, m_muonSagittaBiasSysVar,
+                    pt, eta, phi, charge, m_isMC, m_muonSagittaBiasSysVar,
                     m_muonSagittaBiasSysBinNb);
+                if (print_debug)
+                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                         << m_treeIn->EvtNumber << " after syst: " << pt
+                         << endl;
             }
+            // } // if(!m_isMC) // sagitta bias correction
         }
         if (m_userMuonCalib_scale_res) {
             auto p4_truth = TLVUtils::getMatchedTruthTLV(
@@ -228,25 +245,35 @@ bool MuonSelector::fillSelected() {
             if (p4_truth.has_value())
                 ptTrue = p4_truth.value().Pt();
             // ... momentum scale
-            // TODO. Use MomentumCorrection class
             if (m_muonCalibSysVar == MomentumCorrection::Nominal) {
-                if (m_DEBUG)
-                    cout << "pt before" << pt << endl;
+                if (print_debug)
+                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                         << m_treeIn->EvtNumber
+                         << " pt before scale and resolution: " << pt << endl;
                 pt = m_momcorr->getScaleCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
                 pt = m_momcorr->getResolutionCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed,
                     ptTrue);
+                if (print_debug)
+                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                         << m_treeIn->EvtNumber << " pt after: " << pt << endl;
             } else {
+                if (print_debug)
+                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                         << m_treeIn->EvtNumber
+                         << " pt before scale and resolution: " << pt << endl;
                 pt = m_momcorr->getScaleCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
                 pt = m_momcorr->getResolutionCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed,
                     ptTrue);
-                if (m_DEBUG)
-                    std::cout << "VARIATION-->  " << m_muonCalibSysVar
+                if (print_debug)
+                    std::cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                              << m_treeIn->EvtNumber << " VARIATION-->  "
+                              << m_muonCalibSysVar << ", pt after: " << pt
                               << std::endl;
             }
         }
@@ -267,8 +294,7 @@ bool MuonSelector::fillSelected() {
         // end: isolation for MJ estimation
 
         TLorentzVector tlv;
-        tlv.SetPtEtaPhiM(pt, (*m_treeIn->mu_eta)[*it], (*m_treeIn->mu_phi)[*it],
-                         105.658);
+        tlv.SetPtEtaPhiM(pt, eta, phi, 105.658);
 
         // isolation for MJ estimation 2/3
         // selObject sel = {(*it), charge, offlineWeight, offlineMCEff,
@@ -324,15 +350,38 @@ bool MuonSelector::fillSelected() {
 
     // ... spam
 
-    if (m_DEBUG) {
+    if (print_debug) {
 
         WHEREAMI();
 
         std::cout << " - Preselected muon candidates (mu_*):" << std::endl;
         for (unsigned int i = 0; i < m_treeIn->mu_pt->size(); i++) {
-            std::cout << "  " << i << "  pT = " << (*m_treeIn->mu_pt)[i]
-                      << "  eta = " << (*m_treeIn->mu_eta)[i]
-                      << "  phi = " << (*m_treeIn->mu_phi)[i]
+            double pt = (*m_treeIn->mu_pt)[i];
+            double eta = (*m_treeIn->mu_eta)[i];
+            double phi = (*m_treeIn->mu_phi)[i];
+            if (m_kinType == MS) {
+                pt = (*m_treeIn->mu_mspt)[i];
+                eta = (*m_treeIn->mu_uncalib_mseta)[i];
+                phi = (*m_treeIn->mu_uncalib_msphi)[i];
+            } else if (m_kinType == ID) {
+                pt = (*m_treeIn->mu_idpt)[i];
+                eta = (*m_treeIn->mu_uncalib_ideta)[i];
+                phi = (*m_treeIn->mu_uncalib_idphi)[i];
+
+            } else if (m_kinType == CMB_uncalib) {
+                pt = (*m_treeIn->mu_uncalib_pt)[i];
+            } else if (m_kinType == MS_uncalib) {
+                pt = (*m_treeIn->mu_uncalib_mspt)[i];
+                eta = (*m_treeIn->mu_uncalib_mseta)[i];
+                phi = (*m_treeIn->mu_uncalib_msphi)[i];
+            } else if (m_kinType == ID_uncalib) {
+                pt = (*m_treeIn->mu_uncalib_idpt)[i];
+                eta = (*m_treeIn->mu_uncalib_ideta)[i];
+                phi = (*m_treeIn->mu_uncalib_idphi)[i];
+            }
+
+            std::cout << "  " << i << "  pT = " << pt << "  eta = " << eta
+                      << "  phi = " << phi
                       << "  removed/replaced : " << (*m_treeIn->mu_inrecoil)[i]
                       << "  ID : " << (*m_treeIn->mu_isTight)[i] << std::endl;
             std::cout << "     Isolation : " << std::endl;
@@ -373,6 +422,9 @@ bool MuonSelector::fillSelected() {
 double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
                                int mode) {
 
+    // debug condition
+    bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
+
     if (!m_isMC)
         return 1.;
 
@@ -406,7 +458,7 @@ double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
         cout << "    - Isolation :       " << m_isIsolated << endl;
         cout << "    - Trigger matched : " << m_isTriggerMatched << endl;
         cout << "  Applying corresponding scale factors." << endl;
-        if (m_DEBUG)
+        if (print_debug)
             cout << "Cut : " << cut << endl;
 
         m_weightsSet = true;
@@ -496,7 +548,7 @@ double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
     if (m_isTriggerMatched)
         weight *= weightTrig;
 
-    if (m_DEBUG) {
+    if (print_debug) {
 
         WHEREAMI();
 
