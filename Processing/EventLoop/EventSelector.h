@@ -129,7 +129,7 @@ class EventSelector : public Selector {
     bool m_ignoreMuons;
     bool m_ignoreRecoil;
 
-    bool m_DEBUG;
+    int m_DEBUG;
 
     ParamsMC* m_mcpar = 0;
     bool m_isMCWm, m_isMCWp, m_isMCZ;
