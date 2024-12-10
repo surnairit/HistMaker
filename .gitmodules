@@ -1,7 +1,6 @@
 [submodule "Processing/Common"]
 	path = Processing/Common
 	url = ../Common.git
-	branch = ana_zmass
 [submodule "HM2TRF"]
 	path = HM2TRF
 	url = ssh://git@gitlab.cern.ch:7999/atlas-zmass/hm2trf.git
