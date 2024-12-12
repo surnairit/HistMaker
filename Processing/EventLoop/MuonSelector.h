@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "Common/include/MomentumCorrection.h"
+#include "Common/include/WeakModeCorrection.h"
 #include "Corrections/LocalSF.h"
 #include "Corrections/SagittaCorrection.h"
 #include "Selector.h"
@@ -16,7 +17,7 @@ class MuonSelector : public Selector {
     MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                  string cutname, string cutfile, ConfigTool* config, bool isMC,
                  LocalSF* m_localSF);
-    ~MuonSelector() {}
+    ~MuonSelector();
 
     void clear() { m_treeOut->clearMuons(); }
 
@@ -53,6 +54,9 @@ class MuonSelector : public Selector {
     MomentumCorrection* m_momcorr;
     MomentumCorrection::VariationType m_muonCalibSysVar;
     int m_muonCalibSysBinNb;
+
+    bool m_userWeakModeCorr;
+    WeakModeCorrection m_wmcorr;
 
     SagittaCorrection::VariationType m_muonSagittaBiasSysVar;
     int m_muonSagittaBiasSysBinNb;
