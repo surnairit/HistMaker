@@ -5,6 +5,8 @@
 
 int MuonSelector::m_counter = 0;
 
+constexpr double mumass = 105.658;
+
 MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                            string cutname, string cutfile, ConfigTool* config,
                            bool isMC, LocalSF* m_localSF)
@@ -62,6 +64,56 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                                   ondata);
         }
     }
+
+    // weak modes
+    m_userWeakModeCorr = false;
+    string weakmodecorr_file =
+        m_config->getStringParam("MUONCALIB_WEAKMODE_FILE", "");
+    bool applyOnData =
+        m_config->getIntParam("MUONCALIB_WEAKMODE_APPLYONDATA", 1);
+    if (weakmodecorr_file != "" && (m_isMC != applyOnData)) {
+        m_userWeakModeCorr = true;
+
+        string trktype = "CB";
+        if (m_kinType == CMB || m_kinType == CMB_uncalib)
+            trktype = "CB";
+        // else if (m_kinType == MS || m_kinType == MS_uncalib) trktype == "MS";
+        else if (m_kinType == ID || m_kinType == ID_uncalib)
+            trktype = "ID";
+
+        m_wmcorr.initialize(m_calibPath + m_calibTag + weakmodecorr_file,
+                            trktype, m_isMC, applyOnData);
+    }
+
+    m_userMuonCalib_scale_res =
+        m_config->getIntParam("MUONCALIB_USR_SCALE_RES", 0);
+    // For Scale and resolution corrections
+    if (m_userMuonCalib_scale_res) {
+        cout << endl << "Initializing Muon momentum corrections" << endl;
+        m_momcorr = new MomentumCorrection();
+        correctionFile_calib =
+            m_config->getStringParam("MUONCALIB_MOMCORR", "");
+        m_CalibrationStyle =
+            m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
+        if (correctionFile_calib != "") {
+            cout << endl
+                 << " - correction data(OR MC? I DONT KNOW DFAKOUDI) : "
+                 << m_calibPath + m_calibTag + correctionFile_calib << endl;
+            m_momcorr->initialize(
+                m_calibPath + m_calibTag + correctionFile_calib,
+                (m_CalibrationStyle == "ErrorScaling"
+                     ? MomentumCorrection::DataRel
+                     : MomentumCorrection::MCRel),
+                MomentumCorrection::Tracker, m_isMC, m_CalibrationStyle);
+            std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
+        }
+    }
+    m_muonCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam(
+        "MUONCALIB_USR_SYSVAR",
+        "Nominal"));  // To the the variation, nominal up or down
+    m_muonCalibSysBinNb =
+        m_config->getIntParam("MUONCALIB_USR_SYSBIN",
+                              -1);  //************** Not sure about these lines.
     // isoWP = shortenIsoWP(m_config->getStringParam("MUONSF_USR_ISO_WP",
     // "FixedCutLoose"));
 
@@ -97,6 +149,13 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     // ... spam
 
     m_DEBUG = abs(m_config->getIntParam("DEBUGMUON", 0));
+}
+
+MuonSelector::~MuonSelector() {
+    if (m_sagcorr)
+        delete m_sagcorr;
+    if (m_momcorr)
+        delete m_momcorr;
 }
 
 bool MuonSelector::fillSelected() {
@@ -170,11 +229,43 @@ bool MuonSelector::fillSelected() {
                 // (*m_treeIn->mu_eta)[*it], charge, m_isMC)
                 //<< endl;
                 pt = m_sagcorr->getSagittaCorrection(
-                    pt, (*m_treeIn->mu_eta)[*it], charge, m_isMC,
-                    m_muonSagittaBiasSysVar, m_muonSagittaBiasSysBinNb);
+                    pt, eta, phi, charge, m_isMC, m_muonSagittaBiasSysVar,
+                    m_muonSagittaBiasSysBinNb);
+                if (print_debug)
+                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                         << m_treeIn->EvtNumber << " after syst: " << pt
+                         << endl;
             }
-            // cout << "after syst " << pt << endl;
+            // } // if(!m_isMC) // sagitta bias correction
+        }
 
+        // weak mode
+        if (m_userWeakModeCorr) {
+            if (print_debug)
+                cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                     << m_treeIn->EvtNumber << " before weak mode: pt " << pt
+                     << " eta " << eta << " phi " << phi << endl;
+            TLorentzVector mu_uncor;
+            mu_uncor.SetPtEtaPhiM(pt, eta, phi, mumass);
+            TLorentzVector mucor = m_wmcorr.correct(mu_uncor);
+            pt = mucor.Pt();
+            eta = mucor.Eta();
+            phi = mucor.Phi();
+            if (print_debug)
+                cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                     << m_treeIn->EvtNumber << " after weak mode: pt " << pt
+                     << " eta " << eta << " phi " << phi << endl;
+        }
+
+        if (m_userMuonCalib_scale_res) {
+            auto p4_truth = TLVUtils::getMatchedTruthTLV(
+                *m_treeIn->tlep_bare_pt, *m_treeIn->tlep_bare_eta,
+                *m_treeIn->tlep_bare_phi, *m_treeIn->tlep_bare_pdgId, eta, phi,
+                charge * int(-13));
+            double ptTrue = -1;  ///  value of -1 when using Error Scaling
+                                 ///  will trigger fallback to gaussian smearing
+            if (p4_truth.has_value())
+                ptTrue = p4_truth.value().Pt();
             // ... momentum scale
             // TODO. Use MomentumCorrection class
         }
@@ -195,7 +286,7 @@ bool MuonSelector::fillSelected() {
         // end: isolation for MJ estimation
 
         TLorentzVector tlv;
-        tlv.SetPtEtaPhiM(pt, eta, phi, 105.658);
+        tlv.SetPtEtaPhiM(pt, eta, phi, mumass);
 
         // isolation for MJ estimation 2/3
         // selObject sel = {(*it), charge, offlineWeight, offlineMCEff,
@@ -237,7 +328,7 @@ bool MuonSelector::fillSelected() {
             tlv.SetPtEtaPhiM(
                 (*m_treeIn->incl_mu_pt)[i] - (*m_treeIn->incl_mu_ptloss)[i],
                 (*m_treeIn->incl_mu_eta)[i], (*m_treeIn->incl_mu_phi)[i],
-                105.658);
+                mumass);
             m_treeOut->murem_tlv.push_back(tlv);
             m_treeOut->murem_n++;
         }
@@ -389,7 +480,7 @@ double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
 
             TLorentzVector tlv;
             tlv.SetPtEtaPhiM((*m_treeIn->mu_pt)[idx], (*m_treeIn->mu_eta)[idx],
-                             (*m_treeIn->mu_phi)[idx], 105.658);
+                             (*m_treeIn->mu_phi)[idx], mumass);
             weightReco = m_SF->GetMuonSF(&tlv, "reco");
             weightIso = m_SF->GetMuonSF(&tlv, "iso");
             weightTrig = m_SF->GetMuonSF(&tlv, "trig");
@@ -417,7 +508,7 @@ double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
 
             TLorentzVector tlv;
             tlv.SetPtEtaPhiM((*m_treeIn->mu_pt)[idx], (*m_treeIn->mu_eta)[idx],
-                             (*m_treeIn->mu_phi)[idx], 105.658);
+                             (*m_treeIn->mu_phi)[idx], mumass);
             weightReco = m_SF->GetMuonSF(&tlv, "reco");
             weightIso = m_SF->GetMuonSF(&tlv, "iso");
             weightTrig = m_SF->GetMuonSF(&tlv, "trig");
