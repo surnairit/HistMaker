@@ -239,10 +239,10 @@ ls $PWD
             f.write("if [ $1 -eq %d ]; then %s fi\n" % (i, cmd))
         f.write(thescript_bottom)
 
-    # create archive
+# create archive
+cwd = os.getcwd()
 if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     print("Creating archive...")
-    cwd = os.getcwd()
     tmpdir = tmpdirname()
     os.makedirs(tmpdir)
     os.system('cd ' + tmpdir)
@@ -268,9 +268,13 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     os.makedirs(tmpdir + '/Utils')
     os.system("cp ${WZDIR}/Utils/list_data.txt " + tmpdir + "/Utils")
     tarfilename = "archive_" + thedate + ".tgz"
-    os.system("cd " + tmpdir + "; tar -czf " + tarfilename + " ./*; cp " + tarfilename + " " + cwd + "; cd -")
+    os.system("cd " + tmpdir + "; tar -czf " + tarfilename + " ./*; cp " + tarfilename + " " + out + "; cd -")
     os.system("rm -rf " + tmpdir)
     os.system("cd " + cwd)
+
+    # link the archive to the local directory
+    os.system("ln -s " + out + "/" + tarfilename + " " + cwd)
+
     print("Created " + tarfilename)
 
 ###########################
@@ -278,11 +282,10 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
 ###########################
 
 if not tarfilename[0] == '/':
-    cwd = os.getcwd()
     tarfilename = cwd + '/' + tarfilename
 
-# copy archive and script to output for reference
-os.system("cp " + tarfilename + " " + scriptname + " " + out)
+# copy script to output for reference
+os.system("cp " + scriptname + " " + out)
 
 # git info
 git_branch = subprocess.check_output(['git', 'rev-parse', '--abbrev-ref', 'HEAD']).decode('utf-8').strip()
