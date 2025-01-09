@@ -63,8 +63,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             "MUONCALIB_SAGCORR_HISTONAME_SAG", "sagitta_bias");
         m_histo_name_uncoffset = m_config->getStringParam(
             "MUONCALIB_SAGCORR_HISTONAME_UNC", "uncOffset");
-        m_CalibrationStyle =
-            m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
+        string calibrationStyle_sagcorr =
+            m_config->getStringParam("MUONCALIB_SAGCORR_STYLE", "Wmass");
         if (correctionFile_sagitta != "") {
             cout << endl
                  << " - correction data : "
@@ -73,11 +73,13 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                  << "  and Unc histogram(if you dont have uncertainties just "
                     "put a dummy histogram here in the file) : "
                  << m_histo_name_uncoffset << endl;
+            cout << " sagitta correction style: " << calibrationStyle_sagcorr
+                 << endl;
             cout << endl << " - apply on data : " << ondata << endl;
             m_sagcorr->initialize(
                 m_calibPath + m_calibTag + correctionFile_sagitta,
                 m_histo_name_sagitta, m_histo_name_uncoffset,
-                m_CalibrationStyle, ondata);
+                calibrationStyle_sagcorr, ondata);
         }
     }
 
@@ -121,7 +123,9 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                      ? MomentumCorrection::DataRel
                      : MomentumCorrection::MCRel),
                 MomentumCorrection::Tracker, m_isMC, m_CalibrationStyle);
-            std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
+            cout << " calibration style for scale and resolution: "
+                 << m_CalibrationStyle << endl;
+            cout << "CALIBRATION IS GOING GOOD" << endl;
         }
     }
     m_muonCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam(

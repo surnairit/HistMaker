@@ -3,6 +3,6 @@ ZmumuSelection:
 - [ "mucut_triggerMatched[0]==1 || mucut_triggerMatched[1]==1",		"Muon trig matched"]
 - [ "mucut_isIsolated[0] && mucut_isIsolated[1]",			"Isolation"]
 - [ "mucut_charge[0]*mucut_charge[1]<0",	     			"Opposite charge"]
-- [ "mucut_tlv[0].Pt() > 25000 && mucut_tlv[1].Pt() > 25000 ",                "Both p_{T}^{#mu}>25 GeV"]
-- [ "abs(mucut_tlv[0].Eta()) < 1.2 && abs(mucut_tlv[1].Eta()) < 1.2 ",                "Both |#eta^{#mu}|<1.2"]
+- [ "mucut_tlv[0].Pt() > 30000 && mucut_tlv[1].Pt() > 30000 ",                "Both p_{T}^{#mu}>30 GeV"]
+- [ "abs(mucut_tlv[0].Eta()) < 1.05 && abs(mucut_tlv[1].Eta()) < 1.05 ",                "Both |#eta^{#mu}|<1.05"]
 - [ "recoZ_tlv.M()>66000 && recoZ_tlv.M()<116000",			"66<m_{#mu#mu}<116 GeV"]

@@ -2,3 +2,7 @@ Muon:
 - [ "muPt;  p_{T}^{#mu}",	        "1>0",          "mu_pt/1000.",        100,   0,  100 ]
 - [ "muEta; #eta_{#mu}",                "1>0",          "mu_eta",       100,  -3,  3 ]
 - [ "muPhi; #phi_{#mu}",                "1>0",          "mu_phi",       100,  -3.2,  3.2 ]
+- [ "muIso; Isolation", "1>0", "mu_isolation[\"ptvarcone20\"]/mu_idpt", 40, 0, 0.2 ]
+- [ "mu_isTight; mu_isTight", "1>0", "mu_isTight", 2, 0, 2 ]
+- [ "muDeltaZ0sinth; #Delta z_0 sin(#theta) [mm]", "1>0", "mu_id_delta_z0sinth", 100, -2, 2 ]
+- [ "muD0Sig; d_0 sig.", "1>0", "mu_d0sig", 100, -10, 10 ]

@@ -1,0 +1,6 @@
+MuonID:
+- [ "mu_idpt>30000.",                                         "p_{T}^{#mu,ID}>30 GeV" ]
+- [ "(fabs(mu_id_delta_z0sinth)<0.5) && (fabs(mu_d0sig)<3.)",	    "Vertexing cut on ID muon" ]
+- [ "abs(mu_uncalib_ideta)<1.05",                                      "|#eta^{ID}|<1.05" ]
+# - [ "mu_isolation[\"ptvarcone20\"]/mu_idpt<0.1",			"Isolation"] ## does not seem to work
+# - [ "mu_triggerMatched",		"Muon trig matched"] ## do not apply this selection here
