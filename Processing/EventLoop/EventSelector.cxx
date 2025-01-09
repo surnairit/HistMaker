@@ -986,6 +986,8 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     if (m_userVtxWeight)
         weight_vertex =
             m_VtxReweightingTool->getZvtxWeight(m_sqrts, m_treeIn->vxp_z0);
+    else if (m_treeIn->EventWeight->find("bs") != m_treeIn->EventWeight->end())
+        weight_vertex = (*m_treeIn->EventWeight)["bs"];
     if (wtype == Selector::Zvtx)
         return weight_vertex;
 

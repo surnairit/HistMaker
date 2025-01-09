@@ -46,7 +46,7 @@ class SFReweighter : public Reweighter {
 
     std::map<std::string, std::vector<std::string>> SystematicsList;
     std::string configToSys(std::string leptype, std::string source);
-    void readSystematicsList();
+    void readSystematicsList(std::string sysfile_str);
 
     void updateSFMaps();
 

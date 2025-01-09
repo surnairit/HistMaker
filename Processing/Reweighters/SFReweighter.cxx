@@ -8,8 +8,8 @@ SFReweighter::SFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     : Reweighter(treeIn, treeOut, name, config) {
 
     // decide whether it is Z or W MC... this is copypasted from EventSelector
-    string filepath = getenv("WZDIR");
-    filepath += "/Utils/list_data.txt";
+    string wzdir = getenv("WZDIR");
+    string filepath = wzdir + "/Utils/list_data.txt";
     cout << filepath << endl;
     m_mcpar = new ParamsMC(filepath);
     if (m_treeIn->mcChannelNumber == 0) {
@@ -26,10 +26,10 @@ SFReweighter::SFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     }
 
     m_DEBUG = (bool)m_config->getIntParam("DEBUGSF", 0);
-    string m_calibPath = m_config->getStringParam(
+    string calibPath = m_config->getStringParam(
         "CALIBCORRPATH",
         "/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/corrections/");
-    string m_calibTag = m_config->getStringParam("CALIBCORRTAG", "2018_v00/");
+    string calibTag = m_config->getStringParam("CALIBCORRTAG", "2018_v00/");
 
     // below follows LocalSF setup, maybe move all of this to the class itself
     // at some point.. Muons
@@ -70,7 +70,15 @@ SFReweighter::SFReweighter(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     el_recoWP = m_config->getStringParam("ELEC_RECO_WP", "medium");
     mu_recoWP = m_config->getStringParam("MUON_RECO_WP", "medium");
 
-    readSystematicsList();
+    string sysfile_str = m_config->getStringParam(
+        "SF_SYS_LIST",
+        "/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/corrections/"
+        "2018_v00/allsysts.txt");
+    // if sysfile_str is not an absolute path, prepend with
+    // CALIBCORRPATH/CALIBCORRTAG
+    if (sysfile_str.rfind("/", 0) != 0)
+        sysfile_str = calibPath + "/" + calibTag + "/" + sysfile_str;
+    readSystematicsList(sysfile_str);
     std::cout << "READING SYS LIST.-......" << std::endl;
     for (auto sauce : SystematicsList) {
         std::cout << sauce.first << " " << std::endl;
@@ -305,7 +313,8 @@ void SFReweighter::calculateWeights() {
         if (nontrivVariations.find(name) == nontrivVariations.end())
             m_weightValues.push_back(0.);
         else
-            m_weightValues.push_back(nontrivVariations[name]);
+            m_weightValues.push_back(
+                isnan(nontrivVariations[name]) ? 0. : nontrivVariations[name]);
     }
 
     // loop for writing histograms to outputfile runs over size of the vector
@@ -466,7 +475,7 @@ void SFReweighter::updateSFMaps() {
     // m_treeOut->sysvectorsmap = sysvectorsmap;
 }
 
-void SFReweighter::readSystematicsList() {
+void SFReweighter::readSystematicsList(string sysfile_str) {
     if (m_userMuonSFs || m_userElecSFs)
         return;
 
@@ -474,9 +483,7 @@ void SFReweighter::readSystematicsList() {
     std::vector<std::string> sources =
         elecSysSources.size() ? elecSysSources : muonSysSources;
     std::string line;
-    ifstream sysfile(
-        "/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/corrections/"
-        "2018_v00/allsysts.txt");
+    ifstream sysfile(sysfile_str);
     if (sysfile.is_open()) {
         while (getline(sysfile, line)) {
             for (auto source : sources) {
@@ -486,6 +493,8 @@ void SFReweighter::readSystematicsList() {
                 }
             }
         }
+    } else {
+        cout << "ERROR could not find file " << sysfile_str << endl;
     }
 }
 
