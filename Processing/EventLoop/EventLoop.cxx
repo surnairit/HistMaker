@@ -155,6 +155,9 @@ void EventLoop::Finalise(string outfile) {
         m_userAnalyses[ialg]->Finalize();
     }
 
+    // save configuration into output file
+    m_config->saveParamTree(fOut);
+
     fOut->Close();
     if (m_isMC)
         m_sysNameGetter->saveSysNames();
