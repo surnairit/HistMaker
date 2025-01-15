@@ -135,5 +135,22 @@ int main(int argc, char **argv) {
     hm.Process(first, last);
     hm.Finalise(outfile);
 
+    // save arguments to output file
+    TFile *tf = TFile::Open(outfile.c_str(), "UPDATE");
+    TTree *tr = new TTree("cmdline_args", "Command-line arguments");
+    tr->Branch("config", &config);
+    tr->Branch("reconf", &reconf);
+    tr->Branch("confpath", &confpath);
+    tr->Branch("inputs", &inputs);
+    tr->Branch("first_event", &first, "first_event/G");
+    tr->Branch("last_event", &last, "last_event/G");
+    tr->Branch("isMC", &isMC, "isMC/O");
+    tr->Branch("sqrts", &sqrts, "sqrts/D");
+    tr->Branch("optincludes", &optinc, "optincludes/O");
+    tr->Branch("output", &outfile);
+    tr->Fill();
+    tr->Write();
+    tf->Close();
+
     return 0;
 }
