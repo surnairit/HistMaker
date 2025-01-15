@@ -7,6 +7,7 @@
 
 #include "TString.h"
 #include "TSystem.h"
+#include "TTree.h"
 
 bool ConfigTool::m_optinclude = false;
 
@@ -203,11 +204,12 @@ string ConfigTool::substEnvironmentVariables(const string val) {
     return string(s.Data());
 }
 
-int ConfigTool::getIntParam(string name, int deflt) const {
+int ConfigTool::getIntParam(string name, int deflt) {
     int i;
     if (!m_doc.FindValue(name)) {
         if (m_debug)
             cout << "Key " << name << " not found ! Return " << deflt << endl;
+        m_params_int[name] = deflt;
         return deflt;
     }
     try {
@@ -215,14 +217,16 @@ int ConfigTool::getIntParam(string name, int deflt) const {
     } catch (YAML::ParserException& e) {
         std::cout << e.what() << endl;
     }
+    m_params_int[name] = i;
     return i;
 }
 
-bool ConfigTool::getBoolParam(string name, bool deflt) const {
+bool ConfigTool::getBoolParam(string name, bool deflt) {
     bool b;
     if (!m_doc.FindValue(name)) {
         if (m_debug)
             cout << "Key " << name << " not found ! Return " << deflt << endl;
+        m_params_bool[name] = deflt;
         return deflt;
     }
     try {
@@ -230,14 +234,16 @@ bool ConfigTool::getBoolParam(string name, bool deflt) const {
     } catch (YAML::ParserException& e) {
         std::cout << e.what() << endl;
     }
+    m_params_bool[name] = b;
     return b;
 }
 
-float ConfigTool::getFloatParam(string name, float deflt) const {
+float ConfigTool::getFloatParam(string name, float deflt) {
     float f;
     if (!m_doc.FindValue(name)) {
         if (m_debug)
             cout << "Key " << name << " not found ! Return " << deflt << endl;
+        m_params_float[name] = deflt;
         return deflt;
     }
     try {
@@ -245,14 +251,16 @@ float ConfigTool::getFloatParam(string name, float deflt) const {
     } catch (YAML::ParserException& e) {
         std::cout << e.what() << endl;
     }
+    m_params_float[name] = f;
     return f;
 }
 
-double ConfigTool::getDoubleParam(string name, double deflt) const {
+double ConfigTool::getDoubleParam(string name, double deflt) {
     double f;
     if (!m_doc.FindValue(name)) {
         if (m_debug)
             cout << "Key " << name << " not found ! Return " << deflt << endl;
+        m_params_double[name] = deflt;
         return deflt;
     }
     try {
@@ -260,15 +268,17 @@ double ConfigTool::getDoubleParam(string name, double deflt) const {
     } catch (YAML::ParserException& e) {
         std::cout << e.what() << endl;
     }
+    m_params_double[name] = f;
     return f;
 }
 
-string ConfigTool::getStringParam(string name, string deflt) const {
+string ConfigTool::getStringParam(string name, string deflt) {
     string f;
     if (!m_doc.FindValue(name)) {
         if (m_debug)
             cout << "Key " << name << " not found ! Return \"" << deflt << "\""
                  << endl;
+        m_params_string[name] = deflt;
         return deflt;
     }
     try {
@@ -279,15 +289,16 @@ string ConfigTool::getStringParam(string name, string deflt) const {
     } catch (YAML::ParserException& e) {
         std::cout << e.what() << endl;
     }
+    m_params_string[name] = f;
     return f;
 }
 
-string ConfigTool::getPathParam(string name, string deflt) const {
+string ConfigTool::getPathParam(string name, string deflt) {
     return substEnvironmentVariables(getStringParam(name, deflt));
 }
 
 template <class T>
-vector<T> ConfigTool::getParamVec(string name) const {
+vector<T> ConfigTool::getParamVec(string name) {
     vector<T> v;
     if (!m_doc.FindValue(name)) {
         if (m_debug)
@@ -303,20 +314,28 @@ vector<T> ConfigTool::getParamVec(string name) const {
     return v;
 }
 
-vector<int> ConfigTool::getIntParamVec(string name) const {
-    return getParamVec<int>(name);
+vector<int> ConfigTool::getIntParamVec(string name) {
+    auto ret = getParamVec<int>(name);
+    m_params_intVec[name] = ret;
+    return ret;
 }
 
-vector<float> ConfigTool::getFloatParamVec(string name) const {
-    return getParamVec<float>(name);
+vector<float> ConfigTool::getFloatParamVec(string name) {
+    auto ret = getParamVec<float>(name);
+    m_params_floatVec[name] = ret;
+    return ret;
 }
 
-vector<double> ConfigTool::getDoubleParamVec(string name) const {
-    return getParamVec<double>(name);
+vector<double> ConfigTool::getDoubleParamVec(string name) {
+    auto ret = getParamVec<double>(name);
+    m_params_doubleVec[name] = ret;
+    return ret;
 }
 
-vector<string> ConfigTool::getStringParamVec(string name) const {
-    return getParamVec<string>(name);
+vector<string> ConfigTool::getStringParamVec(string name) {
+    auto ret = getParamVec<string>(name);
+    m_params_stringVec[name] = ret;
+    return ret;
 }
 
 template <class T>
@@ -476,6 +495,41 @@ void ConfigTool::appendNode(string name, unique_ptr<YAML::Node> node) {
 void ConfigTool::setOptInclude(bool optinc) {
 
     m_optinclude = optinc;
+}
+
+void ConfigTool::saveParamTree(TFile* file) {
+    auto old_pwd = gDirectory;
+    file->cd();
+
+    TTree* tr = new TTree("config", "Configuration parameters");
+
+    // branches
+    for (auto& it : m_params_bool)
+        tr->Branch(it.first.c_str(), &(it.second), (it.first + "/O").c_str());
+    for (auto& it : m_params_int)
+        tr->Branch(it.first.c_str(), &(it.second), (it.first + "/I").c_str());
+    for (auto& it : m_params_float)
+        tr->Branch(it.first.c_str(), &(it.second), (it.first + "/F").c_str());
+    for (auto& it : m_params_double)
+        tr->Branch(it.first.c_str(), &(it.second), (it.first + "/D").c_str());
+    for (auto& it : m_params_string)
+        tr->Branch(it.first.c_str(), &(it.second));
+
+    for (auto& it : m_params_intVec)
+        tr->Branch(it.first.c_str(), &(it.second));
+    for (auto& it : m_params_floatVec)
+        tr->Branch(it.first.c_str(), &(it.second));
+    for (auto& it : m_params_doubleVec)
+        tr->Branch(it.first.c_str(), &(it.second));
+    for (auto& it : m_params_stringVec)
+        tr->Branch(it.first.c_str(), &(it.second));
+
+    // fill
+    tr->Fill();
+    tr->Write();
+
+    // go back to where we were
+    old_pwd->cd();
 }
 
 #endif
