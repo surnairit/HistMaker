@@ -1,0 +1,8 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/69/c7/user.echapon.42916984._000002.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/d6/c9/user.echapon.42916984._000003.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/8e/22/user.echapon.42916984._000004.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/40/06/user.echapon.42916984._000005.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/00/93/user.echapon.42916984._000006.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/6c/d2/user.echapon.42916984._000007.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/3c/7d/user.echapon.42916984._000008.outTree.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/echapon/56/cc/user.echapon.42916984._000009.outTree.root

@@ -887,9 +887,7 @@ bool EventSelector::fillAll() {
                 m_treeOut->elcut_tlv[0], m_treeOut->elcut_charge[0],
                 m_treeOut->elcut_tlv[1], ebeam, m_treeOut->recoCosThetaCS,
                 m_treeOut->recoPhiCS);
-        }
-
-        if (m_treeOut->mucut_n >= 2) {
+        } else if (m_treeOut->mucut_n >= 2) {
 
             m_treeOut->recoZ_tlv =
                 m_treeOut->mucut_tlv[0] + m_treeOut->mucut_tlv[1];
@@ -913,6 +911,33 @@ bool EventSelector::fillAll() {
             TLVUtils::getCSFAngles(
                 m_treeOut->mucut_tlv[0], m_treeOut->mucut_charge[0],
                 m_treeOut->mucut_tlv[1], ebeam, m_treeOut->recoCosThetaCS,
+                m_treeOut->recoPhiCS);
+
+        } else if (m_treeOut->mucut_n + m_treeOut->elcut_n >=
+                   2) {  // emu selection
+
+            m_treeOut->recoZ_tlv =
+                m_treeOut->mucut_tlv[0] + m_treeOut->elcut_tlv[0];
+            m_treeOut->recoZ_mT =
+                sqrt(2. * m_treeOut->mucut_tlv[0].Pt() *
+                     m_treeOut->elcut_tlv[0].Pt() *
+                     (1 - cos(m_treeOut->mucut_tlv[0].DeltaPhi(
+                              m_treeOut->elcut_tlv[0]))));
+
+            TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->recoZ_tlv,
+                                     m_treeOut->uParBoson,
+                                     m_treeOut->uPerpBoson);
+
+            m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->mucut_tlv[0],
+                                                       m_treeOut->elcut_tlv[0]);
+
+            // Collins-Soper angles
+
+            double ebeam = 2500;  // has no influence and should be removed from
+                                  // the functions below!
+            TLVUtils::getCSFAngles(
+                m_treeOut->mucut_tlv[0], m_treeOut->mucut_charge[0],
+                m_treeOut->elcut_tlv[0], ebeam, m_treeOut->recoCosThetaCS,
                 m_treeOut->recoPhiCS);
         }
 
