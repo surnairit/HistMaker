@@ -1,5 +1,15 @@
 #include "EventLoop.h"
 
+#include "Reweighters/BootstrapReweighter.h"
+#include "Reweighters/BosonMassReweighter.h"
+#include "Reweighters/ElecCalibReweighter.h"
+#include "Reweighters/LHAPDFReweighter.h"
+#include "Reweighters/LineShapeReweighter.h"
+#include "Reweighters/PDFReweighter.h"
+#include "Reweighters/RecoilCalibReweighter.h"
+#include "Reweighters/SFReweighter.h"
+#include "Reweighters/TestReweighter.h"
+
 EventLoop::EventLoop(string inputfile) {
 
     m_chain = new TChain("treeAnaWZ");
@@ -514,6 +524,9 @@ void EventLoop::setupReweighters() {
         else if (*iname == "PDF")
             m_reweighters.push_back(
                 new PDFReweighter(m_treeIn, m_treeOut, *iname, m_config));
+        else if (*iname == "LHAPDF")
+            m_reweighters.push_back(
+                new LHAPDFReweighter(m_treeIn, m_treeOut, *iname, m_config));
         else if (*iname == "Bootstrap")
             m_reweighters.push_back(
                 new BootstrapReweighter(m_treeIn, m_treeOut, *iname, m_config));

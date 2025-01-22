@@ -22,10 +22,11 @@ else
    echo "This seems to be neiter CentOS7 nor Alma9... assuming ROOT is already setup..."
 fi
 
-# LHAPDF data
-
-export LHAPDF_DATA_PATH=/cvmfs/sft.cern.ch/lcg/external/lhapdfsets/current/
-export LHAPATH=$LHAPDF_DATA_PATH
+# LHAPDF data (should not be required... but there as a safety net)
+if [[ -z "$LHAPDF_DATA_PATH" ]]; then
+   export LHAPDF_DATA_PATH=/cvmfs/sft.cern.ch/lcg/external/lhapdfsets/current/:`lhapdf-config --datadir`
+   export LHAPATH=$LHAPDF_DATA_PATH
+fi
 
 # HistMaker specifics
 
