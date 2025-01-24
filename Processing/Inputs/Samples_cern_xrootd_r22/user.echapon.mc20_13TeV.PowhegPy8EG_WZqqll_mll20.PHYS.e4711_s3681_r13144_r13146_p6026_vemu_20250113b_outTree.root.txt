@@ -1,0 +1,4 @@
+root://eosuser.cern.ch//eos/user/e/echapon/data/rucio/user.echapon.mc20_13TeV.PowhegPy8EG_WZqqll_mll20.PHYS.e4711_s3681_r13144_r13146_p6026_vemu_20250113b_outTree.root/user.echapon.42917483._000001.outTree.root
+root://eosuser.cern.ch//eos/user/e/echapon/data/rucio/user.echapon.mc20_13TeV.PowhegPy8EG_WZqqll_mll20.PHYS.e4711_s3681_r13144_r13146_p6026_vemu_20250113b_outTree.root/user.echapon.42917483._000002.outTree.root
+root://eosuser.cern.ch//eos/user/e/echapon/data/rucio/user.echapon.mc20_13TeV.PowhegPy8EG_WZqqll_mll20.PHYS.e4711_s3681_r13144_r13146_p6026_vemu_20250113b_outTree.root/user.echapon.42917483._000003.outTree.root
+root://eosuser.cern.ch//eos/user/e/echapon/data/rucio/user.echapon.mc20_13TeV.PowhegPy8EG_WZqqll_mll20.PHYS.e4711_s3681_r13144_r13146_p6026_vemu_20250113b_outTree.root/user.echapon.42917483._000004.outTree.root
