@@ -42,6 +42,9 @@ class ElectronSelector : public Selector {
     MomentumCorrection::VariationType m_elecCalibSysVar;
     int m_elecCalibSysBinNb;
 
+    // overlap removal with selected muons (to be improved later)
+    float m_drmin_mucut;
+
     static int m_counter;
     int m_DEBUG;
 };

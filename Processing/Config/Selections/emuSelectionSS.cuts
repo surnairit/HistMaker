@@ -1,0 +1,8 @@
+emuSelection: 
+- [ "mucut_n==1 && elcut_n==1",							"1 mu and 1 el"]
+- [ "mucut_triggerMatched[0]==1",		"Muon trig matched"]
+- [ "mucut_isIsolated[0] && elcut_isIsolated[0]",			"Isolation"]
+- [ "mucut_charge[0]*elcut_charge[0]>0",	     			"Same charge"]
+- [ "mucut_tlv[0].Pt() > 30000 && elcut_tlv[0].Pt() > 30000 ",                "Both p_{T}^{l}>30 GeV"]
+- [ "abs(mucut_tlv[0].Eta()) < 1.05 && abs(elcut_tlv[0].Eta()) < 1.05 ",                "Both |#eta^{l}|<1.05"]
+- [ "recoZ_tlv.M()>66000 && recoZ_tlv.M()<116000",			"66<m_{e#mu}<116 GeV"]

@@ -85,6 +85,9 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
     iso_ptvar_dontdividebypt =
         m_config->getBoolParam("ELECISO_PTVARCONE_DONTDIVIDEBYPT", false);
 
+    // overlap removal with selected muons (to be improved later)
+    m_drmin_mucut = m_config->getFloatParam("ELEC_DRMIN_MUCUT", -1);
+
     // ... spam
 
     m_DEBUG = abs(m_config->getIntParam("DEBUGELEC", 0));
@@ -216,6 +219,13 @@ bool ElectronSelector::fillSelected() {
         TLorentzVector tlv;
         tlv.SetPtEtaPhiM(pt, (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it],
                          0.511);
+
+        // overlap removal with selected muons (dirty implementation for now...)
+        double drmin = 999999.;
+        for (const auto& it : m_treeOut->mucut_tlv)
+            drmin = min(drmin, tlv.DeltaR(it));
+        if (drmin < m_drmin_mucut)
+            continue;
 
         // isolation for MJ estimation 2/3
         // selObject sel = { (*it), charge, offlineWeight, offlineMCEff,
