@@ -61,31 +61,33 @@ $script -a ${analysis}/${channel}_ss_DATA_${sqrts}TeV.config \
 
 
 # MC backgrounds (per year)
+# deactivate muon SF systs for backgrounds
+extra="MUONSF_USR_DOSYS: []"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}; ${extra}"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}; ${extra}"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/diboson_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}; ${extra}"
 
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/hfjets_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/hfjets_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}; ${extra}"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/hfjets_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/hfjets_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}; ${extra}"
 
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}; ${extra}"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}; ${extra}"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ttbar_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}; ${extra}"
 
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau_mc20a.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}; ${extra}"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau_mc20d.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}; ${extra}"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
+   -s ${WZDIR}/Inputs/Lists_${listdir}/ztautau_mc20e.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}; ${extra}"
 
 # MC signal (full Run2)
 # $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \

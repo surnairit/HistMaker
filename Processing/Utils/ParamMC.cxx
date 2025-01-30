@@ -43,7 +43,7 @@ ParamsMC::ParamsMC(const std::string& input_file) {
 
         if (fileContents[j].fileName.find("Sherpa") != std::string::npos) {
             mcIDGeneratorType[fileContents[j].mcID] = "Sherpa";
-        } else if ((fileContents[j].fileName.find("PowhegPythia") !=
+        } else if ((fileContents[j].fileName.find("PowhegPy") !=
                     std::string::npos) ||
                    (fileContents[j].fileName.find("PhPy") !=
                     std::string::npos)) {
