@@ -123,4 +123,3 @@ class MomentumCorrection {
 };
 
 #endif
-
