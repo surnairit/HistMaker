@@ -44,8 +44,15 @@ class MuonSelector : public Selector {
     KinType m_kinType;
 
     string m_muonPtSystCP;
+    string m_CalibrationStyle;
+    string m_histo_name_sagitta;
+    string m_histo_name_uncoffset;
+    bool m_userMuonSFs, m_userMuonCalib, m_userMuonCalib_scale_res,
+        m_storeSoftMuons;
 
-    bool m_userMuonSFs, m_userMuonCalib, m_storeSoftMuons;
+    MomentumCorrection* m_momcorr;
+    MomentumCorrection::VariationType m_muonCalibSysVar;
+    int m_muonCalibSysBinNb;
 
     bool m_userWeakModeCorr;
     WeakModeCorrection m_wmcorr;

@@ -31,7 +31,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     // ... user muon corrections
 
-    string correctionFile;
+    string correctionFile_sagitta;  // Calibration file for Sagitta
+    string correctionFile_calib;    // Calibration file for scale and resolution
 
     m_userMuonSFs = m_config->getIntParam("MUONSF_USR", 0);
     if (m_userMuonSFs && m_isMC) {
@@ -54,13 +55,13 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             m_config->getIntParam("MUONCALIB_SAGCORR_SYSBIN", -1);
 
         bool ondata = m_config->getIntParam("MUONCALIB_ONDATA", 1);
-        correctionFile = m_config->getStringParam("MUONCALIB_SAGCORR", "");
-        if (correctionFile != "") {
+        correctionFile_sagitta = m_config->getStringParam("MUONCALIB_SAGCORR", "");
+        if (correctionFile_sagitta != "") {
             cout << endl
                  << " - correction data : "
-                 << m_calibPath + m_calibTag + correctionFile << endl;
+                 << m_calibPath + m_calibTag + correctionFile_sagitta << endl;
             cout << endl << " - apply on data : " << ondata << endl;
-            m_sagcorr->initialize(m_calibPath + m_calibTag + correctionFile,
+            m_sagcorr->initialize(m_calibPath + m_calibTag + correctionFile_sagitta,
                                   ondata);
         }
     }
@@ -229,7 +230,7 @@ bool MuonSelector::fillSelected() {
                 // (*m_treeIn->mu_eta)[*it], charge, m_isMC)
                 //<< endl;
                 pt = m_sagcorr->getSagittaCorrection(
-                    pt, eta, phi, charge, m_isMC, m_muonSagittaBiasSysVar,
+                    pt, eta, charge, m_isMC, m_muonSagittaBiasSysVar,
                     m_muonSagittaBiasSysBinNb);
                 if (print_debug)
                     cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
@@ -262,10 +263,10 @@ bool MuonSelector::fillSelected() {
                 *m_treeIn->tlep_bare_pt, *m_treeIn->tlep_bare_eta,
                 *m_treeIn->tlep_bare_phi, *m_treeIn->tlep_bare_pdgId, eta, phi,
                 charge * int(-13));
-            double ptTrue = -1;  ///  value of -1 when using Error Scaling
-                                 ///  will trigger fallback to gaussian smearing
-            if (p4_truth.has_value())
-                ptTrue = p4_truth.value().Pt();
+            // double ptTrue = -1;  ///  value of -1 when using Error Scaling
+            //                      ///  will trigger fallback to gaussian smearing
+            // if (p4_truth.has_value())
+            //     ptTrue = p4_truth.value().Pt();
             // ... momentum scale
             // TODO. Use MomentumCorrection class
         }
