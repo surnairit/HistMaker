@@ -76,8 +76,8 @@ case $var in
 	root -b -l -q '$WZDIR/../Plotting/Diagnostics/plots_leptons.C("plots_EGamma.tex", "EGamma Calibration variations", "${path}/ptl_eta_cut0")'
 	;;
 
-#    PDFVar)
-    PDFVar2)
+    PDFVar)
+#    PDFVar2)
 	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*_var_.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
 	for aaa in `cat $WZDIR/Scripts/SystLists/qcd_sysnames.txt`; do
 	    bbb=`find $HISTDIR/histograms/$dir/$chan/$var/*${aaa}.root | grep \/ || echo "Missing"`
