@@ -92,11 +92,10 @@ class AiReweightingTool {
         m_useAbsY = in;
         cout << "Ai Reweighting : m_useAbsY = " << m_useAbsY << endl;
     }
-  
+
     void setInterpolation(bool in) {
-      m_interpolate = in;
-      cout << "Ai Reweighting : m_interpolate = " << m_interpolate << endl;
- 
+        m_interpolate = in;
+        cout << "Ai Reweighting : m_interpolate = " << m_interpolate << endl;
     }
 
     void SetImposePhysicalPolConstraint(bool in) {
