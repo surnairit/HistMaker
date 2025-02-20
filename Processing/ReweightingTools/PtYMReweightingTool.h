@@ -60,7 +60,7 @@ class PtYMReweightingTool {
         cout << "PtYM Reweighting : m_useNorm = " << m_useNorm << endl;
     }
 
-    void setAiInterpolation(bool in) {
+    void setInterpolation(bool in) {
         m_interpolate = in;
         cout << "PtYM Reweighting : m_interpolate = " << m_interpolate << endl;
     }
