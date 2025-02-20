@@ -84,8 +84,9 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
              << "EventSelector : Initializing (pT,y,m) reweighting" << endl;
         m_ptymReweightingTool =
             new PtYMReweightingTool(source, target, correctionFile, rwtmode);
-        bool useabsy = m_config->getIntParam("PTYM_USEABSY", 1);
+        bool useabsy = m_config->getIntParam("PTYM_USEABSY", 0);
         m_ptymReweightingTool->setUseAbsY(useabsy);
+        m_ptymReweight_useReco = m_config->getIntParam("PTYM_USERECO", 0);
     }
 
     // ... Ai reweighting
@@ -1042,11 +1043,22 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
 
     if ((m_isMCZ || m_isMCWp || m_isMCWm) && m_treeOut->truthFilled) {
 
-        if (m_ptymReweightingTool)
-
-            weight_truth *= m_ptymReweightingTool->GetWeight(
-                m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
-                m_treeOut->genBoson_tlv.Rapidity());
+        if (m_ptymReweightingTool) {
+            if (m_ptymReweight_useReco) {
+                if (m_isMCZ)
+                    weight_truth *= m_ptymReweightingTool->GetWeight(
+                        m_treeOut->recoZ_tlv.M(), m_treeOut->recoZ_tlv.Pt(),
+                        m_treeOut->recoZ_tlv.Rapidity());
+                else
+                    weight_truth *= m_ptymReweightingTool->GetWeight(
+                        m_treeOut->recoW_tlv.M(), m_treeOut->recoW_tlv.Pt(),
+                        m_treeOut->recoW_tlv.Rapidity());
+            } else {
+                weight_truth *= m_ptymReweightingTool->GetWeight(
+                    m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
+                    m_treeOut->genBoson_tlv.Rapidity());
+            }
+        }
 
         if (m_aiReweightingTool) {
 

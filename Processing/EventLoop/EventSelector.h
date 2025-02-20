@@ -83,6 +83,7 @@ class EventSelector : public Selector {
 
     bool m_ptymReweight;
     PtYMReweightingTool* m_ptymReweightingTool = 0;
+    bool m_ptymReweight_useReco;
 
     bool m_aiReweight;
     AiReweightingTool* m_aiReweightingTool = 0;

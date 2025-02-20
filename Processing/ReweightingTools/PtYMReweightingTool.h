@@ -25,7 +25,7 @@ class PtYMReweightingTool {
 
    public:
     enum RwtMode {
-        Dim1_pT,
+        Dim1_pT = 0,
         Dim1_Y,
         Dim1_M,
         Dim1_pTvsY,
@@ -33,6 +33,8 @@ class PtYMReweightingTool {
         Dim2_YM,
         Dim2_pTM,
         Dim3_pTYM,
+        Dim1_pTvsabsY,
+        Dim2_pTabsY,
         Unknown
     };
 

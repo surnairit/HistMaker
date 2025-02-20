@@ -166,7 +166,8 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
         (TH2 *)weightsFile->Get((m_target + "/pty" + bname).c_str());
 
     if (m_h_PtY_source && m_h_PtY_target &&
-        (m_mode == Dim1_pTvsY || m_mode == Dim2_pTY)) {
+        (m_mode == Dim1_pTvsY || m_mode == Dim1_pTvsabsY ||
+         m_mode == Dim2_pTY || m_mode == Dim2_pTabsY)) {
 
         m_h_PtY_source->Scale(1. / m_h_PtY_source->Integral(0, -1, 0, -1));
         m_h_PtY_target->Scale(1. / m_h_PtY_target->Integral(0, -1, 0, -1));
@@ -184,7 +185,7 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
             buf << "proj_source_wminus_" << ibin << endl;
             test_source = (TH1 *)m_h_PtY_source->ProjectionX(buf.str().c_str(),
                                                              ibin, ibin);
-            if (m_mode == Dim1_pTvsY) {
+            if (m_mode == Dim1_pTvsY || m_mode == Dim1_pTvsabsY) {
                 test_source->Scale(1 / test_source->Integral(0, -1));
             }
 
@@ -192,7 +193,7 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
             buf << "proj_target_wminus_" << ibin << endl;
             test_target = (TH1 *)m_h_PtY_target->ProjectionX(buf.str().c_str(),
                                                              ibin, ibin);
-            if (m_mode == Dim1_pTvsY) {
+            if (m_mode == Dim1_pTvsY || m_mode == Dim1_pTvsabsY) {
                 test_target->Scale(1 / test_target->Integral(0, -1));
             }
 
@@ -205,7 +206,8 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
         m_h_PtY_target->SetDirectory(gROOT);
         m_h_PtY_target->Divide(m_h_PtY_source);
 
-    } else if (m_mode == Dim1_pTvsY || m_mode == Dim2_pTY) {
+    } else if (m_mode == Dim1_pTvsY || m_mode == Dim1_pTvsabsY ||
+               m_mode == Dim2_pTY || m_mode == Dim2_pTabsY) {
         std::cout << " Histogram(s) " << m_source + "/pty" + bname << " or "
                   << m_target + "/pty" + bname << " not found. Exiting!!"
                   << std::endl;
@@ -324,9 +326,24 @@ double PtYMReweightingTool::GetPtYWeight(double mGen, double ptGen,
             weight = m_h_PtYweights.at(bin_source - 1)->GetBinContent(bin);
         }
 
+    } else if (m_mode == Dim1_pTvsabsY) {
+
+        unsigned int bin_source =
+            m_h_PtY_source->GetYaxis()->FindBin(fabs(ayGen));
+        if (bin_source <= m_h_PtYweights.size()) {
+            int bin = m_h_PtYweights.at(bin_source - 1)->FindBin(ptGen / 1000);
+            weight = m_h_PtYweights.at(bin_source - 1)->GetBinContent(bin);
+        }
+
     } else if (m_mode == Dim2_pTY) {
 
         unsigned int bin_source = m_h_PtY_source->FindBin(ptGen / 1000, ayGen);
+        weight = m_h_PtY_target->GetBinContent(bin_source);
+
+    } else if (m_mode == Dim2_pTabsY) {
+
+        unsigned int bin_source =
+            m_h_PtY_source->FindBin(ptGen / 1000, fabs(ayGen));
         weight = m_h_PtY_target->GetBinContent(bin_source);
 
     } else if (m_mode == Dim3_pTYM) {
@@ -371,10 +388,6 @@ double PtYMReweightingTool::GetRapidityWeight(double mGen, double yGen) {
 
 double PtYMReweightingTool::GetWeight(double mGen, double ptGen, double yGen) {
 
-    double ayGen = yGen;
-    if (m_useAbsY)
-        ayGen = fabs(yGen);
-
     double weight = 1.;
 
     if (m_mode == Dim1_pT) {
@@ -382,65 +395,28 @@ double PtYMReweightingTool::GetWeight(double mGen, double ptGen, double yGen) {
         if (!m_h_Ptweights)
             return weight;
 
-        int bin = m_h_Ptweights->FindBin(ptGen / 1000);
-        weight = m_h_Ptweights->GetBinContent(bin);
+        weight = GetPtWeight(ptGen);
 
-    } else if (m_mode == Dim1_Y) {
+    } else if (m_mode == Dim1_Y || m_mode == Dim2_YM) {
 
         if (!m_h_Yweights)
             return weight;
 
-        int bin = m_h_Yweights->FindBin(ayGen);
-        weight = m_h_Yweights->GetBinContent(bin);
-
-        //    cout << "ptym " << m_useAbsY << " " << yGen << " " << ayGen << " "
-        //    << bin << " " << weight << endl;
+        weight = GetRapidityWeight(mGen, yGen);
 
     } else if (m_mode == Dim1_M) {
 
         // to do
 
-    } else if (m_mode == Dim1_pTvsY) {
+    } else if (m_mode == Dim1_pTvsY || m_mode == Dim1_pTvsabsY ||
+               m_mode == Dim2_pTY || m_mode == Dim2_pTabsY ||
+               m_mode == Dim3_pTYM) {
 
-        if (!m_h_PtY_target)
-            return weight;
-
-        int biny = m_h_PtY_target->GetYaxis()->FindBin(ayGen);
-        if (biny <= (int)m_h_PtYweights.size()) {
-            int binpt = m_h_PtYweights.at(biny - 1)->FindBin(ptGen / 1000);
-            weight = m_h_PtYweights.at(biny - 1)->GetBinContent(binpt);
-        }
-
-    } else if (m_mode == Dim2_pTY) {
-
-        if (!m_h_PtY_target)
-            return weight;
-
-        int bin = m_h_PtY_target->FindBin(ptGen / 1000, ayGen);
-        weight = m_h_PtY_target->GetBinContent(bin);
-
-        //    cout << "ptym " << m_useAbsY << " " << yGen << " " << ayGen << " "
-        //    << bin << " " << weight << endl;
-
-    } else if (m_mode == Dim2_YM) {
-
-        if (!m_h_YM_target)
-            return weight;
-
-        int bin = m_h_YM_target->FindBin(mGen / 1000, ayGen);
-        weight = m_h_YM_target->GetBinContent(bin);
+        weight = GetPtYWeight(mGen, ptGen, yGen);
 
     } else if (m_mode == Dim2_pTM) {
 
         // to do
-
-    } else if (m_mode == Dim3_pTYM) {
-
-        if (!m_h_PtYM_target)
-            return weight;
-
-        int bin = m_h_PtYM_target->FindBin(mGen / 1000, ptGen / 1000, ayGen);
-        weight = m_h_PtYM_target->GetBinContent(bin);
     }
 
     if (weight <= 0 || weight > 100. || TMath::IsNaN(weight))
@@ -459,8 +435,12 @@ PtYMReweightingTool::RwtMode PtYMReweightingTool::toEnum(std::string mode) {
         return Dim1_M;
     if (mode == "Dim1_pTvsY")
         return Dim1_pTvsY;
+    if (mode == "Dim1_pTvsabsY")
+        return Dim1_pTvsabsY;
     if (mode == "Dim2_pTY")
         return Dim2_pTY;
+    if (mode == "Dim2_pTabsY")
+        return Dim2_pTabsY;
     if (mode == "Dim2_YM")
         return Dim2_YM;
     if (mode == "Dim2_pTM")
