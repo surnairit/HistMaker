@@ -92,8 +92,12 @@ class AiReweightingTool {
         m_useAbsY = in;
         cout << "Ai Reweighting : m_useAbsY = " << m_useAbsY << endl;
     }
-
-    void setAiInterpolation(bool in) { m_interpolateAi = in; }
+  
+    void setInterpolation(bool in) {
+      m_interpolate = in;
+      cout << "Ai Reweighting : m_interpolate = " << m_interpolate << endl;
+ 
+    }
 
     void SetImposePhysicalPolConstraint(bool in) {
         m_impose_physical_pol_constraint = in;
@@ -105,7 +109,7 @@ class AiReweightingTool {
     std::vector<TH1 *> m_h_aimom_source;
     std::vector<TH1 *> m_h_aimom_target;
 
-    bool m_interpolateAi, m_impose_physical_pol_constraint, m_useAbsY;
+    bool m_interpolate, m_impose_physical_pol_constraint, m_useAbsY;
     unsigned int m_ainb, m_runoverai;
     int m_ipolvar;
     TString m_aiList;
