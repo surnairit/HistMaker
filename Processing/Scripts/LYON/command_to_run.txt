@@ -1,0 +1,106 @@
+rm commands_*list
+
+lumi_array=("36640" "44630" "58790")
+file_array=("mc20a" "mc20d" "mc20e")
+years_array=("201516" "2017" "2018")
+
+
+len=${#lumi_array[@]}
+
+##DATA###
+./genConfig.sh  -a ZmassAnalysis/zmumu_DATA_13TeV_2017.config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/data17.list   -o $PWD/ZmassAnalysis_data_with_Sagitta_2017 -c commands_Data_2017.list
+./launchConfig.sh -c commands_Data_2017.list
+./genConfig.sh  -a ZmassAnalysis/zmumu_DATA_13TeV_2018.config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/data18.list   -o $PWD/ZmassAnalysis_data_with_Sagitta_2018 -c commands_Data_2018.list
+./launchConfig.sh -c commands_Data_2018.list
+./genConfig.sh  -a ZmassAnalysis/zmumu_DATA_13TeV_201516.config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/data15.list   -o $PWD/ZmassAnalysis_data_with_Sagitta_201516 -c commands_Data_2015.list
+./launchConfig.sh -c commands_Data_2015.list
+./genConfig.sh  -a ZmassAnalysis/zmumu_DATA_13TeV_201516.config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/data16.list   -o $PWD/ZmassAnalysis_data_with_Sagitta_201516 -c commands_Data_2016.list
+./launchConfig.sh -c commands_Data_2016.list
+
+
+## SAME SIGN DATA
+./genConfig.sh  -a ZmassAnalysis/zmumu_ss_DATA_13TeV_2017.config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/data17.list   -o $PWD/ZmassAnalysis_ss_data_with_Sagitta_2017 -c commands_ss_Data_2017.list
+./launchConfig.sh -c commands_ss_Data_2017.list
+./genConfig.sh  -a ZmassAnalysis/zmumu_ss_DATA_13TeV_2018.config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/data18.list   -o $PWD/ZmassAnalysis_ss_data_with_Sagitta_2018 -c commands_ss_Data_2018.list
+./launchConfig.sh -c commands_ss_Data_2018.list
+./genConfig.sh  -a ZmassAnalysis/zmumu_ss_DATA_13TeV_201516.config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/data15.list   -o $PWD/ZmassAnalysis_ss_data_with_Sagitta_201516 -c commands_ss_Data_2015.list
+./launchConfig.sh -c commands_ss_Data_2015.list
+./genConfig.sh  -a ZmassAnalysis/zmumu_ss_DATA_13TeV_201516.config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/data16.list   -o $PWD/ZmassAnalysis_ss_data_with_Sagitta_201516 -c commands_ss_Data_2016.list
+./launchConfig.sh -c commands_ss_Data_2016.list
+
+
+
+
+###NOMINAL
+###MC### SIGNAL
+for ((i=0; i<$len; i++)); do
+  ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/zmumu_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_"${years_array[i]}" -c commands_MC_"${file_array[i]}".list -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}"
+  ./launchConfig.sh -c commands_MC_"${file_array[i]}".list
+done 
+
+###MC### Background
+for ((i=0; i<$len; i++)); do
+  ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/ttbar_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_ttbar_"${years_array[i]}" -c  commands_MC_ttbar_"${file_array[i]}".list  -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}"
+  ./launchConfig.sh -c commands_MC_ttbar_"${file_array[i]}".list
+  ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/diboson_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_diboson_"${years_array[i]}" -c  commands_MC_diboson_"${file_array[i]}".list -m "--isMC 1 --sqrts 13"   -r "DATAINTLUMI : ${lumi_array[i]}"
+  ./launchConfig.sh -c commands_MC_diboson_"${file_array[i]}".list
+  ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/ztautau_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_ztautau_"${years_array[i]}" -c commands_MC_ztautau_"${file_array[i]}".list -m "--isMC 1 --sqrts 13"   -r "DATAINTLUMI : ${lumi_array[i]}"
+  ./launchConfig.sh -c commands_MC_ztautau_"${file_array[i]}".list
+
+ ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/hfjets_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_hfjets_"${years_array[i]}" -c commands_MC_hfjets_"${file_array[i]}".list -m "--isMC 1 --sqrts 13"   -r "DATAINTLUMI : ${lumi_array[i]}"
+  ./launchConfig.sh -c commands_MC_hfjets_"${file_array[i]}".list
+
+done
+
+
+#### Systs
+
+Syst_array=("scaleUp" "scaleDown" "s1Up" "s1Down" "s2Up" "s2Down" "extrapolationUp" "extrapolationDown")
+len_syst=${#Syst_array[@]} 
+
+
+for ((z=0; z<$len_syst; z++)); do
+ #for j in {32..27}; do
+ for j in {9..14}; do
+   for ((i=0; i<$len; i++)); do
+   ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/zmumu_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_"${years_array[i]}"/Sys/"${Syst_array[z]}"/"$j"/ -c commands_MC_"${file_array[i]}"_"${Syst_array[z]}"_"$j".list -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}; MUONCALIB_USR_SYSVAR: ${Syst_array[z]} ; MUONCALIB_USR_SYSBIN: $j"
+   ./launchConfig.sh -c commands_MC_"${file_array[i]}"_"${Syst_array[z]}"_"$j".list
+
+
+   ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/ztautau_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_ztautau_"${years_array[i]}"/Sys/"${Syst_array[z]}"/"$j" -c commands_MC_ztautau_"${file_array[i]}"_"${Syst_array[z]}"_"$j".list -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}; MUONCALIB_USR_SYSVAR: ${Syst_array[z]} ; MUONCALIB_USR_SYSBIN: $j"
+   ./launchConfig.sh -c commands_MC_ztautau_"${file_array[i]}"_"${Syst_array[z]}"_"$j".list
+
+   ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/ttbar_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_ttbar_"${years_array[i]}"/Sys/"${Syst_array[z]}"/"$j" -c commands_MC_ttbar_"${file_array[i]}"_"${Syst_array[z]}"_"$j".list -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}; MUONCALIB_USR_SYSVAR: ${Syst_array[z]} ; MUONCALIB_USR_SYSBIN: $j"
+   ./launchConfig.sh -c commands_MC_ttbar_"${file_array[i]}"_"${Syst_array[z]}"_"$j".list
+
+
+   ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/diboson_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_diboson_"${years_array[i]}"/Sys/"${Syst_array[z]}"/"$j" -c commands_MC_diboson_"${file_array[i]}"_"${Syst_array[z]}"_"$j".list -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}; MUONCALIB_USR_SYSVAR: ${Syst_array[z]} ; MUONCALIB_USR_SYSBIN: $j"
+   ./launchConfig.sh -c commands_MC_diboson_"${file_array[i]}"_"${Syst_array[z]}"_"$j".list
+
+   done
+ done
+done
+
+
+
+
+
+for ((z=0; z<$len_syst; z++)); do
+   for ((i=0; i<$len; i++)); do
+   ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/zmumu_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_"${years_array[i]}"/Sys/"${Syst_array[z]}"/ -c commands_MC_"${file_array[i]}"_"${Syst_array[z]}".list -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}; MUONCALIB_USR_SYSVAR: ${Syst_array[z]} ;"
+   ./launchConfig.sh -c commands_MC_"${file_array[i]}"_"${Syst_array[z]}".list
+
+
+   ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/ztautau_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_ztautau_"${years_array[i]}"/Sys/"${Syst_array[z]}"/ -c commands_MC_ztautau_"${file_array[i]}"_"${Syst_array[z]}".list -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}; MUONCALIB_USR_SYSVAR: ${Syst_array[z]} ; "
+   ./launchConfig.sh -c commands_MC_ztautau_"${file_array[i]}"_"${Syst_array[z]}".list
+
+   ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/ttbar_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_ttbar_"${years_array[i]}"/Sys/"${Syst_array[z]}"/ -c commands_MC_ttbar_"${file_array[i]}"_"${Syst_array[z]}".list -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}; MUONCALIB_USR_SYSVAR: ${Syst_array[z]} ; "
+   ./launchConfig.sh -c commands_MC_ttbar_"${file_array[i]}"_"${Syst_array[z]}".list
+
+
+   ./genConfig.sh  -a ZmassAnalysis/zmumu_MC_13TeV_"${years_array[i]}".config -s /sps/atlas/d/dfakoudi/HistMaker_FORNANINV/HistMaker/Processing/Inputs/Lists_CERN_xrootd_r22/diboson_"${file_array[i]}".list   -o $PWD/ZmassAnalysis_MC_with_Calib_diboson_"${years_array[i]}"/Sys/"${Syst_array[z]}"/ -c commands_MC_diboson_"${file_array[i]}"_"${Syst_array[z]}".list -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi_array[i]}; MUONCALIB_USR_SYSVAR: ${Syst_array[z]} ; "
+   ./launchConfig.sh -c commands_MC_diboson_"${file_array[i]}"_"${Syst_array[z]}".list
+
+   done
+done
+
