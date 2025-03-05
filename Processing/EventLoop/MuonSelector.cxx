@@ -516,7 +516,7 @@ double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
         m_weightsSet = true;
     }
 
-    double weightReco = 1, weightIso = 1, weightTrig = 1;
+    double weightReco = 1., weightIso = 1., weightTrig = 1.;
 
     if (m_isReqMedium) {
 

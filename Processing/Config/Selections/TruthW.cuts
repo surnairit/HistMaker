@@ -1,4 +1,5 @@
 TruthSelection: 
+- [ "genBoson_tlv.Pt()<100000",				"p_{T}^{W}<100 GeV"]
 - [ "genLeptons_tlv[0].Pt()>25000",        	       	"p_{T}^{l}>25 GeV"]
 - [ "abs(genLeptons_tlv[0].Eta())<2.5",        		"|#eta|<2.5"]
 - [ "genNeutrinos_tlv[0].Pt()>25000",        	       	"p_{T}^{#nu}>25 GeV"]
