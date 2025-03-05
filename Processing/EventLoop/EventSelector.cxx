@@ -1070,7 +1070,7 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
                 weight_truth *= m_aiReweightingTool->GetPolarisationWeightZ(
                     m_treeOut->genLeptons_tlv[0], m_treeOut->genLeptons_tlv[1],
                     ((m_treeOut->genLeptons_type[0] > 0) ? -1 : 1),
-                    m_sqrts / 2.);
+                    m_sqrts * 1e6 / 2.);
             } else if (m_isMCWp && m_treeOut->genLeptons_tlv.size() != 0 &&
                        m_treeOut->genNeutrinos_tlv.size() != 0) {
                 const int cLepPlusCarge = 1;
@@ -1078,7 +1078,7 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
                 weight_truth *= m_aiReweightingTool->GetPolarisationWeightWplus(
                     m_treeOut->genLeptons_tlv[0],
                     m_treeOut->genNeutrinos_tlv[0], cLepPlusCarge,
-                    m_sqrts / 2.);
+                    m_sqrts * 1e6 / 2.);
             } else if (m_isMCWm && m_treeOut->genLeptons_tlv.size() != 0 &&
                        m_treeOut->genNeutrinos_tlv.size() != 0) {
                 const int cLepMinCarge = -1;
@@ -1087,7 +1087,7 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
                     m_aiReweightingTool->GetPolarisationWeightWminus(
                         m_treeOut->genLeptons_tlv[0],
                         m_treeOut->genNeutrinos_tlv[0], cLepMinCarge,
-                        m_sqrts / 2.);
+                        m_sqrts * 1e6 / 2.);
             }
         }
 

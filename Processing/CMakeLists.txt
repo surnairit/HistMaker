@@ -41,6 +41,28 @@ execute_process(
    OUTPUT_VARIABLE GIT_TAG
    OUTPUT_STRIP_TRAILING_WHITESPACE)
 
+# for having access to the latest commit hash inside the code
+# Get the current working branch
+execute_process(
+   COMMAND git rev-parse --abbrev-ref HEAD
+   WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+   OUTPUT_VARIABLE GIT_BRANCH
+   OUTPUT_STRIP_TRAILING_WHITESPACE)
+
+# Get the latest commit hash
+execute_process(
+   COMMAND git rev-parse HEAD
+   WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+   OUTPUT_VARIABLE GIT_COMMIT_HASH
+   OUTPUT_STRIP_TRAILING_WHITESPACE)
+
+# Get the latest tag
+execute_process(
+   COMMAND git describe --tags --abbrev=0 --always
+   WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+   OUTPUT_VARIABLE GIT_TAG
+   OUTPUT_STRIP_TRAILING_WHITESPACE)
+
 # main executable
 add_executable(HistMaker EventLoop/HistMaker)
 target_link_libraries(HistMaker PUBLIC Common Corrections EventLoop Reweighters ReweightingTools UserAnalysis Utils Yaml ${CMAKE_CURRENT_SOURCE_DIR}/Corrections/onnx/lib/libonnxruntime.so)

@@ -82,9 +82,13 @@ void LHAPDFReweighter::calculateWeights() {
         cout << "LHAPDFReweighter weights: run " << m_treeIn->RunNumber
              << " event " << m_treeIn->EvtNumber << endl;
         cout << "id1=" << id1 << " x1=" << x1 << " ; id2=" << id2
-             << " x2=" << id2 << " ; q=" << q << endl;
+             << " x2=" << x2 << " ; q=" << q << endl;
         for (unsigned int i = 0; i < m_weightNames.size(); i++) {
             cout << m_weightNames[i] << ": " << m_weightValues[i] << endl;
+            cout << "("
+                 << m_pdf_targets[i]->xfxQ(id1, x1, q) *
+                        m_pdf_targets[i]->xfxQ(id2, x2, q)
+                 << "/" << pdf_source_wt << ")" << endl;
         }
     }
 }
