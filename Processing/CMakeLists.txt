@@ -43,7 +43,7 @@ execute_process(
 
 # main executable
 add_executable(HistMaker EventLoop/HistMaker)
-target_link_libraries(HistMaker PUBLIC Corrections EventLoop Reweighters ReweightingTools UserAnalysis Utils Yaml ${CMAKE_CURRENT_SOURCE_DIR}/Corrections/onnx/lib/libonnxruntime.so)
+target_link_libraries(HistMaker PUBLIC Common Corrections EventLoop Reweighters ReweightingTools UserAnalysis Utils Yaml ${CMAKE_CURRENT_SOURCE_DIR}/Corrections/onnx/lib/libonnxruntime.so)
 target_compile_definitions(HistMaker PRIVATE "-DGIT_COMMIT_HASH=\"${GIT_COMMIT_HASH}\"")
 target_compile_definitions(HistMaker PRIVATE "-DGIT_BRANCH=\"${GIT_BRANCH}\"")
 target_compile_definitions(HistMaker PRIVATE "-DGIT_TAG=\"${GIT_TAG}\"")
@@ -57,6 +57,7 @@ set_target_properties(skim PROPERTIES LINKER_LANGUAGE CXX)
 target_compile_options(skim PUBLIC -Werror -Wall -Wextra)
 
 # add the individual libraries
+add_subdirectory(Common)
 add_subdirectory(Corrections)
 add_subdirectory(EventLoop)
 add_subdirectory(Reweighters)
