@@ -90,11 +90,11 @@ $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
 # $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
    # -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_emu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13"
 
-# MC signal (by year)
-$script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a_emu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}"
-$script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d_emu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
-$script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e_emu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
+# MC signal (by year) -- not needed for emu!
+# $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+#    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a_emu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi1516}"
+# $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+#    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d_emu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi17}"
+# $script -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+#    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e_emu.list -v prod_${analysis}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" -r "DATAINTLUMI : ${lumi18}"
 
