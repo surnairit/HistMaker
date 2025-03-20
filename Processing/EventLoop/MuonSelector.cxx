@@ -63,23 +63,25 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             "MUONCALIB_SAGCORR_HISTONAME_SAG", "sagitta_bias");
         m_histo_name_uncoffset = m_config->getStringParam(
             "MUONCALIB_SAGCORR_HISTONAME_UNC", "uncOffset");
-        string calibrationStyle_sagcorr =
+        m_CalibrationStyle_sagcorr =
             m_config->getStringParam("MUONCALIB_SAGCORR_STYLE", "Wmass");
         if (correctionFile_sagitta != "") {
+            string corrfile = correctionFile_sagitta;
+            // if this is a relative path, prepend the calib path
+            if (corrfile[0] != '/')
+                corrfile = m_calibPath + m_calibTag + correctionFile_sagitta;
             cout << endl
-                 << " - correction data : "
-                 << m_calibPath + m_calibTag + correctionFile_sagitta
+                 << " - correction data : " << corrfile
                  << "  read Sagitta Histogram : " << m_histo_name_sagitta
                  << "  and Unc histogram(if you dont have uncertainties just "
                     "put a dummy histogram here in the file) : "
                  << m_histo_name_uncoffset << endl;
-            cout << " sagitta correction style: " << calibrationStyle_sagcorr
+            cout << " sagitta correction style: " << m_CalibrationStyle_sagcorr
                  << endl;
             cout << endl << " - apply on data : " << ondata << endl;
-            m_sagcorr->initialize(
-                m_calibPath + m_calibTag + correctionFile_sagitta,
-                m_histo_name_sagitta, m_histo_name_uncoffset,
-                calibrationStyle_sagcorr, ondata);
+            m_sagcorr->initialize(corrfile, m_histo_name_sagitta,
+                                  m_histo_name_uncoffset,
+                                  m_CalibrationStyle_sagcorr, ondata);
         }
     }
 
@@ -99,8 +101,11 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         else if (m_kinType == ID || m_kinType == ID_uncalib)
             trktype = "ID";
 
-        m_wmcorr.initialize(m_calibPath + m_calibTag + weakmodecorr_file,
-                            trktype, m_isMC, applyOnData);
+        string corrfile = weakmodecorr_file;
+        // if this is a relative path, prepend the calib path
+        if (corrfile[0] != '/')
+            corrfile = m_calibPath + m_calibTag + weakmodecorr_file;
+        m_wmcorr.initialize(corrfile, trktype, m_isMC, applyOnData);
     }
 
     m_userMuonCalib_scale_res =
@@ -114,18 +119,18 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_CalibrationStyle =
             m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
         if (correctionFile_calib != "") {
-            cout << endl
-                 << " - correction data(OR MC? I DONT KNOW DFAKOUDI) : "
-                 << m_calibPath + m_calibTag + correctionFile_calib << endl;
-            m_momcorr->initialize(
-                m_calibPath + m_calibTag + correctionFile_calib,
-                (m_CalibrationStyle == "ErrorScaling"
-                     ? MomentumCorrection::DataRel
-                     : MomentumCorrection::MCRel),
-                MomentumCorrection::Tracker, m_isMC, m_CalibrationStyle);
-            cout << " calibration style for scale and resolution: "
-                 << m_CalibrationStyle << endl;
-            cout << "CALIBRATION IS GOING GOOD" << endl;
+            string corrfile = correctionFile_calib;
+            // if this is a relative path, prepend the calib path
+            if (corrfile[0] != '/')
+                corrfile = m_calibPath + m_calibTag + correctionFile_calib;
+            cout << endl << " - correction file : " << corrfile << endl;
+            m_momcorr->initialize(corrfile,
+                                  (m_CalibrationStyle == "ErrorScaling"
+                                       ? MomentumCorrection::DataRel
+                                       : MomentumCorrection::MCRel),
+                                  MomentumCorrection::Tracker, m_isMC,
+                                  m_CalibrationStyle);
+            std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
         }
     }
     m_muonCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam(
@@ -169,6 +174,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     // ... spam
 
     m_DEBUG = abs(m_config->getIntParam("DEBUGMUON", 0));
+
+    m_ignoreRecoil = m_config->getIntParam("IGNORE_RECOIL", 0);
 }
 
 MuonSelector::~MuonSelector() {
@@ -232,19 +239,15 @@ bool MuonSelector::fillSelected() {
             // if(!m_isMC) { // apply only on MC
             // 	pt = m_sagcorr->getSagittaCorrection(pt,
             // (*m_treeIn->mu_eta)[*it], charge);
+            if (print_debug)
+                cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                     << m_treeIn->EvtNumber << " before sagitta: pt " << pt
+                     << " eta " << eta << " phi " << phi << endl;
             if (m_muonSagittaBiasSysVar == SagittaCorrection::Nominal) {
                 // in principle a bit useless to
                 // separate Nominal from the rest
-                if (print_debug)
-                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
-                         << m_treeIn->EvtNumber << " pt Sagitta before:  " << pt
-                         << endl;
                 pt = m_sagcorr->getSagittaCorrection(pt, eta, phi, charge,
                                                      m_isMC);
-                if (print_debug)
-                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
-                         << m_treeIn->EvtNumber << " pt Sagitta after:  " << pt
-                         << endl;
 
             } else if (m_muonSagittaBiasSysVar > SagittaCorrection::Nominal &&
                        m_muonSagittaBiasSysVar < SagittaCorrection::None) {
@@ -266,7 +269,11 @@ bool MuonSelector::fillSelected() {
                          << m_treeIn->EvtNumber << " after syst: " << pt
                          << endl;
             }
-            // } // if(!m_isMC) // sagitta bias correction
+            if (print_debug)
+                cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                     << m_treeIn->EvtNumber << " after sagitta: pt " << pt
+                     << " eta " << eta << " phi " << phi
+                     << " (charge: " << charge << ")" << endl;
         }
 
         // weak mode
@@ -288,20 +295,23 @@ bool MuonSelector::fillSelected() {
         }
 
         if (m_userMuonCalib_scale_res) {
-            auto p4_truth = TLVUtils::getMatchedTruthTLV(
-                *m_treeIn->tlep_bare_pt, *m_treeIn->tlep_bare_eta,
-                *m_treeIn->tlep_bare_phi, *m_treeIn->tlep_bare_pdgId, eta, phi,
-                charge * int(-13));
             double ptTrue = -1;  ///  value of -1 when using Error Scaling
                                  ///  will trigger fallback to gaussian smearing
-            if (p4_truth.has_value())
-                ptTrue = p4_truth.value().Pt();
+            if (m_isMC) {
+                auto p4_truth = TLVUtils::getMatchedTruthTLV(
+                    m_treeIn->tlep_bare_pt, m_treeIn->tlep_bare_eta,
+                    m_treeIn->tlep_bare_phi, m_treeIn->tlep_bare_pdgId, eta,
+                    phi, charge * int(-13));
+                if (p4_truth.has_value())
+                    ptTrue = p4_truth.value().Pt();
+            }
             // ... momentum scale
+            if (print_debug)
+                cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                     << m_treeIn->EvtNumber
+                     << " before scale and resolution: pt " << pt << " eta "
+                     << eta << " phi " << phi << endl;
             if (m_muonCalibSysVar == MomentumCorrection::Nominal) {
-                if (print_debug)
-                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
-                         << m_treeIn->EvtNumber
-                         << " pt before scale and resolution: " << pt << endl;
                 pt = m_momcorr->getScaleCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
@@ -328,6 +338,12 @@ bool MuonSelector::fillSelected() {
                               << m_muonCalibSysVar << ", pt after: " << pt
                               << std::endl;
             }
+            if (print_debug)
+                cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                     << m_treeIn->EvtNumber
+                     << " after scale and resolution: pt " << pt << " eta "
+                     << eta << " phi " << phi << " (ptTrue = " << ptTrue << ")"
+                     << endl;
         }
 
         bool passtopoetIso = passTopoEtConeIso(
@@ -433,9 +449,11 @@ bool MuonSelector::fillSelected() {
             }
 
             std::cout << "  " << i << "  pT = " << pt << "  eta = " << eta
-                      << "  phi = " << phi
-                      << "  removed/replaced : " << (*m_treeIn->mu_inrecoil)[i]
-                      << "  ID : " << (*m_treeIn->mu_isTight)[i] << std::endl;
+                      << "  phi = " << phi;
+            if (!m_ignoreRecoil)
+                std::cout << "  removed/replaced : "
+                          << (*m_treeIn->mu_inrecoil)[i];
+            std::cout << "  ID : " << (*m_treeIn->mu_isTight)[i] << std::endl;
             std::cout << "     Isolation : " << std::endl;
             std::map<std::string, float>::iterator it;
             for (it = (*m_treeIn->mu_isolation)[i].begin();
@@ -444,25 +462,32 @@ bool MuonSelector::fillSelected() {
                           << std::endl;
         }
         std::cout << " - Selected candidates (mucut_*):" << std::endl;
-        for (unsigned int i = 0; i < m_treeOut->mucut_tlv.size(); i++)
+        for (unsigned int i = 0; i < m_treeOut->mucut_tlv.size(); i++) {
             std::cout << "  " << i << "  pT = " << m_treeOut->mucut_tlv[i].Pt()
                       << "  eta = " << m_treeOut->mucut_tlv[i].Eta()
-                      << "  index : " << m_treeOut->mucut_index[i]
-                      << "  inRecoil : "
-                      << (*m_treeIn->mu_inrecoil)[m_treeOut->mucut_index[i]]
-                      << std::endl;
+                      << "  index : " << m_treeOut->mucut_index[i];
+            if (!m_ignoreRecoil)
+                std::cout
+                    << "  inRecoil : "
+                    << (*m_treeIn->mu_inrecoil)[m_treeOut->mucut_index[i]];
+            std::cout << std::endl;
+        }
         std::cout << " - Inclusive muons (incl_mu_*):" << std::endl;
         for (unsigned int i = 0; i < m_treeIn->incl_mu_pt->size(); i++)
             std::cout << "  " << i << "  pT = " << (*m_treeIn->incl_mu_pt)[i]
                       << "  eta = " << (*m_treeIn->incl_mu_eta)[i]
                       << "  phi = " << (*m_treeIn->incl_mu_phi)[i] << std::endl;
-        std::cout << " - Remaining muons after OR (murem_*, to be added to the "
-                     "recoil):"
-                  << std::endl;
-        for (unsigned int i = 0; i < m_treeOut->murem_tlv.size(); i++)
-            std::cout << "  " << i << "  pT = " << m_treeOut->murem_tlv[i].Pt()
-                      << "  eta = " << m_treeOut->murem_tlv[i].Eta()
-                      << std::endl;
+        if (!m_ignoreRecoil) {
+            std::cout
+                << " - Remaining muons after OR (murem_*, to be added to the "
+                   "recoil):"
+                << std::endl;
+            for (unsigned int i = 0; i < m_treeOut->murem_tlv.size(); i++)
+                std::cout << "  " << i
+                          << "  pT = " << m_treeOut->murem_tlv[i].Pt()
+                          << "  eta = " << m_treeOut->murem_tlv[i].Eta()
+                          << std::endl;
+        }
     }
 
     // done

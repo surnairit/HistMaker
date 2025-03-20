@@ -45,7 +45,7 @@ class MuonSelector : public Selector {
     KinType m_kinType;
 
     string m_muonPtSystCP;
-    string m_CalibrationStyle;
+    string m_CalibrationStyle, m_CalibrationStyle_sagcorr;
     string m_histo_name_sagitta;
     string m_histo_name_uncoffset;
     bool m_userMuonSFs, m_userMuonCalib, m_userMuonCalib_scale_res,
@@ -60,6 +60,8 @@ class MuonSelector : public Selector {
 
     SagittaCorrection::VariationType m_muonSagittaBiasSysVar;
     int m_muonSagittaBiasSysBinNb;
+
+    bool m_ignoreRecoil;
 
     static int m_counter;
     int m_DEBUG;
