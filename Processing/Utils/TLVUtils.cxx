@@ -268,20 +268,22 @@ float deltaR2(const float &eta1, const float &phi1, const float &eta2,
 }
 
 std::optional<TLorentzVector> getMatchedTruthTLV(
-    const std::vector<float> &tlep_pt, const std::vector<float> &tlep_eta,
-    const std::vector<float> &tlep_phi, const std::vector<int> &tlep_pdgId,
+    const std::vector<float> *tlep_pt, const std::vector<float> *tlep_eta,
+    const std::vector<float> *tlep_phi, const std::vector<int> *tlep_pdgId,
     const float &rec_eta, const float &rec_phi, const int &pdgId, float maxDR) {
     // check that all vectors are of the same size
-    assert(tlep_pt.size() == tlep_eta.size() &&
-           tlep_pt.size() == tlep_phi.size() &&
-           tlep_pt.size() == tlep_pdgId.size());
+    if (!tlep_pt || !tlep_eta || !tlep_phi || !tlep_pdgId ||
+        tlep_pt->size() != tlep_eta->size() ||
+        tlep_pt->size() != tlep_phi->size() ||
+        tlep_pt->size() != tlep_pdgId->size())
+        return {};
 
     float minDR = 999.;
     int i_minDR = -1;
-    for (unsigned int i = 0; i < tlep_pt.size(); i++) {
-        if (tlep_pdgId[i] != pdgId)
+    for (unsigned int i = 0; i < tlep_pt->size(); i++) {
+        if (tlep_pdgId->at(i) != pdgId)
             continue;
-        float dr2 = deltaR2(rec_eta, rec_phi, tlep_eta[i], tlep_phi[i]);
+        float dr2 = deltaR2(rec_eta, rec_phi, tlep_eta->at(i), tlep_phi->at(i));
         if (dr2 < minDR) {
             i_minDR = i;
             minDR = dr2;
@@ -292,8 +294,9 @@ std::optional<TLorentzVector> getMatchedTruthTLV(
     if (i_minDR >= 0 && minDR < maxDR) {
         TLorentzVector tlv_truth;
         int i = i_minDR;
-        float tlep_m = (fabs(tlep_pdgId[i]) == 11) ? ELE_MASS : MU_MASS;
-        tlv_truth.SetPtEtaPhiM(tlep_pt[i], tlep_eta[i], tlep_phi[i], tlep_m);
+        float tlep_m = (fabs(tlep_pdgId->at(i)) == 11) ? ELE_MASS : MU_MASS;
+        tlv_truth.SetPtEtaPhiM(tlep_pt->at(i), tlep_eta->at(i), tlep_phi->at(i),
+                               tlep_m);
         return tlv_truth;
     } else {
         return {};
