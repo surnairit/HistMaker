@@ -2,16 +2,34 @@
 
 import uproot as ur
 import os
+import time
 
 
-def getentries(filename, treename="tr"):
-    """Return the number of entries for tree in filename"""
-    # print(filename)
-    with ur.open(filename) as file:
-        if not treename in file:
-            return 0
-        tr = file[treename]
-        return tr.num_entries
+def getentries(filename, treename="tr", nretry=3, delay=2):
+    """
+    Return the number of entries for tree in filename with retry logic.
+
+    Parameters:
+        filename (str): The path to the file.
+        treename (str): The name of the tree within the file. Default is "tr".
+        nretry (int): Number of times to retry opening the file. Default is 3.
+        delay (float): Delay between retries in seconds. Default is 2.
+
+    Returns:
+        int: The number of entries in the tree, or 0 if the file cannot be opened.
+    """
+    for attempt in range(nretry):
+        try:
+            with ur.open(filename) as file:
+                if not treename in file:
+                    return 0
+                tr = file[treename]
+                return tr.num_entries
+        except OSError as e:
+            print(f"Error opening {filename}! Attempt {attempt + 1} failed: {e}")
+            if attempt < nretry - 1:
+                time.sleep(delay)
+    return 0
 
 
 def getEventNumbers(listfile):
