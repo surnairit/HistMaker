@@ -40,6 +40,10 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
     // ... user electron calibration corrections
 
     m_userElecCalib = m_config->getIntParam("ELECCALIB_USR", 0);
+    m_elecCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam("ELECCALIB_USR_SYSVAR", "Nominal"));
+    m_elecCalibSysBinNb = m_config->getIntParam("ELECCALIB_USR_SYSBIN", -1);
+
+
     if (m_userElecCalib) {
         cout << endl << "Initializing Electron momentum corrections" << endl;
         m_momcorr = new MomentumCorrection();
@@ -53,10 +57,6 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
                                   MomentumCorrection::Calo, m_isMC);
         }
     }
-
-    m_elecCalibSysVar = MomentumCorrection::toEnum(
-        m_config->getStringParam("ELECCALIB_USR_SYSVAR", "Nominal"));
-    m_elecCalibSysBinNb = m_config->getIntParam("ELECCALIB_USR_SYSBIN", -1);
 
     // ... default electron quality cuts (updated during first call to
     // getWeight())

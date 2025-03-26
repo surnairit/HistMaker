@@ -25,7 +25,7 @@ while getopts "hs:a:c:" option; do
     esac
 done
 
-NPERJOB=10000000
+NPERJOB=5000000
 ##### high mu systematic uncertainties
 varList=()
 while IFS= read -r line; do
@@ -34,14 +34,14 @@ done < ${WZDIR}/Scripts/SystLists/ecalib_sysnames.txt
 
 # Nominal should be without low mu calibration
 genConfig.sh -c commands_${analysis}_ecalibNomHighMuCalib_signal_${channel}_${sqrts}TeV.list -i -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_test_${HMSITE}/${channel}_signal_${sqrts}TeV.list -r "AI_REWEIGHT : 0 ; ELECCALIB_USR : 0" -f NominalHighMuCalib \
-    -t ElCalibVar -v prod_${analysis} -n ${NPERJOB}
+    -s ${WZDIR}/Inputs/Lists_testwithMC18_${HMSITE}/${channel}_signal_${sqrts}TeV.list -r "AI_REWEIGHT : 0 ; ELECCALIB_USR : 0" -f NominalHighMuCalib \
+    -t ElCalibNominal -v prod_${analysis} -n ${NPERJOB}
 
-#launchConfig.sh -c commands_${analysis}_ecalibNomHighMuCalib_signal_${channel}_${sqrts}TeV.list
+launchConfig.sh -c commands_${analysis}_ecalibNomHighMuCalib_signal_${channel}_${sqrts}TeV.list
 
 for ivar in ${varList[@]}; do 
   genConfig.sh -c commands_${analysis}_ecalibVar_Highmu_signal_${channel}_${sqrts}TeV.list ${IOPT} \
-   -a ${analysis}/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_test_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
+   -a ${analysis}/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_testwithMC18_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
    -r "AI_REWEIGHT : 0 ; ELECCALIB_USR : 0 ; ELECPT_SYST_CP : ${ivar}" -f varHighMuCalib_${ivar} \
    -t ElCalibVar -v prod_${analysis}  -n ${NPERJOB}
 done
