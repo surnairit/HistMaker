@@ -57,7 +57,7 @@ AiReweightingTool::AiReweightingTool(
     std::vector<std::string> polnames;
     polnames.push_back("wminus");
     polnames.push_back("wplus");
-    //    polnames.push_back("ztight");
+    polnames.push_back("ztight");
 
     m_ipolvar = -99;
     m_ainb = 8;
