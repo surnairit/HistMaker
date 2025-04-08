@@ -44,7 +44,7 @@ format_code:
    - when: on_success
 
 compile:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: build
   tags:
     - cvmfs
@@ -60,7 +60,7 @@ compile:
     when: always
 
 run_data_wmunu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: run
   tags:
     - cvmfs
@@ -76,7 +76,7 @@ run_data_wmunu:
     expire_in: 1 week
 
 run_data_wenu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: run
   tags:
     - cvmfs
@@ -92,7 +92,7 @@ run_data_wenu:
     expire_in: 1 week
 
 run_mc_wmunu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: run
   tags:
     - cvmfs
@@ -108,7 +108,7 @@ run_mc_wmunu:
     expire_in: 1 week
 
 run_mc_wenu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: run
   tags:
     - cvmfs
@@ -124,7 +124,7 @@ run_mc_wenu:
     expire_in: 1 week
 
 test_data_wmunu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: test
   tags:
     - cvmfs
@@ -141,7 +141,7 @@ test_data_wmunu:
     when: always
 
 test_data_wenu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: test
   tags:
     - cvmfs
@@ -158,7 +158,7 @@ test_data_wenu:
     when: always
 
 test_mc_wmunu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: test
   tags:
     - cvmfs
@@ -175,7 +175,7 @@ test_mc_wmunu:
     when: always
 
 test_mc_wenu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: test
   tags:
     - cvmfs
@@ -192,7 +192,7 @@ test_mc_wenu:
     when: always
 
 test_mc_sys_wmunu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: test
   tags:
     - cvmfs
@@ -209,7 +209,7 @@ test_mc_sys_wmunu:
     when: always
 
 test_mc_sys_wenu:
-  image: atlas/centos7-atlasos
+  image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: test
   tags:
     - cvmfs

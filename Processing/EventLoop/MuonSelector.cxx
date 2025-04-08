@@ -123,13 +123,17 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             // if this is a relative path, prepend the calib path
             if (corrfile[0] != '/')
                 corrfile = m_calibPath + m_calibTag + correctionFile_calib;
+            // get the suffix for systematics
+            string systsuffix =
+                m_config->getStringParam("MUONCALIB_SYST_SUFFIX", "");
             cout << endl << " - correction file : " << corrfile << endl;
+            cout << endl << " - syst. suffix for histos : " << corrfile << endl;
             m_momcorr->initialize(corrfile,
                                   (m_CalibrationStyle == "ErrorScaling"
                                        ? MomentumCorrection::DataRel
                                        : MomentumCorrection::MCRel),
                                   MomentumCorrection::Tracker, m_isMC,
-                                  m_CalibrationStyle);
+                                  m_CalibrationStyle, systsuffix);
             std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
         }
     }
