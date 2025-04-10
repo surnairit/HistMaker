@@ -1,5 +1,6 @@
 TruthSelection: 
-- [ "66e3<genBoson_tlv.M() && genBoson_tlv.M()<116e3", "66<m^{ll}<116 GeV"]
+- [ "60e3<genBoson_tlv.M() && genBoson_tlv.M()<260e3", "60<m^{ll}<260 GeV"]
+- [ "genBoson_tlv.Pt()<100000",				"p_{T}^{ll}<100 GeV"]
 - [ "abs(genLeptons_tlv[0].Eta())<2.5 && abs(genLeptons_tlv[1].Eta())<2.5", "|#eta^{l}|<2.5"]
 - [ "genLeptons_tlv[0].Pt()>20000 && genLeptons_tlv[1].Pt()>20000", "p_{T}^{l}>20 GeV"]
 - [ "genLeptons_tlv[0].Pt()>25000 && genLeptons_tlv[1].Pt()>25000", "p_{T}^{l}>25 GeV"]
