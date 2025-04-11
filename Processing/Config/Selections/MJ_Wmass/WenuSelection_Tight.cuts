@@ -1,0 +1,8 @@
+WenuSelection: 
+- [ "elcut_n==1",				"One electron"]
+- [ "elcut_triggerMatched[0]==1",               "Electron trig matched"]
+- [ "elcut_tlv[0].Pt() > 25000",		"p_{T}^{e}>25 GeV"]
+- [ "met_tlv.Pt() > 25000",			"E_{T}^{miss}>25 GeV"]
+- [ "recoW_mT > 50000.",        	       	"m_{T}>50 GeV"]
+- [ "ut_tlv.Pt() < 25000", 			    "u_{T}<25 GeV"]
+
