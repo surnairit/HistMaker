@@ -1,0 +1,4 @@
+# select on charge, then include rest of Wmunu selection
+WminusmunuSelection_Tight:
+- [ "mucut_charge[0]<0", 			"Muon charge"]
+include: Selections/MJ_Wmass/WmunuSelection_Tight.cuts 1
