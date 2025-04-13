@@ -63,10 +63,10 @@ ls -l $WZDIR/Inputs/Samples_${VERSION}/
 echo Lists:
 cd $WZDIR/..; source setup.sh; cd $WORKDIR
 mkdir -p $WZDIR/Inputs/Lists_${VERSION}; rm -f $WZDIR/Inputs/Lists_${VERSION}/*
-for aaa in `ls $WZDIR/Inputs/Samples_${VERSION}/*`; do
+for aaa in `ls Samples_${VERSION}/*`; do
     bbb=`basename $aaa | sed s/.txt/.list/`
     ls $aaa > $WZDIR/Inputs/Lists_${VERSION}/$bbb
-    python $WZDIR/Inputs/getEventNumbers.py Lists_${VERSION}/$bbb
+    python $WZDIR/Inputs/getEventNumbers.py $WZDIR/Inputs/Lists_${VERSION}/$bbb
 done
 
 # Done
