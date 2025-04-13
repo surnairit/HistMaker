@@ -63,6 +63,11 @@ void plots(string file, string wildcard, vector<PlotVar> plotvars, string outdir
     hpath.erase(hpath.find(hbase)-1,hbase.length()+1); // -1 to remove the "/"
 
     vector<TH1*> vhist = getHistVariations(&f, hpath, hbase, wildcard);
+    if(vhist.size()==0) {
+      cout << "Variations " << wildcard << "* not found in " << file << endl;
+      return;
+    }
+    
     for(unsigned i=0; i<vhist.size(); i++)
       cout << i << " " << vhist[i]->GetName() << endl;
     for(unsigned j=0; j<vhist.size(); j++) {

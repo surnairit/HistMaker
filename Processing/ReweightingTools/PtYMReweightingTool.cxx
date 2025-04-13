@@ -70,7 +70,7 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
 
     string bname;
     if (btype == "Z")
-        bname = "zloose";
+        bname = "ztight";
     if (btype == "W+")
         bname = "wplus";
     if (btype == "W-")
