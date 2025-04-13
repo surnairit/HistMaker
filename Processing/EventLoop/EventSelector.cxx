@@ -79,6 +79,10 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
             new PtYMReweightingTool(source, target, correctionFile, rwtmode);
         bool useabsy = m_config->getIntParam("PTYM_USEABSY", 1);
         m_ptymReweightingTool->setUseAbsY(useabsy);
+        bool usenorm = m_config->getIntParam("PTYM_USENORM", 1);
+        m_ptymReweightingTool->setUseNorm(usenorm);
+        bool interpolate = m_config->getIntParam("PTYM_INTERPOLATE", 0);
+        m_ptymReweightingTool->setInterpolation(interpolate);
     }
 
     // ... Ai reweighting
@@ -95,6 +99,8 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
             new AiReweightingTool(source, target, correctionFile /*, aiList*/);
         bool useabsy = m_config->getIntParam("AI_USEABSY", 1);
         m_aiReweightingTool->setUseAbsY(useabsy);
+        bool interpolate = m_config->getIntParam("AI_INTERPOLATE", 0);
+        m_aiReweightingTool->setInterpolation(interpolate);
     }
 
     // ... user efficiency SFs
