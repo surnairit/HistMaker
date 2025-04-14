@@ -1,0 +1,90 @@
+#!/bin/bash
+
+sqrts=5
+analysis=WmassAnalysis
+channel=wminusenu
+
+usage() {
+    echo
+    echo "Usage $0: [-h] [-s sqrts] [-a analysis] [-c channel]"
+    echo
+    echo  Default value:
+    echo "sqrts = ${sqrts}"
+    echo "analysis = ${analysis} (should be a directory under Config/)"
+    echo "channel = ${channel} (other allowed values wplusenu, zee)"
+    echo
+    exit 0
+}
+
+while getopts "hs:a:c:" option; do
+    case "$option" in
+        h) usage;;
+        s) sqrts=${OPTARG};;
+        a) analysis=${OPTARG};;
+	    c) channel=${OPTARG};;
+    esac
+done
+
+if [[ $analysis == "pTWanalysis" ]]; then
+  BootStore_data="WpT_Reco"
+  BootStore_mc="WpT_Reco,WpT_Truth_${sqrts}TeV"
+  BootVeto_data="_sumEtUE,Truth"
+  BootVeto_mc="_sumEtUE"
+elif [[ $analysis == "pTZanalysis" ]]; then
+  BootStore_data="ZpT_Reco,uT"
+  BootStore_mc="ZpT_Reco,ZpT_Truth,uT"
+  BootVeto_mc="_pred" 
+fi
+
+
+# Variations
+NPERJOB=1000000
+
+#if [ $sqrts -eq 13 ]; then
+#    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_DATA_${sqrts}TeV.config -n ${NPERJOB} \
+#	-s ${WZDIR}/Inputs/Lists_${HMSITE}/data18_${sqrts}TeV.list \
+#	-r "REWEIGHTERS : [Bootstrap] ; BOOTSTRAP_NTOY : 4000 ; REWEIGHTERS_STORE : [${BootStore_data}] ; REWEIGHTERS_VETO : [${BootVeto_data}]" -t Bootstrap -v prod_${analysis}
+#fi
+
+#python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_DATA_${sqrts}TeV.config -n ${NPERJOB} \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/data17_${sqrts}TeV.list \
+#    -r "REWEIGHTERS : [Bootstrap] ; BOOTSTRAP_NTOY : 4000 ; REWEIGHTERS_STORE : [${BootStore_data}] ; REWEIGHTERS_VETO : [${BootVeto_data}]" -t Bootstrap -v prod_${analysis}
+
+# ################
+
+#   Signal MC Bootstrap
+
+
+#python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -n ${NPERJOB} \
+#    -r "REWEIGHTERS : [Bootstrap] ; BOOTSTRAP_NTOY : 4000 ; REWEIGHTERS_SEL : [Event, Truth] ; REWEIGHTERS_STORE : [${BootStore_mc}] ; REWEIGHTERS_VETO : [${BootVeto_mc}]" -t Bootstrap -v prod_${analysis}
+
+
+
+#python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_backgrounds_${sqrts}TeV.list \
+#    -r "APPLY_NORMSYST : 1" -t Normalization -v prod_${analysis}
+
+#python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
+#    -r "APPLY_NORMSYST : 1" -t Normalization -v prod_${analysis}
+
+
+#scale factors
+
+python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
+    -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [trig]"  -t ElecSF_trig -v prod_${analysis}
+
+python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
+    -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [id]"    -t ElecSF_id -v prod_${analysis}
+
+python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
+    -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [iso]"   -t ElecSF_iso -v prod_${analysis}
+
+python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
+    -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [reco]"  -t ElecSF_reco -v prod_${analysis}
+
