@@ -28,17 +28,17 @@ done
 NPERJOB=1000000
 
 python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
--v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_Wmass
+-v prod_${analysis} -n ${NPERJOB} 
 
 python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_backgrounds_${sqrts}TeV.list \
-    -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_Wmass
+    -v prod_${analysis} -n ${NPERJOB} 
 
 python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_DATA_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/data17_${sqrts}TeV.list \
-    -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_Wmass
+    -v prod_${analysis} -n ${NPERJOB} 
 
 if [ $sqrts -eq 13 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_DATA_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/data18_${sqrts}TeV.list \
-      -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_Wmass
+      -v prod_${analysis} -n ${NPERJOB} 
 fi
 
 
