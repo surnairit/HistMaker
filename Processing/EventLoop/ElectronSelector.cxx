@@ -41,7 +41,8 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
 
     m_userElecCalib = m_config->getIntParam("ELECCALIB_USR", 0);
     if (m_userElecCalib) {
-        cout << endl << "Initializing Local Electron momentum corrections" << endl;
+        cout << endl
+             << "Initializing Local Electron momentum corrections" << endl;
         m_momcorr = new MomentumCorrection();
         correctionFile = m_config->getStringParam("ELECCALIB_MOMCORR", "");
         if (correctionFile != "") {
@@ -52,10 +53,10 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
                                   MomentumCorrection::DataRel,
                                   MomentumCorrection::Calo, m_isMC);
         }
-    
-        m_elecCalibSysVar = MomentumCorrection::toEnum( m_config->getStringParam("ELECCALIB_USR_SYSVAR", "Nominal"));
-        m_elecCalibSysBinNb = m_config->getIntParam("ELECCALIB_USR_SYSBIN", -1);
 
+        m_elecCalibSysVar = MomentumCorrection::toEnum(
+            m_config->getStringParam("ELECCALIB_USR_SYSVAR", "Nominal"));
+        m_elecCalibSysBinNb = m_config->getIntParam("ELECCALIB_USR_SYSBIN", -1);
     }
 
     // ... default electron quality cuts (updated during first call to
@@ -140,7 +141,8 @@ bool ElectronSelector::fillSelected() {
             }
         } else {
             // User-calibrated pT (nominal or syst variation)
-            if (print_debug)    cout << "User-calibrated pT:" << endl;
+            if (print_debug)
+                cout << "User-calibrated pT:" << endl;
 
             if (!m_isMC && m_elecCalibSysVar == MomentumCorrection::Nominal) {
 
