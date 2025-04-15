@@ -37,7 +37,7 @@ if [ "$dobs" == "DOBS" ]; then
 fi
 
 
-#python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+# python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
 #    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
 #    -r "RECOILCALIB_SYSVAR : NOMINAL ${BSRECONF}" -t RecoilVar${BSTAG} -v prod_${analysis} -n ${NPERJOB} # sub 1/2
 
@@ -53,28 +53,25 @@ varList=(
     "Powheg_MCFix_varsUnf_${sqrts}TeV/var_8Up" "Powheg_MCFix_varsUnf_${sqrts}TeV/var_8Down"
     )
 
-varBins=()
-if [ $sqrts -eq 5 ]; then #5 TeV recoil calibration uncertainties bins
-  varBins=( 12 12 12 12 1 1 1 1 20 20 20 20 1 1 1 1 1 )
-elif [ $sqrts -eq 13 ]; then #13 TeV recoil calibration uncertainties bins
-  varBins=( 14 14 14 14 1 1 1 1 15 15 15 15 1 1 1 1 1 )
-else
-  echo "sqrts $sqrts not supported : use either 5 or 13"
-  exit 2
-fi
+
+varList=()
+while IFS= read -r line; do
+  varList+=("$line")
+done < ${WZDIR}/Scripts/SystLists/qcd_sysnames.txt
 
 
-echo ${#varList[@]} ${#varBins[@]}
+echo ${#varList[@]}
 
-ivar=0
-while [ $ivar -lt ${#varList[@]} ]; do
 
-    ibin=1
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
-        -r "PTYM_SOURCE : Powheg_Rebin1GeV_${sqrts}TeV ; PTYM_TARGET : ${varList[${ivar}]} ; PTYM_RWTMODE : Dim1_pT" \
-        -t WpTVar${BSTAG} -v prod_${analysis}  -n ${NPERJOB} -f WpT${ivar}Var # sub 2/2
+#TODO: understand how to include the QCD systematics into "-r"
+
+# ivar=0
+# while [ $ivar -lt ${#varList[@]} ]; do
+
+#     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
+#         -r "PTYM_SOURCE : Powheg_Rebin1GeV_${sqrts}TeV ; PTYM_TARGET : ${varList[${ivar}]} ; PTYM_RWTMODE : Dim1_pT" \
+#         -t WpTVar${BSTAG} -v prod_${analysis}  -n ${NPERJOB} -f WpT${ivar}Var # sub 2/2
     
-    ibin=$((ibin+1))
-    ivar=$((ivar+1))
+#     ivar=$((ivar+1))
 
-done
+# done
