@@ -5,7 +5,7 @@ import os
 import time
 
 
-def getentries(filename, treename="tr", nretry=3, delay=2):
+def getentries(filename, treename="tr", nretry=5, delay=2):
     """
     Return the number of entries for tree in filename with retry logic.
 

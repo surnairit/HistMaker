@@ -1,4 +1,19 @@
 
+Most recent scripts :
+
+generateInputLists.sh
+getEventNumbers.py
+
+Most recent lists :
+
+Lists_{RSE}_December2024	# main samples for mW analysis
+Lists_{RSE}_March2025		# samples for Jpsi analysis
+
+RSE = CC-IN2P3_LOCALGROUPDISK, ...
+
+
+============ Old
+
 Contains file lists for submitting jobs at different sites.
 
 To generate data lists for processing : 
