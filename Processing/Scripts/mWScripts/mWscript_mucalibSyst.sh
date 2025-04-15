@@ -52,13 +52,7 @@ while [ $ivar -le ${#varList[@]} ]; do
     
     while [[ $ibin -le ${varBins[$ivar]} ]]; do
 
-	# IOPT=""
-	# if [ $ibin -eq 1 ]; then
-	#     IOPT="-i"
-	# fi
-    #TODO: check if IOPT is still needed
-
-	echo $ivar ${varList[$ivar]} $ibin/${varBins[$ivar]} #IOPT=$IOPT
+	echo $ivar ${varList[$ivar]} $ibin/${varBins[$ivar]}
 	
 	python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
 	    -r "MUONCALIB_SAGCORR_SYSVAR : ${varList[$ivar]} ; MUONCALIB_SAGCORR_SYSBIN : ${ibin}" -f varSagittaBias${varList[$ivar]}bin${ibin} \
