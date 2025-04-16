@@ -4,12 +4,25 @@ Most recent scripts :
 generateInputLists.sh
 getEventNumbers.py
 
+Usage :
+
+source ./generateInputLists.sh -c CONTAINER -s RSE -v VERSION
+
+CONTAINER : contains the minitrees
+	    user.fballi:user.fballi.test.ds_December2024_b	# minitrees for W,Z analysis
+	    user.fballi.jpsi.ds_March2025			# minitrees for J/psi analysis
+
+RSE : 	    where CONTAINER is replicated (choose an SE visible from your cluster)
+
+VERSION :   December2024    # W,Z analysis
+	    March2025	    # Jpsi
+	    
 Most recent lists :
 
-Lists_{RSE}_December2024	# main samples for mW analysis
-Lists_{RSE}_March2025		# samples for Jpsi analysis
+Lists_{HMSITE}_December2024	# main samples for mW analysis
+Lists_{HMSITE}_March2025	# samples for Jpsi analysis
 
-RSE = CC-IN2P3_LOCALGROUPDISK, ...
+HMSITE = LYON, CERN, ... according to setup
 
 
 ============ Old
