@@ -41,7 +41,8 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
 
     m_userElecCalib = m_config->getIntParam("ELECCALIB_USR", 0);
     if (m_userElecCalib) {
-        cout << endl << "Initializing Electron momentum corrections" << endl;
+        cout << endl
+             << "Initializing Local Electron momentum corrections" << endl;
         m_momcorr = new MomentumCorrection();
         correctionFile = m_config->getStringParam("ELECCALIB_MOMCORR", "");
         if (correctionFile != "") {
@@ -52,11 +53,11 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
                                   MomentumCorrection::DataRel,
                                   MomentumCorrection::Calo, m_isMC);
         }
-    }
 
-    m_elecCalibSysVar = MomentumCorrection::toEnum(
-        m_config->getStringParam("ELECCALIB_USR_SYSVAR", "Nominal"));
-    m_elecCalibSysBinNb = m_config->getIntParam("ELECCALIB_USR_SYSBIN", -1);
+        m_elecCalibSysVar = MomentumCorrection::toEnum(
+            m_config->getStringParam("ELECCALIB_USR_SYSVAR", "Nominal"));
+        m_elecCalibSysBinNb = m_config->getIntParam("ELECCALIB_USR_SYSBIN", -1);
+    }
 
     // ... default electron quality cuts (updated during first call to
     // getWeight())
@@ -116,17 +117,16 @@ bool ElectronSelector::fillSelected() {
 
         double pt = 0.;
         map<string, float>::iterator it_var;
-        // CP-calibrated pT (nominal or syst variation)
 
         if (!m_userElecCalib) {
+            // CP-calibrated pT (nominal or syst variation)
             if (print_debug) {
-                cout << "start Debugging :: Mengran" << endl;
+                cout << "Start Debugging" << endl;
                 cout << "m_userElecCalib = 0" << endl;
                 cout << "m_elecPtSystCP.size() = " << m_elecPtSystCP.size()
                      << endl;
                 cout << m_elecPtSystCP << endl;
             }
-
             pt = (*m_treeIn->el_pt)[*it];
             if (m_elecPtSystCP.size() > 0) {
                 it_var = (*m_treeIn->el_syspt_vec)[*it].find(m_elecPtSystCP);
@@ -139,12 +139,10 @@ bool ElectronSelector::fillSelected() {
                 cout << "pT "
                      << " = " << pt << endl;
             }
-            // User-calibrated pT
-
         } else {
-            if (print_debug) {
+            // User-calibrated pT (nominal or syst variation)
+            if (print_debug)
                 cout << "User-calibrated pT:" << endl;
-            }
 
             if (!m_isMC && m_elecCalibSysVar == MomentumCorrection::Nominal) {
 
@@ -194,7 +192,7 @@ bool ElectronSelector::fillSelected() {
         }
 
         if (print_debug) {
-            cout << "Reading Electron Pt from NTuple:" << endl;
+            cout << "Calibrated Electron Pt" << endl;
             cout << "Electron Pt= " << pt << endl;
         }
 
