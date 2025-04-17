@@ -5,7 +5,7 @@ import os
 import time
 
 
-def getentries(filename, treename="tr", nretry=3, delay=2):
+def getentries(filename, treename="tr", nretry=5, delay=2):
     """
     Return the number of entries for tree in filename with retry logic.
 
@@ -43,12 +43,15 @@ def getEventNumbers(listfile):
             aaa = aaa.replace('\n', '')
             ntot = 0
             print("\nInitial %s: %d" % (aaa, ntot))
-            with open(WZDIR + '/Inputs/' + aaa) as file_aaa:
+            with open(aaa) as file_aaa:
                 for bbb in file_aaa:
                     bbb = bbb.replace('\n', '')
                     if bbb[-5:] != ".root":
                         continue
-                    ntot = ntot + getentries(bbb, "treeAnaWZ")
+                    nevt = getentries(bbb, "treeAnaWZ")
+                    ntot = ntot + nevt
+                    print(f'{bbb} : {nevt}')
+                print(f'--> Total : {ntot}')
             lines_out.append(aaa + ' ' + str(ntot) + '\n')
 
     # overwrite listfile with event numbers added

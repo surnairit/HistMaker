@@ -47,7 +47,7 @@ AiReweightingTool::AiReweightingTool(
     // Polarization coefficients
 
     m_useAbsY = true;
-    m_interpolateAi = false;
+    m_interpolate = false;
     m_impose_physical_pol_constraint = false;
 
     std::vector<std::string> varnames;
@@ -57,7 +57,7 @@ AiReweightingTool::AiReweightingTool(
     std::vector<std::string> polnames;
     polnames.push_back("wminus");
     polnames.push_back("wplus");
-    //    polnames.push_back("ztight");
+    polnames.push_back("ztight");
 
     m_ipolvar = -99;
     m_ainb = 8;
@@ -136,7 +136,7 @@ AiReweightingTool::AiReweightingTool(
                                      : ((m_ipolvar == 2) ? "_vs_y" : "no")))
          << "    with " << m_runoverai << " coefficients" << endl;
     cout << "  Use Abs(y):        " << m_useAbsY << endl;
-    cout << "  Use Interpolation: " << m_interpolateAi << endl;
+    cout << "  Use Interpolation: " << m_interpolate << endl;
     if (m_ipolvar == -99) {
         cout << "No polarization maps found (or not found for all bosons). "
                 "Exiting!!";
@@ -264,7 +264,7 @@ double AiReweightingTool::GetPolarisationWeight(
             //	  cout << boson << " " << m_runoverai << " " << imom << " " <<
             // boson * m_runoverai + imom << endl;
 
-            if (!m_interpolateAi) {
+            if (!m_interpolate) {
                 ai_source[imom] =
                     m_h_aimom_source[boson * m_runoverai + imom]->GetBinContent(
                         bin_source);

@@ -1,0 +1,4 @@
+# select on charge, then include rest of Wenu selection
+WminusenuSelection_Tight: 
+- [ "elcut_charge[0]<0", 			"Electron charge"]
+include: Selections/MJ_Wmass/WenuSelection_Tight.cuts 1

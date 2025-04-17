@@ -1,0 +1,1 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/69/f6/mc16_5TeV.410645.PowhegPythia8EvtGen_A14_singletop_schan_lept_antitop.e6889_s3238_r10243_p3663_December2024.root
