@@ -16,7 +16,7 @@ class MuonSelector : public Selector {
    public:
     MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                  string cutname, string cutfile, ConfigTool* config, bool isMC,
-                 LocalSF* m_localSF);
+                 double sqrts, int year, LocalSF* m_localSF);
     ~MuonSelector();
 
     void clear() { m_treeOut->clearMuons(); }
@@ -40,7 +40,7 @@ class MuonSelector : public Selector {
 
     bool m_weightsSet;
 
-    enum KinType { CMB, MS, ID, CMB_uncalib, MS_uncalib, ID_uncalib, Unknown };
+    enum KinType { CB, MS, ID, CB_uncalib, MS_uncalib, ID_uncalib, Unknown };
     KinType toEnum(std::string kintype);
     KinType m_kinType;
 

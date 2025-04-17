@@ -17,8 +17,8 @@ class TruthSelector : public Selector {
 
    public:
     TruthSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
-                  string cutname, string cutfile, ConfigTool* config,
-                  double sqrts);
+                  string cutname, string cutfile, ConfigTool* config, bool isMC,
+                  double sqrts, int year);
     ~TruthSelector() {}
 
     void clear() {
@@ -37,7 +37,7 @@ class TruthSelector : public Selector {
 
     bool m_unitWeight;
     int m_kinType;
-    double m_sqrts;
+    //    double m_sqrts;
     bool m_applySmearing;
     int m_smearingMode, m_smearingType;
     SmearingTool* m_smearing;

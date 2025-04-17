@@ -13,7 +13,7 @@ class ElectronSelector : public Selector {
    public:
     ElectronSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                      string cutname, string cutfile, ConfigTool* config,
-                     bool isMC, LocalSF* m_localSF);
+                     bool isMC, double sqrts, int year, LocalSF* m_localSF);
     ~ElectronSelector() {}
 
     void clear() { m_treeOut->clearElectrons(); }

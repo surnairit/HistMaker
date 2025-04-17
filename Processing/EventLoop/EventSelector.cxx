@@ -8,14 +8,15 @@ int EventSelector::m_counter = 0;
 EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
                              TransientTree* treeOut, string cutname,
                              string cutfile, ConfigTool* config, bool isMC,
-                             double sqrts, LocalSF* m_localSF)
-    : Selector(treeIn, treeOut, cutname, cutfile, "Event", config, isMC) {
+                             double sqrts, int year, LocalSF* m_localSF)
+    : Selector(treeIn, treeOut, cutname, cutfile, "Event", config, isMC, sqrts,
+               year) {
 
     stringstream ss;
     ss << "event" << m_counter;
     string selectorName = ss.str();
     m_counter++;
-    m_sqrts = sqrts;
+    //    m_sqrts = sqrts;
     UpdateTTFNames(selectorName);
 
     // to determine sample type

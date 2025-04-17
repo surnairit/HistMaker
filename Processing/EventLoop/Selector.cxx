@@ -5,7 +5,7 @@
 
 Selector::Selector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                    string cutname, string cutfile, string selectortype,
-                   ConfigTool* config, bool isMC)
+                   ConfigTool* config, bool isMC, double sqrts, int year)
     : m_treeIn(treeIn),
       m_treeOut(treeOut),
       m_selectorType(selectortype),
@@ -13,7 +13,9 @@ Selector::Selector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
       m_cutName(cutname),
       m_cutFile(cutfile),
       m_objectCuts(cutname, cutfile, selectortype),
-      m_isMC(isMC) {
+      m_isMC(isMC),
+      m_sqrts(sqrts),
+      m_year(year) {
 
     // clear counters
 

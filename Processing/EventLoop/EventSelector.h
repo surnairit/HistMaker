@@ -28,7 +28,7 @@ class EventSelector : public Selector {
    public:
     EventSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                   string cutname, string cutfile, ConfigTool* config, bool isMC,
-                  double sqrts, LocalSF* m_localSF);
+                  double sqrts, int year, LocalSF* m_localSF);
     ~EventSelector() {}
 
     void clear() {
@@ -120,7 +120,7 @@ class EventSelector : public Selector {
     bool m_recoilAddIncMuons;
     double m_recoilScaleMET;
     double m_recoilScaleSoftSumET;
-    double m_sqrts;
+    //    double m_sqrts;
 
     double m_CalUt;  // used for the weight
 

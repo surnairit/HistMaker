@@ -72,6 +72,7 @@ class EventLoop {
     bool m_isMC;
     bool m_isSherpaMC;
     double m_sqrts;
+    int m_year;
 
     int m_DEBUG;
 
@@ -80,7 +81,7 @@ class EventLoop {
     ~EventLoop();
 
     void Initialise(string configfile, string reconf, string confpath,
-                    bool isMC, double sqrts);
+                    bool isMC, double sqrts, int year);
     void Process(long long int firstEvt = 0, long long int lastEvt = -1);
     void Finalise(string outfile);
 
