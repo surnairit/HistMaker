@@ -37,7 +37,7 @@ int main(int argc, char **argv) {
     string outfile = "output.root";
 
     int year = 9999;
-    
+
     // parse the command line
     StdArg arg(argc, argv);
     arg.keys << "--config"
@@ -93,41 +93,41 @@ int main(int argc, char **argv) {
     } else if (inputs.find("mc16_5TeV") != string::npos) {
         isMC = true;
         sqrts = 5.;
-	year = 2017;
+        year = 2017;
     } else if (inputs.find("mc16_13TeV") != string::npos) {
         isMC = true;
         sqrts = 13.;
-	if (inputs.find("r10244") != string::npos) {
-	  year = 2017;
-	} else if (inputs.find("r11165") != string::npos) {
-	  year = 2018;
-	} else {
-	  cout << "Error: cannot detect MC year from input name "
-	       << inputs << endl;
-	  return 99;
-	}
+        if (inputs.find("r10244") != string::npos) {
+            year = 2017;
+        } else if (inputs.find("r11165") != string::npos) {
+            year = 2018;
+        } else {
+            cout << "Error: cannot detect MC year from input name " << inputs
+                 << endl;
+            return 99;
+        }
     } else if (inputs.find("data") != string::npos) {
         isMC = false;
         if (inputs.find("13TeV") != string::npos) {
             sqrts = 13.;
-	    if(inputs.find("data17") != string::npos) {
-	      year = 2017;
-	    } else if(inputs.find("data18") != string::npos) {
-	      year = 2018;
-	    } else {
-	      cout << "Error: cannot detect data year from input name "
-		   << inputs << endl;
-	      return 99;
-	    }
+            if (inputs.find("data17") != string::npos) {
+                year = 2017;
+            } else if (inputs.find("data18") != string::npos) {
+                year = 2018;
+            } else {
+                cout << "Error: cannot detect data year from input name "
+                     << inputs << endl;
+                return 99;
+            }
         } else if (inputs.find("5TeV") != string::npos) {
             sqrts = 5.;
-	    year = 2017;
+            year = 2017;
         }
     } else {
         cout << "Error: cannot detect data/MC and sqrt(s) from input name "
              << inputs << endl;
         cout << "Consider using explicit --isMC and --sqrts options." << endl;
-	return 99;
+        return 99;
     }
 
     // summarize

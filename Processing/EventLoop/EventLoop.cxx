@@ -57,7 +57,7 @@ void EventLoop::Initialise(string configfile, string reconf, string confpath,
     m_sqrts = sqrts;
     m_isSherpaMC = false;
     m_year = year;
-    
+
     // this is needed because we want the names of variations from the input
     // file to be available to the reweighters, so need to load 1 event
     m_chain->GetEntry(0);
@@ -332,9 +332,9 @@ void EventLoop::setupSelectors() {
             } else if (seltype == "Jet") {
 
                 m_treeOut->branchJets();
-                m_selectors.push_back(
-                    new JetSelector(m_treeIn, m_treeOut, selname,
-                                    m_confpath + cutfile, m_config, m_isMC, m_sqrts, m_year));
+                m_selectors.push_back(new JetSelector(
+                    m_treeIn, m_treeOut, selname, m_confpath + cutfile,
+                    m_config, m_isMC, m_sqrts, m_year));
                 if (histfile.length() >= 1)
                     m_selectors[m_selectors.size() - 1]->setHistograms(
                         m_confpath, histfile, seltype, nlevels);
@@ -343,9 +343,9 @@ void EventLoop::setupSelectors() {
 
                 m_treeOut->branchTruth();
                 m_treeOut->branchTruthSmeared();
-                m_selectors.push_back(
-                    new TruthSelector(m_treeIn, m_treeOut, selname,
-                                      m_confpath + cutfile, m_config, m_isMC, m_sqrts, m_year));
+                m_selectors.push_back(new TruthSelector(
+                    m_treeIn, m_treeOut, selname, m_confpath + cutfile,
+                    m_config, m_isMC, m_sqrts, m_year));
                 if (histfile.length() >= 1) {
                     m_selectors[m_selectors.size() - 1]->setHistograms(
                         m_confpath, histfile, seltype, nlevels);

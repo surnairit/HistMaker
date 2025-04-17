@@ -15,8 +15,8 @@ class MuonSelector : public Selector {
 
    public:
     MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
-                 string cutname, string cutfile, ConfigTool* config, bool isMC, double sqrts, int year,
-                 LocalSF* m_localSF);
+                 string cutname, string cutfile, ConfigTool* config, bool isMC,
+                 double sqrts, int year, LocalSF* m_localSF);
     ~MuonSelector();
 
     void clear() { m_treeOut->clearMuons(); }

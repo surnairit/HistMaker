@@ -11,8 +11,10 @@ constexpr double mumass = 105.658;
 
 MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                            string cutname, string cutfile, ConfigTool* config,
-                           bool isMC, double sqrts, int year, LocalSF* m_localSF)
-  : Selector(treeIn, treeOut, cutname, cutfile, "Muon", config, isMC, sqrts, year) {
+                           bool isMC, double sqrts, int year,
+                           LocalSF* m_localSF)
+    : Selector(treeIn, treeOut, cutname, cutfile, "Muon", config, isMC, sqrts,
+               year) {
 
     stringstream ss;
     ss << "muon" << m_counter;

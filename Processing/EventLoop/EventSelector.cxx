@@ -9,7 +9,8 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
                              TransientTree* treeOut, string cutname,
                              string cutfile, ConfigTool* config, bool isMC,
                              double sqrts, int year, LocalSF* m_localSF)
-  : Selector(treeIn, treeOut, cutname, cutfile, "Event", config, isMC, sqrts, year) {
+    : Selector(treeIn, treeOut, cutname, cutfile, "Event", config, isMC, sqrts,
+               year) {
 
     stringstream ss;
     ss << "event" << m_counter;
