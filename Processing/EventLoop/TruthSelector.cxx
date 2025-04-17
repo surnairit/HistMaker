@@ -7,8 +7,10 @@ int TruthSelector::m_counter = 0;
 
 TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
                              TransientTree* treeOut, string cutname,
-                             string cutfile, ConfigTool* config, bool isMC, double sqrts, int year)
-  : Selector(treeIn, treeOut, cutname, cutfile, "Truth", config, isMC, sqrts, year) {
+                             string cutfile, ConfigTool* config, bool isMC,
+                             double sqrts, int year)
+    : Selector(treeIn, treeOut, cutname, cutfile, "Truth", config, isMC, sqrts,
+               year) {
 
     stringstream ss;
     ss << "truth" << m_counter;

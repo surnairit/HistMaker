@@ -12,7 +12,8 @@ class JetSelector : public Selector {
 
    public:
     JetSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
-                string cutname, string cutfile, ConfigTool* config, bool isMC, double sqrts, int year);
+                string cutname, string cutfile, ConfigTool* config, bool isMC,
+                double sqrts, int year);
     ~JetSelector() {}
 
     void clear() { m_treeOut->clearJets(); }
