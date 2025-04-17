@@ -40,7 +40,7 @@ class MuonSelector : public Selector {
 
     bool m_weightsSet;
 
-    enum KinType { CMB, MS, ID, CMB_uncalib, MS_uncalib, ID_uncalib, Unknown };
+    enum KinType { CB, MS, ID, CB_uncalib, MS_uncalib, ID_uncalib, Unknown };
     KinType toEnum(std::string kintype);
     KinType m_kinType;
 

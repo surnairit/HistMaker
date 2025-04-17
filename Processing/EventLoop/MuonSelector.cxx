@@ -27,7 +27,7 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     // ... kinematic
 
-    m_kinType = toEnum(m_config->getStringParam("MUON_KINTYPE", "CMB"));
+    m_kinType = toEnum(m_config->getStringParam("MUON_KINTYPE", "CB"));
 
     // ... pT systematic variations from CP tools
 
@@ -97,7 +97,7 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_userWeakModeCorr = true;
 
         string trktype = "CB";
-        if (m_kinType == CMB || m_kinType == CMB_uncalib)
+        if (m_kinType == CB || m_kinType == CB_uncalib)
             trktype = "CB";
         // else if (m_kinType == MS || m_kinType == MS_uncalib) trktype == "MS";
         else if (m_kinType == ID || m_kinType == ID_uncalib)
@@ -225,7 +225,7 @@ bool MuonSelector::fillSelected() {
             pt = (*m_treeIn->mu_idpt)[*it];
             eta = (*m_treeIn->mu_uncalib_ideta)[*it];
             phi = (*m_treeIn->mu_uncalib_idphi)[*it];
-        } else if (m_kinType == CMB_uncalib) {
+        } else if (m_kinType == CB_uncalib) {
             pt = (*m_treeIn->mu_uncalib_pt)[*it];
         } else if (m_kinType == MS_uncalib) {
             pt = (*m_treeIn->mu_uncalib_mspt)[*it];
@@ -440,7 +440,7 @@ bool MuonSelector::fillSelected() {
                 pt = (*m_treeIn->mu_idpt)[i];
                 eta = (*m_treeIn->mu_uncalib_ideta)[i];
                 phi = (*m_treeIn->mu_uncalib_idphi)[i];
-            } else if (m_kinType == CMB_uncalib) {
+            } else if (m_kinType == CB_uncalib) {
                 pt = (*m_treeIn->mu_uncalib_pt)[i];
             } else if (m_kinType == MS_uncalib) {
                 pt = (*m_treeIn->mu_uncalib_mspt)[i];
@@ -667,14 +667,14 @@ double MuonSelector::getWeight(Selector::WeightType wtype, unsigned int idx,
 
 MuonSelector::KinType MuonSelector::toEnum(std::string kintype) {
 
-    if (kintype == "CMB")
-        return CMB;
+    if (kintype == "CB")
+        return CB;
     if (kintype == "MS")
         return MS;
     if (kintype == "ID")
         return ID;
-    if (kintype == "CMB_uncalib")
-        return CMB_uncalib;
+    if (kintype == "CB_uncalib")
+        return CB_uncalib;
     if (kintype == "MS_uncalib")
         return MS_uncalib;
     if (kintype == "ID_uncalib")
