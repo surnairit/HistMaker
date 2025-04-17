@@ -41,7 +41,7 @@ EventLoop::EventLoop(string inputfile) {
 EventLoop::~EventLoop() {}
 
 void EventLoop::Initialise(string configfile, string reconf, string confpath,
-                           bool isMC, double sqrts) {
+                           bool isMC, double sqrts, int year) {
 
     m_treeIn->initialise(isMC, m_chain);
 
@@ -56,7 +56,8 @@ void EventLoop::Initialise(string configfile, string reconf, string confpath,
     m_isMC = isMC;
     m_sqrts = sqrts;
     m_isSherpaMC = false;
-
+    m_year = year;
+    
     // this is needed because we want the names of variations from the input
     // file to be available to the reweighters, so need to load 1 event
     m_chain->GetEntry(0);
@@ -313,7 +314,7 @@ void EventLoop::setupSelectors() {
                 m_treeOut->branchElectrons();
                 m_selectors.push_back(new ElectronSelector(
                     m_treeIn, m_treeOut, selname, m_confpath + cutfile,
-                    m_config, m_isMC, m_localSF));
+                    m_config, m_isMC, m_sqrts, m_year, m_localSF));
                 if (histfile.length() >= 1)
                     m_selectors[m_selectors.size() - 1]->setHistograms(
                         m_confpath, histfile, seltype, nlevels);
@@ -323,7 +324,7 @@ void EventLoop::setupSelectors() {
                 m_treeOut->branchMuons();
                 m_selectors.push_back(new MuonSelector(
                     m_treeIn, m_treeOut, selname, m_confpath + cutfile,
-                    m_config, m_isMC, m_localSF));
+                    m_config, m_isMC, m_sqrts, m_year, m_localSF));
                 if (histfile.length() >= 1)
                     m_selectors[m_selectors.size() - 1]->setHistograms(
                         m_confpath, histfile, seltype, nlevels);
@@ -333,7 +334,7 @@ void EventLoop::setupSelectors() {
                 m_treeOut->branchJets();
                 m_selectors.push_back(
                     new JetSelector(m_treeIn, m_treeOut, selname,
-                                    m_confpath + cutfile, m_config, m_isMC));
+                                    m_confpath + cutfile, m_config, m_isMC, m_sqrts, m_year));
                 if (histfile.length() >= 1)
                     m_selectors[m_selectors.size() - 1]->setHistograms(
                         m_confpath, histfile, seltype, nlevels);
@@ -344,7 +345,7 @@ void EventLoop::setupSelectors() {
                 m_treeOut->branchTruthSmeared();
                 m_selectors.push_back(
                     new TruthSelector(m_treeIn, m_treeOut, selname,
-                                      m_confpath + cutfile, m_config, m_sqrts));
+                                      m_confpath + cutfile, m_config, m_isMC, m_sqrts, m_year));
                 if (histfile.length() >= 1) {
                     m_selectors[m_selectors.size() - 1]->setHistograms(
                         m_confpath, histfile, seltype, nlevels);
@@ -363,7 +364,7 @@ void EventLoop::setupSelectors() {
                 m_treeOut->branchEvent();
                 m_selectors.push_back(new EventSelector(
                     m_treeIn, m_treeOut, selname, m_confpath + cutfile,
-                    m_config, m_isMC, m_sqrts, m_localSF));
+                    m_config, m_isMC, m_sqrts, m_year, m_localSF));
                 if (histfile.length() >= 1) {
                     m_selectors[m_selectors.size() - 1]->setHistograms(
                         m_confpath, histfile, seltype, nlevels);

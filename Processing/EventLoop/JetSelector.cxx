@@ -7,8 +7,8 @@ int JetSelector::m_counter = 0;
 
 JetSelector::JetSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                          string cutname, string cutfile, ConfigTool* config,
-                         bool isMC)
-    : Selector(treeIn, treeOut, cutname, cutfile, "Jet", config, isMC) {
+                         bool isMC, double sqrts, int year)
+  : Selector(treeIn, treeOut, cutname, cutfile, "Jet", config, isMC, sqrts, year) {
 
     stringstream ss;
     ss << "jet" << m_counter;

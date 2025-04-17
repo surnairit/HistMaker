@@ -7,8 +7,8 @@ int TruthSelector::m_counter = 0;
 
 TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
                              TransientTree* treeOut, string cutname,
-                             string cutfile, ConfigTool* config, double sqrts)
-    : Selector(treeIn, treeOut, cutname, cutfile, "Truth", config, true) {
+                             string cutfile, ConfigTool* config, bool isMC, double sqrts, int year)
+  : Selector(treeIn, treeOut, cutname, cutfile, "Truth", config, isMC, sqrts, year) {
 
     stringstream ss;
     ss << "truth" << m_counter;
@@ -28,7 +28,7 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
     m_unitWeight = m_config->getIntParam("UNITWEIGHT", 0);
 
     // ... store smeared variables
-    m_sqrts = sqrts;
+    //    m_sqrts = sqrts;
     m_applySmearing = (bool)m_config->getIntParam("TRUTHSMEARING", 0);
     m_smearingMode = m_config->getIntParam(
         "SMEARINGMODE",

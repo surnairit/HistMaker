@@ -11,8 +11,8 @@ constexpr double mumass = 105.658;
 
 MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                            string cutname, string cutfile, ConfigTool* config,
-                           bool isMC, LocalSF* m_localSF)
-    : Selector(treeIn, treeOut, cutname, cutfile, "Muon", config, isMC) {
+                           bool isMC, double sqrts, int year, LocalSF* m_localSF)
+  : Selector(treeIn, treeOut, cutname, cutfile, "Muon", config, isMC, sqrts, year) {
 
     stringstream ss;
     ss << "muon" << m_counter;
@@ -223,7 +223,6 @@ bool MuonSelector::fillSelected() {
             pt = (*m_treeIn->mu_idpt)[*it];
             eta = (*m_treeIn->mu_uncalib_ideta)[*it];
             phi = (*m_treeIn->mu_uncalib_idphi)[*it];
-
         } else if (m_kinType == CMB_uncalib) {
             pt = (*m_treeIn->mu_uncalib_pt)[*it];
         } else if (m_kinType == MS_uncalib) {
@@ -439,7 +438,6 @@ bool MuonSelector::fillSelected() {
                 pt = (*m_treeIn->mu_idpt)[i];
                 eta = (*m_treeIn->mu_uncalib_ideta)[i];
                 phi = (*m_treeIn->mu_uncalib_idphi)[i];
-
             } else if (m_kinType == CMB_uncalib) {
                 pt = (*m_treeIn->mu_uncalib_pt)[i];
             } else if (m_kinType == MS_uncalib) {

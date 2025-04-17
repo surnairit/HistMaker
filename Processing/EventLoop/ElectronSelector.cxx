@@ -8,8 +8,8 @@ int ElectronSelector::m_counter = 0;
 ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
                                    TransientTree* treeOut, string cutname,
                                    string cutfile, ConfigTool* config,
-                                   bool isMC, LocalSF* m_localSF)
-    : Selector(treeIn, treeOut, cutname, cutfile, "Electron", config, isMC) {
+                                   bool isMC, double sqrts, int year, LocalSF* m_localSF)
+  : Selector(treeIn, treeOut, cutname, cutfile, "Electron", config, isMC, sqrts, year) {
 
     stringstream ss;
     ss << "electron" << m_counter;

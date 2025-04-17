@@ -117,9 +117,11 @@ class Selector {
 
     // other flags
 
-    // ... is this MC or data?
+    // ... type of sample : MC/Data, 2017/2018, 5/13 TeV
 
     bool m_isMC;
+    double m_sqrts;
+    int m_year;
 
     // ... nb of cut levels to write out
 
@@ -148,7 +150,7 @@ class Selector {
    public:
     Selector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
              string cutname, string cutfile, string selectortype,
-             ConfigTool* config, bool isMC);
+             ConfigTool* config, bool isMC, double sqrts, int year);
     Selector(){};
     virtual ~Selector();
 
