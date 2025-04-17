@@ -27,8 +27,28 @@ done
 
 NPERJOB=100000
 
-python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_PhH7_${sqrts}TeV.list \
-    -v prod_${analysis} -n ${NPERJOB} -t PowhegHerwig7 \
-    -r "RECOILCALIB_USR : 0 ; CALIBCORRTAG :  CalibCorr/ ; AI_SOURCE : Herwig ; PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_SOURCE : herwig ; REWEIGHTERS : [PDF] ; VARWEIGHT_ABSCUT : 2. ; DRAW_WEIGHTS : true ; PTYM_REWEIGHT : 0"
-    #-r "PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_USR : 0 ; REWEIGHTERS : [PDF] ; RECOILCALIB_USR : 0"
-    #-r "PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_USR : 0 ; REWEIGHTERS : [PDF]"
+if [ $sqrts -eq 5 ]; then
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_PhH7_${sqrts}TeV_10243.list \
+        -v prod_${analysis} -n ${NPERJOB} -t PowhegHerwig7 \
+        -r "RECOILCALIB_USR : 0 ; CALIBCORRTAG :  CalibCorr/ ; AI_SOURCE : Herwig ; PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_SOURCE : herwig ; REWEIGHTERS : [PDF] ; VARWEIGHT_ABSCUT : 2. ; DRAW_WEIGHTS : true ; PTYM_REWEIGHT : 0"
+        #-r "PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_USR : 0 ; REWEIGHTERS : [PDF] ; RECOILCALIB_USR : 0"
+        #-r "PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_USR : 0 ; REWEIGHTERS : [PDF]"
+fi
+
+
+if [ $sqrts -eq 13 ]; then
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_PhH7_${sqrts}TeV_10244.list \
+        -v prod_${analysis} -n ${NPERJOB} -t PowhegHerwig7 \
+        -r "RECOILCALIB_USR : 0 ; CALIBCORRTAG :  CalibCorr/ ; AI_SOURCE : Herwig ; PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_SOURCE : herwig ; REWEIGHTERS : [PDF] ; VARWEIGHT_ABSCUT : 2. ; DRAW_WEIGHTS : true ; PTYM_REWEIGHT : 0"
+        #-r "PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_USR : 0 ; REWEIGHTERS : [PDF] ; RECOILCALIB_USR : 0"
+        #-r "PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_USR : 0 ; REWEIGHTERS : [PDF]"
+
+     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_PhH7_${sqrts}TeV_11165.list \
+        -v prod_${analysis} -n ${NPERJOB} -t PowhegHerwig7 \
+        -r "RECOILCALIB_USR : 0 ; CALIBCORRTAG :  CalibCorr/ ; AI_SOURCE : Herwig ; PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_SOURCE : herwig ; REWEIGHTERS : [PDF] ; VARWEIGHT_ABSCUT : 2. ; DRAW_WEIGHTS : true ; PTYM_REWEIGHT : 0"
+        #-r "PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_USR : 0 ; REWEIGHTERS : [PDF] ; RECOILCALIB_USR : 0"
+        #-r "PTYM_REWEIGHT : 0 ; PVLEPWEIGHT_USR : 0 ; REWEIGHTERS : [PDF]"
+fi
