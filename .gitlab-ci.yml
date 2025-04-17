@@ -100,7 +100,7 @@ run_mc_wmunu:
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
-    - HistMaker --config ${WZDIR}/Config/CI/wplusmunu_MC_13TeV_syst.config --inputs ${WZDIR}/Inputs/Samples_CItests/mc16_13TeV.361101.txt --outfile wmunu_mc.root --last 100000
+    - HistMaker --config ${WZDIR}/Config/CI/wplusmunu_MC_13TeV_syst.config --inputs ${WZDIR}/Inputs/Samples_CItests/mc16_13TeV.361101_r11165.txt --outfile wmunu_mc.root --last 100000
   artifacts:
     paths:
       - wmunu_mc.root
@@ -116,7 +116,7 @@ run_mc_wenu:
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
-    - HistMaker --config ${WZDIR}/Config/CI/wplusenu_MC_13TeV_syst.config --inputs ${WZDIR}/Inputs/Samples_CItests/mc16_13TeV.361100.txt --outfile wenu_mc.root --last 100000
+    - HistMaker --config ${WZDIR}/Config/CI/wplusenu_MC_13TeV_syst.config --inputs ${WZDIR}/Inputs/Samples_CItests/mc16_13TeV.361100_r11165.txt --outfile wenu_mc.root --last 100000
   artifacts:
     paths:
       - wenu_mc.root
