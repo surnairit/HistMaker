@@ -70,21 +70,63 @@ NPERJOB=1000000
 
 #scale factors
 
-python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
-    -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [trig]"  -t MuonSF_trig -v prod_${analysis}
 
-python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
-    -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [ttva]"    -t MuonSF_ttva -v prod_${analysis}
+if [ $sqrts -eq 5 ]; then
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [trig]"  -t MuonSF_trig -v prod_${analysis}
 
-python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
-    -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [iso]"   -t MuonSF_iso -v prod_${analysis}
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [ttva]"    -t MuonSF_ttva -v prod_${analysis}
 
-python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
-    -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [reco]"  -t MuonSF_reco -v prod_${analysis}
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [iso]"   -t MuonSF_iso -v prod_${analysis}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [reco]"  -t MuonSF_reco -v prod_${analysis}
+fi
+
+
+if [ $sqrts -eq 13 ]; then
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [trig]"  -t MuonSF_trig -v prod_${analysis}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [ttva]"    -t MuonSF_ttva -v prod_${analysis}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [iso]"   -t MuonSF_iso -v prod_${analysis}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [reco]"  -t MuonSF_reco -v prod_${analysis}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [trig]"  -t MuonSF_trig -v prod_${analysis}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [ttva]"    -t MuonSF_ttva -v prod_${analysis}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [iso]"   -t MuonSF_iso -v prod_${analysis}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [reco]"  -t MuonSF_reco -v prod_${analysis}
+fi
+
+
+
+
 
 #muon calibration
 # now done in mucalibsyst.sh

@@ -30,20 +30,36 @@ NPERJOB=5000000
 
 # Nominal
 
-#Data
-if [ $sqrts -eq 13 ]; then
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/data18_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB}
+
+if [ $sqrts -eq 5 ]; then
+    python3 ${WZDIR}/Scripts/submit_jobs.py  -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/data17_${sqrts}TeV.list -v prod_${analysis} -n ${NPERJOB}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list -v prod_${analysis}  -n ${NPERJOB}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py  -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_backgrounds_${sqrts}TeV_10243.list -v prod_${analysis}  -n ${NPERJOB}
 fi
 
-python3 ${WZDIR}/Scripts/submit_jobs.py  -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/data17_${sqrts}TeV.list -v prod_${analysis} -n ${NPERJOB}
 
 
-#MC
-python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB}
+if [ $sqrts -eq 13 ]; then
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/data17_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB}
 
-python3 ${WZDIR}/Scripts/submit_jobs.py  -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_backgrounds_${sqrts}TeV.list -v prod_${analysis}  -n ${NPERJOB}
+    python3 ${WZDIR}/Scripts/submit_jobs.py  -a ${analysis}/${channel}_DATA_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/data18_${sqrts}TeV.list -v prod_${analysis} -n ${NPERJOB}
 
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list -v prod_${analysis}  -n ${NPERJOB}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list -v prod_${analysis}  -n ${NPERJOB}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py  -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_backgrounds_${sqrts}TeV_10244.list -v prod_${analysis}  -n ${NPERJOB}
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py  -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_backgrounds_${sqrts}TeV_11165.list -v prod_${analysis}  -n ${NPERJOB}
+fi
