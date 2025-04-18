@@ -601,9 +601,11 @@ double LocalSF::GetMuonSF(TLorentzVector *lep, std::string pfx) {
         temp = muiso_sf->GetBinContent(
             muiso_sf->FindBin(lep->Pt() / 1000., lep->Eta()));
         if (muiso_sf_issmooth && lep->Pt() < smooth_sf_minpt) {
-	  //            std::cerr << "Smoothed mu iso  SF does not support pt < "
-	  //                      << smooth_sf_minpt / 1e3 << " GeV" << std::endl;
-	  //            std::cerr << "pT is " << lep->Pt() << std::endl;
+            //            std::cerr << "Smoothed mu iso  SF does not support pt
+            //            < "
+            //                      << smooth_sf_minpt / 1e3 << " GeV" <<
+            //                      std::endl;
+            //            std::cerr << "pT is " << lep->Pt() << std::endl;
             temp = muiso_sf->GetBinContent(
                 muiso_sf->FindBin(smooth_sf_minpt / 1000. + 1e-3, lep->Eta()));
         }
@@ -613,9 +615,12 @@ double LocalSF::GetMuonSF(TLorentzVector *lep, std::string pfx) {
             temp = mutrig_sf->GetBinContent(
                 mutrig_sf->FindBin(lep->Pt() / 1000., lep->Eta()));
             if (mutrig_sf_issmooth && lep->Pt() < smooth_sf_minpt) {
-	      //                std::cerr << "Smoothed mu trig  SF does not support pt < "
-	      //                          << smooth_sf_minpt / 1e3 << " GeV" << std::endl;
-	      //                std::cerr << "pT is " << lep->Pt() << std::endl;
+                //                std::cerr << "Smoothed mu trig  SF does not
+                //                support pt < "
+                //                          << smooth_sf_minpt / 1e3 << " GeV"
+                //                          << std::endl;
+                //                std::cerr << "pT is " << lep->Pt() <<
+                //                std::endl;
                 temp = mutrig_sf->GetBinContent(mutrig_sf->FindBin(
                     smooth_sf_minpt / 1000. + 1e-3, lep->Eta()));
             }
