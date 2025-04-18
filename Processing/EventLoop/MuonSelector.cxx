@@ -28,15 +28,17 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     // ... kinematic
 
     m_kinType = toEnum(m_config->getStringParam("MUON_KINTYPE", "CB"));
+    string trktype;
+    if (m_kinType == CB || m_kinType == CB_uncalib)
+        trktype = "CB";
+    else if (m_kinType == ID || m_kinType == ID_uncalib)
+        trktype = "ID";
 
     // ... pT systematic variations from CP tools
 
     m_muonPtSystCP = m_config->getStringParam("MUONPT_SYST_CP", "");
 
-    // ... user muon corrections
-
-    string correctionFile_sagitta;  // Calibration file for Sagitta
-    string correctionFile_calib;    // Calibration file for scale and resolution
+    // ... user muon SF corrections
 
     m_userMuonSFs = m_config->getIntParam("MUONSF_USR", 0);
     if (m_userMuonSFs && m_isMC) {
@@ -47,9 +49,27 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_SF = m_localSF;
     }
 
+    // ... user muon calibration corrections
+
     m_userMuonCalib = m_config->getIntParam("MUONCALIB_USR", 0);
     if (m_userMuonCalib) {
 
+        // define defaults
+        int yr = m_year - 2000;
+        string sagdir_default =
+            "/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/"
+            "MuonMomentumCorrections/"
+            "sagittaBiasDataAll_SingleHistMethod_B_17_06_2021_v2/";
+        string sagfile_default = "varmin_Data" + to_string(yr) + ".root";
+        string saghist_default =
+            "deltas_GeV_varmin_Data" + to_string(yr) + "_" + trktype;
+        string wkmfile_default = "muons/WeakModes_Run2_r21/Maps_BRs/" +
+                                 trktype + "_" + to_string(yr) + "_Map.root";
+        string momfile_default =
+            "muons/ScaleRes_MatrixMethod/DiagJpsiQuasiDiagZ/" + trktype + "_" +
+            to_string(yr) + ".root";
+
+        // sagitta corrections
         cout << endl << "Initializing Muon Sagitta corrections" << endl;
         m_sagcorr = new SagittaCorrection();
 
@@ -58,17 +78,20 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_muonSagittaBiasSysBinNb =
             m_config->getIntParam("MUONCALIB_SAGCORR_SYSBIN", -1);
 
-        bool ondata = m_config->getIntParam("MUONCALIB_ONDATA", 1);
-        correctionFile_sagitta =
-            m_config->getStringParam("MUONCALIB_SAGCORR", "");
-        m_histo_name_sagitta = m_config->getStringParam(
-            "MUONCALIB_SAGCORR_HISTONAME_SAG", "sagitta_bias");
+        bool ondata = m_config->getIntParam("MUONCALIB_SAG_ONDATA", 1);
+
+        string correctionDir_sagitta =
+            m_config->getStringParam("MUONCALIB_SAG_DIR", sagdir_default);
+        string correctionFile_sagitta =
+            m_config->getStringParam("MUONCALIB_SAG_FILE", sagfile_default);
+        m_histo_name_sagitta =
+            m_config->getStringParam("MUONCALIB_SAG_HIST", saghist_default);
         m_histo_name_uncoffset = m_config->getStringParam(
             "MUONCALIB_SAGCORR_HISTONAME_UNC", "uncOffset");
         m_CalibrationStyle_sagcorr =
             m_config->getStringParam("MUONCALIB_SAGCORR_STYLE", "Wmass");
         if (correctionFile_sagitta != "") {
-            string corrfile = correctionFile_sagitta;
+            string corrfile = correctionDir_sagitta + correctionFile_sagitta;
             // if this is a relative path, prepend the calib path
             if (corrfile[0] != '/')
                 corrfile = m_calibPath + m_calibTag + correctionFile_sagitta;
@@ -85,68 +108,60 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                                   m_histo_name_uncoffset,
                                   m_CalibrationStyle_sagcorr, ondata);
         }
-    }
 
-    // weak modes
-    m_userWeakModeCorr = false;
-    string weakmodecorr_file =
-        m_config->getStringParam("MUONCALIB_WEAKMODE_FILE", "");
-    bool applyOnData =
-        m_config->getIntParam("MUONCALIB_WEAKMODE_APPLYONDATA", 1);
-    if (weakmodecorr_file != "" && (m_isMC != applyOnData)) {
-        m_userWeakModeCorr = true;
+        // weak modes
 
-        string trktype = "CB";
-        if (m_kinType == CB || m_kinType == CB_uncalib)
-            trktype = "CB";
-        // else if (m_kinType == MS || m_kinType == MS_uncalib) trktype == "MS";
-        else if (m_kinType == ID || m_kinType == ID_uncalib)
-            trktype = "ID";
-
-        string corrfile = weakmodecorr_file;
-        // if this is a relative path, prepend the calib path
-        if (corrfile[0] != '/')
-            corrfile = m_calibPath + m_calibTag + weakmodecorr_file;
-        m_wmcorr.initialize(corrfile, trktype, m_isMC, applyOnData);
-    }
-
-    m_userMuonCalib_scale_res =
-        m_config->getIntParam("MUONCALIB_USR_SCALE_RES", 0);
-    // For Scale and resolution corrections
-    if (m_userMuonCalib_scale_res) {
-        cout << endl << "Initializing Muon momentum corrections" << endl;
-        m_momcorr = new MomentumCorrection();
-        correctionFile_calib =
-            m_config->getStringParam("MUONCALIB_MOMCORR", "");
-        m_CalibrationStyle =
-            m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
-        if (correctionFile_calib != "") {
-            string corrfile = correctionFile_calib;
+        m_userWeakModeCorr = false;
+        string weakmodecorr_file =
+            m_config->getStringParam("MUONCALIB_WKM_FILE", wkmfile_default);
+        bool applyOnData = m_config->getIntParam("MUONCALIB_WKM_ONDATA", 1);
+        if (weakmodecorr_file != "" && (m_isMC != applyOnData)) {
+            m_userWeakModeCorr = true;
+            string corrfile = weakmodecorr_file;
             // if this is a relative path, prepend the calib path
             if (corrfile[0] != '/')
-                corrfile = m_calibPath + m_calibTag + correctionFile_calib;
-            // get the suffix for systematics
-            string systsuffix =
-                m_config->getStringParam("MUONCALIB_SYST_SUFFIX", "");
-            cout << endl << " - correction file : " << corrfile << endl;
-            cout << endl << " - syst. suffix for histos : " << corrfile << endl;
-            m_momcorr->initialize(corrfile,
-                                  (m_CalibrationStyle == "ErrorScaling"
-                                       ? MomentumCorrection::DataRel
-                                       : MomentumCorrection::MCRel),
-                                  MomentumCorrection::Tracker, m_isMC,
-                                  m_CalibrationStyle, systsuffix);
-            std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
+                corrfile = m_calibPath + m_calibTag + weakmodecorr_file;
+            m_wmcorr.initialize(corrfile, trktype, m_isMC, applyOnData);
         }
+
+        // scale and resolution corrections
+        m_userMuonCalib_scale_res =
+            m_config->getIntParam("MUONCALIB_USR_SCALE_RES", 0);
+        if (m_userMuonCalib_scale_res) {
+            cout << endl << "Initializing Muon momentum corrections" << endl;
+            m_momcorr = new MomentumCorrection();
+            string correctionFile_calib =
+                m_config->getStringParam("MUONCALIB_MOMCORR", momfile_default);
+            m_CalibrationStyle =
+                m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
+            if (correctionFile_calib != "") {
+                string corrfile = correctionFile_calib;
+                // if this is a relative path, prepend the calib path
+                if (corrfile[0] != '/')
+                    corrfile = m_calibPath + m_calibTag + correctionFile_calib;
+                // get the suffix for systematics
+                string systsuffix =
+                    m_config->getStringParam("MUONCALIB_SYST_SUFFIX", "");
+                cout << endl << " - correction file : " << corrfile << endl;
+                cout << endl
+                     << " - syst. suffix for histos : " << systsuffix << endl;
+                m_momcorr->initialize(corrfile,
+                                      (m_CalibrationStyle == "ErrorScaling"
+                                           ? MomentumCorrection::DataRel
+                                           : MomentumCorrection::MCRel),
+                                      MomentumCorrection::Tracker, m_isMC,
+                                      m_CalibrationStyle, systsuffix);
+                std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
+            }
+        }
+
+        m_muonCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam(
+            "MUONCALIB_USR_SYSVAR",
+            "Nominal"));  // To the the variation, nominal up or down
+        m_muonCalibSysBinNb = m_config->getIntParam(
+            "MUONCALIB_USR_SYSBIN",
+            -1);  //************** Not sure about these lines.
     }
-    m_muonCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam(
-        "MUONCALIB_USR_SYSVAR",
-        "Nominal"));  // To the the variation, nominal up or down
-    m_muonCalibSysBinNb =
-        m_config->getIntParam("MUONCALIB_USR_SYSBIN",
-                              -1);  //************** Not sure about these lines.
-    // isoWP = shortenIsoWP(m_config->getStringParam("MUONSF_USR_ISO_WP",
-    // "FixedCutLoose"));
 
     // ... store soft muons?
 
@@ -219,22 +234,22 @@ bool MuonSelector::fillSelected() {
         double phi = (*m_treeIn->mu_phi)[*it];
         if (m_kinType == MS) {
             pt = (*m_treeIn->mu_mspt)[*it];
-            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
-            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
+            //            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
+            //            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
         } else if (m_kinType == ID) {
             pt = (*m_treeIn->mu_idpt)[*it];
-            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
-            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
+            //            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
+            //            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
         } else if (m_kinType == CB_uncalib) {
             pt = (*m_treeIn->mu_uncalib_pt)[*it];
         } else if (m_kinType == MS_uncalib) {
             pt = (*m_treeIn->mu_uncalib_mspt)[*it];
-            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
-            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
+            //            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
+            //            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
         } else if (m_kinType == ID_uncalib) {
             pt = (*m_treeIn->mu_uncalib_idpt)[*it];
-            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
-            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
+            //            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
+            //            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
         }
         if (m_muonPtSystCP.size() > 0)
             pt = (*m_treeIn->mu_syspt_vec)[*it][m_muonPtSystCP];
@@ -434,22 +449,22 @@ bool MuonSelector::fillSelected() {
             double phi = (*m_treeIn->mu_phi)[i];
             if (m_kinType == MS) {
                 pt = (*m_treeIn->mu_mspt)[i];
-                eta = (*m_treeIn->mu_uncalib_mseta)[i];
-                phi = (*m_treeIn->mu_uncalib_msphi)[i];
+                // eta = (*m_treeIn->mu_uncalib_mseta)[i];
+                // phi = (*m_treeIn->mu_uncalib_msphi)[i];
             } else if (m_kinType == ID) {
                 pt = (*m_treeIn->mu_idpt)[i];
-                eta = (*m_treeIn->mu_uncalib_ideta)[i];
-                phi = (*m_treeIn->mu_uncalib_idphi)[i];
+                // eta = (*m_treeIn->mu_uncalib_ideta)[i];
+                // phi = (*m_treeIn->mu_uncalib_idphi)[i];
             } else if (m_kinType == CB_uncalib) {
                 pt = (*m_treeIn->mu_uncalib_pt)[i];
             } else if (m_kinType == MS_uncalib) {
                 pt = (*m_treeIn->mu_uncalib_mspt)[i];
-                eta = (*m_treeIn->mu_uncalib_mseta)[i];
-                phi = (*m_treeIn->mu_uncalib_msphi)[i];
+                // eta = (*m_treeIn->mu_uncalib_mseta)[i];
+                // phi = (*m_treeIn->mu_uncalib_msphi)[i];
             } else if (m_kinType == ID_uncalib) {
                 pt = (*m_treeIn->mu_uncalib_idpt)[i];
-                eta = (*m_treeIn->mu_uncalib_ideta)[i];
-                phi = (*m_treeIn->mu_uncalib_idphi)[i];
+                // eta = (*m_treeIn->mu_uncalib_ideta)[i];
+                // phi = (*m_treeIn->mu_uncalib_idphi)[i];
             }
 
             std::cout << "  " << i << "  pT = " << pt << "  eta = " << eta
