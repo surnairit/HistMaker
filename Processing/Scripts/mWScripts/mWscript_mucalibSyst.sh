@@ -27,7 +27,6 @@ done
 
 NPERJOB=10000000
 
-
 if [ $sqrts -eq 5 ]; then
 
     # Nominal with ID track
@@ -126,5 +125,3 @@ if [ $sqrts -eq 13 ]; then
 
     done
 fi
-
-
