@@ -100,7 +100,7 @@ std::optional<TLorentzVector> getMatchedTruthTLV(
     const std::vector<float>* tlep_pt, const std::vector<float>* tlep_eta,
     const std::vector<float>* tlep_phi, const std::vector<int>* tlep_pdgId,
     const float& rec_eta, const float& rec_phi, const int& pdgId,
-    float maxDR = 0.1);
+    float maxDR = 0.2);
 
 }  // namespace TLVUtils
 

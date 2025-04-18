@@ -202,7 +202,7 @@ bool MuonSelector::fillSelected() {
 
     // debug condition
     bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
-
+    
     m_treeOut->clearMuons();
 
     // ... sort and fill selected muons
@@ -226,22 +226,22 @@ bool MuonSelector::fillSelected() {
         double phi = (*m_treeIn->mu_phi)[*it];
         if (m_kinType == MS) {
             pt = (*m_treeIn->mu_mspt)[*it];
-            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
-            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
+	    //            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
+	    //            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
         } else if (m_kinType == ID) {
             pt = (*m_treeIn->mu_idpt)[*it];
-            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
-            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
+	    //            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
+	    //            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
         } else if (m_kinType == CB_uncalib) {
             pt = (*m_treeIn->mu_uncalib_pt)[*it];
         } else if (m_kinType == MS_uncalib) {
             pt = (*m_treeIn->mu_uncalib_mspt)[*it];
-            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
-            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
+	    //            eta = (*m_treeIn->mu_uncalib_mseta)[*it];
+	    //            phi = (*m_treeIn->mu_uncalib_msphi)[*it];
         } else if (m_kinType == ID_uncalib) {
             pt = (*m_treeIn->mu_uncalib_idpt)[*it];
-            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
-            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
+	    //            eta = (*m_treeIn->mu_uncalib_ideta)[*it];
+	    //            phi = (*m_treeIn->mu_uncalib_idphi)[*it];
         }
         if (m_muonPtSystCP.size() > 0)
             pt = (*m_treeIn->mu_syspt_vec)[*it][m_muonPtSystCP];
@@ -441,22 +441,22 @@ bool MuonSelector::fillSelected() {
             double phi = (*m_treeIn->mu_phi)[i];
             if (m_kinType == MS) {
                 pt = (*m_treeIn->mu_mspt)[i];
-                eta = (*m_treeIn->mu_uncalib_mseta)[i];
-                phi = (*m_treeIn->mu_uncalib_msphi)[i];
+                // eta = (*m_treeIn->mu_uncalib_mseta)[i];
+                // phi = (*m_treeIn->mu_uncalib_msphi)[i];
             } else if (m_kinType == ID) {
                 pt = (*m_treeIn->mu_idpt)[i];
-                eta = (*m_treeIn->mu_uncalib_ideta)[i];
-                phi = (*m_treeIn->mu_uncalib_idphi)[i];
+                // eta = (*m_treeIn->mu_uncalib_ideta)[i];
+                // phi = (*m_treeIn->mu_uncalib_idphi)[i];
             } else if (m_kinType == CB_uncalib) {
                 pt = (*m_treeIn->mu_uncalib_pt)[i];
             } else if (m_kinType == MS_uncalib) {
                 pt = (*m_treeIn->mu_uncalib_mspt)[i];
-                eta = (*m_treeIn->mu_uncalib_mseta)[i];
-                phi = (*m_treeIn->mu_uncalib_msphi)[i];
+                // eta = (*m_treeIn->mu_uncalib_mseta)[i];
+                // phi = (*m_treeIn->mu_uncalib_msphi)[i];
             } else if (m_kinType == ID_uncalib) {
                 pt = (*m_treeIn->mu_uncalib_idpt)[i];
-                eta = (*m_treeIn->mu_uncalib_ideta)[i];
-                phi = (*m_treeIn->mu_uncalib_idphi)[i];
+                // eta = (*m_treeIn->mu_uncalib_ideta)[i];
+                // phi = (*m_treeIn->mu_uncalib_idphi)[i];
             }
 
             std::cout << "  " << i << "  pT = " << pt << "  eta = " << eta
