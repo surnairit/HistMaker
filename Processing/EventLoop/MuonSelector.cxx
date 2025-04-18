@@ -30,9 +30,9 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     m_kinType = toEnum(m_config->getStringParam("MUON_KINTYPE", "CB"));
     string trktype;
     if (m_kinType == CB || m_kinType == CB_uncalib)
-      trktype = "CB";
+        trktype = "CB";
     else if (m_kinType == ID || m_kinType == ID_uncalib)
-      trktype = "ID";	  
+        trktype = "ID";
 
     // ... pT systematic variations from CP tools
 
@@ -55,12 +55,19 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     if (m_userMuonCalib) {
 
         // define defaults
-        int yr = m_year-2000;
-	string sagdir_default = "/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/MuonMomentumCorrections/sagittaBiasDataAll_SingleHistMethod_B_17_06_2021_v2/";
-        string sagfile_default = "varmin_Data"+to_string(yr)+".root";
-	string saghist_default = "deltas_GeV_varmin_Data"+to_string(yr)+"_"+trktype;
-	string wkmfile_default = "muons/WeakModes_Run2_r21/Maps_BRs/"+trktype+"_"+to_string(yr)+"_Map.root";
-	string momfile_default = "muons/ScaleRes_MatrixMethod/DiagJpsiQuasiDiagZ/"+trktype+"_"+to_string(yr)+".root";
+        int yr = m_year - 2000;
+        string sagdir_default =
+            "/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/"
+            "MuonMomentumCorrections/"
+            "sagittaBiasDataAll_SingleHistMethod_B_17_06_2021_v2/";
+        string sagfile_default = "varmin_Data" + to_string(yr) + ".root";
+        string saghist_default =
+            "deltas_GeV_varmin_Data" + to_string(yr) + "_" + trktype;
+        string wkmfile_default = "muons/WeakModes_Run2_r21/Maps_BRs/" +
+                                 trktype + "_" + to_string(yr) + "_Map.root";
+        string momfile_default =
+            "muons/ScaleRes_MatrixMethod/DiagJpsiQuasiDiagZ/" + trktype + "_" +
+            to_string(yr) + ".root";
 
         // sagitta corrections
         cout << endl << "Initializing Muon Sagitta corrections" << endl;
@@ -73,18 +80,18 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
         bool ondata = m_config->getIntParam("MUONCALIB_SAG_ONDATA", 1);
 
-	string correctionDir_sagitta =
-	    m_config->getStringParam("MUONCALIB_SAG_DIR", sagdir_default);   
+        string correctionDir_sagitta =
+            m_config->getStringParam("MUONCALIB_SAG_DIR", sagdir_default);
         string correctionFile_sagitta =
             m_config->getStringParam("MUONCALIB_SAG_FILE", sagfile_default);
         m_histo_name_sagitta =
-	    m_config->getStringParam("MUONCALIB_SAG_HIST", saghist_default);
-        m_histo_name_uncoffset =
-	    m_config->getStringParam("MUONCALIB_SAGCORR_HISTONAME_UNC", "uncOffset");
+            m_config->getStringParam("MUONCALIB_SAG_HIST", saghist_default);
+        m_histo_name_uncoffset = m_config->getStringParam(
+            "MUONCALIB_SAGCORR_HISTONAME_UNC", "uncOffset");
         m_CalibrationStyle_sagcorr =
             m_config->getStringParam("MUONCALIB_SAGCORR_STYLE", "Wmass");
         if (correctionFile_sagitta != "") {
-            string corrfile = correctionDir_sagitta+correctionFile_sagitta;
+            string corrfile = correctionDir_sagitta + correctionFile_sagitta;
             // if this is a relative path, prepend the calib path
             if (corrfile[0] != '/')
                 corrfile = m_calibPath + m_calibTag + correctionFile_sagitta;
@@ -102,59 +109,60 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                                   m_CalibrationStyle_sagcorr, ondata);
         }
 
-	// weak modes
+        // weak modes
 
-	m_userWeakModeCorr = false;
-	string weakmodecorr_file =
-	  m_config->getStringParam("MUONCALIB_WKM_FILE", wkmfile_default);
-	bool applyOnData =
-	  m_config->getIntParam("MUONCALIB_WKM_ONDATA", 1);
-	if (weakmodecorr_file != "" && (m_isMC != applyOnData)) {
-	  m_userWeakModeCorr = true;
-	  string corrfile = weakmodecorr_file;
-	  // if this is a relative path, prepend the calib path
-	  if (corrfile[0] != '/')
-            corrfile = m_calibPath + m_calibTag + weakmodecorr_file;
-	  m_wmcorr.initialize(corrfile, trktype, m_isMC, applyOnData);
-	}
-	
-	// scale and resolution corrections
-	m_userMuonCalib_scale_res =
-	  m_config->getIntParam("MUONCALIB_USR_SCALE_RES", 0);
-	if (m_userMuonCalib_scale_res) {
-	  cout << endl << "Initializing Muon momentum corrections" << endl;
-	  m_momcorr = new MomentumCorrection();
-	  string correctionFile_calib =
-            m_config->getStringParam("MUONCALIB_MOMCORR", momfile_default);
-	  m_CalibrationStyle =
-            m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
-	  if (correctionFile_calib != "") {
-            string corrfile = correctionFile_calib;
+        m_userWeakModeCorr = false;
+        string weakmodecorr_file =
+            m_config->getStringParam("MUONCALIB_WKM_FILE", wkmfile_default);
+        bool applyOnData = m_config->getIntParam("MUONCALIB_WKM_ONDATA", 1);
+        if (weakmodecorr_file != "" && (m_isMC != applyOnData)) {
+            m_userWeakModeCorr = true;
+            string corrfile = weakmodecorr_file;
             // if this is a relative path, prepend the calib path
             if (corrfile[0] != '/')
-	      corrfile = m_calibPath + m_calibTag + correctionFile_calib;
-            // get the suffix for systematics
-            string systsuffix =
-	      m_config->getStringParam("MUONCALIB_SYST_SUFFIX", "");
-            cout << endl << " - correction file : " << corrfile << endl;
-            cout << endl << " - syst. suffix for histos : " << systsuffix << endl;
-            m_momcorr->initialize(corrfile,
-                                  (m_CalibrationStyle == "ErrorScaling"
-				   ? MomentumCorrection::DataRel
-				   : MomentumCorrection::MCRel),
-                                  MomentumCorrection::Tracker, m_isMC,
-                                  m_CalibrationStyle, systsuffix);
-            std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
-	  }
-	}
-	
-	m_muonCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam(
-        "MUONCALIB_USR_SYSVAR", "Nominal"));  // To the the variation, nominal up or down
-	m_muonCalibSysBinNb =
-	  m_config->getIntParam("MUONCALIB_USR_SYSBIN",
-				-1);  //************** Not sure about these lines.
+                corrfile = m_calibPath + m_calibTag + weakmodecorr_file;
+            m_wmcorr.initialize(corrfile, trktype, m_isMC, applyOnData);
+        }
+
+        // scale and resolution corrections
+        m_userMuonCalib_scale_res =
+            m_config->getIntParam("MUONCALIB_USR_SCALE_RES", 0);
+        if (m_userMuonCalib_scale_res) {
+            cout << endl << "Initializing Muon momentum corrections" << endl;
+            m_momcorr = new MomentumCorrection();
+            string correctionFile_calib =
+                m_config->getStringParam("MUONCALIB_MOMCORR", momfile_default);
+            m_CalibrationStyle =
+                m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
+            if (correctionFile_calib != "") {
+                string corrfile = correctionFile_calib;
+                // if this is a relative path, prepend the calib path
+                if (corrfile[0] != '/')
+                    corrfile = m_calibPath + m_calibTag + correctionFile_calib;
+                // get the suffix for systematics
+                string systsuffix =
+                    m_config->getStringParam("MUONCALIB_SYST_SUFFIX", "");
+                cout << endl << " - correction file : " << corrfile << endl;
+                cout << endl
+                     << " - syst. suffix for histos : " << systsuffix << endl;
+                m_momcorr->initialize(corrfile,
+                                      (m_CalibrationStyle == "ErrorScaling"
+                                           ? MomentumCorrection::DataRel
+                                           : MomentumCorrection::MCRel),
+                                      MomentumCorrection::Tracker, m_isMC,
+                                      m_CalibrationStyle, systsuffix);
+                std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
+            }
+        }
+
+        m_muonCalibSysVar = MomentumCorrection::toEnum(m_config->getStringParam(
+            "MUONCALIB_USR_SYSVAR",
+            "Nominal"));  // To the the variation, nominal up or down
+        m_muonCalibSysBinNb = m_config->getIntParam(
+            "MUONCALIB_USR_SYSBIN",
+            -1);  //************** Not sure about these lines.
     }
-    
+
     // ... store soft muons?
 
     m_storeSoftMuons = m_config->getIntParam("STORESOFTMUONS", 0);
