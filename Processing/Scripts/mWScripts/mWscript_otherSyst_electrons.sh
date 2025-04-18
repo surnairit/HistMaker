@@ -42,12 +42,12 @@ NPERJOB=1000000
 
 #if [ $sqrts -eq 13 ]; then
 #    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_DATA_${sqrts}TeV.config -n ${NPERJOB} \
-#	-s ${WZDIR}/Inputs/Lists_${HMSITE}/data18_${sqrts}TeV.list \
+#	-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data18_${sqrts}TeV.list \
 #	-r "REWEIGHTERS : [Bootstrap] ; BOOTSTRAP_NTOY : 4000 ; REWEIGHTERS_STORE : [${BootStore_data}] ; REWEIGHTERS_VETO : [${BootVeto_data}]" -t Bootstrap -v prod_${analysis}
 #fi
 
 #python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_DATA_${sqrts}TeV.config -n ${NPERJOB} \
-#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/data17_${sqrts}TeV.list \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data17_${sqrts}TeV.list \
 #    -r "REWEIGHTERS : [Bootstrap] ; BOOTSTRAP_NTOY : 4000 ; REWEIGHTERS_STORE : [${BootStore_data}] ; REWEIGHTERS_VETO : [${BootVeto_data}]" -t Bootstrap -v prod_${analysis}
 
 # ################
@@ -56,17 +56,17 @@ NPERJOB=1000000
 
 
 #python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -n ${NPERJOB} \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV.list -n ${NPERJOB} \
 #    -r "REWEIGHTERS : [Bootstrap] ; BOOTSTRAP_NTOY : 4000 ; REWEIGHTERS_SEL : [Event, Truth] ; REWEIGHTERS_STORE : [${BootStore_mc}] ; REWEIGHTERS_VETO : [${BootVeto_mc}]" -t Bootstrap -v prod_${analysis}
 
 
 
 #python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_backgrounds_${sqrts}TeV.list \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_backgrounds_${sqrts}TeV.list \
 #    -r "APPLY_NORMSYST : 1" -t Normalization -v prod_${analysis}
 
 #python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-#    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
+#    -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV.list \
 #    -r "APPLY_NORMSYST : 1" -t Normalization -v prod_${analysis}
 
 
@@ -74,54 +74,54 @@ NPERJOB=1000000
 
 if [ $sqrts -eq 5 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [trig]"  -t ElecSF_trig -v prod_${analysis}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [id]"    -t ElecSF_id -v prod_${analysis}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [iso]"   -t ElecSF_iso -v prod_${analysis}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [reco]"  -t ElecSF_reco -v prod_${analysis}
 fi
 
 
 if [ $sqrts -eq 13 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [trig]"  -t ElecSF_trig -v prod_${analysis}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [id]"    -t ElecSF_id -v prod_${analysis}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [iso]"   -t ElecSF_iso -v prod_${analysis}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [reco]"  -t ElecSF_reco -v prod_${analysis}
     
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [trig]"  -t ElecSF_trig -v prod_${analysis}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [id]"    -t ElecSF_id -v prod_${analysis}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [iso]"   -t ElecSF_iso -v prod_${analysis}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
         -r "REWEIGHTERS : [SF] ; ELECSF_USR_DOSYS : [reco]"  -t ElecSF_reco -v prod_${analysis}
 fi
 

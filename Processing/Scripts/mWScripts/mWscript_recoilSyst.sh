@@ -39,17 +39,17 @@ fi
 
 if [ $sqrts -eq 5 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
         -r "RECOILCALIB_SYSVAR : NOMINAL ${BSRECONF}" -t RecoilVar${BSTAG} -v prod_${analysis} -n ${NPERJOB} # sub 1/2
 fi
 
 if [ $sqrts -eq 13 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
         -r "RECOILCALIB_SYSVAR : NOMINAL ${BSRECONF}" -t RecoilVar${BSTAG} -v prod_${analysis} -n ${NPERJOB} # sub 1/2
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
         -r "RECOILCALIB_SYSVAR : NOMINAL ${BSRECONF}" -t RecoilVar${BSTAG} -v prod_${analysis} -n ${NPERJOB} # sub 1/2
 fi
 
@@ -76,19 +76,19 @@ tail -n +2 ${WZDIR}/Scripts/SystLists/recoil_sysnames.txt | while IFS= read -r l
     while [[ $ibin -le ${nBins} ]]; do
         if [ $sqrts -eq 5 ]; then
             python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-                -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10243.list \
+                -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
                 -r "RECOILCALIB_SYSVAR : ${name} ; RECOILCALIB_SYSBIN : ${ibin} ${BSRECONF}" -f var${name}bin${ibin} \
                 -t RecoilVar${BSTAG} -v prod_${analysis}  -n ${NPERJOB} # sub 2/2
         fi
 
         if [ $sqrts -eq 13 ]; then
             python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-                -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_10244.list \
+                -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
                 -r "RECOILCALIB_SYSVAR : ${name} ; RECOILCALIB_SYSBIN : ${ibin} ${BSRECONF}" -f var${name}bin${ibin} \
                 -t RecoilVar${BSTAG} -v prod_${analysis}  -n ${NPERJOB} # sub 2/2
 
             python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-                -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV_11165.list \
+                -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
                 -r "RECOILCALIB_SYSVAR : ${name} ; RECOILCALIB_SYSBIN : ${ibin} ${BSRECONF}" -f var${name}bin${ibin} \
                 -t RecoilVar${BSTAG} -v prod_${analysis}  -n ${NPERJOB} # sub 2/2
         fi

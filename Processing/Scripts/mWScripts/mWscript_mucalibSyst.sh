@@ -2,7 +2,7 @@
 
 sqrts=5
 analysis=WmassAnalysis
-channel=wminusenu
+channel=wminusmunu
 
 usage() {
     echo
@@ -27,51 +27,104 @@ done
 
 NPERJOB=10000000
 
-python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-    -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list -r "MUONCALIB_SAGCORR_SYSVAR : Nominal" \
-    -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} # submit 1/4
 
-#CP systematics
-for iVar in MUON_SCALE__1up MUON_SCALE__1down MUON_ID__1up MUON_ID__1down MUON_MS__1up MUON_MS__1down; do 
+if [ $sqrts -eq 5 ]; then
+
+    # Nominal with ID track
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-	-s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
-	-r "MUONPT_SYST_CP : $iVar"  -f var${iVar} -t MuCalibVar -v prod_${analysis} # submit 2/4
-done
-
-
-varList=( "statUp" "statDown" )
-
-varBins=( 48 48 )
-
-echo ${#varList[@]} ${#varBins[@]}
-
-ivar=0
-while [ $ivar -le ${#varList[@]} ]; do
-
-    ibin=1
+            -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -f IDnom \
+            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} # sub 1/3
     
-    while [[ $ibin -le ${varBins[$ivar]} ]]; do
 
-	echo $ivar ${varList[$ivar]} $ibin/${varBins[$ivar]}
+    # Nominal with CB track
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+            -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -f CBnom -r "MUON_KINTYPE : CB_uncalib" \
+            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} #sub 2/3
+
+    
+    # Load list of systematic uncertainties
+    varList=()
+    while IFS= read -r line; do
+	varList+=("$line")
+    done < ${WZDIR}/Scripts/SystLists/mucalib_sysnames.txt
+
+
+    for ivar in ${varList[@]}; do 
+
+	echo $ivar
 	
-	python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
-	    -r "MUONCALIB_SAGCORR_SYSVAR : ${varList[$ivar]} ; MUONCALIB_SAGCORR_SYSBIN : ${ibin}" -f varSagittaBias${varList[$ivar]}bin${ibin} \
-	    -t MuCalibVar -v prod_${analysis}  -n ${NPERJOB}  # submit 3/4
+	# ID track variations
+	python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
+		-r "MUONCALIB_SYST_SUFFIX : ${ivar}" -f IDvar_${ivar} \
+		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
 
-	ibin=$((ibin+1))
+	# CB track variations
+	python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
+		-r "MUON_KINTYPE : CB_uncalib ; MUONCALIB_SYST_SUFFIX : ${ivar}" -f CBvar_${ivar} \
+		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
 
     done
+fi
+
+
+
+
+if [ $sqrts -eq 13 ]; then
+
+    # Nominal with ID track
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+            -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list -f IDnom \
+            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} # sub 1/3
     
-    ivar=$((ivar+1))
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+            -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list -f IDnom \
+            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} # sub 1/3
+    
+    # Nominal with CB track
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+            -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list -f CBnom -r "MUON_KINTYPE : CB_uncalib" \
+            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} #sub 2/3
+    
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+            -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list -f CBnom -r "MUON_KINTYPE : CB_uncalib" \
+            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} #sub 2/3
 
-done
+    # Load list of systematic uncertainties
+    varList=()
+    while IFS= read -r line; do
+	varList+=("$line")
+    done < ${WZDIR}/Scripts/SystLists/mucalib_sysnames.txt
 
-varList=( "OffsetUp" "OffsetDown" )
 
-for ivar in ${varList[@]}; do 
-  python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/${channel}_signal_${sqrts}TeV.list \
-	    -r "MUONCALIB_SAGCORR_SYSVAR : $ivar" -f varSagittaBias$ivar \
-	    -t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} #submit 4/4
-done
+    for ivar in ${varList[@]}; do 
+
+	echo $ivar
+	
+	# ID track variations
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
+		-r "MUONCALIB_SYST_SUFFIX : ${ivar}" -f IDvar_${ivar} \
+		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
+	
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
+		-r "MUONCALIB_SYST_SUFFIX : ${ivar}" -f IDvar_${ivar} \
+		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
+
+	# CB track variations
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
+		-r "MUON_KINTYPE : CB_uncalib ; MUONCALIB_SYST_SUFFIX : ${ivar}" -f CBvar_${ivar} \
+		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
+	
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
+		-r "MUON_KINTYPE : CB_uncalib ; MUONCALIB_SYST_SUFFIX : ${ivar}" -f CBvar_${ivar} \
+		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
+
+    done
+fi
 
 
