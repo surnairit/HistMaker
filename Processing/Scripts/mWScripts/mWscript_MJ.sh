@@ -32,43 +32,43 @@ NPERJOB=1000000
 if [ $sqrts -eq 5 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-        -v prod_${analysis} -n ${NPERJOB} 
+        -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_December -q "workday"
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_backgrounds_${sqrts}TeV_10243.list \
-        -v prod_${analysis} -n ${NPERJOB} 
+        -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_December -q "workday"
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_DATA_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data17_${sqrts}TeV.list \
-        -v prod_${analysis} -n ${NPERJOB} 
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data17_WZ_lowMu_${sqrts}TeV.list \
+        -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_December -q "workday"
 fi
 
 
 
 if [ $sqrts -eq 13 ]; then
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config \
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_17_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
-        -v prod_${analysis} -n ${NPERJOB}
+        -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_December -q "workday"
 
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config \
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_18_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
-        -v prod_${analysis} -n ${NPERJOB} 
+        -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_December -q "workday"
 
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config \
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_17_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_backgrounds_${sqrts}TeV_10244.list \
-        -v prod_${analysis} -n ${NPERJOB} 
+        -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_December -q "workday"
 
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config \
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_18_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_backgrounds_${sqrts}TeV_11165.list \
-        -v prod_${analysis} -n ${NPERJOB} 
+        -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_December -q "workday"
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_DATA_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data17_${sqrts}TeV.list \
-        -v prod_${analysis} -n ${NPERJOB} 
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data17_WZ_lowMu_${sqrts}TeV.list \
+        -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_December -q "workday"
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_DATA_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data18_${sqrts}TeV.list \
-        -v prod_${analysis} -n ${NPERJOB} 
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data18_WZ_lowMu_${sqrts}TeV.list \
+        -v prod_${analysis} -n ${NPERJOB} -o /eos/user/b/backes/W/MJ_December -q "workday"
 fi
 
 

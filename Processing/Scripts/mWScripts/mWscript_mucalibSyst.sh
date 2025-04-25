@@ -73,20 +73,20 @@ fi
 if [ $sqrts -eq 13 ]; then
 
     # Nominal with ID track
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_17_${sqrts}TeV.config \
             -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list -f IDnom \
             -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} # sub 1/3
     
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_18_${sqrts}TeV.config \
             -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list -f IDnom \
             -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} # sub 1/3
     
     # Nominal with CB track
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_17_${sqrts}TeV.config \
             -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list -f CBnom -r "MUON_KINTYPE : CB_uncalib" \
             -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} #sub 2/3
     
-    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_18_${sqrts}TeV.config \
             -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list -f CBnom -r "MUON_KINTYPE : CB_uncalib" \
             -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} #sub 2/3
 
@@ -102,23 +102,23 @@ if [ $sqrts -eq 13 ]; then
 	echo $ivar
 	
 	# ID track variations
-        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_17_${sqrts}TeV.config \
 		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
 		-r "MUONCALIB_SYST_SUFFIX : ${ivar}" -f IDvar_${ivar} \
 		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
 	
-        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_18_${sqrts}TeV.config \
 		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
 		-r "MUONCALIB_SYST_SUFFIX : ${ivar}" -f IDvar_${ivar} \
 		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
 
 	# CB track variations
-        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_17_${sqrts}TeV.config \
 		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
 		-r "MUON_KINTYPE : CB_uncalib ; MUONCALIB_SYST_SUFFIX : ${ivar}" -f CBvar_${ivar} \
 		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
 	
-        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_18_${sqrts}TeV.config \
 		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
 		-r "MUON_KINTYPE : CB_uncalib ; MUONCALIB_SYST_SUFFIX : ${ivar}" -f CBvar_${ivar} \
 		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3

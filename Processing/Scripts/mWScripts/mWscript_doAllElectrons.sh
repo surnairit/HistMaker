@@ -39,3 +39,6 @@ mWscript_pdf.sh -a ${analysis} -c wplusenu -s $sqrts
 
 mWscript_WpTsyst.sh -a ${analysis} -c wminusenu -s $sqrts
 mWscript_WpTsyst.sh -a ${analysis} -c wplusenu -s $sqrts
+
+mWscript_MJ.sh -a ${analysis} -c wminusmunu -s $sqrts
+mWscript_MJ.sh -a ${analysis} -c wplusmunu -s $sqrts
