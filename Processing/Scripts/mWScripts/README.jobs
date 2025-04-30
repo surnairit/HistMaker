@@ -1,0 +1,10 @@
+
+To run full production
+
+# electrons (<5000 jobs, one user at LYON)
+./mWscript_doAllElectrons.sh -s 5
+./mWscript_doAllElectrons.sh -s 13
+
+# muons (<4000 jobs, one user at LYON)
+./mWscript_doAllMuons.sh -s 5
+./mWscript_doAllMuons.sh -s 13
