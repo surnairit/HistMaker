@@ -1,6 +1,6 @@
 #!/bin/env python3
 
-import argparse, os, subprocess
+import argparse, os, subprocess, secrets
 
 date = subprocess.check_output(['date', r'+%Y%m%d']).decode('utf-8').strip()
 user = subprocess.check_output('whoami').decode('utf-8').strip()
@@ -36,7 +36,7 @@ args_genconfig.add_argument("-f", "--outsuff", type=str, default="", help="Suffi
 args_genconfig.add_argument("-m", "--hmopts", type=str, default="", help="Additional arguments for HistMaker")
 args_genconfig.add_argument("-c", type=str, help="Ignored (compatbility with the \"command list\" from the old genConfig.sh script)")
 args_launchconfig = parser.add_argument_group("Job submission", "Arguments related to job submission")
-args_launchconfig.add_argument("-q", "--queue", type=str, default="longlunch", help="HTCondor queue")
+args_launchconfig.add_argument("-q", "--queue", type=str, default="testmatch", help="HTCondor queue")
 args_launchconfig.add_argument("--flavour", type=str, default="", help='job flavour (if "huge", request 10 GB memory)')
 args_launchconfig.add_argument("--jobtime", type=str, default=defaulttime, help="Requested job time")
 args_launchconfig.add_argument("--memory", type=str, default="4GB", help="Requested memory")
@@ -97,8 +97,10 @@ NJOBS = 0
 
 # current date and time
 thedate = subprocess.run(["date", "+%Y%m%d_%H%M%S"], stdout=subprocess.PIPE).stdout.decode('utf-8')[:-1]
+# unique string
+thestring = secrets.token_hex(5)
 # build submission script name from there
-scriptname = "submission_script_" + thedate + ".sh"
+scriptname = "submission_script_" + args.vartag + "_" + thedate + "_" + thestring + ".sh"
 newscript = True
 if len(args.script) > 0:
     scriptname = args.script
@@ -376,6 +378,8 @@ else:  # LYON
 
     cmd = "sbatch " + joboptions + " " + scriptname
 
+    print(defaulttime, jobtime, args.queue)
+    
     # check how many jobs should be submitted
     NJOBS = int(subprocess.check_output(["grep", "NJOBS", scriptname]).decode('utf-8').strip().split("=")[-1])
 

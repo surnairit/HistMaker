@@ -5,7 +5,7 @@ analysis=WmassAnalysis
 
 usage() {
     echo
-    echo "Usage $0: [-h] [-s sqrts] [-a analysis] [-c channel]"
+    echo "Usage $0: [-h] [-s sqrts] [-a analysis]"
     echo
     echo  Default value:
     echo "sqrts = ${sqrts}"
@@ -22,23 +22,23 @@ while getopts "hs:a:" option; do
     esac
 done
 
-mWscript_Nominal.sh -a ${analysis} -c wminusenu -s $sqrts
-mWscript_Nominal.sh -a ${analysis} -c wplusenu -s $sqrts
+${WZDIR}/Scripts/mWScripts/mWscript_Nominal.sh -a ${analysis} -c wminusenu -s $sqrts -n 20000000
+${WZDIR}/Scripts/mWScripts/mWscript_Nominal.sh -a ${analysis} -c wplusenu -s $sqrts -n 20000000
 
-mWscript_otherSyst_electrons.sh -a ${analysis} -c wminusenu -s $sqrts
-mWscript_otherSyst_electrons.sh -a ${analysis} -c wplusenu -s $sqrts
+${WZDIR}/Scripts/mWScripts/mWscript_otherSyst_electrons.sh -a ${analysis} -c wminusenu -s $sqrts -n 20000000
+${WZDIR}/Scripts/mWScripts/mWscript_otherSyst_electrons.sh -a ${analysis} -c wplusenu -s $sqrts -n 20000000
 
-mWscript_ecalibSyst.sh -a ${analysis} -c wminusenu -s $sqrts
-mWscript_ecalibSyst.sh -a ${analysis} -c wplusenu -s $sqrts
+${WZDIR}/Scripts/mWScripts/mWscript_ecalibSyst.sh -a ${analysis} -c wminusenu -s $sqrts -n 20000000
+${WZDIR}/Scripts/mWScripts/mWscript_ecalibSyst.sh -a ${analysis} -c wplusenu -s $sqrts -n 20000000
 
-mWscript_recoilSyst.sh -a ${analysis} -c wminusenu -s $sqrts
-mWscript_recoilSyst.sh -a ${analysis} -c wplusenu -s $sqrts
+${WZDIR}/Scripts/mWScripts/mWscript_recoilSyst.sh -a ${analysis} -c wminusenu -s $sqrts -n 20000000
+${WZDIR}/Scripts/mWScripts/mWscript_recoilSyst.sh -a ${analysis} -c wplusenu -s $sqrts -n 20000000
 
-mWscript_pdf.sh -a ${analysis} -c wminusenu -s $sqrts
-mWscript_pdf.sh -a ${analysis} -c wplusenu -s $sqrts
+${WZDIR}/Scripts/mWScripts/mWscript_pdf.sh -a ${analysis} -c wminusenu -s $sqrts -n 4000000
+${WZDIR}/Scripts/mWScripts/mWscript_pdf.sh -a ${analysis} -c wplusenu -s $sqrts -n 4000000
 
-mWscript_WpTsyst.sh -a ${analysis} -c wminusenu -s $sqrts
-mWscript_WpTsyst.sh -a ${analysis} -c wplusenu -s $sqrts
+${WZDIR}/Scripts/mWScripts/mWscript_WpTsyst.sh -a ${analysis} -c wminusenu -s $sqrts -n 20000000
+${WZDIR}/Scripts/mWScripts/mWscript_WpTsyst.sh -a ${analysis} -c wplusenu -s $sqrts -n 20000000
 
-mWscript_MJ.sh -a ${analysis} -c wminusmunu -s $sqrts
-mWscript_MJ.sh -a ${analysis} -c wplusmunu -s $sqrts
+${WZDIR}/Scripts/mWScripts/mWscript_MJ.sh -a ${analysis} -c wminusenu -s $sqrts -n 20000000
+${WZDIR}/Scripts/mWScripts/mWscript_MJ.sh -a ${analysis} -c wplusenu -s $sqrts -n 20000000

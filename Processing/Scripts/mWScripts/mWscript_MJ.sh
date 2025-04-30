@@ -3,29 +3,30 @@
 sqrts=5
 analysis=WmassAnalysis
 channel=wminusenu
+NPERJOB=1000000
 
 usage() {
     echo
-    echo "Usage $0: [-h] [-s sqrts] [-a analysis] [-c channel]"
+    echo "Usage $0: [-h] [-s sqrts] [-a analysis] [-c channel] [-n nperjob]"
     echo
     echo  Default value:
-    echo "sqrts = ${sqrts}" 
+    echo "sqrts = ${sqrts}"
     echo "analysis = ${analysis} (should be a directory under Config/)"
-    echo "channel = ${channel} (other allowed values wplusenu, wminusmunu, wplusmunu)"
-    echo
+    echo "channel = ${channel} (other allowed values wplusenu, wminusmunu, wplusmunu, zee, zmumu)"
+    echo "nperjob = ${NPERJOB}"
     exit 0
 }
 
-while getopts "hs:a:c:" option; do
+while getopts "hbs:a:c:n:" option; do
     case "$option" in
         h) usage;;
+        b) dobs="DOBS";;
         s) sqrts=${OPTARG};;
-        a) analysis=${OPTARG};;
+	a) analysis=${OPTARG};;
         c) channel=${OPTARG};;
+        n) NPERJOB=${OPTARG};;
     esac
 done
-
-NPERJOB=1000000
 
 
 

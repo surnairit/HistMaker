@@ -16,7 +16,7 @@ using namespace std;
 
 PtYMReweightingTool::PtYMReweightingTool(std::string source, std::string target,
                                          std::string weightsFileName,
-                                         RwtMode mode) {
+                                         RwtMode mode, bool debug) {
 
     m_source = source;
     m_target = target;
@@ -25,6 +25,7 @@ PtYMReweightingTool::PtYMReweightingTool(std::string source, std::string target,
     m_useAbsY = true;
     m_useNorm = true;
     m_interpolate = false;
+    m_debug = debug;
 }
 
 PtYMReweightingTool::~PtYMReweightingTool() {

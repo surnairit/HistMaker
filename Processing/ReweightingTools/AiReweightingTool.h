@@ -27,7 +27,7 @@ class AiReweightingTool {
     AiReweightingTool(
         std::string source, std::string target,
         std::string filename =
-            "WZBosonKinematicsReweight.root" /*, TString aiList="01234"*/);
+	"WZBosonKinematicsReweight.root", bool debug=false /*, TString aiList="01234"*/);
 
     ~AiReweightingTool();
 
@@ -108,6 +108,7 @@ class AiReweightingTool {
     std::vector<TH1 *> m_h_aimom_source;
     std::vector<TH1 *> m_h_aimom_target;
 
+    bool m_debug;
     bool m_interpolate, m_impose_physical_pol_constraint, m_useAbsY;
     unsigned int m_ainb, m_runoverai;
     int m_ipolvar;
