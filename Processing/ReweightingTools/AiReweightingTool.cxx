@@ -14,9 +14,9 @@
 
 using namespace std;
 
-AiReweightingTool::AiReweightingTool(
-    std::string source, std::string target,
-    std::string weightsFileName, bool debug /*, TString aiList*/) {
+AiReweightingTool::AiReweightingTool(std::string source, std::string target,
+                                     std::string weightsFileName,
+                                     bool debug /*, TString aiList*/) {
 
     TFile *weightsFile = TFile::Open(weightsFileName.c_str());
     if (!weightsFile) {
@@ -145,7 +145,6 @@ AiReweightingTool::AiReweightingTool(
 
     // debug
     m_debug = debug;
-    
 }
 
 AiReweightingTool::~AiReweightingTool() {
@@ -317,10 +316,14 @@ double AiReweightingTool::GetPolarisationWeight(
     //  sometimes negative weights appear, which we leave intact, though
     //  this seems unreasonable and may need further debugging/understanding?!
     if (TMath::Abs(weight) < 0.1) {
-        if(m_debug) std::cout << std::endl << "Small pol weight " << weight << std::endl;
+        if (m_debug)
+            std::cout << std::endl
+                      << "Small pol weight " << weight << std::endl;
         weight = 0.1 * (weight > 0 ? +1.0 : -1.0);
     } else if (TMath::Abs(weight) > 10.) {
-      if(m_debug) std::cout << std::endl << "Large pol weight " << weight << std::endl;
+        if (m_debug)
+            std::cout << std::endl
+                      << "Large pol weight " << weight << std::endl;
         weight = 10. * (weight > 0 ? +1.0 : -1.0);
     }
 

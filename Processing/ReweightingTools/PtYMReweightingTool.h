@@ -38,7 +38,7 @@ class PtYMReweightingTool {
     static std::string toString(RwtMode mode);
 
     PtYMReweightingTool(std::string source, std::string target,
-                        std::string filename, RwtMode mode, bool debug=false);
+                        std::string filename, RwtMode mode, bool debug = false);
     ~PtYMReweightingTool();
 
     bool initialize(string btype, double sqrts = 0.);

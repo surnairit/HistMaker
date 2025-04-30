@@ -89,8 +89,8 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
             << endl
             << "TruthSelector::TruthSelector: Initializing (pT,y,m) reweighting"
             << endl;
-        m_ptymReweightingTool =
-	  new PtYMReweightingTool(source, target, correctionFile, rwtmode, m_DEBUG);
+        m_ptymReweightingTool = new PtYMReweightingTool(
+            source, target, correctionFile, rwtmode, m_DEBUG);
         bool useabsy = m_config->getIntParam("PTYM_USEABSY", 1);
         m_ptymReweightingTool->setUseAbsY(useabsy);
         bool usenorm = m_config->getIntParam("PTYM_USENORM", 1);
@@ -109,14 +109,13 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
     if (m_aiReweight && m_isMC) {
         cout << endl
              << "TruthSelector : Initializing (A0...A7) reweighting" << endl;
-        m_aiReweightingTool =
-	  new AiReweightingTool(source, target, correctionFile, m_DEBUG /*, aiList*/);
+        m_aiReweightingTool = new AiReweightingTool(
+            source, target, correctionFile, m_DEBUG /*, aiList*/);
         bool useabsy = m_config->getIntParam("AI_USEABSY", 1);
         m_aiReweightingTool->setUseAbsY(useabsy);
         bool interpolate = m_config->getIntParam("AI_INTERPOLATE", 0);
         m_aiReweightingTool->setInterpolation(interpolate);
     }
-
 }
 
 bool TruthSelector::fillAll() {
