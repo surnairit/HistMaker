@@ -379,7 +379,7 @@ else:  # LYON
     cmd = "sbatch " + joboptions + " " + scriptname
 
     print(defaulttime, jobtime, args.queue)
-    
+
     # check how many jobs should be submitted
     NJOBS = int(subprocess.check_output(["grep", "NJOBS", scriptname]).decode('utf-8').strip().split("=")[-1])
 

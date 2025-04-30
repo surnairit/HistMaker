@@ -24,10 +24,9 @@
 class AiReweightingTool {
 
    public:
-    AiReweightingTool(
-        std::string source, std::string target,
-        std::string filename =
-	"WZBosonKinematicsReweight.root", bool debug=false /*, TString aiList="01234"*/);
+    AiReweightingTool(std::string source, std::string target,
+                      std::string filename = "WZBosonKinematicsReweight.root",
+                      bool debug = false /*, TString aiList="01234"*/);
 
     ~AiReweightingTool();
 
