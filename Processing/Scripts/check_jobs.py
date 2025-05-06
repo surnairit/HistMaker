@@ -55,8 +55,8 @@ for file in tqdm(files):
                     filename = dirname + outname
                     if not os.path.exists(filename):
                         isok = False
-                    # also check if file is not empty, if we need to
-                    if args.checkfiles:
+                    elif args.checkfiles:
+                        # also check if file is not empty, if we need to
                         r = is_root_file_empty(filename)
                         if r is None or r:
                             isok = False
