@@ -1,11 +1,43 @@
 #!/bin/env python3
 
-import argparse, os, subprocess, glob
+import os, glob, argparse
+from tqdm import tqdm
+import ROOT
+
+def is_root_file_empty(file_path):
+    root_file = None
+    try:
+        # Attempt to open the ROOT file
+        root_file = ROOT.TFile.Open(file_path)
+        ret = None
+        if not root_file:
+            print("Failed to open the ROOT file.")
+            ret = None
+
+        # Check if the file is empty
+        if not root_file.GetListOfKeys():
+            ret = True
+        else:
+            ret = False
+    except Exception as e:
+        # Handle the exception (e.g., print an error message)
+        print(f"An error occurred while opening the file: {e}")
+        ret = None
+    finally:
+        # Ensure the file is closed after checking
+        if root_file:
+            root_file.Close()
+
+    return ret
+
+parser = argparse.ArgumentParser()
+parser.add_argument('-cf', '--checkfiles', action='store_true', help='Check if output files are valid')
+args = parser.parse_args()
 
 files = glob.glob('subm*.sh')
 fm = open("missing.txt", "w")
 
-for file in files:
+for file in tqdm(files):
     with open(file) as f:
         for line in f:
             for word in line.split():
@@ -16,6 +48,18 @@ for file in files:
         for line in f:
             for word in line.split():
                 if "OUTFILE=" in word:
+                    isok = True
                     outname = word.replace("OUTFILE=", "").replace(";", "")
-                    if not os.path.exists(dirname + outname):
-                        fm.write(dirname + outname + "\n")
+                    filename = dirname + outname
+                    if not os.path.exists(filename):
+                        isok = False
+                    # also check if file is not empty, if we need to
+                    if args.checkfiles:
+                        r = is_root_file_empty(filename)
+                        if r is None or not r:
+                            isok = False
+                    if not isok:
+                        fm.write(filename + "\n")
+
+
+
