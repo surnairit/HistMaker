@@ -58,7 +58,7 @@ for file in tqdm(files):
                     # also check if file is not empty, if we need to
                     if args.checkfiles:
                         r = is_root_file_empty(filename)
-                        if r is None or not r:
+                        if r is None or r:
                             isok = False
                     if not isok:
                         fm.write(filename + "\n")
