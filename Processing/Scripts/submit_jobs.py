@@ -38,7 +38,11 @@ args_genconfig.add_argument("-v", "--versiontag", type=str, default="", help="Ve
 args_genconfig.add_argument("-n", "--nEvtPerJob", type=int, default=2500000, help="Number of events processed per job")
 args_genconfig.add_argument("-f", "--outsuff", type=str, default="", help="Suffix to be added to output files")
 args_genconfig.add_argument("-m", "--hmopts", type=str, default="", help="Additional arguments for HistMaker")
-args_genconfig.add_argument("-c", "--commandfile", type=str, help="Command list", default="submit_commands_" + thedate + "_" + thestring + ".txt")
+args_genconfig.add_argument("-c",
+                            "--commandfile",
+                            type=str,
+                            help="Command list",
+                            default="submit_commands_" + thedate + "_" + thestring + ".txt")
 args_launchconfig = parser.add_argument_group("Job submission", "Arguments related to job submission")
 args_launchconfig.add_argument("-q", "--queue", type=str, default="testmatch", help="HTCondor queue")
 args_launchconfig.add_argument("--flavour", type=str, default="", help='job flavour (if "huge", request 10 GB memory)')
@@ -67,6 +71,7 @@ def tmpdirname():
     tmpdir += '/tmp_' + thedate
     return tmpdir
 
+
 def submit_job(cmd, batch_system):
     # Run the sbatch command
     cmdargs = cmd.split(' ')
@@ -79,7 +84,7 @@ def submit_job(cmd, batch_system):
 
     # Extract the job ID from the output
     output = result.stdout.strip()
-    if batch_system == 'SLURM': 
+    if batch_system == 'SLURM':
         match = re.search(r'Submitted batch job (\d+)', output)
         if match:
             job_id = match.group(1)
@@ -87,7 +92,7 @@ def submit_job(cmd, batch_system):
         else:
             print("Job ID not found in output:", output)
             return None
-    elif batch_system == 'HTCondor': 
+    elif batch_system == 'HTCondor':
         match = re.search(r'submitted to cluster (\d+).', output)
         if match:
             job_id = match.group(1)
@@ -434,7 +439,7 @@ else:  # LYON
     else:
         print("If this was not a dry run, we would have submitted %d jobs with the following command:" % NJOBS)
         print(cmd + " $i " + tarfilename)
-    
+
 if cmdfile is not None:
     cmdfile.close()
     print("Wrote job IDs and submit commands to " + cmdfile.name)
