@@ -4,6 +4,7 @@ import os, glob, argparse
 from tqdm import tqdm
 import ROOT
 
+
 def is_root_file_empty(file_path):
     root_file = None
     try:
@@ -29,6 +30,7 @@ def is_root_file_empty(file_path):
             root_file.Close()
 
     return ret
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument('-cf', '--checkfiles', action='store_true', help='Check if output files are valid')
@@ -60,6 +62,3 @@ for file in tqdm(files):
                             isok = False
                     if not isok:
                         fm.write(filename + "\n")
-
-
-
