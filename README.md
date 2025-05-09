@@ -1,6 +1,15 @@
 
 # Versions
 
+### TO DO for next version
+
+- muon calibration for non-W/Z samples
+- W normalization issue?
+- Tune 1
+- MiNNLOPS
+- list_data.txt
+
+
 ### v20250510
 
 Histograms : 
