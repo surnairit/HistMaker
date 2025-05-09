@@ -1,0 +1,1 @@
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/6c/3a/mc16_13TeV.410645.PowhegPythia8EvtGen_A14_singletop_schan_lept_antitop.e6527_s3126_r11165_p3663_December2024.root

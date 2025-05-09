@@ -21,6 +21,11 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
 
     // specific settings for this selector
 
+    // ... spam
+
+    m_DEBUG = abs(m_config->getIntParam("DEBUGTRUTH", 0));
+    m_firstevt = true;
+
     // ... which type of kinematics : Born (1), Bare (2), Dressed (3)
 
     m_kinType = (int)m_config->getIntParam("KINTYPE", 1);
@@ -84,8 +89,8 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
             << endl
             << "TruthSelector::TruthSelector: Initializing (pT,y,m) reweighting"
             << endl;
-        m_ptymReweightingTool =
-            new PtYMReweightingTool(source, target, correctionFile, rwtmode);
+        m_ptymReweightingTool = new PtYMReweightingTool(
+            source, target, correctionFile, rwtmode, m_DEBUG);
         bool useabsy = m_config->getIntParam("PTYM_USEABSY", 1);
         m_ptymReweightingTool->setUseAbsY(useabsy);
         bool usenorm = m_config->getIntParam("PTYM_USENORM", 1);
@@ -104,18 +109,13 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
     if (m_aiReweight && m_isMC) {
         cout << endl
              << "TruthSelector : Initializing (A0...A7) reweighting" << endl;
-        m_aiReweightingTool =
-            new AiReweightingTool(source, target, correctionFile /*, aiList*/);
+        m_aiReweightingTool = new AiReweightingTool(
+            source, target, correctionFile, m_DEBUG /*, aiList*/);
         bool useabsy = m_config->getIntParam("AI_USEABSY", 1);
         m_aiReweightingTool->setUseAbsY(useabsy);
         bool interpolate = m_config->getIntParam("AI_INTERPOLATE", 0);
         m_aiReweightingTool->setInterpolation(interpolate);
     }
-
-    // ... spam
-
-    m_DEBUG = abs(m_config->getIntParam("DEBUGTRUTH", 0));
-    m_firstevt = true;
 }
 
 bool TruthSelector::fillAll() {

@@ -1,10 +1,4 @@
-MUON_ID__1down
-MUON_ID__1up
-MUON_MS__1down
-MUON_MS__1up
-MUON_SAGITTA_DATASTAT__1down
-MUON_SAGITTA_DATASTAT__1up
-MUON_SAGITTA_RESBIAS__1down
-MUON_SAGITTA_RESBIAS__1up
-MUON_SCALE__1down
-MUON_SCALE__1up
+syst_jpsizdiff_up
+syst_jpsizdiff_down
+MassWindow_75_105
+MassWindow_82_98

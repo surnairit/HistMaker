@@ -14,9 +14,9 @@
 
 using namespace std;
 
-AiReweightingTool::AiReweightingTool(
-    std::string source, std::string target,
-    std::string weightsFileName /*, TString aiList*/) {
+AiReweightingTool::AiReweightingTool(std::string source, std::string target,
+                                     std::string weightsFileName,
+                                     bool debug /*, TString aiList*/) {
 
     TFile *weightsFile = TFile::Open(weightsFileName.c_str());
     if (!weightsFile) {
@@ -142,6 +142,9 @@ AiReweightingTool::AiReweightingTool(
                 "Exiting!!";
         exit(10);
     }
+
+    // debug
+    m_debug = debug;
 }
 
 AiReweightingTool::~AiReweightingTool() {
@@ -284,7 +287,6 @@ double AiReweightingTool::GetPolarisationWeight(
 
     double source = TLVUtils::AiPolSum(ai_source, aimom);
     double target = TLVUtils::AiPolSum(ai_target, aimom);
-    bool debug = false;
 
     // cout << endl << "AiRew debug" << endl;
     // cout << " - pT,y : " << ptGen/1000. << " " << ayGen << endl;
@@ -314,17 +316,19 @@ double AiReweightingTool::GetPolarisationWeight(
     //  sometimes negative weights appear, which we leave intact, though
     //  this seems unreasonable and may need further debugging/understanding?!
     if (TMath::Abs(weight) < 0.1) {
-        std::cout << std::endl << "Small pol weight " << weight << std::endl;
+        if (m_debug)
+            std::cout << std::endl
+                      << "Small pol weight " << weight << std::endl;
         weight = 0.1 * (weight > 0 ? +1.0 : -1.0);
-        debug = true;
     } else if (TMath::Abs(weight) > 10.) {
-        std::cout << std::endl << "Large pol weight " << weight << std::endl;
+        if (m_debug)
+            std::cout << std::endl
+                      << "Large pol weight " << weight << std::endl;
         weight = 10. * (weight > 0 ? +1.0 : -1.0);
-        debug = true;
     }
 
     //  debug=true;
-    if (debug) {
+    if (m_debug) {
         std::cout << "boson pt, y, ay, m : " << ptGen << " " << yGen << " "
                   << ayGen << " " << mGen << std::endl;
         std::cout << "Ai source ";

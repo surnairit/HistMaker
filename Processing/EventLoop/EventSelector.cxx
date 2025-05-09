@@ -31,6 +31,11 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
 
     string correctionFile, source, target, boson;
 
+    // ... spam
+
+    m_DEBUG = abs(m_config->getIntParam("DEBUGEVENT", 0));
+    m_firstevt = true;
+
     // ... mW reweighting
 
     m_mWReweight = m_config->getIntParam("MW_REWEIGHT", 0);
@@ -76,8 +81,8 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
     if (m_ptymReweight && m_isMC) {
         cout << endl
              << "EventSelector : Initializing (pT,y,m) reweighting" << endl;
-        m_ptymReweightingTool =
-            new PtYMReweightingTool(source, target, correctionFile, rwtmode);
+        m_ptymReweightingTool = new PtYMReweightingTool(
+            source, target, correctionFile, rwtmode, m_DEBUG);
         bool useabsy = m_config->getIntParam("PTYM_USEABSY", 1);
         m_ptymReweightingTool->setUseAbsY(useabsy);
         bool usenorm = m_config->getIntParam("PTYM_USENORM", 1);
@@ -96,8 +101,8 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
     if (m_aiReweight && m_isMC) {
         cout << endl
              << "EventSelector : Initializing (A0...A7) reweighting" << endl;
-        m_aiReweightingTool =
-            new AiReweightingTool(source, target, correctionFile /*, aiList*/);
+        m_aiReweightingTool = new AiReweightingTool(
+            source, target, correctionFile, m_DEBUG /*, aiList*/);
         bool useabsy = m_config->getIntParam("AI_USEABSY", 1);
         m_aiReweightingTool->setUseAbsY(useabsy);
         bool interpolate = m_config->getIntParam("AI_INTERPOLATE", 0);
@@ -216,11 +221,6 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
     // ... include soft muons in MET calculation?
 
     m_recoilAddIncMuons = m_config->getIntParam("ADDSOFTMU", 1);
-
-    // ... spam
-
-    m_DEBUG = abs(m_config->getIntParam("DEBUGEVENT", 0));
-    m_firstevt = true;
 }
 
 bool EventSelector::fillAll() {

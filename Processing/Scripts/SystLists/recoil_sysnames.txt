@@ -3,8 +3,6 @@ RESOLUTION_STAT0_UP           12             14
 RESOLUTION_STAT0_DOWN         12             14
 RESOLUTION_STAT1_UP           12             14
 RESOLUTION_STAT1_DOWN         12             14
-RESOLUTION_SYS_UP              1              1
-RESOLUTION_SYS_DOWN            1              1
 RESOLUTION_EXTSYS_UP           1              1
 RESOLUTION_EXTSYS_DOWN         1              1
 RESPONSE_STAT0_UP             20             15

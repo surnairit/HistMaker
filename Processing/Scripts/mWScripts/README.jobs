@@ -1,0 +1,14 @@
+
+To run full production
+
+# W mass analysis, electrons (<5000 jobs, one user at LYON)
+  ./mWscript_doAllElectrons.sh -s 5
+  ./mWscript_doAllElectrons.sh -s 13
+
+# W mass analysis, muons (<4000 jobs, one user at LYON)
+  ./mWscript_doAllMuons.sh -s 5
+  ./mWscript_doAllMuons.sh -s 13
+
+# calibration checks on the Z
+  ./mWscript_Zchecks.sh -s ROOTS -c CHANNEL
+where ROOTS = 5 or 13, and CHANNEL = zee or zmumu.

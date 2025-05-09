@@ -38,7 +38,7 @@ class PtYMReweightingTool {
     static std::string toString(RwtMode mode);
 
     PtYMReweightingTool(std::string source, std::string target,
-                        std::string filename, RwtMode mode);
+                        std::string filename, RwtMode mode, bool debug = false);
     ~PtYMReweightingTool();
 
     bool initialize(string btype, double sqrts = 0.);
@@ -67,6 +67,7 @@ class PtYMReweightingTool {
 
    private:
     // initialization parameters
+    bool m_debug;
     bool m_interpolate, m_useAbsY, m_useNorm;
     RwtMode m_mode;
     std::string m_source;

@@ -1,0 +1,113 @@
+#!/bin/bash
+
+dobs=""
+sqrts=5
+analysis=WmassAnalysis
+channel=wminusenu
+NPERJOB=5000000
+
+usage() {
+    echo
+    echo "Usage $0: [-h] [-s sqrts] [-a analysis] [-c channel] [-n nperjob]"
+    echo
+    echo  Default value:
+    echo "sqrts = ${sqrts}"
+    echo "analysis = ${analysis} (should be a directory under Config/)"
+    echo "channel = ${channel} (other allowed values wplusenu, wminusmunu, wplusmunu, zee, zmumu)"
+    echo "nperjob = ${NPERJOB}"
+    exit 0
+}
+
+while getopts "hbs:a:c:n:" option; do
+    case "$option" in
+        h) usage;;
+        b) dobs="DOBS";;
+        s) sqrts=${OPTARG};;
+	a) analysis=${OPTARG};;
+        c) channel=${OPTARG};;
+        n) NPERJOB=${OPTARG};;
+    esac
+done
+
+BSRECONF=""
+BSTAG=""
+if [ "$dobs" == "DOBS" ]; then
+    BSRECONF=" ; REWEIGHTERS : [Bootstrap] ; BOOTSTRAP_NTOY : 100"
+    BSTAG="_Bootstrap"
+fi
+
+if [ $sqrts -eq 5 ]; then
+
+    # No QCD reweighting
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
+        -f var_NoQCD -t PDFVar -v prod_${analysis}  -n ${NPERJOB} \
+        -r "PTYM_REWEIGHT : 0" # sub 1/3
+
+    # Old QCD reweighting (WpT analysis)
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
+        -f var_OldQCD -t PDFVar -v prod_${analysis}  -n ${NPERJOB} \
+        -r "PTYM_REWEIGHT : 1 ; PTYM_CORRFILE : wzkin/PtY_ReweightInput_WZ.root ; PTYM_SOURCE : Powheg_Rebin1GeV_${sqrts}TeV ; PTYM_TARGET : Powheg_MCFix_${sqrts}TeV ; PTYM_RWTMODE : Dim1_pT" 
+        # sub 2/3
+
+    # QCD Systematics
+    IFS=$'\n' read -d '' -r varList < $WZDIR/Scripts/SystLists/qcd_sysnames_${sqrts}TeV.txt
+    for ivar in ${varList[@]}; do
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
+            -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
+            -f var_${ivar} -t PDFVar -v prod_${analysis}  -n ${NPERJOB} \
+            -r "PTYM_REWEIGHT : 1 ; PTYM_CORRFILE : wzkin/PtY_ReweightInput_WZ_dyturbo-1.4.root ; PTYM_SOURCE : Powheg_${sqrts}TeV ; PTYM_TARGET : ${ivar} ; PTYM_RWTMODE : Dim2_pTY" 
+            # sub 3/3
+    done
+
+fi
+
+
+
+if [ $sqrts -eq 13 ]; then
+
+    # No QCD reweighting
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_17_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
+        -f var_NoQCD -t PDFVar -v prod_${analysis}  -n ${NPERJOB} \
+        -r "PTYM_REWEIGHT : 0" # sub 1/3
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_18_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
+        -f var_NoQCD -t PDFVar -v prod_${analysis}  -n ${NPERJOB} \
+        -r "PTYM_REWEIGHT : 0" # sub 1/3
+
+
+    # Old QCD reweighting (WpT analysis)
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_17_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
+        -f var_OldQCD -t PDFVar -v prod_${analysis}  -n ${NPERJOB} \
+        -r "PTYM_REWEIGHT : 1 ; PTYM_CORRFILE : wzkin/PtY_ReweightInput_WZ.root ; PTYM_SOURCE : Powheg_Rebin1GeV_${sqrts}TeV ; PTYM_TARGET : Powheg_MCFix_${sqrts}TeV ; PTYM_RWTMODE : Dim1_pT" 
+        # sub 2/3
+
+    python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_18_${sqrts}TeV.config \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
+        -f var_OldQCD -t PDFVar -v prod_${analysis}  -n ${NPERJOB} \
+        -r "PTYM_REWEIGHT : 1 ; PTYM_CORRFILE : wzkin/PtY_ReweightInput_WZ.root ; PTYM_SOURCE : Powheg_Rebin1GeV_${sqrts}TeV ; PTYM_TARGET : Powheg_MCFix_${sqrts}TeV ; PTYM_RWTMODE : Dim1_pT" 
+        # sub 2/3
+
+
+    # QCD Systematics
+    IFS=$'\n' read -d '' -r varList < $WZDIR/Scripts/SystLists/qcd_sysnames_${sqrts}TeV.txt
+    for ivar in ${varList[@]}; do
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_17_${sqrts}TeV.config \
+            -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10244.list \
+            -f var_${ivar} -t PDFVar -v prod_${analysis}  -n ${NPERJOB} \
+            -r "PTYM_REWEIGHT : 1 ; PTYM_CORRFILE : wzkin/PtY_ReweightInput_WZ_dyturbo-1.4.root ; PTYM_SOURCE : Powheg_${sqrts}TeV ; PTYM_TARGET : ${ivar} ; PTYM_RWTMODE : Dim2_pTY" 
+            # sub 3/3
+        
+        python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_18_${sqrts}TeV.config \
+            -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_11165.list \
+            -f var_${ivar} -t PDFVar -v prod_${analysis}  -n ${NPERJOB} \
+            -r "PTYM_REWEIGHT : 1 ; PTYM_CORRFILE : wzkin/PtY_ReweightInput_WZ_dyturbo-1.4.root ; PTYM_SOURCE : Powheg_${sqrts}TeV ; PTYM_TARGET : ${ivar} ; PTYM_RWTMODE : Dim2_pTY" 
+            # sub 3/3
+    done
+    
+fi
+
