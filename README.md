@@ -1,14 +1,16 @@
 
 # Versions
 
-### TO DO
+### v20250510
 
-- new minitrees
+Histograms : 
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250510
+
+- signal MC; new minitrees
 - post-processing checks : PDF and SF variations
 - document commit, code, configuration used for a particular histogram production
 - "Precision" release 21 calibrations (EGamma, MCP) (update submission scripts)
 - DyTurbo predictions (pT, y, M, Ai)
-- MiNNLOPS predictions
 
 ### v20240629
 
