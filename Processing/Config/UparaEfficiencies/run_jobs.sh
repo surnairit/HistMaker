@@ -1,32 +1,37 @@
 #!/bin/bash
 
-
+JOB_NAME=test2
 NPERJOB=1000000
 
+SUBMIT_SCRIPT=${WZDIR}/Scripts/submit_jobs.py
+WORKDIR=/eos/home-o/obut/clusterruns/cr
+INPUT_DIR=${WZDIR}/Inputs/Lists_CERN_December2024
+
+# Define a function for calling the script
+function submit_jobs {
+    local config_file=$1
+    local input_list=$2
+
+    python3 ${SUBMIT_SCRIPT} \
+        -a ${config_file} \
+        -s ${input_list} \
+        -v ${JOB_NAME} \
+        -n ${NPERJOB} \
+        -o ${WORKDIR}
+    
+    sleep 5s
+}
 
 # ==================================================================================================================================================
 # Zmumu 13TeV
 # ==================================================================================================================================================
 
-python3 ${WZDIR}/Scripts/submit_jobs.py -a histmaker/UparaEfficiencies/test.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/data17_13TeV.list -v test \
-    -n ${NPERJOB} -o /eos/home-o/obut/clusterruns/cr 
-
-sleep 5s
-
-# python3 submit_jobs.py -a first_example/wminusenu_DATA_13TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/data18_13TeV.list -v test\
-#     -n ${NPERJOB} -o /eos/home-o/obut/clusterruns/cr
-
-# sleep 5s
-
-# python3 submit_jobs.py -a first_example/wminusenu_MC_13TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/zmumu_signal_13TeV.list -v test \
-#     -n ${NPERJOB} -o /eos/home-o/obut/clusterruns/cr
-    
-# sleep 5s
-
-# python3 submit_jobs.py -a first_example/wminusenu_MC_13TeV.config -s ${WZDIR}/Inputs/Lists_${HMSITE}/zmumu_backgrounds_13TeV.list -v test \
-#     -n ${NPERJOB} -o /eos/home-o/obut/clusterruns/cr
-
-# sleep 5s
+CONFIG_FILE=UparaEfficiencies/test.config
+submit_jobs "${CONFIG_FILE}" "${INPUT_DIR}/data17_WZ_lowMu_13TeV.list"
+# submit_jobs "${CONFIG_FILE}" "${INPUT_DIR}/data18_WZ_lowMu_13TeV.list"
+# submit_jobs "${CONFIG_FILE}" "${INPUT_DIR}/data18_WZ_lowMu_13TeV.list"
+# submit_jobs "${CONFIG_FILE}" "${INPUT_DIR}/zmumu_signal_13TeV.list"
+# submit_jobs "${CONFIG_FILE}" "${INPUT_DIR}/zmumu_backgrounds_13TeV.list"
 
 # ==================================================================================================================================================
 # Zee 13TeV
