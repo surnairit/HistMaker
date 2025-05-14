@@ -1,4 +1,2 @@
 MuonID:
-- [ "mu_pt>15000.",                                         "p_{T}^{#mu}>15 GeV" ]
-- [ "(fabs(mu_delta_z0)<0.5) && (fabs(mu_d0sig)<3.)",	    "Vertexing cut" ]
-- [ "abs(mu_eta)<2.4",                                      "|#eta|<2.4" ]
+- [ "mu_pt>15000.", "p_{T}^{#mu}>15 GeV" ]
