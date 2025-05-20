@@ -1,0 +1,18 @@
+{"files" : [
+   "ZmassAnalysis_zmumu_DATA_13TeV/Nominal/data18_13TeV.AllYear.STDM3_PhysicsMain_v06.root",
+   "ZmassAnalysis_zmumu_MC_13TeV/Nominal/mc16_13TeV.PowhegPy8EG_CT10nloME_AZNLOCTEQ6L1_WWlvlv.STDM3_v06_0.root",
+   "ZmassAnalysis_zmumu_MC_13TeV/Nominal/mc16_13TeV.PowhegPy8EG_CT10nloME_AZNLOCTEQ6L1_WZqqll_mll20.STDM3_v06_0.root",
+   "ZmassAnalysis_zmumu_MC_13TeV/Nominal/mc16_13TeV.PowhegPy8EG_CT10nloME_AZNLOCTEQ6L1_ZZllll_mll4.STDM3_v06_0.root",
+   "ZmassAnalysis_zmumu_MC_13TeV/Nominal/mc16_13TeV.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad.STDM3_v06.root",
+   "ZmassAnalysis_zmumu_MC_13TeV/Nominal/mc16_13TeV.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Zmumu.STDM3_v06.root"
+],
+   "labels" : [
+      "Data 18",
+      "WW #rightarrow l#nu l#nu",
+      "WZ #rightarrow qqll",
+      "ZZ #rightarrow llll",
+      "tt",
+      "Z #rightarrow #mu#mu"
+   ],
+   "histfornorm" : "ZmumuSelection/mllGeV_cut5"
+}

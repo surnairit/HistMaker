@@ -1,0 +1,19 @@
+{"files" : [
+   "ZmassAnalysis_zmumu_DATA_13TeV/Nominal/Data_2018.root",
+   "ZmassAnalysis_zmumu_MC_13TeV_2018/Nominal/user.echapon.mc20.WWlvlv.e4616_s3681_r13145_r13146_p5855_v20240805_skimmed_v5_outTree_skimmed.root_0.root",
+   "ZmassAnalysis_zmumu_MC_13TeV_2018/Nominal/user.echapon.mc20.WZqqll_mll20.e4711_s3681_r13145_r13146_p5855_v20240805_skimmed_v5_outTree_skimmed.root_0.root",
+   "ZmassAnalysis_zmumu_MC_13TeV_2018/Nominal/user.echapon.mc20.ZZllll_mll4.e4475_s3681_r13145_r13146_p5855_v20240805_skimmed_v5_outTree_skimmed.root_0.root",
+   "ZmassAnalysis_zmumu_MC_13TeV_2018/Nominal/MC_ttbar_2018.root",
+   "ZmassAnalysis_zmumu_MC_13TeV_2018/Nominal/MC_2018.root"
+],
+   "labels" : [
+      "Data 18",
+      "WW #rightarrow l#nu l#nu",
+      "WZ #rightarrow qqll",
+      "ZZ #rightarrow llll",
+      "tt",
+      "Z #rightarrow #mu#mu"
+   ],
+   "histfornorm" : "ZmumuSelection/mllGeV_cut7"
+}
+

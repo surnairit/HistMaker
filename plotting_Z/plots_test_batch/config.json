@@ -1,0 +1,20 @@
+{"files" : [
+   "ZmassAnalysis_emu_DATA_13TeV/Nominal/Data.root",
+   "ZmassAnalysis_emu_MC_13TeV/Nominal/user.echapon.mc20_13TeV.PowhegPy8EG_CT10nloME_AZNLOCTEQ6L1_WWlvlv.PHYS.e4616_s3681_r13145_r13146_p6026_vemu_20250112b_outTree.root_0.root",
+   "ZmassAnalysis_emu_MC_13TeV/Nominal/user.echapon.mc20_13TeV.PowhegPy8EG_WZqqll_mll20.PHYS.e4711_s3681_r13145_r13146_p6026_vemu_20250113b_outTree.root_0.root",
+   "ZmassAnalysis_emu_MC_13TeV/Nominal/user.echapon.mc20_13TeV.PowhegPy8EG_ZZllll_mll4.PHYS.e4475_s3681_r13145_r13146_p6026_vemu_20250113b_outTree.root_0.root",
+   "ZmassAnalysis_emu_MC_13TeV/Nominal/ttbar.root",
+   "ZmassAnalysis_emu_MC_13TeV/Nominal/user.echapon.mc20_13TeV.PowhegPy8EG_ZZqqll_mqq20mll20.PHYS.e4711_s3681_r13145_r13146_p6026_vemu_20250113b_outTree.root_0.root",
+   "ZmassAnalysis_emu_MC_13TeV/Nominal/user.echapon.mc20_13TeV.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Ztautau.PHYS.e3601_s3681_r13145_r13146_p6490_vemu_20250112b_outTree.root_0.root"
+],
+   "labels" : [
+      "Data 18",
+      "WW #rightarrow l#nu l#nu",
+      "WZ #rightarrow qqll",
+      "ZZ #rightarrow llll",
+      "tt",
+      "ZZQQLL",
+      "Z #rightarrow #tau#tau"
+   ],
+   "histfornorm" : "emuSelection/mllGeV_cut7"
+}
