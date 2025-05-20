@@ -1,0 +1,23 @@
+# file to exclude 
+Processing/run/*
+!Processing/run/EXAMPLE
+Processing/.*
+Processing/Corrections/.*
+Processing/EventLoop/.*
+Processing/bin/*
+Processing/lib/*
+Correction_PathTag.config
+*.mk
+*root
+*.pcm
+*.cc
+*~
+*.o
+*.d
+*.so
+Plotting/RooUnfold/tmp/*
+!CalibCorr/*/*.root
+!CalibCorr/*/*/*.root
+!Processing/Inputs/Samples_CItests/*.root
+!Processing/Corrections/onnx/lib/libonnxruntime.so
+

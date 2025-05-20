@@ -1,0 +1,9 @@
+[submodule "Processing/Common"]
+	path = Processing/Common
+	url = ../Common.git
+[submodule "HM2TRF"]
+	path = HM2TRF
+	url = ssh://git@gitlab.cern.ch:7999/atlas-zmass/hm2trf.git
+[submodule "Plotting_Z"]
+	path = Plotting_Z
+	url = ssh://git@gitlab.cern.ch:7999/atlas-zmass/plotting_z.git
