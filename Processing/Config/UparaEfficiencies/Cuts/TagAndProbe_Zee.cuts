@@ -7,32 +7,32 @@ TagAndProbe:
 - [ "(
       (
         elcut_triggerMatched[0]==1
-        && elcut_isIsolated[0]
+        && elcut_isIsolated[0]==1
         && elcut_TightID[0]==1
       )
       &&
       !(
         elcut_triggerMatched[1]==1
-        && elcut_isIsolated[1]
+        && elcut_isIsolated[1]==1
         && elcut_TightID[1]==1
       )
     ) || (
       !(
         elcut_triggerMatched[0]==1
-        && elcut_isIsolated[0]
+        && elcut_isIsolated[0]==1
         && elcut_TightID[0]==1
       )
       &&
       (
         elcut_triggerMatched[1]==1
-        && elcut_isIsolated[1]
+        && elcut_isIsolated[1]==1
         && elcut_TightID[1]==1
       )
     )", "Tagging" ]
 - [ "(
       (
         elcut_triggerMatched[0]==1
-        && elcut_isIsolated[0]
+        && elcut_isIsolated[0]==1
         && elcut_TightID[0]==1
       )
       &&
@@ -42,7 +42,7 @@ TagAndProbe:
     ) || (
       (
         elcut_triggerMatched[1]==1
-        && elcut_isIsolated[1]
+        && elcut_isIsolated[1]==1
         && elcut_TightID[1]==1
       )
       &&
