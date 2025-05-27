@@ -777,13 +777,12 @@ double LocalSF::ZCalculateMu(TLorentzVector *mu1, TLorentzVector *mu2) {
         return 1.;
 }
 
-double LocalSF::ZCalculateEl_Extra_IsoUpar(TLorentzVector *el1,
-                                           TLorentzVector *el2) {
+double LocalSF::ZCalculateEl_Extra_IsoUpar(double upar1, double upar2) {
     double iso_sf1 = 1., iso_sf2 = 1.;
     bool eliso_extra_sf = true;
     if (eliso_extra_sf) {
-        iso_sf1 = GetElecSF(el1, "iso_extra");
-        iso_sf2 = GetElecSF(el2, "iso_extra");
+        iso_sf1 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar1));
+        iso_sf2 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar2));
     }
     const double sf = iso_sf1 * iso_sf2;
     if (sf > 0 && sf < 2)
@@ -792,13 +791,12 @@ double LocalSF::ZCalculateEl_Extra_IsoUpar(TLorentzVector *el1,
         return 1.;
 }
 
-double LocalSF::ZCalculateMu_Extra_IsoUpar(TLorentzVector *mu1,
-                                           TLorentzVector *mu2) {
+double LocalSF::ZCalculateMu_Extra_IsoUpar(double upar1, double upar2) {
     double iso_sf1 = 1., iso_sf2 = 1.;
     bool muiso_extra_sf = true;
     if (muiso_extra_sf) {
-        iso_sf1 = GetElecSF(mu1, "iso_extra");
-        iso_sf2 = GetElecSF(mu2, "iso_extra");
+        iso_sf1 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(upar1));
+        iso_sf2 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(upar2));
     }
     const double sf = iso_sf1 * iso_sf2;
     if (sf > 0 && sf < 2)
