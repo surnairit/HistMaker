@@ -743,6 +743,36 @@ double LocalSF::ZCalculateMu(TLorentzVector *mu1, TLorentzVector *mu2) {
         return 1.;
 }
 
+double LocalSF::ZCalculateEl_Extra_IsoUpar(TLorentzVector *el1,
+                                           TLorentzVector *el2) {
+    double iso_sf1 = 1., iso_sf2 = 1.;
+    bool eliso_extra_sf = true;
+    if (eliso_extra_sf) {
+        iso_sf1 = GetElecSF(el1, "iso_extra");
+        iso_sf2 = GetElecSF(el2, "iso_extra");
+    }
+    const double sf = iso_sf1 * iso_sf2;
+    if (sf > 0 && sf < 2)
+        return sf;
+    else
+        return 1.;
+}
+
+double LocalSF::ZCalculateMu_Extra_IsoUpar(TLorentzVector *mu1,
+                                           TLorentzVector *mu2) {
+    double iso_sf1 = 1., iso_sf2 = 1.;
+    bool muiso_extra_sf = true;
+    if (muiso_extra_sf) {
+        iso_sf1 = GetElecSF(mu1, "iso_extra");
+        iso_sf2 = GetElecSF(mu2, "iso_extra");
+    }
+    const double sf = iso_sf1 * iso_sf2;
+    if (sf > 0 && sf < 2)
+        return sf;
+    else
+        return 1.;
+}
+
 double LocalSF::GetMuonMCEff(TLorentzVector *lep, std::string pfx) {
     TString tpfx(pfx);
     if (tpfx.Contains("reco") && mureco_sf) {
