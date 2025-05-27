@@ -106,6 +106,7 @@ class LocalSF {
     TH2F *elreco_sf = NULL, *elreco_mceff = NULL, *elid_sf = NULL,
          *elid_mceff = NULL, *eliso_sf = NULL, *eliso_mceff = NULL,
          *eltrig_sf = NULL, *eltrig_mceff = NULL;  // histo for truth sfs
+    TH1F *elisoextra_sf = NULL, *muisoextra_sf = NULL;
     bool elreco_sf_issmooth = false, elid_sf_issmooth = false,
          eliso_sf_issmooth = false, eltrig_sf_issmooth = false;
     TH2F *elreco_sfsys = NULL, *elid_sfsys = NULL, *eliso_sfsys = NULL,

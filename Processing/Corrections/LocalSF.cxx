@@ -466,6 +466,23 @@ void LocalSF::initialize_all() {
                    m_calibPath + m_calibTag + correctionFile, 1, "iso");
     }
 
+    m_config->getStringParam("ELECSF_USR_ISO_EXTRAUPAR", "");
+    if (correctionFile != "") {
+        cout << endl
+             << " - Iso Extra Upar : " << m_calibPath + m_calibTag + correctionFile
+             << endl;
+        TString cfile = m_config->getStringParam("ELECSF_USR_ISO_WP");
+        TFile *sffile = TFile::Open(cfile);
+        sffiles.push_back(sffile);
+        if (sffile == NULL) {
+            std::cout << "no sf file " << cfile << " found ! " << std::endl;
+            exit(10);
+        }
+
+        std::cout << "Loading user mu iso sf for extra upar dependence: " << cfile << std::endl;
+        elisoextra_sf = (TH1F *)sffile->Get("");
+    }
+
     correctionFile = m_config->getStringParam("ELECSF_USR_ID", "");
     if (correctionFile != "") {
         std::cout << std::endl
@@ -500,6 +517,23 @@ void LocalSF::initialize_all() {
              << endl;
         initialize(m_config->getStringParam("MUONSF_USR_ISO_WP", ""),
                    m_calibPath + m_calibTag + correctionFile, 0);
+    }
+
+    correctionFile = m_config->getStringParam("MUONSF_USR_ISO_EXTRAUPAR", "");
+    if (correctionFile != "") {
+        cout << endl
+             << " - Iso Extra Upar : " << m_calibPath + m_calibTag + correctionFile
+             << endl;
+        TString cfile = m_config->getStringParam("MUONSF_USR_ISO_WP");
+        TFile *sffile = TFile::Open(cfile);
+        sffiles.push_back(sffile);
+        if (sffile == NULL) {
+            std::cout << "no sf file " << cfile << " found ! " << std::endl;
+            exit(10);
+        }
+
+        std::cout << "Loading user mu iso sf for extra upar dependence: " << cfile << std::endl;
+        muisoextra_sf = (TH1F *)sffile->Get("");
     }
 
     correctionFile = m_config->getStringParam("MUONSF_USR_TRIG", "");
