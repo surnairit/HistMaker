@@ -31,10 +31,6 @@ function submit_jobs {
     sleep 5s
 }
 
-# ==================================================================================================
-# Zmumu 13TeV
-# ==================================================================================================
-
 echo "=========================================================================================="
 echo "===== Submitting jobs for Zmumu 13TeV"
 echo "=========================================================================================="
@@ -42,10 +38,6 @@ submit_jobs "UparaEfficiencies/Configs/zmumu_DATA_13TeV.config" "${INPUT_DIR}/da
 submit_jobs "UparaEfficiencies/Configs/zmumu_DATA_13TeV.config" "${INPUT_DIR}/data18_WZ_lowMu_13TeV.list"
 submit_jobs "UparaEfficiencies/Configs/zmumu_MC_13TeV.config"   "${INPUT_DIR}/zmumu_powheg_signal_13TeV_10244.list"
 submit_jobs "UparaEfficiencies/Configs/zmumu_MC_13TeV.config"   "${INPUT_DIR}/zmumu_powheg_backgrounds_13TeV_10244.list"
-
-# ==================================================================================================
-# Zee 13TeV
-# ==================================================================================================
 
 echo -e "\n\n"
 
@@ -57,10 +49,6 @@ submit_jobs "UparaEfficiencies/Configs/zee_DATA_13TeV.config" "${INPUT_DIR}/data
 submit_jobs "UparaEfficiencies/Configs/zee_MC_13TeV.config"   "${INPUT_DIR}/zee_powheg_signal_13TeV_10244.list"
 submit_jobs "UparaEfficiencies/Configs/zee_MC_13TeV.config"   "${INPUT_DIR}/zee_powheg_backgrounds_13TeV_10244.list"
 
-# ==================================================================================================
-# Zmumu 5TeV
-# ==================================================================================================
-
 echo -e "\n\n"
 
 echo "=========================================================================================="
@@ -69,10 +57,6 @@ echo "==========================================================================
 submit_jobs "UparaEfficiencies/Configs/zmumu_DATA_5TeV.config" "${INPUT_DIR}/data17_WZ_lowMu_5TeV.list"
 submit_jobs "UparaEfficiencies/Configs/zmumu_MC_5TeV.config"   "${INPUT_DIR}/zmumu_powheg_signal_5TeV_10243.list"
 submit_jobs "UparaEfficiencies/Configs/zmumu_MC_5TeV.config"   "${INPUT_DIR}/zmumu_powheg_backgrounds_5TeV_10243.list"
-
-# ==================================================================================================
-# Zee 5TeV
-# ==================================================================================================
 
 echo -e "\n\n"
 
