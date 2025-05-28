@@ -1,0 +1,9 @@
+
+# Z Checks Instructions
+
+- Install the ATLAS python plot package by running ```pip install atlasplots```
+- Initialise ```source HistMaker/setup.sh```
+- Submit jobs py running ```source  HistMaker/Processing/Scripts/mWScripts/mWscript_Zchecks.sh```. [This is not necessary if you use a official production. Just set the right path.]
+- Adapt the path, channel and CME in the shell script with ```vim doPlots.sh```
+- You can specify the histograms that you want to plot, for a more extensive check of the hadronic recoil you can also set ```extensive_recoil_plots="true"```.
+- Execute the plotting routine with  ```source doPlots.sh```

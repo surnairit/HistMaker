@@ -1,14 +1,9 @@
 
-# Versions
+# VERSIONS
 
 ### TO DO for next version
 
-- muon calibration for non-W/Z samples
-- W normalization issue?
-- Tune 1
-- MiNNLOPS
-- list_data.txt
-
+see #53
 
 ### v20250510
 
@@ -31,7 +26,33 @@ Developments for post-processing checks : electron and muon calibdation
 Version from Zhibo's thesis, migrated to new repository.
 Added pTnu and 2D (pTl,mT), (pTl,pTn), (mT,pTn) histograms.
 
-# Installation
+# HOW TO
+
+### Running jobs
+
+[HistMaker/Processing/Scripts/mWScripts/README.jobs](https://gitlab.cern.ch/atlas-physics/sm/wz/mw-lowmu/HistMaker/-/blob/master/Processing/Scripts/mWScripts/README.jobs?ref_type=heads)
+
+### Multijet Estimation
+
+[HistMaker/Scripts/MultijetScripts/README.md](https://gitlab.cern.ch/atlas-physics/sm/wz/mw-lowmu/HistMaker/-/blob/master/Scripts/MultijetScripts/README.md?ref_type=heads)
+
+### Control plots W/Z
+
+[HistMaker/Plotting/Wchecks/README.md](https://gitlab.cern.ch/atlas-physics/sm/wz/mw-lowmu/HistMaker/-/blob/master/Plotting/Wchecks/README.md?ref_type=heads)
+
+[HistMaker/Plotting/Zchecks/README.md](https://gitlab.cern.ch/atlas-physics/sm/wz/mw-lowmu/HistMaker/-/blob/master/Plotting/Zchecks/README.md?ref_type=heads)
+
+### Validation (systematic variations)
+
+[HistMaker/Plotting/Validation/README.md](https://gitlab.cern.ch/atlas-physics/sm/wz/mw-lowmu/HistMaker/-/blob/master/Plotting/Validation/README.md?ref_type=heads)
+
+### Fit inputs
+
+... Fit input README ...
+
+see #46
+
+# INSTALLATION
 
 ## Setup ATLAS environment (not needed on lxlpus before setupATLAS):
 

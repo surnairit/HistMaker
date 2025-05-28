@@ -14,6 +14,9 @@ source ./generateInputLists.sh -c CONTAINER -s RSE -v VERSION
 	    user.fballi.jpsi.ds_March2025			# minitrees for J/psi analysis
 
        RSE : 	    where CONTAINER is replicated (choose an SE visible from your cluster)
+       	   	    CERN-PROD_PHYS-SM      
+		    IN2P3-CC_LOCALGROUPDISK
+		    DESY-HH_LOCALGROUPDISK 
 
        VERSION :   December2024    # W,Z analysis
        	       	   March2025	    # Jpsi

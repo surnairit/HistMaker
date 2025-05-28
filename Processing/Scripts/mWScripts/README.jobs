@@ -1,6 +1,7 @@
 
 To run full production
 
+#### per channel
 # W mass analysis, electrons (<5000 jobs, one user at LYON)
   ./mWscript_doAllElectrons.sh -s 5
   ./mWscript_doAllElectrons.sh -s 13
@@ -12,3 +13,27 @@ To run full production
 # calibration checks on the Z
   ./mWscript_Zchecks.sh -s ROOTS -c CHANNEL
 where ROOTS = 5 or 13, and CHANNEL = zee or zmumu.
+
+
+
+#### per variations (maybe better)
+
+# nominal
+  ./mWscript_doAllNominal.sh -s 5
+  ./mWscript_doAllNominal.sh -s 13
+
+# MJ
+  ./mWscript_doAllMJ.sh -s 5
+  ./mWscript_doAllMJ.sh -s 13
+
+# QCD
+  ./mWscript_doAllQCD.sh -s 5
+  ./mWscript_doAllQCD.sh -s 13
+
+# Leptons
+  ./mWscript_doAllLeptonSyst.sh -s 5
+  ./mWscript_doAllLeptonSyst.sh -s 13
+
+# Recoil
+  ./mWscript_doAllRecoilSyst.sh -s 5
+  ./mWscript_doAllRecoilSyst.sh -s 13
