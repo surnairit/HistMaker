@@ -61,7 +61,7 @@ int validation(string newname, string oldname, string dirname, string pdfname,
     TIter next(gDirectory->GetListOfKeys());
     while ((key = (TKey*)next())) {
         TString testname = key->GetName();
-        if (!testname.Contains("_cut7"))
+        if (!testname.Contains("_cut8"))
             continue;
         TH1* hNew = (TH1*)fNew->Get((dirname + "/" + key->GetName()).c_str());
         TH1* hOld = (TH1*)fOld->Get((dirname + "/" + key->GetName()).c_str());

@@ -2,7 +2,7 @@ import ROOT
 
 # parameters
 vars = ["met", "mT", "elPt", "muPt"]
-cut = "cut7"
+cut = "cut8"
 ## bins
 mtmin = 50000
 mtmax = 100000
@@ -93,7 +93,7 @@ prepare_inputs_1file("wmunu_data.root", "wmunu_data_trf.root", vars)
 tf_data_el = ROOT.TFile("wenu_data_trf.root")
 hdata_el_norm = {}
 for v in vars:
-    hdata_el = tf_data_el.Get(v + "_cut7")
+    hdata_el = tf_data_el.Get(v + "_cut8")
     if hdata_el:
         hdata_el_norm[v] = hdata_el.Integral()
     else:
@@ -102,7 +102,7 @@ tf_data_el.Close()
 tf_data_mu = ROOT.TFile("wmunu_data_trf.root")
 hdata_mu_norm = {}
 for v in vars:
-    hdata_mu = tf_data_mu.Get(v + "_cut7")
+    hdata_mu = tf_data_mu.Get(v + "_cut8")
     if hdata_mu:
         hdata_mu_norm[v] = hdata_mu.Integral()
     else:
