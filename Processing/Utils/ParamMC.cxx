@@ -21,7 +21,7 @@ ParamsMC::ParamsMC(const std::string& input_file) {
 
     while (!in.eof()) {
         std::getline(in, rawString);
-        if (rawString.size() == 0)
+        if (rawString.size() == 0 || rawString[0] == '#')
             continue;
 
         std::stringstream line(rawString);

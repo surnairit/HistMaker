@@ -19,9 +19,11 @@
 #include <RooRealSumFunc.h>
 #include <RooRealSumPdf.h>
 #include <RooRealVar.h>
+#include <TArrow.h>
 #include <TCanvas.h>
 #include <TF1.h>
 #include <TFile.h>
+#include <TFitResult.h>
 #include <TFractionFitter.h>
 #include <TGraphErrors.h>
 #include <TH1.h>
@@ -75,21 +77,29 @@ class MJmodules {
 
     void SetRooFit();
     void SetTFractionFit();
-    void Process();
+    void Process(TString Tvar, TString TSqrtS, TString Tch);
     void goFit();
     void goNormalization();
     void goUncertainty();
     void goScan();
-    void goPlot();
+    void goPlot(TString Tvar, TString TSqrtS, TString Tch);
     void goWriteOut();
-    void ObtainMJ(double Nmj, double err, std::string outpath,
+    void ObtainMJ(double Nmj, double err_Extrap, double err_Slice,
+                  std::string outpath,
                   std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso,
-                  std::map<std::string, std::vector<TH1D *>> hist_data_antiiso);
-    // bool doSmooth);
+                  std::map<std::string, std::vector<TH1D *>>
+                      hist_data_antiiso);  //, bool doSmooth);
+    void ObtainMJ_Wmass(
+        std::map<std::string, float> Nmj, std::vector<float> err_Extrap,
+        std::vector<float> err_Stat, std::string outpath,
+        std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso,
+        std::map<std::string, std::vector<TH1D *>>
+            hist_data_antiiso);  //, bool doSmooth);
     // void SmoothHist(TH1D * hist);
     TH1D *SmoothHist(TH1D *hist, std::vector<TH1D *> hist_ParVar,
                      double input_yield);
     void CleanNegative(TH1D *hist);
+    void ConvertHistogramMeVtoGeV(TH1D *&h_mev);
 
     void fitLinear(std::string pt, int nbin, std::vector<std::string> var,
                    std::vector<Double_t *> *x, std::vector<Double_t *> *y,
@@ -98,6 +108,9 @@ class MJmodules {
                      std::map<std::string, std::vector<Double_t *>> *x,
                      std::map<std::string, std::vector<Double_t *>> *y,
                      std::map<std::string, std::vector<Double_t *>> *e);
+    void fitLinearNew(std::string pt, int nbin, std::vector<std::string> var,
+                      std::vector<Double_t *> *x, std::vector<Double_t *> *y,
+                      std::vector<Double_t *> *e);
 
     std::map<std::string, float> *doRooFit(TH1D *hdata, TH1D *hew, TH1D *hmj,
                                            float fitval_down, float fitval_up);
@@ -132,6 +145,8 @@ class MJmodules {
 
     TString Var_name = "var";
     void InputVarName(std::string s) { Var_name = s; };
+
+    double extrap_target = 0.025;  // set extrapolation larget, baseline = 0.025
 
     float lumi_err = 0.02;
     float eff_err = 0.01;

@@ -5,11 +5,11 @@ project(HistMaker
    LANGUAGES CXX)
 
 # specify the C++ standard
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 # Locate the ROOT package and define a number of useful targets and variables.
-find_package(ROOT 6.18 CONFIG REQUIRED)
+find_package(ROOT 6.18 CONFIG REQUIRED COMPONENTS RooFit RooFitCore)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR} ${ROOT_INCLUDE_DIRS})
 include(${ROOT_USE_FILE})
 
@@ -56,6 +56,12 @@ target_link_libraries(skim PUBLIC ROOT::RIO ROOT::ROOTDataFrame)
 set_target_properties(skim PROPERTIES LINKER_LANGUAGE CXX)
 target_compile_options(skim PUBLIC -Werror -Wall -Wextra)
 
+# mj executable
+add_executable(runMJ UserAnalysis/runMJ.cxx EventLoop/MultiJetModules.cxx)
+target_link_libraries(runMJ PUBLIC ${ROOT_LIBRARIES})
+set_target_properties(runMJ PROPERTIES LINKER_LANGUAGE CXX)
+target_compile_options(runMJ PUBLIC -Werror -Wall -Wextra)
+
 # add the individual libraries
 add_subdirectory(Common)
 add_subdirectory(Corrections)
@@ -80,9 +86,14 @@ target_include_directories(skim PUBLIC
    "${PROJECT_SOURCE_DIR}/Utils"
    )
 
+target_include_directories(runMJ PUBLIC
+   "${PROJECT_SOURCE_DIR}/EventLoop"
+   )
+
 # ROOT dictionary
 ROOT_GENERATE_DICTIONARY(HistMaker_dict TLorentzVector.h TCut.h map.h MODULE HistMaker LINKDEF EventLoop/LinkDef.h)
 ROOT_GENERATE_DICTIONARY(skim_dict skim.h MODULE skim LINKDEF EventLoop/LinkDef.h)
+ROOT_GENERATE_DICTIONARY(runMJ_dict TLorentzVector.h MODULE runMJ LINKDEF EventLoop/LinkDef.h)
 
 #  # profiling with gprof
 #  SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pg")
@@ -90,5 +101,5 @@ ROOT_GENERATE_DICTIONARY(skim_dict skim.h MODULE skim LINKDEF EventLoop/LinkDef.
 #  SET(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -pg")
 
 # install
-install(TARGETS HistMaker skim DESTINATION .)
+install(TARGETS HistMaker skim runMJ DESTINATION .)
 

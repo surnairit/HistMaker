@@ -42,3 +42,5 @@ ${WZDIR}/Scripts/mWScripts/mWscript_WpTsyst.sh -a ${analysis} -c wplusenu -s $sq
 
 ${WZDIR}/Scripts/mWScripts/mWscript_MJ.sh -a ${analysis} -c wminusenu -s $sqrts -n 20000000
 ${WZDIR}/Scripts/mWScripts/mWscript_MJ.sh -a ${analysis} -c wplusenu -s $sqrts -n 20000000
+
+${WZDIR}/Scripts/mWScripts/mWscript_Zchecks.sh -a ${analysis} -c zee -s $sqrts -n 20000000

@@ -1,0 +1,56 @@
+#!/bin/bash
+
+inipath=`readlink -f .`
+samplepath="/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250510"
+array_ch=(wplusmunu) # wminusenu wplusmunu wminusmunu) 
+array_sqrt=(5) # 13)
+
+
+# array_var_e=(met mT Pt) 
+# array_var_mu=(mT_uT4_lEta4 ) 
+
+array_var_mu=(met mT Pt 
+        mT_uT1_lEta1 mT_uT1_lEta2 mT_uT1_lEta3 mT_uT1_lEta4 
+        mT_uT2_lEta1 mT_uT2_lEta2 mT_uT2_lEta3 mT_uT2_lEta4 
+        mT_uT3_lEta1 mT_uT3_lEta2 mT_uT3_lEta3 mT_uT3_lEta4 
+        mT_uT4_lEta1 mT_uT4_lEta2 mT_uT4_lEta3 #mT_uT4_lEta4 
+        mT_uT5_lEta1 mT_uT5_lEta2 mT_uT5_lEta3 mT_uT5_lEta4
+        ptl_uT1_lEta1 ptl_uT1_lEta2 ptl_uT1_lEta3 ptl_uT1_lEta4 
+        ptl_uT2_lEta1 ptl_uT2_lEta2 ptl_uT2_lEta3 ptl_uT2_lEta4 
+        ptl_uT3_lEta1 ptl_uT3_lEta2 ptl_uT3_lEta3 ptl_uT3_lEta4 
+        ptl_uT4_lEta1 ptl_uT4_lEta2 ptl_uT4_lEta3 ptl_uT4_lEta4 
+        ptl_uT5_lEta1 ptl_uT5_lEta2 ptl_uT5_lEta3 ptl_uT5_lEta4) 
+
+array_var_e=(met mT Pt 
+        mT_uT1_lEta1 mT_uT1_lEta2 mT_uT1_lEta3 
+        mT_uT2_lEta1 mT_uT2_lEta2 mT_uT2_lEta3 
+        mT_uT3_lEta1 mT_uT3_lEta2 mT_uT3_lEta3
+        mT_uT4_lEta1 mT_uT4_lEta2 mT_uT4_lEta3
+        mT_uT5_lEta1 mT_uT5_lEta2 mT_uT5_lEta3
+        ptl_uT1_lEta1 ptl_uT1_lEta2 ptl_uT1_lEta3 
+        ptl_uT2_lEta1 ptl_uT2_lEta2 ptl_uT2_lEta3
+        ptl_uT3_lEta1 ptl_uT3_lEta2 ptl_uT3_lEta3
+        ptl_uT4_lEta1 ptl_uT4_lEta2 ptl_uT4_lEta3
+        ptl_uT5_lEta1 ptl_uT5_lEta2 ptl_uT5_lEta3 ) 
+
+array_ptW=(1000.)				#array_ptW=(15. 20. 30. 1000.)	#only 15/20/30 avaibale, the ut cut in control and fit regions
+len_ptW=${#array_ptW[@]}
+len_iso=${#array_iso[@]}
+len_ch=${#array_ch[@]}
+len_dir=${#array_dir[@]}
+
+dir="Merge"
+subdir=$inipath/$dir
+mkdir -p $subdir
+sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s#SAMPLEPATH#$samplepath#; " $inipath/Temp/merge_new.sh > $subdir/merge.sh
+
+dir="MJfit"
+subdir=$inipath/$dir
+mkdir -p $subdir
+sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s/ARRAYPTW/(${array_ptW[*]})/; s/ARRAYVARE/(${array_var_e[*]})/; s/ARRAYVARMU/(${array_var_mu[*]})/;" $inipath/Temp/fitMJ.sh > $subdir/fitMJ.sh
+
+dir="MJplot"
+subdir=$inipath/$dir
+mkdir -p $subdir
+sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s/ARRAYVARE/(${array_var_e[*]})/; s/ARRAYVARMU/(${array_var_mu[*]})/; s/ARRAYPTW/(${array_ptW[*]})/; " $inipath/Temp/plotMJ.sh > $subdir/plotMJ.sh
+

@@ -8,13 +8,16 @@ root.gROOT.SetBatch()
 parser = argparse.ArgumentParser(formatter_class=argparse.ArgumentDefaultsHelpFormatter)
 args_config = parser.add_argument_group("Job definition", "Arguments for defining the contents of the jobs")
 args_config.add_argument("-p", "--path", type=str, help="absolute path to samples", required=True)
-args_config.add_argument("-s", "--sqrts", type=int, default="5", help="CME", required=True)
+args_config.add_argument("-s", "--sqrts", type=int, default=5, help="CME", required=True)
 args_config.add_argument("-c", "--channel", type=str, default="mumu", help="Decay channel of the Z boson", required=True)
+args_config.add_argument("-d", "--hlist", nargs='+', default=[], help="List of distributions that should be plotted", required=True)
+
 args = parser.parse_args()
 
 path = args.path
 sqrts = args.sqrts
 channel = args.channel
+hlist = args.hlist
 
 # =========================================================================================================================================================
 # Loading the Data
@@ -22,9 +25,9 @@ channel = args.channel
 
 cut = "_cut6"  # _cut6 for nominal selection, _cut7 for additional uT<25GeV cut
 
-file_DATA = root.TFile.Open(path + "/RapidityCrossCHECK_z" + channel + "_DATA_" + str(sqrts) + "TeV/data.root")
-file_MC = root.TFile.Open(path + "/RapidityCrossCHECK_z" + channel + "_MC_" + str(sqrts) + "TeV/signal.root")
-file_bkg = root.TFile.Open(path + "/RapidityCrossCHECK_z" + channel + "_MC_" + str(sqrts) + "TeV/bkg.root")
+file_DATA = root.TFile.Open(str(sqrts) + "TeV_Z" + channel + "_Plots/data.root")
+file_MC = root.TFile.Open(str(sqrts) + "TeV_Z" + channel + "_Plots/signal.root")
+file_bkg = root.TFile.Open(str(sqrts) + "TeV_Z" + channel + "_Plots/bkg.root")
 
 #===================================================================================================================================================================================================================================================================================
 # Plot function
@@ -100,65 +103,71 @@ def plot(data_hist, sig_hist, bkg_hist, xlabel, ylabel, xmin, xmax, name, additi
 # Recoil E_T
 #===================================================================================================================================================================================================================================================================================
 
-data_hist = file_DATA.Get("Z" + channel + "Selection/CHECKSETUE" + cut)
-sig_hist = file_MC.Get("Z" + channel + "Selection/CHECKSETUE" + cut)
-bkg_hist = file_bkg.Get("Z" + channel + "Selection/CHECKSETUE" + cut)
+if "SETUE" in hlist:
+    data_hist = file_DATA.Get("Z" + channel + "Selection/CHECKSETUE" + cut)
+    sig_hist = file_MC.Get("Z" + channel + "Selection/CHECKSETUE" + cut)
+    bkg_hist = file_bkg.Get("Z" + channel + "Selection/CHECKSETUE" + cut)
 
-plot(data_hist, sig_hist, bkg_hist, r"#Sigma #bar{E}_{T}^{Z} [GeV]", "Number of Events", 0, 600, "ET_UE" + cut)
+    plot(data_hist, sig_hist, bkg_hist, r"#Sigma #bar{E}_{T}^{Z} [GeV]", "Number of Events", 0, 600, "ET_UE" + cut)
 
 #===================================================================================================================================================================================================================================================================================
 # pt_ll
 #===================================================================================================================================================================================================================================================================================
 
-data_hist_2D = file_DATA.Get("Z" + channel + "Selection/CHECKZpT_Reco_v_ZEta_Reco" + cut)
-sig_hist_2D = file_MC.Get("Z" + channel + "Selection/CHECKZpT_Reco_v_ZEta_Reco" + cut)
-bkg_hist_2D = file_bkg.Get("Z" + channel + "Selection/CHECKZpT_Reco_v_ZEta_Reco" + cut)
+if "pTll" in hlist:
+    data_hist_2D = file_DATA.Get("Z" + channel + "Selection/CHECKZpT_Reco_v_ZEta_Reco" + cut)
+    sig_hist_2D = file_MC.Get("Z" + channel + "Selection/CHECKZpT_Reco_v_ZEta_Reco" + cut)
+    bkg_hist_2D = file_bkg.Get("Z" + channel + "Selection/CHECKZpT_Reco_v_ZEta_Reco" + cut)
 
-data_hist = data_hist_2D.ProjectionY("data_hist")
-sig_hist = sig_hist_2D.ProjectionY("MC_hist")
-bkg_hist = bkg_hist_2D.ProjectionY("bkg_hist")
+    data_hist = data_hist_2D.ProjectionY("data_hist")
+    sig_hist = sig_hist_2D.ProjectionY("MC_hist")
+    bkg_hist = bkg_hist_2D.ProjectionY("bkg_hist")
 
-plot(data_hist, sig_hist, bkg_hist, r"p_{T}^{Z} [GeV]", "Number of Events", 0, 100, "_Z_pt_ll" + cut)
+    plot(data_hist, sig_hist, bkg_hist, r"p_{T}^{Z} [GeV]", "Number of Events", 0, 100, "Z_pt_ll" + cut)
 
 #===================================================================================================================================================================================================================================================================================
 # m_ll
 #===================================================================================================================================================================================================================================================================================
 
-data_hist = (file_DATA.Get("Z" + channel + "Selection/mllGeV" + cut)).Rebin(2)
-sig_hist = (file_MC.Get("Z" + channel + "Selection/mllGeV" + cut)).Rebin(2)
-bkg_hist = (file_bkg.Get("Z" + channel + "Selection/mllGeV" + cut)).Rebin(2)
+if "mll" in hlist:
+    data_hist = (file_DATA.Get("Z" + channel + "Selection/mllGeV" + cut)).Rebin(2)
+    sig_hist = (file_MC.Get("Z" + channel + "Selection/mllGeV" + cut)).Rebin(2)
+    bkg_hist = (file_bkg.Get("Z" + channel + "Selection/mllGeV" + cut)).Rebin(2)
 
-plot(data_hist, sig_hist, bkg_hist, r"m_{ll}^{Z} [GeV]", "Number of Events", 70, 110, "m_ll" + cut)
+    plot(data_hist, sig_hist, bkg_hist, r"m_{ll}^{Z} [GeV]", "Number of Events", 70, 110, "m_ll" + cut)
 
 #===================================================================================================================================================================================================================================================================================
 # Uperp
 #===================================================================================================================================================================================================================================================================================
 
-data_hist = file_DATA.Get("Z" + channel + "Selection/CHECKUperp" + cut)
-sig_hist = file_MC.Get("Z" + channel + "Selection/CHECKUperp" + cut)
-bkg_hist = file_bkg.Get("Z" + channel + "Selection/CHECKUperp" + cut)
+if "uperp" in hlist:
+    data_hist = file_DATA.Get("Z" + channel + "Selection/CHECKUperp" + cut)
+    sig_hist = file_MC.Get("Z" + channel + "Selection/CHECKUperp" + cut)
+    bkg_hist = file_bkg.Get("Z" + channel + "Selection/CHECKUperp" + cut)
 
-plot(data_hist, sig_hist, bkg_hist, r"u_{#perp}  [GeV]", "Number of Events", -20, 20, "uperp" + cut)
+    plot(data_hist, sig_hist, bkg_hist, r"u_{#perp}  [GeV]", "Number of Events", -20, 20, "uperp" + cut)
 
 #===================================================================================================================================================================================================================================================================================
 # Upar
 #===================================================================================================================================================================================================================================================================================
 
-data_hist = file_DATA.Get("Z" + channel + "Selection/CHECKUpar" + cut)
-sig_hist = file_MC.Get("Z" + channel + "Selection/CHECKUpar" + cut)
-bkg_hist = file_bkg.Get("Z" + channel + "Selection/CHECKUpar" + cut)
+if "upar" in hlist:
+    data_hist = file_DATA.Get("Z" + channel + "Selection/CHECKUpar" + cut)
+    sig_hist = file_MC.Get("Z" + channel + "Selection/CHECKUpar" + cut)
+    bkg_hist = file_bkg.Get("Z" + channel + "Selection/CHECKUpar" + cut)
 
-plot(data_hist, sig_hist, bkg_hist, r"u_{#parallel} [GeV]", "Number of Events", -20, 20, "upar" + cut)
+    plot(data_hist, sig_hist, bkg_hist, r"u_{#parallel} [GeV]", "Number of Events", -20, 20, "upar" + cut)
 
 #===================================================================================================================================================================================================================================================================================
 # Bias
 #===================================================================================================================================================================================================================================================================================
 
-data_hist = (file_DATA.Get("Z" + channel + "Selection/CHECKBias" + cut)).Rebin(4)
-sig_hist = (file_MC.Get("Z" + channel + "Selection/CHECKBias" + cut)).Rebin(4)
-bkg_hist = (file_bkg.Get("Z" + channel + "Selection/CHECKBias" + cut)).Rebin(4)
+if "bias" in hlist:
+    data_hist = (file_DATA.Get("Z" + channel + "Selection/CHECKBias" + cut)).Rebin(4)
+    sig_hist = (file_MC.Get("Z" + channel + "Selection/CHECKBias" + cut)).Rebin(4)
+    bkg_hist = (file_bkg.Get("Z" + channel + "Selection/CHECKBias" + cut)).Rebin(4)
 
-plot(data_hist, sig_hist, bkg_hist, r"bias [GeV]", "Number of Events", -60, 60, "bias" + cut)
+    plot(data_hist, sig_hist, bkg_hist, r"bias [GeV]", "Number of Events", -60, 60, "bias" + cut)
 
 #===================================================================================================================================================================================================================================================================================
 # bias_sliced in pt
