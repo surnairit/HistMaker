@@ -1,7 +1,8 @@
 Event:
-- [ "eff_uParLepton; u_{#parallel} [MeV]", "1>0", "uParLepton/1000", 200, -100, 100 ]
+- [ "eff_uParLepton; u_{#parallel}^{#ell} [MeV]", "1>0", "uParLepton/1000", 200, -100, 100 ]
+- [ "eff_uParBoson; u_{#parallel}^{#text{Boson}} [MeV]", "1>0", "uParBoson/1000", 200, -100, 100 ]
 - [ "eff_muEtaP; #eta_{e}", "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "mucut_tlv.Eta()", 100, -3, 3 ]
 - [ "eff_muPtP; p_{T}^{e} [MeV]", "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "mucut_tlv.Pt()/1000.", 100, 0, 100 ]
 - [ "eff_muPhiP; #phi_{e}", "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "mucut_tlv.Phi()", 70, -3.5, 3.5 ]
-- [ "eff_DeltaPhiMuETMiss; #phi", "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "abs(TVector2::Phi_mpi_pi(mucut_tlv.Phi()-met_tlv.Phi()))", 70, 0, 3.5]
-- [ "eff_DeltaPhiMuUt; #phi", "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "abs(TVector2::Phi_mpi_pi(mucut_tlv.Phi()-ut_tlv.Phi()))", 70, 0, 3.5]
+- [ "eff_DeltaPhiMuETMiss; #phi(Mu, ETMiss)", "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "abs(TVector2::Phi_mpi_pi(mucut_tlv.Phi()-met_tlv.Phi()))", 70, 0, 3.5]
+- [ "eff_DeltaPhiMuUt; #phi(Mu, Ut)", "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "abs(TVector2::Phi_mpi_pi(mucut_tlv.Phi()-ut_tlv.Phi()))", 70, 0, 3.5]
