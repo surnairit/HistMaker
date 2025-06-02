@@ -3,7 +3,16 @@
 
 ### TO DO for next version
 
-see #53
+see #55
+
+### v20250526
+
+Histograms : 
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250526
+
+Features : see #53
+
+Nominal distrobutions only
 
 ### v20250510
 
