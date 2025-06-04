@@ -1,0 +1,5 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/a5/3b/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r10244_p3665_December2024_0.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/d9/a8/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r10244_p3665_December2024_1.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/d4/d6/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r10244_p3665_December2024_2.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/ac/d1/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r10244_p3665_December2024_3.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/fc/a7/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r10244_p3665_December2024_4.root
