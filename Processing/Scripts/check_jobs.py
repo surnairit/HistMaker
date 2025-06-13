@@ -16,10 +16,21 @@ def is_root_file_empty(file_path):
             ret = None
 
         # Check if the file is empty
-        if not root_file.GetListOfKeys():
+        keyList = root_file.GetListOfKeys()
+        if not keyList:
             ret = True
         else:
-            ret = False
+            # check if at least one event was processed in one of the cutflow histos
+            for key in keyList:
+                if not key.GetName().endswith("CutFlow"):
+                    continue
+                if not ROOT.gROOT.GetClass(key.GetClassName()).InheritsFrom('TH1'):
+                    continue
+                h = key.ReadObj()
+                if h.GetNbinsX() > 1 and h.GetBinContent(1) > 0:
+                    ret = False
+                    break
+            ret = True
     except Exception as e:
         # Handle the exception (e.g., print an error message)
         print(f"An error occurred while opening the file: {e}")
