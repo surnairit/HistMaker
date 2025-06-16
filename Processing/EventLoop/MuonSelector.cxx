@@ -69,6 +69,12 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             "muons/ScaleRes_MatrixMethod/DiagJpsiQuasiDiagZ/" + trktype + "_" +
             to_string(yr) + ".root";
 
+        string scaleres_style_default = "Wmass";
+        // By default, the sagitta bias correction style is identical to the
+        // scale-resolution one
+        string sagcorr_style_default =
+            m_config->getStringParam("MUONCALIB_STYLE", scaleres_style_default);
+
         // sagitta corrections
         cout << endl << "Initializing Muon Sagitta corrections" << endl;
         m_sagcorr = new SagittaCorrection();
@@ -88,8 +94,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             m_config->getStringParam("MUONCALIB_SAG_HIST", saghist_default);
         m_histo_name_uncoffset = m_config->getStringParam(
             "MUONCALIB_SAGCORR_HISTONAME_UNC", "uncOffset");
-        m_CalibrationStyle_sagcorr =
-            m_config->getStringParam("MUONCALIB_SAGCORR_STYLE", "Wmass");
+        m_CalibrationStyle_sagcorr = m_config->getStringParam(
+            "MUONCALIB_SAGCORR_STYLE", sagcorr_style_default);
         if (correctionFile_sagitta != "") {
             string corrfile = correctionDir_sagitta + correctionFile_sagitta;
             // if this is a relative path, prepend the calib path
@@ -132,8 +138,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             m_momcorr = new MomentumCorrection();
             string correctionFile_calib =
                 m_config->getStringParam("MUONCALIB_MOMCORR", momfile_default);
-            m_CalibrationStyle =
-                m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
+            m_CalibrationStyle = m_config->getStringParam(
+                "MUONCALIB_STYLE", scaleres_style_default);
             if (correctionFile_calib != "") {
                 string corrfile = correctionFile_calib;
                 // if this is a relative path, prepend the calib path
