@@ -466,7 +466,7 @@ void LocalSF::initialize_all() {
                    m_calibPath + m_calibTag + correctionFile, 1, "iso");
     }
 
-    m_config->getStringParam("ELECSF_USR_ISO_EXTRAUPAR", "");
+    correctionFile = m_config->getStringParam("ELECSF_USR_ISO_EXTRAUPAR", "");
     if (correctionFile != "") {
         cout << endl
              << " - Iso Extra Upar : " << m_calibPath + m_calibTag + correctionFile
