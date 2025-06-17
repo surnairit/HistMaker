@@ -471,7 +471,7 @@ void LocalSF::initialize_all() {
         cout << endl
              << " - Iso Extra Upar : " << m_calibPath + m_calibTag + correctionFile
              << endl;
-        TString cfile = m_config->getStringParam("ELECSF_USR_ISO_WP");
+        TString cfile = m_config->getStringParam("ELECSF_USR_ISO_EXTRAUPAR_WP");
         TFile *sffile = TFile::Open(cfile);
         sffiles.push_back(sffile);
         if (sffile == NULL) {
@@ -524,7 +524,7 @@ void LocalSF::initialize_all() {
         cout << endl
              << " - Iso Extra Upar : " << m_calibPath + m_calibTag + correctionFile
              << endl;
-        TString cfile = m_config->getStringParam("MUONSF_USR_ISO_WP");
+        TString cfile = m_config->getStringParam("MUONSF_USR_ISO_EXTRAUPAR_WP");
         TFile *sffile = TFile::Open(cfile);
         sffiles.push_back(sffile);
         if (sffile == NULL) {
@@ -779,8 +779,7 @@ double LocalSF::ZCalculateMu(TLorentzVector *mu1, TLorentzVector *mu2) {
 
 double LocalSF::ZCalculateEl_Extra_IsoUpar(double upar1, double upar2) {
     double iso_sf1 = 1., iso_sf2 = 1.;
-    bool eliso_extra_sf = true;
-    if (eliso_extra_sf) {
+    if (elisoextra_sf) {
         iso_sf1 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar1));
         iso_sf2 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar2));
     }
@@ -793,8 +792,7 @@ double LocalSF::ZCalculateEl_Extra_IsoUpar(double upar1, double upar2) {
 
 double LocalSF::ZCalculateMu_Extra_IsoUpar(double upar1, double upar2) {
     double iso_sf1 = 1., iso_sf2 = 1.;
-    bool muiso_extra_sf = true;
-    if (muiso_extra_sf) {
+    if (muisoextra_sf) {
         iso_sf1 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(upar1));
         iso_sf2 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(upar2));
     }

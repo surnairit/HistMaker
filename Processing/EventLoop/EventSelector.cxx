@@ -1061,10 +1061,14 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     if (m_treeOut->elcut_n >= 2) {
 
         if (m_userElecSFs)
-
+        {
             weight_object = m_SF->ZCalculateEl(&m_treeOut->elcut_tlv[0],
                                                &m_treeOut->elcut_tlv[1]);
-
+            weight_object *= m_SF->ZCalculateEl_Extra_IsoUpar(
+                m_treeOut->uParBoson, 
+                m_treeOut->uParBoson
+            );
+        }
         else {
 
             weight_object = m_treeOut->elcut_offlineWeight[0] *
@@ -1084,10 +1088,14 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     if (m_treeOut->mucut_n >= 2) {
 
         if (m_userMuonSFs)
-
+        {
             weight_object = m_SF->ZCalculateMu(&m_treeOut->mucut_tlv[0],
                                                &m_treeOut->mucut_tlv[1]);
-
+            weight_object *= m_SF->ZCalculateMu_Extra_IsoUpar(
+                m_treeOut->uParBoson, 
+                m_treeOut->uParBoson 
+            );
+        }
         else {
 
             weight_object = m_treeOut->mucut_offlineWeight[0] *
