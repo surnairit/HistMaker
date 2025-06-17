@@ -471,16 +471,15 @@ void LocalSF::initialize_all() {
         cout << endl
              << " - Iso Extra Upar : " << m_calibPath + m_calibTag + correctionFile
              << endl;
-        TString cfile = m_config->getStringParam("ELECSF_USR_ISO_EXTRAUPAR_WP");
-        TFile *sffile = TFile::Open(cfile);
+        TFile *sffile = TFile::Open(TString(m_calibPath + m_calibTag + correctionFile));
         sffiles.push_back(sffile);
         if (sffile == NULL) {
-            std::cout << "no sf file " << cfile << " found ! " << std::endl;
+            std::cout << "no correction file " << correctionFile << " found ! " << std::endl;
             exit(10);
         }
-
-        std::cout << "Loading user mu iso sf for extra upar dependence: " << cfile << std::endl;
-        elisoextra_sf = (TH1F *)sffile->Get("");
+                
+        TString cfile = m_config->getStringParam("ELECSF_USR_ISO_EXTRAUPAR_WP");
+        elisoextra_sf = (TH1F *)sffile->Get(cfile);
     }
 
     correctionFile = m_config->getStringParam("ELECSF_USR_ID", "");
@@ -524,16 +523,15 @@ void LocalSF::initialize_all() {
         cout << endl
              << " - Iso Extra Upar : " << m_calibPath + m_calibTag + correctionFile
              << endl;
-        TString cfile = m_config->getStringParam("MUONSF_USR_ISO_EXTRAUPAR_WP");
-        TFile *sffile = TFile::Open(cfile);
+        TFile *sffile = TFile::Open(TString(m_calibPath + m_calibTag + correctionFile));
         sffiles.push_back(sffile);
         if (sffile == NULL) {
-            std::cout << "no sf file " << cfile << " found ! " << std::endl;
+            std::cout << "no correction file " << correctionFile << " found ! " << std::endl;
             exit(10);
         }
 
-        std::cout << "Loading user mu iso sf for extra upar dependence: " << cfile << std::endl;
-        muisoextra_sf = (TH1F *)sffile->Get("");
+        TString cfile = m_config->getStringParam("MUONSF_USR_ISO_EXTRAUPAR_WP");
+        muisoextra_sf = (TH1F *)sffile->Get(cfile);
     }
 
     correctionFile = m_config->getStringParam("MUONSF_USR_TRIG", "");
