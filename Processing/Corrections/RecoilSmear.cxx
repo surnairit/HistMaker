@@ -28,8 +28,10 @@ void RecoilSmear::initialize(TString mapPath, double sqrts) {
         RecoilFile = mapPath + "CombinationDBs/RecoilSmearing_7TeV.root";
     else if (sqrts == 13)
         RecoilFile =
-            mapPath + "CombinationDBs/RecoilSmearing_13TeV.root";  // for the moment 5 TeV is
-                                                    // treated like 13 TeV
+            mapPath +
+            "CombinationDBs/RecoilSmearing_13TeV.root";  // for the moment 5 TeV
+                                                         // is treated like 13
+                                                         // TeV
     //  else if (sqrts==27) RecoilFile =
     //  "/afs/cern.ch/user/a/andari/private/plots_lowmu/recoil_27.root";
 

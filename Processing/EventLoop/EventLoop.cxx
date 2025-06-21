@@ -8,14 +8,15 @@ EventLoop::EventLoop(string inputfile) {
     m_init_sow = 0.;
     if (in.is_open())
         while (in >> in_file_name) {
-	    std::cout << "Chaining : " << in_file_name << std::endl; 
+            std::cout << "Chaining : " << in_file_name << std::endl;
             m_chain->Add(in_file_name.c_str());
             TFile* f = TFile::Open(in_file_name.c_str());
             if (f && f->IsOpen()) {
                 TH1* h = (TH1*)f->Get("CutFlow");
                 if (h) {
                     m_init_sow += h->GetBinContent(41);
-		    std::cout << " + " << h->GetBinContent(41) << " -> " << m_init_sow << std::endl;
+                    std::cout << " + " << h->GetBinContent(41) << " -> "
+                              << m_init_sow << std::endl;
                 } else {
                     std::cout << "no CutFlow histogram !! initial sum of "
                                  "weights will be set to 1!! "
@@ -94,15 +95,14 @@ void EventLoop::Initialise(string configfile, string reconf, string confpath,
             m_isSherpaMC = true;
 
         if (361100 <= m_treeIn->mcChannelNumber &&
-            m_treeIn->mcChannelNumber <= 361108) // Powheg
+            m_treeIn->mcChannelNumber <= 361108)  // Powheg
             m_isDYMC = true;
         if (603391 <= m_treeIn->mcChannelNumber &&
-            m_treeIn->mcChannelNumber <= 603401) // Powheg_v2
+            m_treeIn->mcChannelNumber <= 603401)  // Powheg_v2
             m_isDYMC = true;
         if (604348 <= m_treeIn->mcChannelNumber &&
-            m_treeIn->mcChannelNumber <= 604356) // MiNNLOPS
+            m_treeIn->mcChannelNumber <= 604356)  // MiNNLOPS
             m_isDYMC = true;
-
     }
 
     setupAnalyses();
@@ -219,11 +219,15 @@ void EventLoop::Process(long long int firstEvt, long long int lastEvt) {
             continue;
         }
 
-	if (m_isDYMC && m_treeIn->tlep_born_pt->size()<1) {
-	  std::cout << "DYMC - check nb. of Born charged leptons : " << m_treeIn->tlep_born_pt->size() << " ; neutrinos : " << m_treeIn->tneutrino_pt->size() << std::endl;
-	  std::cout << "--> Rejecting DY event without Born-level truth info" << std::endl;
-	  continue;
-	}
+        if (m_isDYMC && m_treeIn->tlep_born_pt->size() < 1) {
+            std::cout << "DYMC - check nb. of Born charged leptons : "
+                      << m_treeIn->tlep_born_pt->size()
+                      << " ; neutrinos : " << m_treeIn->tneutrino_pt->size()
+                      << std::endl;
+            std::cout << "--> Rejecting DY event without Born-level truth info"
+                      << std::endl;
+            continue;
+        }
 
         if (print_debug) {
             WHEREAMI();
