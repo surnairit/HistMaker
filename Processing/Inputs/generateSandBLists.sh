@@ -55,30 +55,30 @@ for rtag in 10243 10244 11165; do
     cat mc* | grep ${rtag} | grep -v 603395 | grep -v MiNNLO | grep -v enu  | grep -v ee                 > wminusmunu_powheg_backgrounds_${rs}_${rtag}.list
 
     cat mc* | grep ${rtag} | grep    603397                                                              > zee_powheg_signal_${rs}_${rtag}.list
-    cat mc* | grep ${rtag} | grep -v 603397 | grep -v MiNNLO | grep -v munu | grep -v mumu | grep -v enu > zee_powheg_backgrounds_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep -v 603397 | grep -v MiNNLO | grep -v munu | grep -v mumu               > zee_powheg_backgrounds_${rs}_${rtag}.list
 
     cat mc* | grep ${rtag} | grep    603398                                                              > zmumu_powheg_signal_${rs}_${rtag}.list
-    cat mc* | grep ${rtag} | grep -v 603398 | grep -v MiNNLO | grep -v munu | grep -v ee   | grep -v enu > zmumu_powheg_backgrounds_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep -v 603398 | grep -v MiNNLO | grep -v ee   | grep -v enu                > zmumu_powheg_backgrounds_${rs}_${rtag}.list
 
     # MiNNLO
     
-    cat mc* | grep ${rtag} | grep    604351                                                                     > wplusenu_minnlo_signal_${rs}_${rtag}.list
-    cat mc* | grep ${rtag} | grep -v 604351 | grep -v PhPy8EG_AZNLO | grep -v munu | grep -v mumu               > wplusenu_minnlo_backgrounds_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep    604351                                                              > wplusenu_minnlo_signal_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep -v 604351 | grep -v PhPy8EG_AZNLO | grep -v munu | grep -v mumu        > wplusenu_minnlo_backgrounds_${rs}_${rtag}.list
 
-    cat mc* | grep ${rtag} | grep    604352                                                                     > wplusmunu_minnlo_signal_${rs}_${rtag}.list
-    cat mc* | grep ${rtag} | grep -v 604352 | grep -v PhPy8EG_AZNLO | grep -v enu  | grep -v ee                 > wplusmunu_minnlo_backgrounds_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep    604352                                                              > wplusmunu_minnlo_signal_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep -v 604352 | grep -v PhPy8EG_AZNLO | grep -v enu  | grep -v ee          > wplusmunu_minnlo_backgrounds_${rs}_${rtag}.list
 
-    cat mc* | grep ${rtag} | grep    604348                                                                     > wminusenu_minnlo_signal_${rs}_${rtag}.list
-    cat mc* | grep ${rtag} | grep -v 604348 | grep -v PhPy8EG_AZNLO | grep -v munu | grep -v mumu               > wminusenu_minnlo_backgrounds_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep    604348                                                              > wminusenu_minnlo_signal_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep -v 604348 | grep -v PhPy8EG_AZNLO | grep -v munu | grep -v mumu        > wminusenu_minnlo_backgrounds_${rs}_${rtag}.list
 
-    cat mc* | grep ${rtag} | grep    604349                                                                     > wminusmunu_minnlo_signal_${rs}_${rtag}.list
-    cat mc* | grep ${rtag} | grep -v 604349 | grep -v PhPy8EG_AZNLO | grep -v enu  | grep -v ee                 > wminusmunu_minnlo_backgrounds_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep    604349                                                              > wminusmunu_minnlo_signal_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep -v 604349 | grep -v PhPy8EG_AZNLO | grep -v enu  | grep -v ee          > wminusmunu_minnlo_backgrounds_${rs}_${rtag}.list
 
-    cat mc* | grep ${rtag} | grep    604354                                                                     > zee_minnlo_signal_${rs}_${rtag}.list
-    cat mc* | grep ${rtag} | grep -v 604354 | grep -v PhPy8EG_AZNLO | grep -v munu | grep -v mumu | grep -v enu > zee_minnlo_backgrounds_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep    604354                                                              > zee_minnlo_signal_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep -v 604354 | grep -v PhPy8EG_AZNLO | grep -v munu | grep -v mumu        > zee_minnlo_backgrounds_${rs}_${rtag}.list
 
-    cat mc* | grep ${rtag} | grep    604355                                                                     > zmumu_minnlo_signal_${rs}_${rtag}.list
-    cat mc* | grep ${rtag} | grep -v 604355 | grep -v PhPy8EG_AZNLO | grep -v munu | grep -v ee   | grep -v enu > zmumu_minnlo_backgrounds_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep    604355                                                              > zmumu_minnlo_signal_${rs}_${rtag}.list
+    cat mc* | grep ${rtag} | grep -v 604355 | grep -v PhPy8EG_AZNLO | grep -v ee   | grep -v enu         > zmumu_minnlo_backgrounds_${rs}_${rtag}.list
 
 done
 

@@ -21,8 +21,10 @@ Selector::Selector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     nselObject.resize(m_objectCuts.cutList().size());
     nselObject.clear();
-    nselObjectSW2.resize(m_objectCuts.cutList().size());
-    nselObjectSW2.clear();
+    nwselObject.resize(m_objectCuts.cutList().size());
+    nwselObject.clear();
+    nwselObjectSW2.resize(m_objectCuts.cutList().size());
+    nwselObjectSW2.clear();
     m_objectTTF =
         new TTreeFormula("TTF", m_objectCuts.finalCut(), m_treeIn->getTree());
 
@@ -101,7 +103,8 @@ void Selector::Summary(float scale) {
               << "Selector : " << getType() << " / " << getName() << std::endl;
     for (int i = 0; i < cutsize; i++)
         std::cout << "  Nmc = " << setw(12) << nselObject[i]
-                  << "  | Nexp = " << setw(12) << nselObject[i] * scale
+                  << "  | Nmc,wt. = " << setw(12) << nwselObject[i]
+                  << "  | Nexp = " << setw(12) << nwselObject[i] * scale
                   << "  | CUT : " << m_objectCuts.cutList()[i] << std::endl;
     std::cout << std::endl;
 }
@@ -193,8 +196,8 @@ TH1D* Selector::getCutFlow(float scale) {
                        -0.5 + cutsize);
     CutFlow->Sumw2(kTRUE);
     for (int i = 1; i <= cutsize; i++) {
-        CutFlow->SetBinContent(i, nselObject[i - 1]);
-        CutFlow->SetBinError(i, TMath::Sqrt(nselObjectSW2[i - 1]));
+        CutFlow->SetBinContent(i, nwselObject[i - 1]);
+        CutFlow->SetBinError(i, TMath::Sqrt(nwselObjectSW2[i - 1]));
         CutFlow->GetXaxis()->SetBinLabel(
             i, m_objectCuts.getTLatexDescription(i - 1));
     }
@@ -267,8 +270,9 @@ bool Selector::selectionLoop() {
             if (m_objectTTFs[icut]->EvalInstance(ipart)) {
 
                 double weight = getWeight(Selector::Total, ipart);
-                nselObject[icut] += weight;
-                nselObjectSW2[icut] += weight * weight;
+                nselObject[icut] += 1;
+                nwselObject[icut] += weight;
+                nwselObjectSW2[icut] += weight * weight;
 
                 if (print_debug) {
                     std::cout << "    Instance nb: " << ipart << " / "
@@ -277,7 +281,9 @@ bool Selector::selectionLoop() {
                     std::cout << "    Weight:      " << weight << std::endl;
                     std::cout << "    Counter:     " << nselObject[icut]
                               << std::endl;
-                    std::cout << "    SumW2:     " << nselObjectSW2[icut]
+                    std::cout << "    Counter,wt.: " << nwselObject[icut]
+                              << std::endl;
+                    std::cout << "    SumW2:     " << nwselObjectSW2[icut]
                               << std::endl;
                 }
 
