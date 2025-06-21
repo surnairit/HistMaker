@@ -21,14 +21,14 @@ RecoilSmear::~RecoilSmear() {}
 void RecoilSmear::initialize(TString mapPath, double sqrts) {
 
     if (sqrts == 2)
-        RecoilFile = mapPath + "RecoilSmearing_Tevatron.root";
+        RecoilFile = mapPath + "CombinationDBs/RecoilSmearing_Tevatron.root";
     else if (sqrts == 5)
-        RecoilFile = mapPath + "RecoilSmearing_5TeV.root";
+        RecoilFile = mapPath + "CombinationDBs/RecoilSmearing_5TeV.root";
     else if (sqrts == 7)
-        RecoilFile = mapPath + "RecoilSmearing_7TeV.root";
+        RecoilFile = mapPath + "CombinationDBs/RecoilSmearing_7TeV.root";
     else if (sqrts == 13)
         RecoilFile =
-            mapPath + "RecoilSmearing_13TeV.root";  // for the moment 5 TeV is
+            mapPath + "CombinationDBs/RecoilSmearing_13TeV.root";  // for the moment 5 TeV is
                                                     // treated like 13 TeV
     //  else if (sqrts==27) RecoilFile =
     //  "/afs/cern.ch/user/a/andari/private/plots_lowmu/recoil_27.root";

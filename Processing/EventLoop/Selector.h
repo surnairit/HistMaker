@@ -44,8 +44,9 @@ class Selector {
     string m_cutFile;
     CutManager m_objectCuts;
 
-    vector<double> nselObject;
-    vector<double> nselObjectSW2;
+    vector<int> nselObject;
+    vector<double> nwselObject;
+    vector<double> nwselObjectSW2;
     TTreeFormula* m_objectTTF;
     vector<TTreeFormula*> m_objectTTFs;
 

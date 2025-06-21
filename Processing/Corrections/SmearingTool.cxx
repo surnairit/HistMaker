@@ -19,7 +19,7 @@ SmearingTool::SmearingTool(unsigned seed, TString mapPath, double sqrts) {
     //  m_d0smearing = new
     //  D0RecoilGenerator((mapPath+"WMassCombine_D0Map.root"));
     m_d0smearing =
-        new D0RecoilGenerator((mapPath + "WMassCombine_D0Map_1GeV.root"));
+        new D0RecoilGenerator((mapPath + "CombinationDBs/WMassCombine_D0Map_1GeV.root"));
 
     //  m_LocalSF = new LocalSF();
     // std::string correctionFile = "MuonSF_Reco_5TeV.root";
