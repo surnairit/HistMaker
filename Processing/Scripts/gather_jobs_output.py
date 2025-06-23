@@ -24,10 +24,13 @@ for file in files:
                     break
 
     # remove the last two parts of the path
+    isabspath = (dirname[0] == '/')
     dirname = dirname.split('/')
     dirname = [x for x in dirname if len(x) > 0]
     dirname = dirname[:-2]
     dirname = '/'.join(dirname)
+    if isabspath and not dirname[0] == '/':
+        dirname = '/' + dirname
 
     if outputdir == '':
         outputdir = dirname
