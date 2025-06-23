@@ -48,7 +48,9 @@ parser.add_argument('-cf', '--checkfiles', action='store_true', help='Check if o
 args = parser.parse_args()
 
 files = glob.glob('subm*.sh')
-fm = open("missing.txt", "w")
+filename_missing = "missing.txt"
+fm = open(filename_missing, "w")
+nfile_missing = 0
 
 for file in tqdm(files):
     with open(file) as f:
@@ -73,3 +75,6 @@ for file in tqdm(files):
                             isok = False
                     if not isok:
                         fm.write(filename + "\n")
+                        nfile_missing += 1
+
+print(str(nfile_missing) + " files found missing. See full list in " + filename_missing)
