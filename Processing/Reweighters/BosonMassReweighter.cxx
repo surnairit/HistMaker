@@ -36,14 +36,14 @@ BosonMassReweighter::BosonMassReweighter(MiniTreeMakerCommon* treeIn,
             if (bosontype != "Z")
                 massOffset = gRandom->Uniform(-500., 500.) / 1000.;
             else
-                massOffset = gRandom->Uniform(-100., 100.) / 1000.;
+                massOffset = gRandom->Uniform(-20., 20.) / 1000.;
         }
         if (blindWidth) {
             gRandom->SetSeed(iSeed2);
             if (bosontype != "Z")
                 widthOffset = gRandom->Uniform(-200, 200.) / 1000.;
             else
-                widthOffset = gRandom->Uniform(-40, 40.) / 1000.;
+                widthOffset = gRandom->Uniform(-10, 10.) / 1000.;
         }
     }
 

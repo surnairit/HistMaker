@@ -50,6 +50,7 @@ args_launchconfig.add_argument(
     default="latest",
     help="Re-use existing archive and all submission scripts therein. Special cases: \"latest\" to re-use the latest archive.")
 args_launchconfig.add_argument("--script", type=str, default="", help="Use this script instead of trying to create a new one")
+args_launchconfig.add_argument("--force", default=False, action='store_true', help="Submit jobs even in the case of inconsistent git info.")
 args = parser.parse_args()
 print(args)
 
@@ -306,8 +307,11 @@ if os.path.exists(out + '/git_info.txt'):
         print("\nInfo found in " + out + '/git_info.txt:')
         for l in lines:
             print(l)
-        print("\nAborting.")
-        sys.exit(1)
+        if not args.force:
+            print("\nAborting.")
+            sys.exit(1)
+        else:
+            print("You provided \"--force\", so we will proceed, at your own risks.")
 else:
     # write git info
     with open(out + '/git_info.txt', 'w') as f:
