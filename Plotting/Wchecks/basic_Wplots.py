@@ -145,6 +145,6 @@ if "pTl" in hlist:
     data_hist = file_DATA.Get("W" + channel + "Selection/" + var + cut).Rebin(2)
     sig_hist = file_MC.Get("W" + channel + "Selection/" + var + cut).Rebin(2)
     bkg_hist = file_bkg.Get("W" + channel + "Selection/" + var + cut).Rebin(2)
-
-    plot(data_hist, sig_hist, bkg_hist, r"m_{T}  [GeV]", "Number of Events", 25, 100, var + cut)
+    print(var)
+    plot(data_hist, sig_hist, bkg_hist, r"p_{T}^{l}  [GeV]", "Number of Events", 25, 100, var + cut)
 
