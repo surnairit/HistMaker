@@ -166,6 +166,8 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
         "RECOILCALIBFILE_GENSYS", "");  // Sherpa to Powheg calibration
     m_recoilCalibGenSys_AfterBurner = m_config->getBoolParam(
         "RECOILCALIB_GENSYS_AFTERBURNER", true);  // Raimund's afterburner
+    m_recoilCalib_Powhegv2_5TeVPatch = m_config->getBoolParam(
+        "RECOILCALIB_POWHEGV2_5TeVPATCH", false);  // Patch for Powhegv2 SumetUE
     m_recoilCalibFile_HighpT = m_config->getStringParam(
         "RECOILCALIBFILE_HIGHPT", "toto");  // Sumet for uT > 100 GeV
     m_recoilCalibFileGenSys_AfterBurner = m_config->getStringParam(
@@ -270,7 +272,8 @@ bool EventSelector::fillAll() {
                         m_calibPath + m_calibTag +
                             m_recoilCalibFile_AfterBurner,
                         m_recoilCalib_AfterBurner,
-                        m_calibPath + m_calibTag + m_recoilCalibFile_HighpT);
+                        m_calibPath + m_calibTag + m_recoilCalibFile_HighpT,
+                        m_recoilCalib_Powhegv2_5TeVPatch);
                 if (m_GenSysCalibTool)
                     m_GenSysCalibTool->initialize(
                         m_calibPath + m_calibTag + m_recoilCalibFileGenSys,
@@ -307,7 +310,8 @@ bool EventSelector::fillAll() {
                         m_calibPath + m_calibTag +
                             m_recoilCalibFile_AfterBurner,
                         m_recoilCalib_AfterBurner,
-                        m_calibPath + m_calibTag + m_recoilCalibFile_HighpT);
+                        m_calibPath + m_calibTag + m_recoilCalibFile_HighpT,
+                        m_recoilCalib_Powhegv2_5TeVPatch);
                 if (m_GenSysCalibTool)
                     m_GenSysCalibTool->initialize(
                         m_calibPath + m_calibTag + m_recoilCalibFileGenSys,
@@ -345,7 +349,8 @@ bool EventSelector::fillAll() {
                         m_calibPath + m_calibTag +
                             m_recoilCalibFile_AfterBurner,
                         m_recoilCalib_AfterBurner,
-                        m_calibPath + m_calibTag + m_recoilCalibFile_HighpT);
+                        m_calibPath + m_calibTag + m_recoilCalibFile_HighpT,
+                        m_recoilCalib_Powhegv2_5TeVPatch);
                 if (m_GenSysCalibTool)
                     m_GenSysCalibTool->initialize(
                         m_calibPath + m_calibTag + m_recoilCalibFileGenSys,
