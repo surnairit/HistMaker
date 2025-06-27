@@ -33,13 +33,13 @@ if [ $sqrts -eq 5 ]; then
     # Nominal with ID track
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
             -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -f IDnom \
-            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} # sub 1/3
+            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} --reconf "RECOILCALIB_POWHEGV2_5TeVPATCH : true" # sub 1/3
     
 
     # Nominal with CB track
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
             -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -f CBnom -r "MUON_KINTYPE : CB_uncalib" \
-            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} #sub 2/3
+            -t MuCalibVar -v prod_${analysis} -n ${NPERJOB} --reconf "RECOILCALIB_POWHEGV2_5TeVPATCH : true" #sub 2/3
 
     
     # Load list of systematic uncertainties
@@ -56,13 +56,13 @@ if [ $sqrts -eq 5 ]; then
 	# ID track variations
 	python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
 		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-		-r "MUONCALIB_SYST_SUFFIX : ${ivar}" -f IDvar_${ivar} \
+		-r "MUONCALIB_SYST_SUFFIX : ${ivar} ; RECOILCALIB_POWHEGV2_5TeVPATCH : true" -f IDvar_${ivar} \
 		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
 
 	# CB track variations
 	python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
 		-s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-		-r "MUON_KINTYPE : CB_uncalib ; MUONCALIB_SYST_SUFFIX : ${ivar}" -f CBvar_${ivar} \
+		-r "MUON_KINTYPE : CB_uncalib ; MUONCALIB_SYST_SUFFIX : ${ivar} ; RECOILCALIB_POWHEGV2_5TeVPATCH : true" -f CBvar_${ivar} \
 		-t MuCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
 
     done

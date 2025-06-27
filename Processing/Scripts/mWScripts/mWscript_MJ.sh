@@ -33,7 +33,7 @@ done
 if [ $sqrts -eq 5 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-        -v prod_${analysis} -n ${NPERJOB}
+        -v prod_${analysis} -n ${NPERJOB} --reconf "RECOILCALIB_POWHEGV2_5TeVPATCH : true"
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a MJ_Wmass/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_backgrounds_${sqrts}TeV_10243.list \

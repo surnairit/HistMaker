@@ -76,19 +76,19 @@ fi
 if [ $sqrts -eq 5 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [trig]"  -t MuonSF_trig -v prod_${analysis} -n ${NPERJOB}
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [trig] ; RECOILCALIB_POWHEGV2_5TeVPATCH : true"  -t MuonSF_trig -v prod_${analysis} -n ${NPERJOB}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [ttva]"    -t MuonSF_ttva -v prod_${analysis} -n ${NPERJOB}
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [ttva] ; RECOILCALIB_POWHEGV2_5TeVPATCH : true"    -t MuonSF_ttva -v prod_${analysis} -n ${NPERJOB}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [iso]"   -t MuonSF_iso -v prod_${analysis} -n ${NPERJOB}
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [iso] ; RECOILCALIB_POWHEGV2_5TeVPATCH : true"   -t MuonSF_iso -v prod_${analysis} -n ${NPERJOB}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [reco]"  -t MuonSF_reco -v prod_${analysis} -n ${NPERJOB}
+        -r "REWEIGHTERS : [SF] ; MUONSF_USR_DOSYS : [reco] ; RECOILCALIB_POWHEGV2_5TeVPATCH : true"  -t MuonSF_reco -v prod_${analysis} -n ${NPERJOB}
 fi
 
 
