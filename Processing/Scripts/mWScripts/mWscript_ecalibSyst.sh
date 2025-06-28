@@ -31,13 +31,13 @@ done
 if [ $sqrts -eq 5 ]; then
     # Nominal
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -r "ELECCALIB_USR_SYSVAR : Nominal" \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -r "ELECCALIB_USR_SYSVAR : Nominal ; RECOILCALIB_POWHEGV2_5TeVPATCH : true" \
         -t ElCalibVar -v prod_${analysis} -n ${NPERJOB} # sub 1/3
 
 
     # Nominal high mu should be without low mu calibration
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -r "ELECCALIB_USR : 0" -f NoCalib \
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -r "ELECCALIB_USR : 0 ; RECOILCALIB_POWHEGV2_5TeVPATCH : true" -f NoCalib \
         -t ElCalibVar -v prod_${analysis} -n ${NPERJOB} #sub 2/3
 
 
@@ -51,7 +51,7 @@ if [ $sqrts -eq 5 ]; then
     for ivar in ${varList[@]}; do 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
     -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-    -r "ELECCALIB_USR : 0 ; ELECPT_SYST_CP : ${ivar}" -f var_${ivar} \
+    -r "ELECCALIB_USR : 0 ; ELECPT_SYST_CP : ${ivar} ; RECOILCALIB_POWHEGV2_5TeVPATCH : true" -f var_${ivar} \
     -t ElCalibVar -v prod_${analysis}  -n ${NPERJOB} # sub 3/3
 
     done

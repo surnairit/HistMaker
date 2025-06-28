@@ -5,13 +5,13 @@
 # Adjust your configuration here
 
 # CME
-array_cme=(13)  #(5 13)
+array_cme=(5)  #(5 13)
 
 # Z decay channels
-array_process=(ee mumu) # (ee mumu)
+array_process=( mumu) # (ee mumu)
 
 # Path to your Z samples produced with HistMaker
-path=/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250510
+path=/eos/user/b/backes/W/5TeVPV1_prod_WmassAnalysis
 
 # List of Histograms which should be produced, choose from ("SETUE" "pTll" "mll" "uperp" "upar" "bias") 
 hlist=("SETUE" "pTll" "mll" "uperp" "upar" "bias") 

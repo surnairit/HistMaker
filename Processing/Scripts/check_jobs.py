@@ -16,10 +16,21 @@ def is_root_file_empty(file_path):
             ret = None
 
         # Check if the file is empty
-        if not root_file.GetListOfKeys():
-            ret = True
+        keyList = root_file.GetListOfKeys()
+        if not keyList:
+            ret = None
         else:
-            ret = False
+            # check if at least one event was processed in one of the cutflow histos
+            for key in keyList:
+                if not key.GetName().endswith("CutFlow"):
+                    continue
+                if not ROOT.gROOT.GetClass(key.GetClassName()).InheritsFrom('TH1'):
+                    continue
+                h = key.ReadObj()
+                if h.GetNbinsX() > 1 and h.GetBinContent(1) > 0:
+                    ret = False
+                    break
+            ret = True
     except Exception as e:
         # Handle the exception (e.g., print an error message)
         print(f"An error occurred while opening the file: {e}")
@@ -37,7 +48,12 @@ parser.add_argument('-cf', '--checkfiles', action='store_true', help='Check if o
 args = parser.parse_args()
 
 files = glob.glob('subm*.sh')
-fm = open("missing.txt", "w")
+filename_missing = "missing.txt"
+filename_empty = "empty.txt"
+fm = open(filename_missing, "w")
+fe = open(filename_empty, "w")
+nfile_missing = 0
+nfile_empty = 0
 
 for file in tqdm(files):
     with open(file) as f:
@@ -50,15 +66,25 @@ for file in tqdm(files):
         for line in f:
             for word in line.split():
                 if "OUTFILE=" in word:
-                    isok = True
+                    ismissing = False
+                    isempty = False
                     outname = word.replace("OUTFILE=", "").replace(";", "")
                     filename = dirname + outname
                     if not os.path.exists(filename):
-                        isok = False
+                        ismissing = True
                     elif args.checkfiles:
                         # also check if file is not empty, if we need to
                         r = is_root_file_empty(filename)
-                        if r is None or r:
-                            isok = False
-                    if not isok:
+                        if r is None:
+                            ismissing = True
+                        elif r is True:
+                            isempty = True
+                    if ismissing:
                         fm.write(filename + "\n")
+                        nfile_missing += 1
+                    elif isempty:
+                        fe.write(filename + "\n")
+                        nfile_empty += 1
+
+print(str(nfile_missing) + " files found missing. See full list in " + filename_missing)
+print(str(nfile_empty) + " files processed 0 event. See full list in " + filename_empty)

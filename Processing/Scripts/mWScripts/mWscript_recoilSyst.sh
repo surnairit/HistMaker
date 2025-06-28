@@ -41,7 +41,7 @@ fi
 if [ $sqrts -eq 5 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-        -r "RECOILCALIB_SYSVAR : NOMINAL ${BSRECONF}" -t RecoilVar${BSTAG} -v prod_${analysis} -n ${NPERJOB} # sub 1/2
+        -r "RECOILCALIB_SYSVAR : NOMINAL ${BSRECONF} ; RECOILCALIB_POWHEGV2_5TeVPATCH : true" -t RecoilVar${BSTAG} -v prod_${analysis} -n ${NPERJOB} # sub 1/2
 fi
 
 if [ $sqrts -eq 13 ]; then
@@ -78,7 +78,7 @@ tail -n +2 ${WZDIR}/Scripts/SystLists/recoil_sysnames.txt | while IFS= read -r l
         if [ $sqrts -eq 5 ]; then
             python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
                 -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list \
-                -r "RECOILCALIB_SYSVAR : ${name} ; RECOILCALIB_SYSBIN : ${ibin} ${BSRECONF}" -f var${name}bin${ibin} \
+                -r "RECOILCALIB_SYSVAR : ${name} ; RECOILCALIB_SYSBIN : ${ibin} ${BSRECONF} ; RECOILCALIB_POWHEGV2_5TeVPATCH : true" -f var${name}bin${ibin} \
                 -t RecoilVar${BSTAG} -v prod_${analysis}  -n ${NPERJOB} # sub 2/2
         fi
 

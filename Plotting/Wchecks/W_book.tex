@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{pgffor}
+\usepackage{geometry}
+
+\newgeometry{left=1cm, right=1cm, top=3cm, bottom=3cm} 
+
+
+\begin{document}
+
+
+\foreach \sqrts in {5} {
+
+
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.49\textwidth]{{\sqrts}TeV_Wminusenu_Plots/elPt_cut7.pdf}
+    % \includegraphics[width=0.49\linewidth]{{\sqrts}TeV_Wplusenu_Plots/elPt_cut7.pdf}
+    \includegraphics[width=0.49\linewidth]{{\sqrts}TeV_Wminusmunu_Plots/muPt_cut7.pdf}
+    \includegraphics[width=0.49\linewidth]{{\sqrts}TeV_Wplusmunu_Plots/muPt_cut7.pdf}
+    \caption{Plots of pTlepton at {\sqrts} TeV.}
+  \end{figure}
+
+}
+
+
+
+\foreach \var in {ET_UE, mT, uT} {
+  \foreach \sqrts in {5} {
+    \begin{figure}[htbp]
+      \centering
+      \includegraphics[width=0.49\textwidth]{{\sqrts}TeV_Wminusenu_Plots/\var_cut7.pdf}
+      % \includegraphics[width=0.49\linewidth]{{\sqrts}TeV_Wplusenu_Plots/\var_cut7.pdf}
+      \includegraphics[width=0.49\linewidth]{{\sqrts}TeV_Wminusmunu_Plots/\var_cut7.pdf}
+      \includegraphics[width=0.49\linewidth]{{\sqrts}TeV_Wplusmunu_Plots/\var_cut7.pdf}
+      \caption{Plots at {\sqrts} TeV}
+    \end{figure}
+  }
+}
+
+\end{document}

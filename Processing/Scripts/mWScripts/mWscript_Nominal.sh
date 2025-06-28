@@ -2,7 +2,7 @@
 
 sqrts=5
 analysis=WmassAnalysis
-channel=wminusmunu
+channel=wplusenu
 NPERJOB=5000000
 
 usage() {
@@ -36,7 +36,8 @@ if [ $sqrts -eq 5 ]; then
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data17_WZ_lowMu_${sqrts}TeV.list -v prod_${analysis} -n ${NPERJOB} 
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
-        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -v prod_${analysis}  -n ${NPERJOB} 
+        -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -v prod_${analysis}  -n ${NPERJOB} \
+        --reconf "RECOILCALIB_POWHEGV2_5TeVPATCH : true"
 
     python3 ${WZDIR}/Scripts/submit_jobs.py  -a ${analysis}/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_backgrounds_${sqrts}TeV_10243.list -v prod_${analysis}  -n ${NPERJOB} 

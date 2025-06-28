@@ -1,18 +1,34 @@
 
 # VERSIONS
 
-### TO DO for next version
+### for next version
 
-see #55
+Todo : see #60
+
+Merge request : !155
+
+### v20250628
+
+Histograms : 
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250628
+
+Updates : #57
+
+### v20250621
+
+Histograms : 
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250621
+
+Updates : #55
 
 ### v20250526
 
 Histograms : 
 /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250526
 
-Features : see #53
+Updates : see #53
 
-Nominal distrobutions only
+Nominal distributions only
 
 ### TO DO for next version
 
