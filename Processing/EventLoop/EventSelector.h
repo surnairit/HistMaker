@@ -112,6 +112,7 @@ class EventSelector : public Selector {
     string m_recoilCalibFileGenSys;
     string m_recoilCalibFileGenSys_AfterBurner;
     bool m_recoilCalibGenSys_AfterBurner;
+    bool m_recoilCalib_Powhegv2_5TeVPatch;
     ONNXWrapper* m_OnnxWrapperTool_ut;
     ONNXWrapper* m_OnnxWrapperTool_setue;
 

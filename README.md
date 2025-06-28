@@ -3,7 +3,16 @@
 
 ### for next version
 
-Todo : see #57
+Todo : see #60
+
+Merge request : !155
+
+### v20250628
+
+Histograms : 
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250628
+
+Updates : #57
 
 ### v20250621
 

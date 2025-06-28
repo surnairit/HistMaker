@@ -80,8 +80,9 @@ class RecoilCalibration {
 
     virtual void initialize(TString calibFile, TString chan,
                             bool altSET = false, TString abFile = "",
-                            bool doAfterBurneri = false,
-                            TString highpTfile = "", bool debug = false);
+                            bool doAfterBurner = false, TString highpTfile = "",
+                            bool doPowhegv2_5TeVPatch = false,
+                            bool debug = false);
     virtual void getCalibratedRecoil(
         TLorentzVector trueboson, double sumet, TLorentzVector& u,
         RecoilCalibration::SysVar var = RecoilCalibration::NOMINAL);
@@ -139,7 +140,7 @@ class RecoilCalibration {
     TFile* f_afterBurner;
 
     TProfile *hux, *huy;
-    TH2F *h, *hsys, *hNo1D, *hSetUt, *hSetUt_highUt;
+    TH2F *h, *hsys, *hNo1D, *hSetUt, *hSetUt_highUt, *hpatch;
     std::vector<TH2F*> hSetUt_highUt_uncUp,
         hSetUt_highUt_uncDn;  // histo for SET reweighting and related
                               // systematic
@@ -163,6 +164,7 @@ class RecoilCalibration {
         *p2_upar_data_stat1_down;  // histo for response correction
     float m_pi;
     bool altresol = false;
+    bool m_doPowhegv2_5TeVPatch = false;
     std::vector<TH1F*> resol_corr_1d,
         resol_var_1d;  // alternative calibration files
     int binSize;  // SET bin size is 20 (10)  GeV for 1 d hisros at 13 (5) TeV

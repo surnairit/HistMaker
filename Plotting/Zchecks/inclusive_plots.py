@@ -35,9 +35,6 @@ def sigma_plot (data, mc, xlabel, ylabel, sqrts, ymin, ymax, name, pt_bin=False)
     xmin, xmax = -2.5, 2.5
     if pt_bin:
         xmin, xmax = 0, 100
-
-    if xlabel == "#bar{E}_{T}^{Z} [GeV]":
-        xmin,xmax = 0,300
     
     number_of_bins = data.GetNbinsX()
 
@@ -130,9 +127,6 @@ def mean_plot (data, mc, xlabel, ylabel, sqrts, ymin, ymax, name, pt_bin=False):
     xmin, xmax = -2.5, 2.5
     if pt_bin:
         xmin, xmax = 0, 100
-
-    if xlabel == "#bar{E}_{T}^{Z} [GeV]":
-        xmin,xmax = 0,300
 
     number_of_bins = data.GetNbinsX()
     data_std = data.ProjectionX("data", 1, 1)
@@ -277,25 +271,6 @@ mean_plot (data_hist, mc_hist, "y^{Z}", "Mean^{RMS}(bias) [GeV]", sqrts, -3, 30,
 
 
 
-# =========================================================================================================================================================
-# SumET-UT Plots
-# =========================================================================================================================================================    
-
-
-data_hist = file_DATA.Get("Z"+ channel + "Selection/CHECKUperp_v_SETUE" + cut) 
-mc_hist = file_MC.Get("Z"+ channel + "Selection/CHECKUperp_v_SETUE" + cut) 
-
-mean_plot (data_hist, mc_hist, "#bar{E}_{T}^{Z} [GeV]", r"Mean^{RMS}(u_{#perp}  ) [GeV]",  sqrts, -3, 5, "Z_SumEt_uperp")
-sigma_plot (data_hist, mc_hist, "#bar{E}_{T}^{Z} [GeV]", r"#sigma^{RMS}(u_{#perp}  ) [GeV]",  sqrts, 0, 18, "Z_SumEt_uperp")
-
-
-data_hist = file_DATA.Get("Z"+ channel + "Selection/CHECKBias_v_SETUE" + cut) 
-mc_hist = file_MC.Get("Z"+ channel + "Selection/CHECKBias_v_SETUE" + cut) 
-
-mean_plot (data_hist, mc_hist, "#bar{E}_{T}^{Z} [GeV]", r"Mean^{RMS}(bias) [GeV]",  sqrts, -3, 30, "Z_SumEt_bias")
-sigma_plot (data_hist, mc_hist, "#bar{E}_{T}^{Z} [GeV]", r"#sigma^{RMS}(bias) [GeV]",  sqrts, 0, 18, "Z_SumEt_bias")
-
-
 
 
 
@@ -307,7 +282,7 @@ sigma_plot (data_hist, mc_hist, "#bar{E}_{T}^{Z} [GeV]", r"#sigma^{RMS}(bias) [G
 data_hist = file_DATA.Get("Z"+ channel + "Selection/CHECKSETUE_v_ZRap_Reco" + cut) 
 mc_hist = file_MC.Get("Z"+ channel + "Selection/CHECKSETUE_v_ZRap_Reco" + cut) 
 
-mean_plot (data_hist, mc_hist, "y^{Z} [GeV]", r"Mean^{RMS}(#Sigma #bar{E}_{T}^{Z,#mu#mu}) [GeV]",  sqrts, 0, 200, "Z_SumEt")
+mean_plot (data_hist, mc_hist, "y^{Z} [GeV]", r"Mean^{RMS}(#Sigma #bar{E}_{T}^{Z,#mu#mu}) [GeV]",  sqrts, 115, 145, "Z_SumEt")
 
 
 

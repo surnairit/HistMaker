@@ -25,10 +25,12 @@ RecoilCalibration::~RecoilCalibration() {}
 
 void RecoilCalibration::initialize(TString calibFile, TString chan, bool altSET,
                                    TString abFile, bool doAfterBurner,
-                                   TString highpTfile, bool debug) {
+                                   TString highpTfile,
+                                   bool doPowhegv2_5TeVPatch, bool debug) {
     m_doAfterBurner = doAfterBurner;
     m_chan = chan;
     m_DEBUG = debug;
+    m_doPowhegv2_5TeVPatch = doPowhegv2_5TeVPatch;
 
     std::cout << "Initialising  RecoilCalibration tool" << std::endl;
     std::cout << "Using calibration file " << calibFile
@@ -177,6 +179,7 @@ void RecoilCalibration::initialize(TString calibFile, TString chan, bool altSET,
 
     if (chan.Contains("Z")) {
         h = (TH2F*)calibfile->Get("hweightZ");
+        hpatch = (TH2F*)calibfile->Get("h_SumetPatch_Powhegv2_z_5TeV");
         hsys = (TH2F*)calibfile->Get("hweightClosureSysZ");
         hSetUt_highUt =
             (TH2F*)calibfile_alt->Get("h_SETWEIGHTPT_z")
@@ -198,6 +201,7 @@ void RecoilCalibration::initialize(TString calibFile, TString chan, bool altSET,
         }
     } else if (chan.Contains("Wplus")) {
         h = (TH2F*)calibfile->Get("hweightWp");
+        hpatch = (TH2F*)calibfile->Get("h_SumetPatch_Powhegv2_wplus_5TeV");
         hSetUt = (TH2F*)calibfile->Get("h_SETWEIGHTUT_wp");
         hSetUt_highUt = (TH2F*)calibfile_alt->Get("h_SETWEIGHTUT_wp")
                             ->Clone("hSetUt_highUt");
@@ -219,6 +223,7 @@ void RecoilCalibration::initialize(TString calibFile, TString chan, bool altSET,
         hsys = (TH2F*)calibfile->Get("hweightClosureSysWp");
     } else if (chan.Contains("Wminus")) {
         h = (TH2F*)calibfile->Get("hweightWm");
+        hpatch = (TH2F*)calibfile->Get("h_SumetPatch_Powhegv2_wminus_5TeV");
         hSetUt = (TH2F*)calibfile->Get("h_SETWEIGHTUT_wm");
         hSetUt_highUt = (TH2F*)calibfile_alt->Get("h_SETWEIGHTUT_wm")
                             ->Clone("hSetUt_highUt");
@@ -390,6 +395,7 @@ void RecoilCalibration::getSETWeight(double UtCalib, double truebosonPt,
                                      double sumet, float& weight,
                                      RecoilCalibration::SysVar var, bool do1D) {
     applySumetReweighting(UtCalib, truebosonPt, sumet, weight, var, do1D);
+    return;
 }
 
 void RecoilCalibration::getUtCorrWeight(double UtCalib, float& weight) {
@@ -418,9 +424,13 @@ void RecoilCalibration::applySumetReweighting(double ut_calib, double ptv,
     float w_1d = 1.;
     float w_smooth = 1.;
     float w_SetVsUt = 1.;
+    float w_patch5TeV = 1.;
     int nHist = (int)(np - 1) / 6;
     RecoilCalibration::getbinc(ptv / GeV, sumet / GeV, h,
                                weight);  // nominal weight
+    if (m_doPowhegv2_5TeVPatch) {
+        RecoilCalibration::getbinc(ptv / GeV, sumet / GeV, hpatch, w_patch5TeV);
+    }
     if (m_altSET && do1D) {
         RecoilCalibration::getbinc(ptv / GeV, sumet / GeV, hNo1D,
                                    weight);  // got 2D weight
@@ -507,6 +517,7 @@ void RecoilCalibration::applySumetReweighting(double ut_calib, double ptv,
     weight *= w_smooth;
     weight *= w_1d;
     weight *= w_SetVsUt;
+    weight *= w_patch5TeV;
     if (weight < 1e-5)
         weight = 1.;  // set lower limit to get reasonable weight
     else if (weight > 30)
