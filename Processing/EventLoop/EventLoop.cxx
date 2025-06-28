@@ -97,24 +97,24 @@ void EventLoop::Initialise(string configfile, string reconf, string confpath,
         if (361100 <= m_treeIn->mcChannelNumber &&
             m_treeIn->mcChannelNumber <= 361108) {  // Powheg
             m_isDYMC = true;
-	    if(361106 <= m_treeIn->mcChannelNumber) {
-	      m_isDYMC_NC = true;
-	    }
-	}
+            if (361106 <= m_treeIn->mcChannelNumber) {
+                m_isDYMC_NC = true;
+            }
+        }
         if (603391 <= m_treeIn->mcChannelNumber &&
             m_treeIn->mcChannelNumber <= 603401) {  // Powheg_v2
             m_isDYMC = true;
-	    if(603397 <= m_treeIn->mcChannelNumber) {
-	      m_isDYMC_NC = true;
-	    }
-	}
+            if (603397 <= m_treeIn->mcChannelNumber) {
+                m_isDYMC_NC = true;
+            }
+        }
         if (604348 <= m_treeIn->mcChannelNumber &&
             m_treeIn->mcChannelNumber <= 604356) {  // MiNNLOPS
             m_isDYMC = true;
-	    if(604354 <= m_treeIn->mcChannelNumber) {
-	      m_isDYMC_NC = true;
-	    }
-	}
+            if (604354 <= m_treeIn->mcChannelNumber) {
+                m_isDYMC_NC = true;
+            }
+        }
     }
 
     setupAnalyses();
@@ -231,10 +231,11 @@ void EventLoop::Process(long long int firstEvt, long long int lastEvt) {
             continue;
         }
 
-        if ((m_isDYMC    && m_treeIn->tlep_born_pt->size() < 1) ||
-	    (m_isDYMC_NC && m_treeIn->tlep_born_pt->size() < 2)) {
-  	    std::cout << "DYMC : " << m_isDYMC << " ; NC : " << m_isDYMC_NC << std::endl;
-	    std::cout << "Check nb. of Born charged leptons : "
+        if ((m_isDYMC && m_treeIn->tlep_born_pt->size() < 1) ||
+            (m_isDYMC_NC && m_treeIn->tlep_born_pt->size() < 2)) {
+            std::cout << "DYMC : " << m_isDYMC << " ; NC : " << m_isDYMC_NC
+                      << std::endl;
+            std::cout << "Check nb. of Born charged leptons : "
                       << m_treeIn->tlep_born_pt->size()
                       << " ; neutrinos : " << m_treeIn->tneutrino_pt->size()
                       << std::endl;
