@@ -76,7 +76,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             m_config->getStringParam("MUONCALIB_STYLE", scaleres_style_default);
 
         // sagitta corrections
-        cout << endl << "Initializing Muon Sagitta corrections" << endl;
+        cout << endl
+             << "Initializing Muon Sagitta corrections" << endl;
         m_sagcorr = new SagittaCorrection();
 
         m_muonSagittaBiasSysVar = SagittaCorrection::toEnum(
@@ -109,10 +110,14 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                  << m_histo_name_uncoffset << endl;
             cout << " sagitta correction style: " << m_CalibrationStyle_sagcorr
                  << endl;
-            cout << endl << " - apply on data : " << ondata << endl;
+            cout << endl
+                 << " - apply on data : " << ondata << endl;
             m_sagcorr->initialize(corrfile, m_histo_name_sagitta,
                                   m_histo_name_uncoffset,
                                   m_CalibrationStyle_sagcorr, ondata);
+        } else {
+            delete m_sagcorr;
+            m_sagcorr = NULL;
         }
 
         // weak modes
@@ -134,7 +139,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_userMuonCalib_scale_res =
             m_config->getIntParam("MUONCALIB_USR_SCALE_RES", 0);
         if (m_userMuonCalib_scale_res) {
-            cout << endl << "Initializing Muon momentum corrections" << endl;
+            cout << endl
+                 << "Initializing Muon momentum corrections" << endl;
             m_momcorr = new MomentumCorrection();
             string correctionFile_calib =
                 m_config->getStringParam("MUONCALIB_MOMCORR", momfile_default);
@@ -148,7 +154,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                 // get the suffix for systematics
                 string systsuffix =
                     m_config->getStringParam("MUONCALIB_SYST_SUFFIX", "");
-                cout << endl << " - correction file : " << corrfile << endl;
+                cout << endl
+                     << " - correction file : " << corrfile << endl;
                 cout << endl
                      << " - syst. suffix for histos : " << systsuffix << endl;
                 m_momcorr->initialize(corrfile,
@@ -285,37 +292,39 @@ bool MuonSelector::fillSelected() {
                 cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
                      << m_treeIn->EvtNumber << " before sagitta: pt " << pt
                      << " eta " << eta << " phi " << phi << endl;
-            if (m_muonSagittaBiasSysVar == SagittaCorrection::Nominal) {
-                // in principle a bit useless to
-                // separate Nominal from the rest
-                pt = m_sagcorr->getSagittaCorrection(pt, eta, phi, charge,
-                                                     m_isMC);
+            if (m_sagcorr) {
+                if (m_muonSagittaBiasSysVar == SagittaCorrection::Nominal) {
+                    // in principle a bit useless to
+                    // separate Nominal from the rest
+                    pt = m_sagcorr->getSagittaCorrection(pt, eta, phi, charge,
+                                                         m_isMC);
 
-            } else if (m_muonSagittaBiasSysVar > SagittaCorrection::Nominal &&
-                       m_muonSagittaBiasSysVar < SagittaCorrection::None) {
+                } else if (m_muonSagittaBiasSysVar > SagittaCorrection::Nominal &&
+                           m_muonSagittaBiasSysVar < SagittaCorrection::None) {
+                    if (print_debug)
+                        cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                             << m_treeIn->EvtNumber << " applying syst "
+                             << m_muonSagittaBiasSysVar << "muon eta =  " << eta
+                             << endl
+                             << "Nominal correction = "
+                             << m_sagcorr->getSagittaCorrection(pt, eta, phi,
+                                                                charge, m_isMC)
+                             << " -> pt after: " << pt << endl
+                             << endl;
+                    pt = m_sagcorr->getSagittaCorrection(
+                        pt, eta, phi, charge, m_isMC, m_muonSagittaBiasSysVar,
+                        m_muonSagittaBiasSysBinNb);
+                    if (print_debug)
+                        cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                             << m_treeIn->EvtNumber << " after syst: " << pt
+                             << endl;
+                }
                 if (print_debug)
                     cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
-                         << m_treeIn->EvtNumber << " applying syst "
-                         << m_muonSagittaBiasSysVar << "muon eta =  " << eta
-                         << endl
-                         << "Nominal correction = "
-                         << m_sagcorr->getSagittaCorrection(pt, eta, phi,
-                                                            charge, m_isMC)
-                         << " -> pt after: " << pt << endl
-                         << endl;
-                pt = m_sagcorr->getSagittaCorrection(
-                    pt, eta, phi, charge, m_isMC, m_muonSagittaBiasSysVar,
-                    m_muonSagittaBiasSysBinNb);
-                if (print_debug)
-                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
-                         << m_treeIn->EvtNumber << " after syst: " << pt
-                         << endl;
+                         << m_treeIn->EvtNumber << " after sagitta: pt " << pt
+                         << " eta " << eta << " phi " << phi
+                         << " (charge: " << charge << ")" << endl;
             }
-            if (print_debug)
-                cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
-                     << m_treeIn->EvtNumber << " after sagitta: pt " << pt
-                     << " eta " << eta << " phi " << phi
-                     << " (charge: " << charge << ")" << endl;
         }
 
         // weak mode
@@ -409,10 +418,10 @@ bool MuonSelector::fillSelected() {
         // isolation for MJ estimation 2/3
         // selObject sel = {(*it), charge, offlineWeight, offlineMCEff,
         // triggerWeight, triggerMCEff, triggerMatched, isIsolated, tlv };
-        selObject sel = {(*it),           charge,        offlineWeight,
-                         offlineMCEff,    triggerWeight, triggerMCEff,
-                         triggerMatched,  isIsolated,    ptcone20,
-                         ptvarcone20topT, topoetcone20,  tlv};
+        selObject sel = {(*it), charge, offlineWeight,
+                         offlineMCEff, triggerWeight, triggerMCEff,
+                         triggerMatched, isIsolated, ptcone20,
+                         ptvarcone20topT, topoetcone20, tlv};
         // end: isolation for MJ estimation
         selObjects.push_back(sel);
     }
