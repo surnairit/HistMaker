@@ -1027,7 +1027,10 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     if (m_treeOut->elcut_n >= 1 /*&& m_treeOut->mucut_n==0*/) {
 
         if (m_userElecSFs)
+        {
             weight_object = m_SF->WCalculateEl(&m_treeOut->elcut_tlv[0]);
+            weight_object *= m_SF->WCalculateEl_Extra_IsoUpar(m_treeOut->uParBoson);
+        }
         else
             weight_object = m_treeOut->elcut_offlineWeight[0] *
                             m_treeOut->elcut_triggerWeight[0];
@@ -1043,7 +1046,10 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     if (m_treeOut->mucut_n >= 1 /*&& m_treeOut->elcut_n==0*/) {
 
         if (m_userMuonSFs)
+        {
             weight_object = m_SF->WCalculateMu(&m_treeOut->mucut_tlv[0]);
+            weight_object *= m_SF->WCalculateMu_Extra_IsoUpar(m_treeOut->uParBoson);
+        }
         else
             weight_object = m_treeOut->mucut_offlineWeight[0] *
                             m_treeOut->mucut_triggerWeight[0];
@@ -1064,10 +1070,27 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
         {
             weight_object = m_SF->ZCalculateEl(&m_treeOut->elcut_tlv[0],
                                                &m_treeOut->elcut_tlv[1]);
+            double dphi = -99;
+            double dr = -99;
+            for (int i = 0; i < m_treeOut->elcut_n; i++) {
+                if ( !(m_treeOut->elcut_isIsolated[i] && m_treeOut->elcut_triggerMatched[i] && m_treeOut->elcut_TightID[i]) ) {
+                    dphi = TVector2::Phi_mpi_pi(m_treeOut->elcut_tlv[i].DeltaPhi(m_treeOut->ut_tlv));
+                    dr = m_treeOut->elcut_tlv[i].DeltaR(m_treeOut->ut_tlv);
+                    break;
+                }
+            }
+
             weight_object *= m_SF->ZCalculateEl_Extra_IsoUpar(
-                m_treeOut->uParBoson, 
-                m_treeOut->uParBoson
+                m_treeOut->elcut_isIsolated[0],
+                m_treeOut->elcut_isIsolated[1],
+                m_treeOut->uParBoson,
+                m_treeOut->uParBoson,
+                dphi,
+                dr
             );
+
+            // cout << "dphi = " << dphi << " dr = " << dr << " weight_object = "
+            //      << weight_object << endl;
         }
         else {
 
@@ -1091,9 +1114,22 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
         {
             weight_object = m_SF->ZCalculateMu(&m_treeOut->mucut_tlv[0],
                                                &m_treeOut->mucut_tlv[1]);
+            double dphi = -99;
+            double dr = -99;
+            for (int i = 0; i < m_treeOut->mucut_n; i++) {
+                if ( !(m_treeOut->mucut_isIsolated[i] && m_treeOut->mucut_triggerMatched[i] && m_treeOut->mucut_TightID[i]) ) {
+                    dphi = TVector2::Phi_mpi_pi(m_treeOut->mucut_tlv[i].DeltaPhi(m_treeOut->ut_tlv));
+                    dr = m_treeOut->mucut_tlv[i].DeltaR(m_treeOut->ut_tlv);
+                    break;
+                }
+            }
             weight_object *= m_SF->ZCalculateMu_Extra_IsoUpar(
+                m_treeOut->mucut_isIsolated[0],
+                m_treeOut->mucut_isIsolated[1],
                 m_treeOut->uParBoson, 
-                m_treeOut->uParBoson 
+                m_treeOut->uParBoson,
+                dphi,
+                dr
             );
         }
         else {

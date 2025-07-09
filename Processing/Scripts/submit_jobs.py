@@ -36,6 +36,7 @@ args_genconfig.add_argument("-t", "--vartag", type=str, default="Nominal", help=
 args_genconfig.add_argument("-o", "--output", type=str, default=output_default, help="place where to write files")
 args_genconfig.add_argument("-v", "--versiontag", type=str, default="", help="Version tag")
 args_genconfig.add_argument("-n", "--nEvtPerJob", type=int, default=2500000, help="Number of events processed per job")
+args_genconfig.add_argument("-l", "--eventfraction", type=float, default=1.0, help="Fraction of total events to be processed")
 args_genconfig.add_argument("-f", "--outsuff", type=str, default="", help="Suffix to be added to output files")
 args_genconfig.add_argument("-m", "--hmopts", type=str, default="", help="Additional arguments for HistMaker")
 args_genconfig.add_argument("-c",
@@ -172,7 +173,7 @@ if newscript:
             output = input.split('/')[-1].replace('.txt', '')
 
             # slice jobs
-            nevt = int(line[1])
+            nevt = int(int(line[1]) * args.eventfraction)
             first = 0
             idx = 0
             while first < nevt:
