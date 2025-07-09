@@ -469,19 +469,22 @@ void LocalSF::initialize_all() {
     correctionFile = m_config->getStringParam("ELECSF_USR_ISO_EXTRAUPAR", "");
     if (correctionFile != "") {
         cout << endl
-             << " - Iso Extra Upar : " << m_calibPath + m_calibTag + correctionFile
-             << endl;
-        TFile *sffile = TFile::Open(TString(m_calibPath + m_calibTag + correctionFile));
+             << " - Iso Extra Upar : "
+             << m_calibPath + m_calibTag + correctionFile << endl;
+        TFile *sffile =
+            TFile::Open(TString(m_calibPath + m_calibTag + correctionFile));
         sffiles.push_back(sffile);
         if (sffile == NULL) {
-            std::cout << "no correction file " << correctionFile << " found ! " << std::endl;
+            std::cout << "no correction file " << correctionFile << " found ! "
+                      << std::endl;
             exit(10);
         }
-                
+
         TString cfile = m_config->getStringParam("ELECSF_USR_ISO_EXTRAUPAR_WP");
         elisoextra_sf = (TH1F *)sffile->Get(cfile);
         if (elisoextra_sf == NULL) {
-            std::cout << "no correction file " << cfile << " found ! " << std::endl;
+            std::cout << "no correction file " << cfile << " found ! "
+                      << std::endl;
             exit(10);
         }
     }
@@ -525,12 +528,14 @@ void LocalSF::initialize_all() {
     correctionFile = m_config->getStringParam("MUONSF_USR_ISO_EXTRAUPAR", "");
     if (correctionFile != "") {
         cout << endl
-             << " - Iso Extra Upar : " << m_calibPath + m_calibTag + correctionFile
-             << endl;
-        TFile *sffile = TFile::Open(TString(m_calibPath + m_calibTag + correctionFile));
+             << " - Iso Extra Upar : "
+             << m_calibPath + m_calibTag + correctionFile << endl;
+        TFile *sffile =
+            TFile::Open(TString(m_calibPath + m_calibTag + correctionFile));
         sffiles.push_back(sffile);
         if (sffile == NULL) {
-            std::cout << "no correction file " << correctionFile << " found ! " << std::endl;
+            std::cout << "no correction file " << correctionFile << " found ! "
+                      << std::endl;
             exit(10);
         }
 
@@ -699,7 +704,8 @@ double LocalSF::WCalculateEl(TLorentzVector *el) {
 double LocalSF::WCalculateEl_Extra_IsoUpar(double upar) {
     double iso_sf = 1;
     if (elisoextra_sf) {
-        iso_sf = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar / 1000.));
+        iso_sf =
+            elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar / 1000.));
     }
     if (iso_sf > 0 && iso_sf < 2)
         return iso_sf;
@@ -723,7 +729,8 @@ double LocalSF::WCalculateMu(TLorentzVector *mu) {
 double LocalSF::WCalculateMu_Extra_IsoUpar(double upar) {
     double iso_sf = 1;
     if (muisoextra_sf) {
-        iso_sf = muisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar / 1000.));
+        iso_sf =
+            muisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar / 1000.));
     }
     if (iso_sf > 0 && iso_sf < 2)
         return iso_sf;
@@ -801,20 +808,26 @@ double LocalSF::ZCalculateMu(TLorentzVector *mu1, TLorentzVector *mu2) {
         return 1.;
 }
 
-double LocalSF::ZCalculateEl_Extra_IsoUpar(bool el1_isIsolated, bool el2_isIsolated, double upar1, double upar2, double dPhi, double dR) {
+double LocalSF::ZCalculateEl_Extra_IsoUpar(bool el1_isIsolated,
+                                           bool el2_isIsolated, double upar1,
+                                           double upar2, double dPhi,
+                                           double dR) {
     double iso_sf1 = 1., iso_sf2 = 1.;
     if (elisoextra_sf) {
-        if (el1_isIsolated && el2_isIsolated)
-        {
-            // iso_sf1 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar1 / 1000.));
-            // iso_sf1 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(dPhi));
+        if (el1_isIsolated && el2_isIsolated) {
+            // iso_sf1 =
+            // elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar1 /
+            // 1000.)); iso_sf1 =
+            // elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(dPhi));
             iso_sf1 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(dR));
         }
-        if (el2_isIsolated && upar2 > 1e19 && upar2 < 1e19)
-        {
-            iso_sf2 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar1 / 1000.));
-            iso_sf2 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(upar2 / 1000.));
-            iso_sf2 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(dPhi));
+        if (el2_isIsolated && upar2 > 1e19 && upar2 < 1e19) {
+            iso_sf2 = elisoextra_sf->GetBinContent(
+                elisoextra_sf->FindBin(upar1 / 1000.));
+            iso_sf2 = elisoextra_sf->GetBinContent(
+                elisoextra_sf->FindBin(upar2 / 1000.));
+            iso_sf2 =
+                elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(dPhi));
             iso_sf2 = elisoextra_sf->GetBinContent(elisoextra_sf->FindBin(dR));
         }
     }
@@ -825,25 +838,32 @@ double LocalSF::ZCalculateEl_Extra_IsoUpar(bool el1_isIsolated, bool el2_isIsola
         return 1.;
 }
 
-double LocalSF::ZCalculateMu_Extra_IsoUpar(bool mu1_isIsolated, bool mu2_isIsolated, double upar1, double upar2, double dPhi, double dR) {
+double LocalSF::ZCalculateMu_Extra_IsoUpar(bool mu1_isIsolated,
+                                           bool mu2_isIsolated, double upar1,
+                                           double upar2, double dPhi,
+                                           double dR) {
     double iso_sf1 = 1., iso_sf2 = 1.;
     if (muisoextra_sf) {
-        if (mu1_isIsolated && mu2_isIsolated)
-        {
-            // iso_sf1 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(upar1 / 1000.));
-            // iso_sf1 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(dPhi));
+        if (mu1_isIsolated && mu2_isIsolated) {
+            // iso_sf1 =
+            // muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(upar1 /
+            // 1000.)); iso_sf1 =
+            // muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(dPhi));
             iso_sf1 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(dR));
         }
-        if (mu2_isIsolated && upar2 > 1e19 && upar2 < 1e19)
-        {
-            iso_sf2 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(upar1 / 1000.));
-            iso_sf2 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(upar2 / 1000.));
-            iso_sf2 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(dPhi));
+        if (mu2_isIsolated && upar2 > 1e19 && upar2 < 1e19) {
+            iso_sf2 = muisoextra_sf->GetBinContent(
+                muisoextra_sf->FindBin(upar1 / 1000.));
+            iso_sf2 = muisoextra_sf->GetBinContent(
+                muisoextra_sf->FindBin(upar2 / 1000.));
+            iso_sf2 =
+                muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(dPhi));
             iso_sf2 = muisoextra_sf->GetBinContent(muisoextra_sf->FindBin(dR));
         }
     }
     const double sf = iso_sf1 * iso_sf2;
-    // cout << "ZCalculateMu_Extra_IsoUpar: sf = " << sf << " with upar = " << upar1/1000. << endl;
+    // cout << "ZCalculateMu_Extra_IsoUpar: sf = " << sf << " with upar = " <<
+    // upar1/1000. << endl;
     if (sf > 0 && sf < 2)
         return sf;
     else

@@ -364,7 +364,7 @@ else:
 if args.batch == "HTCondor":
     # the submission file
     jobdict = {
-        "JobBatchName": args.versiontag+"_"+mainconfig_nopath,
+        "JobBatchName": args.versiontag + "_" + mainconfig_nopath,
         "executable": scriptname,
         "arguments": "$(ProcId) %s" % tarfilename,
         "output": "condor/$(ClusterId).$(ProcId).out",

@@ -38,8 +38,12 @@ class LocalSF {
     double WCalculateMu_Extra_IsoUpar(double upar);
     double ZCalculateEl(TLorentzVector *lep1, TLorentzVector *lep2);
     double ZCalculateMu(TLorentzVector *lep1, TLorentzVector *lep2);
-    double ZCalculateEl_Extra_IsoUpar(bool el1_isIsolated, bool el2_isIsolated, double upar1, double upar2, double dPhi, double dR);
-    double ZCalculateMu_Extra_IsoUpar(bool mu1_isIsolated, bool mu2_isIsolated, double upar1, double upar2, double dPhi, double dR);
+    double ZCalculateEl_Extra_IsoUpar(bool el1_isIsolated, bool el2_isIsolated,
+                                      double upar1, double upar2, double dPhi,
+                                      double dR);
+    double ZCalculateMu_Extra_IsoUpar(bool mu1_isIsolated, bool mu2_isIsolated,
+                                      double upar1, double upar2, double dPhi,
+                                      double dR);
     void applyLocalSF(std::vector<TLorentzVector> *recoleps, double &weight,
                       bool isel);
 
