@@ -1,7 +1,0 @@
-Event:
-- ["muEtaT; #eta_{e}"      , " (mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "mucut_tlv.Eta()", 100, -3, 3 ]
-- ["muEtaP; #eta_{e}"      , "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "mucut_tlv.Eta()", 100, -3, 3 ]
-- ["muPtT; p_{T}^{e} [MeV]", " (mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "mucut_tlv.Pt()/1000.", 100, 0, 100 ]
-- ["muPtP; p_{T}^{e} [MeV]", "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "mucut_tlv.Pt()/1000.", 100, 0, 100 ]
-- ["muPhiT; #phi_{e}"      , " (mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "mucut_tlv.Phi()", 70, -3.5, 3.5 ]
-- ["muPhiP; #phi_{e}"      , "!(mucut_triggerMatched==1&&mucut_isIsolated==1&&mucut_TightID==1)", "mucut_tlv.Phi()", 70, -3.5, 3.5 ]
