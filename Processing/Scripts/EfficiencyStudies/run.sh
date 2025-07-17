@@ -58,16 +58,30 @@ function submit_jobs {
     SUBMIT_SCRIPT=${WZDIR}/Scripts/submit_jobs.py
     local config_file=$1
     local input_list=$2
+    local reconf=$3
 
-    command="""
-    python3 ${SUBMIT_SCRIPT} \
-        -a ${config_file} \
-        -s ${input_list} \
-        -v ${JOB_NAME} \
-        -n ${NPERJOB} \
-        -o ${WORKDIR} \
-        --eventfraction ${EVENTFRACTION} \
-    """
+    if [ -z "$RECONF" ]; then
+        command="""
+        python3 ${SUBMIT_SCRIPT} \
+            -a ${config_file} \
+            -s ${input_list} \
+            -v ${JOB_NAME} \
+            -n ${NPERJOB} \
+            -o ${WORKDIR} \
+            --eventfraction ${EVENTFRACTION} \
+        """
+    else
+        command="""
+        python3 ${SUBMIT_SCRIPT} \
+            -a ${config_file} \
+            -s ${input_list} \
+            -v ${JOB_NAME} \
+            -n ${NPERJOB} \
+            -o ${WORKDIR} \
+            --eventfraction ${EVENTFRACTION} \
+            --reconf "RECOILCALIB_POWHEGV2_5TeVPATCH : true"
+        """
+    fi
 
     echo -e "\n\nSubmitting jobs with the following configuration:"
     echo "Config file: ${config_file}"
@@ -81,13 +95,20 @@ function submit_jobs {
 function run_locally {
     CONFIG=$1
     INPUT_LIST=$2
+    RECONF=$3
+    echo $RECONF
 
     echo "Run locally with config: $(basename "${CONFIG%.*}") and input list: $(basename "${INPUT_LIST%.*}")"
     while read -r FILEPATH EVENTCOUNT; do
         OUTFILE="$WORKDIR/samples/$(basename "${CONFIG%.*}")/$(basename "${FILEPATH%.*}").root"
         mkdir -p "$(dirname "$OUTFILE")"
         NLAST=$(awk -v n="$EVENTCOUNT" -v f="$EVENTFRACTION" 'BEGIN { printf "%d", n * f }')
-        HistMaker --config ${CONFIG} --inputs ${WZDIR}/Inputs/${FILEPATH} --outfile "$OUTFILE" --first 0 --last $NLAST >> run_local.log 2>&1
+        # If reconf not empty, add it to the command
+        if [ -z "$RECONF" ]; then
+            HistMaker --config ${CONFIG} --inputs ${WZDIR}/Inputs/${FILEPATH} --outfile "$OUTFILE" --first 0 --last $NLAST #>> run_local.log 2>&1
+        else
+            HistMaker --config ${CONFIG} --inputs ${WZDIR}/Inputs/${FILEPATH} --outfile "$OUTFILE" --first 0 --last $NLAST --reconf "RECOILCALIB_POWHEGV2_5TeVPATCH : true" #>> run_local.log 2>&1
+        fi
     done < "$INPUT_LIST"
 }
 
@@ -119,13 +140,13 @@ if [ -z "${RUN_LOCAL}" ]; then
         submit_jobs "EfficiencyStudies/Configs/zee_MC_Y17_13TeV.config" "${INPUT_DIR}/zee_powheg_backgrounds_13TeV_10244.list"
         submit_jobs "EfficiencyStudies/Configs/zee_MC_Y18_13TeV.config" "${INPUT_DIR}/zee_powheg_backgrounds_13TeV_11165.list"
     elif [ "${sqrts}" -eq 5 ] && [ "${lepton}" == "muon" ]; then
-        submit_jobs "EfficiencyStudies/Configs/zmumu_DATA_5TeV.config" "${INPUT_DIR}/data17_WZ_lowMu_5TeV.list"
-        submit_jobs "EfficiencyStudies/Configs/zmumu_MC_5TeV.config" "${INPUT_DIR}/zmumu_powheg_signal_5TeV_10243.list"
-        submit_jobs "EfficiencyStudies/Configs/zmumu_MC_5TeV.config" "${INPUT_DIR}/zmumu_powheg_backgrounds_5TeV_10243.list"
+        submit_jobs "EfficiencyStudies/Configs/zmumu_DATA_5TeV.config" "${INPUT_DIR}/data17_WZ_lowMu_5TeV.list" "reconf"
+        submit_jobs "EfficiencyStudies/Configs/zmumu_MC_5TeV.config" "${INPUT_DIR}/zmumu_powheg_signal_5TeV_10243.list" "reconf"
+        submit_jobs "EfficiencyStudies/Configs/zmumu_MC_5TeV.config" "${INPUT_DIR}/zmumu_powheg_backgrounds_5TeV_10243.list" "reconf"
     elif [ "${sqrts}" -eq 5 ] && [ "${lepton}" == "electron" ]; then
-        submit_jobs "EfficiencyStudies/Configs/zee_DATA_5TeV.config" "${INPUT_DIR}/data17_WZ_lowMu_5TeV.list"
-        submit_jobs "EfficiencyStudies/Configs/zee_MC_5TeV.config" "${INPUT_DIR}/zee_powheg_signal_5TeV_10243.list"
-        submit_jobs "EfficiencyStudies/Configs/zee_MC_5TeV.config" "${INPUT_DIR}/zee_powheg_backgrounds_5TeV_10243.list"
+        submit_jobs "EfficiencyStudies/Configs/zee_DATA_5TeV.config" "${INPUT_DIR}/data17_WZ_lowMu_5TeV.list" "reconf"
+        submit_jobs "EfficiencyStudies/Configs/zee_MC_5TeV.config" "${INPUT_DIR}/zee_powheg_signal_5TeV_10243.list" "reconf"
+        submit_jobs "EfficiencyStudies/Configs/zee_MC_5TeV.config" "${INPUT_DIR}/zee_powheg_backgrounds_5TeV_10243.list" "reconf"
     fi
 else
     echo "Running in local mode..."
@@ -150,16 +171,16 @@ else
         run_hadd "${WORKDIR}/zee_DATA_13TeV.root" ${WORKDIR}/samples/zee_DATA_13TeV/*.root
         run_hadd "${WORKDIR}/zee_MC_13TeV.root" ${WORKDIR}/samples/zee_MC_Y17_13TeV/*.root ${WORKDIR}/samples/zee_MC_Y18_13TeV/*.root
     elif [ "${sqrts}" -eq 5 ] && [ "${lepton}" == "muon" ]; then
-        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zmumu_DATA_5TeV.config" "${INPUT_DIR}/data17_WZ_lowMu_5TeV.list"
-        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zmumu_MC_5TeV.config" "${INPUT_DIR}/zmumu_powheg_signal_5TeV_10243.list"
-        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zmumu_MC_5TeV.config" "${INPUT_DIR}/zmumu_powheg_backgrounds_5TeV_10243.list"
+        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zmumu_DATA_5TeV.config" "${INPUT_DIR}/data17_WZ_lowMu_5TeV.list" "reconf"
+        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zmumu_MC_5TeV.config" "${INPUT_DIR}/zmumu_powheg_signal_5TeV_10243.list" "reconf"
+        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zmumu_MC_5TeV.config" "${INPUT_DIR}/zmumu_powheg_backgrounds_5TeV_10243.list" "reconf"
         # wait
         run_hadd "${WORKDIR}/zmumu_DATA_5TeV.root" ${WORKDIR}/samples/zmumu_DATA_5TeV/*.root
         run_hadd "${WORKDIR}/zmumu_MC_5TeV.root" ${WORKDIR}/samples/zmumu_MC_5TeV/*.root
     elif [ "${sqrts}" -eq 5 ] && [ "${lepton}" == "electron" ]; then
-        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zee_DATA_5TeV.config" "${INPUT_DIR}/data17_WZ_lowMu_5TeV.list"
-        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zee_MC_5TeV.config" "${INPUT_DIR}/zee_powheg_signal_5TeV_10243.list"
-        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zee_MC_5TeV.config" "${INPUT_DIR}/zee_powheg_backgrounds_5TeV_10243.list"
+        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zee_DATA_5TeV.config" "${INPUT_DIR}/data17_WZ_lowMu_5TeV.list" "reconf"
+        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zee_MC_5TeV.config" "${INPUT_DIR}/zee_powheg_signal_5TeV_10243.list" "reconf"
+        run_locally "${CONF_DIR}/EfficiencyStudies/Configs/zee_MC_5TeV.config" "${INPUT_DIR}/zee_powheg_backgrounds_5TeV_10243.list" "reconf"
         # wait
         run_hadd "${WORKDIR}/zee_DATA_5TeV.root" ${WORKDIR}/samples/zee_DATA_5TeV/*.root 
         run_hadd "${WORKDIR}/zee_MC_5TeV.root" ${WORKDIR}/samples/zee_MC_5TeV/*.root
