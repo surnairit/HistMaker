@@ -1,0 +1,2 @@
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/59/42/mc16_13TeV.603395.PhPy8EG_AZNLO_Wminusmunu_v2.e8552_s3126_r10244_p3665_December2024_3.root
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/fe/10/mc16_13TeV.603395.PhPy8EG_AZNLO_Wminusmunu_v2.e8552_s3126_r10244_p3665_December2024_5.root
