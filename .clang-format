@@ -9,3 +9,6 @@ AllowShortIfStatementsOnASingleLine: false
 AllowShortLoopsOnASingleLine: false
 KeepEmptyLinesAtTheStartOfBlocks: true
 IndentWidth: 4
+
+# no max line with
+ColumnLimit: 0

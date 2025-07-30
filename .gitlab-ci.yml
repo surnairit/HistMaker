@@ -17,13 +17,13 @@ workflow:
       when: never
     - if: $CI_COMMIT_TAG
     - if: $CI_COMMIT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   
 format_code:
  stage: format_code
  image: gitlab-registry.cern.ch/xampp/atlas-code-format
  variables: {
      yapf_dirs: 'Plotting_Z Processing Scripts',  # yapf-format python files
-     clang_dirs: 'Processing',                    # clang-format headers and source files
      GIT_SUBMODULE_STRATEGY: none                 # do no try to format code in submodules
  }
  before_script:
@@ -36,6 +36,22 @@ format_code:
    - for file in `git status | grep modified | awk -F ':' '{print $2}'`; do git checkout --force $file; done # clean the weird checkout mess with LFS files
    - git status
  script:
+    - env
+    - if [ -z $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME ]; then exit 0; fi 
+    - if [ -z $CI_MERGE_REQUEST_TARGET_BRANCH_NAME ]; then exit 0; fi
+    - git fetch origin $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+    - git fetch origin $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+    - export clang_files=`git diff --name-only origin/$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME`
+    - |
+      filtered_strings=()
+      for str in $clang_files; do
+        if [[ $str == Processing/* ]]; then
+          filtered_strings+=("$str")
+        fi
+      done
+      result="${filtered_strings[*]}"
+      export clang_files="$result"
+    - echo $clang_files
     - /scripts/format_code
  rules:
    - if: $CI_COMMIT_AUTHOR == "$CERN_USER" # do not try to format_code if CI just pushed a commit
