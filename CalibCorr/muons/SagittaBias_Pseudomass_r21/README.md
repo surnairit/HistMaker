@@ -25,7 +25,7 @@ UPDATE, JULY 31, 2025
 
 delta_s previously calculated in the range 60<psm<120 GeV, which appeared to narrow.
 Exercise now repeated with 40-180 (default), 55-140, 65-115.
-Files contain both withD0 and withoutD0 versions, and are stored under withD0. withD0 should be used.
+Files now contain both withD0 and withoutD0 histograms, and are stored under withD0. withD0 histograms should be used.
 
 Updated config for CB:
 
