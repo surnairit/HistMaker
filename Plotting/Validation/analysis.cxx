@@ -31,11 +31,11 @@ void plots(vector<string> vfiles, vector<string> titles, vector<PlotVar> plotvar
       vhist[j]->Rebin(plotvars[i].m_rebin);
     }
 
-    ph.norm=true;
+    ph.norm=false;
     ph.ratio=false;
     ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax,               -999,               -999, outdir);
 
-    ph.norm=true;
+    ph.norm=false;
     ph.ratio=true;
     ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax, plotvars[i].m_ymin, plotvars[i].m_ymax, outdir);
 

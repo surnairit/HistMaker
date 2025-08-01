@@ -6,23 +6,19 @@ array_cme=(5 13)        # Options: 5 13
 # W channels
 array_wchannel=(minusmunu plusmunu minusenu plusenu)          # Options: minusmunu plusmunu minusenu plusenu
 
-# Path to your W samples produced with HistMaker
+# Path to your W samples produced with HistMaker Make sure that the folder PDFVar is accessible
 path=/eos/user/b/backes/W/v20250621_prod_WmassAnalysis/
 
 # Full PTYM list
 array_ptym_5=(NoQCD OldQCD DYTURBO_NNLL_CT18NNLO_5TeV_g1_0.5_as_0118 DYTURBO_NNLL_NNPDF40_5TeV_g1_0.5_as_01180 DYTURBO_NNLL_CT18NNLO_5TeV_g1_0.3_as_0118)
 array_ptym_13=(NoQCD OldQCD DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0118 DYTURBO_NNLL_NNPDF40_13TeV_g1_0.5_as_01180 DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.3_as_0118)
 
-# Which ptym to plot
+# Which ptym to plot. Possible indices with the array_ptyms above: (0,1,2,3,4). You cannot choose more than 3.
 indices=(2 3 4)
 
 
 for sqrts in ${array_cme[*]}
 do
-    
-    
-
-
 
     #====================================================================================================================================================================================================================
     # W
@@ -72,15 +68,7 @@ do
 done
 
 
-
-
-
-
-
-
-
-
-
+# Keep this maybe for later
 
 
 

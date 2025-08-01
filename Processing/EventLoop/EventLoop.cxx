@@ -58,7 +58,7 @@ void EventLoop::Initialise(string configfile, string reconf, string confpath,
 
     m_isMC = isMC;
     m_sqrts = sqrts;
-    m_isSherpaMC = m_isDYMC = m_isDYMC_NC = false;
+    m_isSherpaMC = m_isDYMC = m_isDYMC_NC = m_isPowheg = m_isMiNNLOPS = false;
     m_year = year;
 
     // this is needed because we want the names of variations from the input
@@ -96,6 +96,7 @@ void EventLoop::Initialise(string configfile, string reconf, string confpath,
 
         if (361100 <= m_treeIn->mcChannelNumber &&
             m_treeIn->mcChannelNumber <= 361108) {  // Powheg
+            m_isPowheg = true;
             m_isDYMC = true;
             if (361106 <= m_treeIn->mcChannelNumber) {
                 m_isDYMC_NC = true;
@@ -103,6 +104,7 @@ void EventLoop::Initialise(string configfile, string reconf, string confpath,
         }
         if (603391 <= m_treeIn->mcChannelNumber &&
             m_treeIn->mcChannelNumber <= 603401) {  // Powheg_v2
+            m_isPowheg = true;
             m_isDYMC = true;
             if (603397 <= m_treeIn->mcChannelNumber) {
                 m_isDYMC_NC = true;
@@ -110,6 +112,7 @@ void EventLoop::Initialise(string configfile, string reconf, string confpath,
         }
         if (604348 <= m_treeIn->mcChannelNumber &&
             m_treeIn->mcChannelNumber <= 604356) {  // MiNNLOPS
+            m_isMiNNLOPS = true;
             m_isDYMC = true;
             if (604354 <= m_treeIn->mcChannelNumber) {
                 m_isDYMC_NC = true;
@@ -139,6 +142,14 @@ void EventLoop::Finalise(string outfile) {
             m_intLumi * (1. + m_lumiSyst) * m_mc_xsacc * 1.e3 / m_init_sow;
         norm_lumDn =
             m_intLumi * (1. - m_lumiSyst) * m_mc_xsacc * 1.e3 / m_init_sow;
+        if (m_isMiNNLOPS) {  // special treatment here : MiNNLOPS weights are
+                             // proportional to the cross section and fluctuate
+            norm /= m_mc_xsacc;
+            norm_xsUp /= m_mc_xsacc;
+            norm_xsDn /= m_mc_xsacc;
+            norm_lumUp /= m_mc_xsacc;
+            norm_lumDn /= m_mc_xsacc;
+        }
     }
 
     std::cout << std::endl << "Histogram normalization : " << std::endl;

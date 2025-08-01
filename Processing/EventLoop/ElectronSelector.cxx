@@ -55,10 +55,28 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
                                   MomentumCorrection::DataRel,
                                   MomentumCorrection::Calo, m_isMC);
         }
+        if (m_config->getIntParam("ELECCALIB_USR_ONLYMCandNominal", 0)) {
+            m_elecCalibSysVar = MomentumCorrection::toEnum("Nominal");
+            m_elecCalibSysBinNb = -1;
+            cout << " Electron Calibration : Forcing to use ONLY for MC "
+                    "Nominal User-calibrated pT"
+                 << endl;
 
-        m_elecCalibSysVar = MomentumCorrection::toEnum(
-            m_config->getStringParam("ELECCALIB_USR_SYSVAR", "Nominal"));
-        m_elecCalibSysBinNb = m_config->getIntParam("ELECCALIB_USR_SYSBIN", -1);
+            if (m_config->getStringParam("ELECCALIB_USR_SYSVAR", "Nominal") !=
+                "Nominal") {
+                cout << "Warning: ELECCALIB_USR_SYSVAR is set to "
+                     << m_config->getStringParam("ELECCALIB_USR_SYSVAR",
+                                                 "Nominal")
+                     << ", but ELECCALIB_USR_ONLYMCandNominal is set to 1. "
+                        "Forcing to use ONLY Nominal User-calibrated pT"
+                     << endl;
+            }
+        } else {
+            m_elecCalibSysVar = MomentumCorrection::toEnum(
+                m_config->getStringParam("ELECCALIB_USR_SYSVAR", "Nominal"));
+            m_elecCalibSysBinNb =
+                m_config->getIntParam("ELECCALIB_USR_SYSBIN", -1);
+        }
     }
 
     // ... default electron quality cuts (updated during first call to
@@ -91,6 +109,18 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
     // ... spam
 
     m_DEBUG = abs(m_config->getIntParam("DEBUGELEC", 0));
+
+    // ... charge flip
+
+    m_chargeFlip = m_config->getIntParam("CHARGEFLIP", 0);
+
+    if (m_chargeFlip && m_isMC) {
+        string ChargeCorrectionFile =
+            m_calibPath + m_calibTag +
+            m_config->getStringParam("CHARGEFLIPFILE", "");
+        // m_ChargeFlipTool = new ChargeFlip();
+        m_ChargeFlipTool.initialize(ChargeCorrectionFile);
+    }
 }
 
 bool ElectronSelector::fillSelected() {
@@ -147,26 +177,41 @@ bool ElectronSelector::fillSelected() {
                 cout << "User-calibrated pT:" << endl;
 
             if (!m_isMC && m_elecCalibSysVar == MomentumCorrection::Nominal) {
+                // Data
+                if (print_debug)
+                    cout << "Data1 " << (*m_treeIn->el_uncalib_pt)[*it] << "  "
+                         << pt << " " << m_elecCalibSysVar << " "
+                         << m_elecCalibSysBinNb << endl;
 
-                //	cout << "Data1 "<< (*m_treeIn->el_uncalib_pt)[*it] << "
-                //" << pt << " " << m_elecCalibSysVar << " " <<
-                // m_elecCalibSysBinNb << endl;
-
-                pt = m_momcorr->getScaleCorrection(
-                    (*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it]);
-
-                //	cout << "Data2 "<< (*m_treeIn->el_uncalib_pt)[*it] << "
-                //" << pt << " " << m_elecCalibSysVar << " " <<
-                // m_elecCalibSysBinNb << endl;
+                if (m_config->getIntParam("ELECCALIB_USR_ONLYMCandNominal",
+                                          0)) {
+                    if (print_debug)
+                        cout << "Forcing to use Nominal CP-calibrated pT Data"
+                             << endl;
+                    pt = (*m_treeIn->el_pt)[*it];
+                    // Be careful, this is not a bug! if
+                    // ELECCALIB_USR_ONLYMCandNominal is set to 1, we force
+                    // the use of the CP calibrated ET for Data.
+                } else {
+                    pt = m_momcorr->getScaleCorrection(
+                        (*m_treeIn->el_uncalib_pt)[*it],
+                        (*m_treeIn->el_eta)[*it]);
+                }
+                if (print_debug)
+                    cout << "Data2 " << (*m_treeIn->el_uncalib_pt)[*it]
+                         << " -> " << pt << " " << m_elecCalibSysVar << " "
+                         << m_elecCalibSysBinNb << endl;
 
             } else if (m_isMC) {
 
-                //	cout << "MC1 "<< (*m_treeIn->el_uncalib_pt)[*it] << " "
-                //<< pt << " " << m_elecCalibSysVar << " " <<
-                // m_elecCalibSysBinNb << " "  << selObjects.size() << endl;
+                if (print_debug)
+                    cout << "MC1 " << (*m_treeIn->el_uncalib_pt)[*it] << " "
+                         << pt << " " << m_elecCalibSysVar << " "
+                         << m_elecCalibSysBinNb << " " << selObjects.size()
+                         << endl;
 
-                // when seed=-1, seed increments normally in m_momcorr. Reseed
-                // every 1000th electron.
+                // when seed=-1, seed increments normally in m_momcorr.
+                // Reseed every 1000th electron.
                 int seed = -1;
                 if (m_eleccounter % 1000 == 0)
                     seed = ULong_t(m_treeIn->EvtNumber) +
@@ -177,19 +222,23 @@ bool ElectronSelector::fillSelected() {
                     (*m_treeIn->el_uncalib_pt)[*it], (*m_treeIn->el_eta)[*it],
                     m_elecCalibSysVar, m_elecCalibSysBinNb, seed);
 
-                //	cout << "MC2 - after resol " <<
-                //(*m_treeIn->el_uncalib_pt)[*it] << " -> " << pt << endl;
+                if (print_debug)
+                    cout << "MC2 - after resol "
+                         << (*m_treeIn->el_uncalib_pt)[*it] << " -> " << pt
+                         << endl;
 
                 if (m_elecCalibSysVar > MomentumCorrection::Nominal &&
                     m_elecCalibSysVar < MomentumCorrection::aUp) {
-                    //	  cout << "applying syst " << m_elecCalibSysVar << " ->
-                    //" << pt << endl;
+                    if (print_debug)
+                        cout << "applying syst " << m_elecCalibSysVar << " -> "
+                             << pt << endl;
                     pt = m_momcorr->getScaleCorrection(
                         pt, (*m_treeIn->el_eta)[*it], m_elecCalibSysVar,
                         m_elecCalibSysBinNb);
                 }
 
-                //	cout << "after syst " << pt << endl;
+                if (print_debug)
+                    cout << "after syst " << pt << endl;
             }
         }
 
@@ -212,6 +261,27 @@ bool ElectronSelector::fillSelected() {
         double ptvarcone20topT =
             ((*m_treeIn->el_isolation)[*it])["ptvarcone20"] / pt;
         // end: isolation for MJ estimation
+
+        // Charge Flips for electrons
+
+        if (m_chargeFlip && m_isMC && m_treeIn->tlep_bare_pdgId->size() > 0) {
+
+            // match truth and reco lepton PDGID
+            int pdgID = TLVUtils::getMatchedTruthPDGID(
+                m_treeIn->tlep_bare_pt, m_treeIn->tlep_bare_eta,
+                m_treeIn->tlep_bare_phi, m_treeIn->tlep_bare_pdgId,
+                (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it]);
+
+            // flip charge according to the scale factors
+            if (abs(pdgID) == 11) {
+                bool charge_Flip_bool = m_ChargeFlipTool.GetChargeFlipBool(
+                    pt, (*m_treeIn->el_eta)[*it], pdgID * charge > 0);
+                if (charge_Flip_bool)
+                    charge *= -1;
+            }
+        }
+
+        // end: charge flips
 
         TLorentzVector tlv;
         tlv.SetPtEtaPhiM(pt, (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it],

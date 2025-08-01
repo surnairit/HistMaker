@@ -80,7 +80,7 @@ case $var in
     PDFVar)
 	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*_var_NoQCD.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
 	echo OldQCD `find $HISTDIR/histograms/$dir/$chan/$var/*_var_OldQCD.root | grep \/ || echo "Not Found"` > tmp_oldqcd.txt
-	for aaa in `cat $WZDIR/Scripts/SystLists/qcd_sysnames.txt`; do
+	for aaa in `cat $WZDIR/Scripts/SystLists/qcd_sysnames_${sqrts}.txt`; do
 	    bbb=`find $HISTDIR/histograms/$dir/$chan/$var/*${aaa}.root | grep \/ || echo "Missing"`
 	    echo $aaa $bbb >> tmp_qcdvariations.txt
 	done

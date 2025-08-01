@@ -70,7 +70,7 @@ class EventLoop {
 
     // data type, energy, ...
     bool m_isMC;
-    bool m_isSherpaMC, m_isDYMC, m_isDYMC_NC;
+    bool m_isSherpaMC, m_isDYMC, m_isDYMC_NC, m_isPowheg, m_isMiNNLOPS;
     double m_sqrts;
     int m_year;
 
