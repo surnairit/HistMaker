@@ -303,6 +303,39 @@ std::optional<TLorentzVector> getMatchedTruthTLV(
     }
 }
 
+int getMatchedTruthPDGID(const std::vector<float> *tlep_pt,
+                         const std::vector<float> *tlep_eta,
+                         const std::vector<float> *tlep_phi,
+                         const std::vector<int> *tlep_pdgId,
+                         const float &rec_eta, const float &rec_phi,
+                         float maxDR) {
+    // check that all vectors are of the same size
+    if (!tlep_pt || !tlep_eta || !tlep_phi || !tlep_pdgId ||
+        tlep_pt->size() != tlep_eta->size() ||
+        tlep_pt->size() != tlep_phi->size())  //||
+        return {};
+
+    float minDR = 999.;
+    int i_minDR = -1;
+    for (unsigned int i = 0; i < tlep_pt->size(); i++) {
+        float dr2 = deltaR2(rec_eta, rec_phi, tlep_eta->at(i), tlep_phi->at(i));
+        if (dr2 < minDR) {
+            i_minDR = i;
+            minDR = dr2;
+        }
+    }
+
+    minDR = sqrt(minDR);
+    if (i_minDR >= 0 && minDR < maxDR) {
+        TLorentzVector tlv_truth;
+        int i = i_minDR;
+        int pdgID = tlep_pdgId->at(i);
+        return pdgID;
+    } else {
+        return {};
+    }
+}
+
 }  // namespace TLVUtils
 
 #endif
