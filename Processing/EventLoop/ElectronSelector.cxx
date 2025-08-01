@@ -109,6 +109,18 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
     // ... spam
 
     m_DEBUG = abs(m_config->getIntParam("DEBUGELEC", 0));
+
+    // ... charge flip
+
+    m_chargeFlip = m_config->getIntParam("CHARGEFLIP", 0);
+
+    if (m_chargeFlip && m_isMC) {
+        string ChargeCorrectionFile =
+            m_calibPath + m_calibTag +
+            m_config->getStringParam("CHARGEFLIPFILE", "");
+        // m_ChargeFlipTool = new ChargeFlip();
+        m_ChargeFlipTool.initialize(ChargeCorrectionFile);
+    }
 }
 
 bool ElectronSelector::fillSelected() {
@@ -249,6 +261,27 @@ bool ElectronSelector::fillSelected() {
         double ptvarcone20topT =
             ((*m_treeIn->el_isolation)[*it])["ptvarcone20"] / pt;
         // end: isolation for MJ estimation
+
+        // Charge Flips for electrons
+
+        if (m_chargeFlip && m_isMC && m_treeIn->tlep_bare_pdgId->size() > 0) {
+
+            // match truth and reco lepton PDGID
+            int pdgID = TLVUtils::getMatchedTruthPDGID(
+                m_treeIn->tlep_bare_pt, m_treeIn->tlep_bare_eta,
+                m_treeIn->tlep_bare_phi, m_treeIn->tlep_bare_pdgId,
+                (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it]);
+
+            // flip charge according to the scale factors
+            if (abs(pdgID) == 11) {
+                bool charge_Flip_bool = m_ChargeFlipTool.GetChargeFlipBool(
+                    pt, (*m_treeIn->el_eta)[*it], pdgID * charge > 0);
+                if (charge_Flip_bool)
+                    charge *= -1;
+            }
+        }
+
+        // end: charge flips
 
         TLorentzVector tlv;
         tlv.SetPtEtaPhiM(pt, (*m_treeIn->el_eta)[*it], (*m_treeIn->el_phi)[*it],

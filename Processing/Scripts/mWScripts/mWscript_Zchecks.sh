@@ -2,7 +2,7 @@
 
 sqrts=5
 analysis=WmassAnalysis
-channel=zmumu
+channel=zee
 NPERJOB=1000000
 
 usage() {
@@ -37,7 +37,7 @@ done
 if [ $sqrts -eq 5 ]; then
     python3 ${WZDIR}/Scripts/submit_jobs.py -a RapidityCrossChecks/${channel}_DATA_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/data17_WZ_lowMu_${sqrts}TeV.list -v prod_${analysis} \
-        -n ${NPERJOB} --reconf "RECOILCALIB_POWHEGV2_5TeVPATCH : true"
+        -n ${NPERJOB}
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a RapidityCrossChecks/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_signal_${sqrts}TeV_10243.list -v prod_${analysis} \
@@ -45,7 +45,7 @@ if [ $sqrts -eq 5 ]; then
 
     python3 ${WZDIR}/Scripts/submit_jobs.py -a RapidityCrossChecks/${channel}_MC_${sqrts}TeV.config \
         -s ${WZDIR}/Inputs/Lists_${HMSITE}_December2024/${channel}_powheg_backgrounds_${sqrts}TeV_10243.list -v prod_${analysis} \
-        -n ${NPERJOB} --reconf "RECOILCALIB_POWHEGV2_5TeVPATCH : true"
+        -n ${NPERJOB}
 fi
 
 
