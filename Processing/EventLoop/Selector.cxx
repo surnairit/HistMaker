@@ -357,16 +357,20 @@ int Selector::getCutSize() {
 
 bool Selector::passPtVarConeIso(string conetype, float minval, float maxval,
                                 std::map<std::string, float> isomap, float pt,
-                                bool dontdividebypt = false) {
+                                bool dontdividebypt = false,
+                                bool applyptcap = false) {
     if (conetype == "")
         return true;
     if (dontdividebypt)
         pt = 1.;
+    if (applyptcap)
+        pt = pt > 50000. ? 50000. : pt;
     if (conetype != "ptvarcone20" && conetype != "ptvarcone30" &&
-        conetype != "ptvarcone40") {
+        conetype != "ptvarcone40" && conetype != "ptcone20") {
         WHEREAMI();
         std::cout << "Isolation cone type " << conetype
-                  << " not supported. Must be ptvarcone20/30/40." << std::endl;
+                  << " not supported. Must be ptvarcone20/30/40 or ptcone20."
+                  << std::endl;
         throw std::exception();
     }
     return isomap[conetype] / pt > minval && isomap[conetype] / pt < maxval;

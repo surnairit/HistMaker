@@ -105,6 +105,8 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
         m_config->getFloatParam("ELECISO_PTVARCONE_MAXVAL", 99999999.);
     iso_ptvar_dontdividebypt =
         m_config->getBoolParam("ELECISO_PTVARCONE_DONTDIVIDEBYPT", false);
+    iso_ptvar_applyptcap =
+        m_config->getBoolParam("ELECISO_PTVARCONE_APPLY_PT_CAP", false);
 
     // ... spam
 
@@ -252,7 +254,8 @@ bool ElectronSelector::fillSelected() {
             (*m_treeIn->el_isolation)[*it], pt, iso_topoet_dontdividebypt);
         bool passptvarIso = passPtVarConeIso(
             iso_ptvarcone, iso_ptvar_minval, iso_ptvar_maxval,
-            (*m_treeIn->el_isolation)[*it], pt, iso_ptvar_dontdividebypt);
+            (*m_treeIn->el_isolation)[*it], pt, iso_ptvar_dontdividebypt,
+            iso_ptvar_applyptcap);
         bool isIsolated = passtopoetIso && passptvarIso;
 
         // isolation for MJ estimation 1/3
@@ -290,10 +293,10 @@ bool ElectronSelector::fillSelected() {
         // isolation for MJ estimation 2/3
         // selObject sel = { (*it), charge, offlineWeight, offlineMCEff,
         // triggerWeight, triggerMCEff, triggerMatched, isIsolated, tlv };
-        selObject sel = {(*it),           charge,        offlineWeight,
-                         offlineMCEff,    triggerWeight, triggerMCEff,
-                         triggerMatched,  isIsolated,    ptcone20,
-                         ptvarcone20topT, topoetcone20,  tlv};
+        selObject sel = {(*it), charge, offlineWeight,
+                         offlineMCEff, triggerWeight, triggerMCEff,
+                         triggerMatched, isIsolated, ptcone20,
+                         ptvarcone20topT, topoetcone20, tlv};
         // end: isolation for MJ estimation
         selObjects.push_back(sel);
     }
