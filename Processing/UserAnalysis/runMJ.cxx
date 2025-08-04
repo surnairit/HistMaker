@@ -116,9 +116,10 @@ void dofit(string file) {
 
     string tightDir = ch + "Selection_Tight";
     string looseDir = ch + "Selection_Loose";
-    string cuttight = "cut7";  // cut6 for default, cut7 for uT<25GeV
+    string cuttight = "cut7";  // cut6 for original, cut7 for uT<25GeV
                                // //default tight region(SR,CR2) cut
-    string cutloose = "cut5";  // default loose region(FR,CR1) cut
+    string cutloose =
+        "cut5";  // default loose region(FR,CR1) including the uT<25 cut
     // TString utcut = ut_cut;
     // if(utcut.Contains("15")) cutloose = "cut7";
     // //needed if an additional cut on ptW is placed else

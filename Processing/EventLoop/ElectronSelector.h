@@ -5,8 +5,10 @@
 #include <vector>
 
 #include "Common/include/MomentumCorrection.h"
+#include "Corrections/ChargeFlip.h"
 #include "Corrections/LocalSF.h"
 #include "Selector.h"
+#include "Utils/TLVUtils.h"
 
 class ElectronSelector : public Selector {
 
@@ -44,6 +46,9 @@ class ElectronSelector : public Selector {
 
     static int m_counter;
     int m_DEBUG;
+
+    bool m_chargeFlip;
+    ChargeFlip m_ChargeFlipTool;
 };
 
 #endif  // ELECTRONSELECTOR_H
