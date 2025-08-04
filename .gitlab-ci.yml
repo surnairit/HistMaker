@@ -45,7 +45,7 @@ format_code:
     - |
       filtered_strings=()
       for str in $clang_files; do
-        if [[ $str == Processing/* ]]; then
+        if [[ "$str" == Processing/* && ! "$str" == Processing/Config/* && ! "$str" == Processing/Scripts/* && ! "$str" == Processing/Inputs/* ]]; then
           filtered_strings+=("$str")
         fi
       done
