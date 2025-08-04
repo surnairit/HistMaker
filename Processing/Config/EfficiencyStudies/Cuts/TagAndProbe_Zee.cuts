@@ -1,0 +1,52 @@
+TagAndProbe:
+- [ "elcut_n==2", "Two electrons"]
+- [ "elcut_charge[0]*elcut_charge[1]<0", "Opposite charge"]
+- [ "elcut_tlv[0].Pt() > 25000 && elcut_tlv[1].Pt() > 25000 ",  "Both p_{T}^{e}>25 GeV"]
+- [ "recoZ_tlv.M()>66000 && recoZ_tlv.M()<116000", "66<m_{ee}<116 GeV"]
+- [ "ut_tlv.Pt() < 25000", "uT<25GeV"]
+- [ "(
+      (
+        elcut_triggerMatched[0]==1
+        && elcut_isIsolated[0]==1
+        && elcut_TightID[0]==1
+      )
+      &&
+      !(
+        elcut_triggerMatched[1]==1
+        && elcut_isIsolated[1]==1
+        && elcut_TightID[1]==1
+      )
+    ) || (
+      !(
+        elcut_triggerMatched[0]==1
+        && elcut_isIsolated[0]==1
+        && elcut_TightID[0]==1
+      )
+      &&
+      (
+        elcut_triggerMatched[1]==1
+        && elcut_isIsolated[1]==1
+        && elcut_TightID[1]==1
+      )
+    )", "Tagging" ]
+- [ "(
+      (
+        elcut_triggerMatched[0]==1
+        && elcut_isIsolated[0]==1
+        && elcut_TightID[0]==1
+      )
+      &&
+      (
+        elcut_isIsolated[1]==1
+      )
+    ) || (
+      (
+        elcut_triggerMatched[1]==1
+        && elcut_isIsolated[1]==1
+        && elcut_TightID[1]==1
+      )
+      &&
+      (
+        elcut_isIsolated[0]==1
+      )
+    )", "Selection" ]
