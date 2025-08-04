@@ -253,6 +253,20 @@ bool TruthSelector::fillAll() {
                  m_treeOut->genNeutrinos_tlv[0].Pt() *
                  (1 - cos(m_treeOut->genLeptons_tlv[0].Phi() -
                           m_treeOut->genNeutrinos_tlv[0].Phi())));
+    
+
+    //#####################################################################################################
+
+    // Include your truth-level calculations here
+
+        m_treeOut->genBoson_mT_Monica = 10000 + sqrt(2 * m_treeOut->genLeptons_tlv[0].Pt() *
+                 m_treeOut->genNeutrinos_tlv[0].Pt() *
+                 (1 - cos(m_treeOut->genLeptons_tlv[0].Phi() -
+                          m_treeOut->genNeutrinos_tlv[0].Phi())));
+
+
+    //#####################################################################################################
+        
     } else if (m_treeOut->genLeptons_tlv.size() > 1) {
         m_treeOut->genBoson_tlv =
             m_treeOut->genLeptons_tlv[0] + m_treeOut->genLeptons_tlv[1];

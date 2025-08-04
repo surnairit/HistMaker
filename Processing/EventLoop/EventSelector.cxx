@@ -812,6 +812,18 @@ bool EventSelector::fillAll() {
             TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->elcut_tlv[0],
                                      m_treeOut->uParLepton,
                                      m_treeOut->uPerpLepton);
+
+             //#####################################################################################################
+
+                // Include your reco-level calculations here
+
+                m_treeOut->recoW_mT_Monica = 10000 +sqrt(
+                2. * m_treeOut->elcut_tlv[0].Pt() * m_treeOut->met_tlv.Pt() *
+                (1 -
+                 cos(m_treeOut->elcut_tlv[0].DeltaPhi(m_treeOut->met_tlv))));
+
+
+            //#####################################################################################################
         }
 
         if (m_treeOut->mucut_n >= 1 /*&& m_treeOut->elcut_n==0*/) {

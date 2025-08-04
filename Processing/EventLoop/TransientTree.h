@@ -102,6 +102,7 @@ class TransientTree {
 
     int recoW_charge;
     double recoW_mT;
+    double recoW_mT_Monica;
     TLorentzVector recoW_tlv;
     TLorentzVector* recoW_tlv_branch;
 
@@ -137,6 +138,7 @@ class TransientTree {
 
     int genBoson_type;
     double genBoson_mT;
+    double genBoson_mT_Monica;
     TLorentzVector genBoson_tlv;
     TLorentzVector* genBoson_tlv_branch;
 

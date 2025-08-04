@@ -157,6 +157,7 @@ void TransientTree::branchEvent() {
     recoW_tlv_branch = &recoW_tlv;
     m_tree->Branch("recoW_charge", &recoW_charge);
     m_tree->Branch("recoW_mT", &recoW_mT);
+    m_tree->Branch("recoW_mT_Monica", &recoW_mT_Monica);
     m_tree->Branch("recoW_tlv", "TLorentzVector", &recoW_tlv_branch, 32000, -1);
 
     recoZ_tlv_branch = &recoZ_tlv;
@@ -198,6 +199,7 @@ void TransientTree::clearEvent() {
 
     recoW_charge = 0;
     recoW_mT = 0;
+    recoW_mT_Monica = 0;
     recoW_tlv.SetPxPyPzE(0., 0., 0., 0.);
 
     recoZ_mT = 0;
@@ -230,6 +232,7 @@ void TransientTree::branchTruth() {
     genBoson_tlv_branch = &genBoson_tlv;
     m_tree->Branch("genBoson_type", &genBoson_type);
     m_tree->Branch("genBoson_mT", &genBoson_mT);
+    m_tree->Branch("genBoson_mT_Monica", &genBoson_mT_Monica);
     m_tree->Branch("genBoson_tlv", "TLorentzVector", &genBoson_tlv_branch,
                    32000, -1);
 
@@ -266,6 +269,7 @@ void TransientTree::clearTruth() {
     genBoson_type = 0;
     genBoson_tlv.SetPxPyPzE(0., 0., 0., 0.);
     genBoson_mT = 0;
+    genBoson_mT_Monica = 0;
 
     genLeptons_n = 0;
     genLeptons_type.clear();
