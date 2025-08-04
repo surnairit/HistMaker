@@ -68,5 +68,5 @@ echo
 echo "LD_LIBRARY_PATH added   " $LDADD
 echo "Full LD_LIBRARY_PATH    " $LD_LIBRARY_PATH
 echo
-echo "Current git branch :    " `git rev-parse --abbrev-ref HEAD`
+echo "Current git branch :    " `git -C ${WZDIR} rev-parse --abbrev-ref HEAD`
 echo
