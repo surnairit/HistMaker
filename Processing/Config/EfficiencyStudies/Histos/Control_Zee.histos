@@ -1,0 +1,10 @@
+Event:
+- ["lepPtcone20T0P1; ptcone20", "elcut_triggerMatched[0] && elcut_isIsolated[0]", "elcut_ptcone20[0] / 1000.", 100, 0, 15 ]
+- ["lepPtcone20T1P0; ptcone20", "elcut_triggerMatched[1] && elcut_isIsolated[1]", "elcut_ptcone20[1] / 1000.", 100, 0, 15 ]
+- ["lepPtcone20T0P1_wide; ptcone20", "elcut_triggerMatched[0] && elcut_isIsolated[0]", "elcut_ptcone20[0] / 1000.", 1000, 0, 50 ]
+- ["lepPtcone20T1P0_wide; ptcone20", "elcut_triggerMatched[1] && elcut_isIsolated[1]", "elcut_ptcone20[1] / 1000.", 1000, 0, 50 ]
+
+- ["lepPtcone20DivlepPtT0P1; ptcone20/pt", "elcut_triggerMatched[0] && elcut_isIsolated[0]", "elcut_ptcone20[0] / elcut_tlv[0].Pt()", 100, 0, 2 ]
+- ["lepPtcone20DivlepPtT1P0; ptcone20/pt", "elcut_triggerMatched[1] && elcut_isIsolated[1]", "elcut_ptcone20[1] / elcut_tlv[1].Pt()", 100, 0, 2 ]
+- ["lepPtcone20DivlepPtT0P1_wide; ptcone20/pt", "elcut_triggerMatched[0] && elcut_isIsolated[0]", "elcut_ptcone20[0] / elcut_tlv[0].Pt()", 1000, 0, 5 ]
+- ["lepPtcone20DivlepPtT1P0_wide; ptcone20/pt", "elcut_triggerMatched[1] && elcut_isIsolated[1]", "elcut_ptcone20[1] / elcut_tlv[1].Pt()", 1000, 0, 5 ]
