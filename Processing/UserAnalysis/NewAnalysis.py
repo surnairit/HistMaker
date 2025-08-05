@@ -5,10 +5,10 @@ TheName = ""
 
 
 def DumpHelper():
-    print( "" )
-    print( "This macro should be used to create a user analysis skeleton derived from UserBase" )
-    print( "Usage: python NewUserAnalysis.py AnalysisClassName (no suffxes)" )
-    print( "" )
+    print ""
+    print "This macro should be used to create a user analysis skeleton derived from UserBase"
+    print "Usage: python NewUserAnalysis.py AnalysisClassName (no suffxes)"
+    print ""
     return
 
 
@@ -114,10 +114,10 @@ def UpdateModuleMK():
     for Line in fileinput.input("module.mk", inplace=1):
         line = Line[:-1]
         if "FILES := UserBase" in line:
-            print( line + " " + TheName )
+            print line + " " + TheName
             pass
         else:
-            print( line )
+            print line
             pass
         pass
     return
@@ -130,12 +130,12 @@ def UpdateUserAnalysis():
     for Line in fileinput.input("UserAnalysis.h", inplace=1):
         line = Line[:-1]
         if "#" not in line and not Hmodified:
-            print( "#include \"" + TheName + ".h\"" )
-            print( line )
+            print "#include \"" + TheName + ".h\""
+            print line
             Hmodified = True
             pass
         else:
-            print( line )
+            print line
             pass
         pass
 
@@ -143,13 +143,13 @@ def UpdateUserAnalysis():
     for Line in fileinput.input("UserAnalysis.cxx", inplace=1):
         line = Line[:-1]
         if "else" in line and not CXXmodified:
-            print( "  else if(name==\"" + TheName + "\")" )
-            print( "    return (UserBase*) new " + TheName + "(treeIn, treeOut, config);" )
-            print( line )
+            print "  else if(name==\"" + TheName + "\")"
+            print "    return (UserBase*) new " + TheName + "(treeIn, treeOut, config);"
+            print line
             CXXmodified = True
             pass
         else:
-            print( line )
+            print line
             pass
         pass
 
@@ -169,5 +169,5 @@ if InputSize != 2 or TheName == "-h" or TheName == "--help":
 
 DumpCXX()
 DumpH()
-# UpdateModuleMK()
+UpdateModuleMK()
 UpdateUserAnalysis()
