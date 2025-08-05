@@ -1,5 +1,5 @@
 Event:
-- [ "isIsolated; isIsolated", "", mucut_isIsolated, 2, 0, 2]
+- [ "isIsolated; isIsolated", "0<1", mucut_isIsolated, 2, 0, 2]
 
 # eta
 - ["lepEtaT0P1; #eta_{#mu}", "mucut_triggerMatched[0] && mucut_isIsolated[0]", "mucut_tlv[1].Eta()", "-2.47, -2.37, -2.01, -1.81, -1.52, -1.37, -1.15, -0.8, -0.6, -0.1, 0, 0.1, 0.6, 0.8, 1.15, 1.37, 1.52, 1.81, 2.01, 2.37, 2.47" ]
