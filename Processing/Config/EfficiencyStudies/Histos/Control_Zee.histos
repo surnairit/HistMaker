@@ -1,0 +1,5 @@
+Event:
+- ["lepPtcone20T0P1; ptcone20", "elcut_triggerMatched[0] && elcut_isIsolated[0]", "elcut_ptcone20", 100, 0, 5000 ]
+- ["lepPtcone20T1P0; ptcone20", "elcut_triggerMatched[1] && elcut_isIsolated[1]", "elcut_ptcone20", 100, 0, 5000 ]
+- ["lepPtcone20T0P1_wide; ptcone20", "elcut_triggerMatched[0] && elcut_isIsolated[0]", "elcut_ptcone20", 10000, 0, 50000 ]
+- ["lepPtcone20T1P0_wide; ptcone20", "elcut_triggerMatched[1] && elcut_isIsolated[1]", "elcut_ptcone20", 10000, 0, 50000 ]
