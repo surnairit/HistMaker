@@ -9,24 +9,24 @@
 
 class IsolationEfficiencyAnalysis : public UserBase {
 
- public:
-  IsolationEfficiencyAnalysis(MiniTreeMakerCommon* treeIn,
-                  TransientTree* treeOut,
-                  ConfigTool* config);
+   public:
+    IsolationEfficiencyAnalysis(MiniTreeMakerCommon* treeIn,
+                                TransientTree* treeOut,
+                                ConfigTool* config);
 
-  bool ExecuteBeforeSelection();  
-  bool ExecuteAfterSelection();
-  bool ExecuteAfterSelectionFail();
-  bool Initialize(); 
-  bool Finalize();
+    bool ExecuteBeforeSelection();
+    bool ExecuteAfterSelection();
+    bool ExecuteAfterSelectionFail();
+    bool Initialize();
+    bool Finalize();
 
- private:
-  //Define your histos here
-  TH1F* m_hist_lep_pt;
-  TH1F* m_hist_lep_eta;
-  TH1F* m_hist_lep_phi;
+   private:
+    // Define your histos here
+    TH1F* m_hist_lep_pt;
+    TH1F* m_hist_lep_eta;
+    TH1F* m_hist_lep_phi;
 
-  TH1F* m_hist_nJets;
+    TH1F* m_hist_nJets;
 };
 
 #endif

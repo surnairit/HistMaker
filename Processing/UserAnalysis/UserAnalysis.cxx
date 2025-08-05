@@ -7,8 +7,8 @@ UserBase* UserAnalysis::load(string name, MiniTreeMakerCommon* treeIn,
 
     if (name == "Example")
         return (UserBase*)new Example(treeIn, treeOut, config);
-    else if(name=="IsolationEfficiencyAnalysis")
-        return (UserBase*) new IsolationEfficiencyAnalysis(treeIn, treeOut, config);
+    else if (name == "IsolationEfficiencyAnalysis")
+        return (UserBase*)new IsolationEfficiencyAnalysis(treeIn, treeOut, config);
     else if (name == "MicroTreeMaker")
         return (UserBase*)new MicroTreeMaker(treeIn, treeOut, config);
     else if (name == "TruthAnalysis")

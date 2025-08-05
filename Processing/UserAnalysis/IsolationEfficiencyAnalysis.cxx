@@ -4,8 +4,9 @@
 #include "IsolationEfficiencyAnalysis.h"
 
 IsolationEfficiencyAnalysis::IsolationEfficiencyAnalysis(MiniTreeMakerCommon* treeIn,
-                                 TransientTree* treeOut,
-                                 ConfigTool* config): UserBase(treeIn, treeOut, config) {
+                                                         TransientTree* treeOut,
+                                                         ConfigTool* config)
+    : UserBase(treeIn, treeOut, config) {
     m_AlgName = "IsolationEfficiencyAnalysis";
 }
 
@@ -21,9 +22,9 @@ bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
         lep_pt = (m_treeOut->mucut_tlv)[0].Pt() / 1000.;
     else if (m_treeOut->elcut_tlv.size() > 0)
         lep_pt = (m_treeOut->elcut_tlv)[0].Pt() / 1000.;
-    
+
     m_hist_lep_pt->Fill(lep_pt);
-    
+
     m_hist_nJets->Fill(m_treeOut->jetcut_n);
     // std::cout << "After accessing in UserAnalysis..." << std::endl;
 
