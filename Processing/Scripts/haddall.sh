@@ -22,7 +22,7 @@ RED='\033[0;31m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
-for sub in `find ${SOURCE} -mindepth 1 -maxdepth 1 -type d`; do
+for sub in `ls -d ${SOURCE}/*`; do
     echo
     echo "====================================================="
     echo
@@ -30,15 +30,15 @@ for sub in `find ${SOURCE} -mindepth 1 -maxdepth 1 -type d`; do
     echo -e "${RED}Processing $sub ${NC}"
     mkdir -p ${TARGET}/${subbase}
     for sample in `ls ${sub}/*.root | sed -e "s/_[0-9]*.root$//" | sort | uniq`; do
-        echo
-        echo -e "${BLUE}Sample: $sample${NC}"
-        samplebase=`basename $sample`
-        # Add -j argument to hadd call to enable multithreading
-        hadd -f ${TARGET}/${subbase}/${samplebase}.root ${sub}/${samplebase}_[0-9]*.root
-        if [[ ${TARGET} == ${SOURCE} ]]; then
-            mkdir -p ${sub}_unmerged
-            mv ${sub}/${samplebase}_[0-9]*.root ${sub}_unmerged
-        fi
+	echo
+	echo -e "${BLUE}Sample: $sample${NC}"
+	samplebase=`basename $sample`
+##	hadd -j -f ${TARGET}/${subbase}/${samplebase}.root ${sub}/${samplebase}_[0-9]*.root
+	hadd -f ${TARGET}/${subbase}/${samplebase}.root ${sub}/${samplebase}_[0-9]*.root
+	if [[ ${TARGET} == ${SOURCE} ]]; then
+	    mkdir -p ${sub}_unmerged
+	    mv ${sub}/${samplebase}_[0-9]*.root ${sub}_unmerged
+	fi
     done
 done
     

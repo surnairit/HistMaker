@@ -33,17 +33,9 @@ class LocalSF {
                               std::vector<TLorentzVector> truth_leps,
                               bool isel);
     double WCalculateEl(TLorentzVector *lep);
-    double WCalculateEl_Extra_IsoUpar(double upar);
     double WCalculateMu(TLorentzVector *lep);
-    double WCalculateMu_Extra_IsoUpar(double upar);
     double ZCalculateEl(TLorentzVector *lep1, TLorentzVector *lep2);
     double ZCalculateMu(TLorentzVector *lep1, TLorentzVector *lep2);
-    double ZCalculateEl_Extra_IsoUpar(bool el1_isIsolated, bool el2_isIsolated,
-                                      double upar1, double upar2, double dPhi,
-                                      double dR);
-    double ZCalculateMu_Extra_IsoUpar(bool mu1_isIsolated, bool mu2_isIsolated,
-                                      double upar1, double upar2, double dPhi,
-                                      double dR);
     void applyLocalSF(std::vector<TLorentzVector> *recoleps, double &weight,
                       bool isel);
 
@@ -110,7 +102,6 @@ class LocalSF {
     TH2F *elreco_sf = NULL, *elreco_mceff = NULL, *elid_sf = NULL,
          *elid_mceff = NULL, *eliso_sf = NULL, *eliso_mceff = NULL,
          *eltrig_sf = NULL, *eltrig_mceff = NULL;  // histo for truth sfs
-    TH1F *elisoextra_sf = NULL, *muisoextra_sf = NULL;
     bool elreco_sf_issmooth = false, elid_sf_issmooth = false,
          eliso_sf_issmooth = false, eltrig_sf_issmooth = false;
     TH2F *elreco_sfsys = NULL, *elid_sfsys = NULL, *eliso_sfsys = NULL,

@@ -53,16 +53,6 @@ export PATHADD=${WZDIR}/Inputs:${WZDIR}/Scripts:${WZDIR}/Scripts/${HMSITE}:${WZD
 export PATH=${PATHADD}:${PATH}
 export WZCONF=`pwd`/Config
 
-# Fetch the commit hash, but ignore if WZDIR is not a git
-# This is relevant in batch jobs where the versioning info is not present
-GIT_REPO_COMMIT=`
-if git -C ${WZDIR} rev-parse --git-dir > /dev/null 2>&1; then
-    git -C ${WZDIR} rev-parse --abbrev-ref HEAD
-else
-    echo "Code location is not a git repository"
-fi
-`
-
 echo "CALIBCORRPATH : `pwd`/" > ${WZDIR}/Config/Correction_PathTag.config
 echo "CALIBCORRTAG : CalibCorr/" >> ${WZDIR}/Config/Correction_PathTag.config
 
@@ -78,5 +68,5 @@ echo
 echo "LD_LIBRARY_PATH added   " $LDADD
 echo "Full LD_LIBRARY_PATH    " $LD_LIBRARY_PATH
 echo
-echo "Current git branch :    " $GIT_REPO_COMMIT
+echo "Current git branch :    " `git rev-parse --abbrev-ref HEAD`
 echo
