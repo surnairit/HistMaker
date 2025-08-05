@@ -14,11 +14,18 @@ bool IsolationEfficiencyAnalysis::ExecuteBeforeSelection() {
 }
 
 bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
-    
-    const double lep_pt = (m_treeOut->elcut_tlv)[0].Pt() / 1000.;
-    m_hist_lep_pt->Fill(lep_pt);
+    double lep_pt = -99;
 
+    // std::cout << "Before accessing in UserAnalysis..." << std::endl;
+    if (m_treeOut->mucut_tlv.size() > 0)
+        lep_pt = (m_treeOut->mucut_tlv)[0].Pt() / 1000.;
+    else if (m_treeOut->elcut_tlv.size() > 0)
+        lep_pt = (m_treeOut->elcut_tlv)[0].Pt() / 1000.;
+    
+    m_hist_lep_pt->Fill(lep_pt);
+    
     m_hist_nJets->Fill(m_treeOut->jetcut_n);
+    // std::cout << "After accessing in UserAnalysis..." << std::endl;
 
     return true;
 }
