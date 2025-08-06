@@ -6,6 +6,7 @@
 #include "RecoilCalibHistos.h"
 #include "TruthAnalysis.h"
 #include "UserBase.h"
+#include "IsolationEfficiencyAnalysis.h"
 
 class UserAnalysis {
 
