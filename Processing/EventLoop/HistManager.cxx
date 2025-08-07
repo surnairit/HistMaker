@@ -249,7 +249,8 @@ bool HistManager::Book(string suffix, bool DEBUG) {
                         m_histArray1D.push_back(hist);
 
                         if (!readVariableX.compare("mult")) {
-                            m_varArray1D.push_back(new TTreeFormula());
+                            m_varArray1D.push_back(
+                                new TTreeFormula("mult", "", m_ntuplePointer));
                             m_varArray1D[i]->SetName("mult");
                         } else
                             m_varArray1D.push_back(
@@ -286,7 +287,8 @@ bool HistManager::Book(string suffix, bool DEBUG) {
                             m_histArray1D.push_back(hist);
 
                             if (!readVariableX.compare("mult")) {
-                                m_varArray1D.push_back(new TTreeFormula());
+                                m_varArray1D.push_back(new TTreeFormula(
+                                    "mult", "", m_ntuplePointer));
                                 m_varArray1D[i]->SetName("mult");
                             } else
                                 m_varArray1D.push_back(new TTreeFormula(

@@ -15,7 +15,7 @@ lsetup cmake || echo 'cmake : ignore'
 
 ###source /cvmfs/sft.cern.ch/lcg/views/LCG_92/x86_64-centos7-gcc62-opt/setup.sh
 if [[ ! -z "`grep 'release 9' /etc/redhat-release`" ]]; then #Alma9
-   lsetup "views LCG_104c x86_64-el9-gcc13-opt" || echo 'localSetupROOT : ignore'
+   lsetup "views LCG_108 x86_64-el9-gcc13-opt" || echo 'localSetupROOT : ignore'
 elif [[ ! -z "`grep 'release 7' /etc/redhat-release`" ]]; then #Centos7
    lsetup "views LCG_104c x86_64-centos7-gcc11-opt" || echo 'localSetupROOT : ignore'
 else
@@ -24,7 +24,8 @@ fi
 
 # LHAPDF data (should not be required... but there as a safety net)
 if [[ -z "$LHAPDF_DATA_PATH" ]]; then
-   export LHAPDF_DATA_PATH=/cvmfs/sft.cern.ch/lcg/external/lhapdfsets/current/:`lhapdf-config --datadir`
+   # export LHAPDF_DATA_PATH=/cvmfs/sft.cern.ch/lcg/external/lhapdfsets/current/:`lhapdf-config --datadir`
+   export LHAPDF_DATA_PATH=`lhapdf-config --datadir`
    export LHAPATH=$LHAPDF_DATA_PATH
 fi
 
@@ -54,6 +55,16 @@ export PATHADD=${WZDIR}/Inputs:${WZDIR}/Scripts:${WZDIR}/Scripts/${HMSITE}:${WZD
 export PATH=${PATHADD}:${PATH}
 export WZCONF=`pwd`/Config
 export X509_USER_PROXY=~/MYPROXY
+
+# Fetch the commit hash, but ignore if WZDIR is not a git
+# This is relevant in batch jobs where the versioning info is not present
+GIT_REPO_COMMIT=`
+if git -C ${WZDIR} rev-parse --git-dir > /dev/null 2>&1; then
+    git -C ${WZDIR} rev-parse --abbrev-ref HEAD
+else
+    echo "Code location is not a git repository"
+fi
+`
 
 echo "CALIBCORRPATH : `pwd`/" > ${WZDIR}/Config/Correction_PathTag.config
 echo "CALIBCORRTAG : CalibCorr/" >> ${WZDIR}/Config/Correction_PathTag.config
