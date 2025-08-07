@@ -125,7 +125,7 @@ std::string ParamsMC::getProcessTypeByFileName(const std::string& fileName) {
     } else
 
     {
-        return 0;
+        return "";
     }
 }
 
@@ -272,7 +272,7 @@ std::string ParamsMC::getProcessTypeByMCID(int energy, int mcID) {
         } else
 
         {
-            return 0;  //
+            return "";  //
         }
     } else if (energy == 13) {
         auto entry = mcIDProcessType_13TeV.find(mcID);
@@ -281,11 +281,11 @@ std::string ParamsMC::getProcessTypeByMCID(int energy, int mcID) {
         } else
 
         {
-            return 0;  //
+            return "";  //
         }
     } else {
         std::cout << "ParamsMC : Invalid energy" << std::endl;
-        return 0;
+        return "";
     }
 }
 

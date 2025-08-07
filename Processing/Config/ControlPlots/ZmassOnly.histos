@@ -2,4 +2,4 @@ Event:
 - ["mllGeV;       m_{ll} [GeV]",                  "1>0", "recoZ_tlv.M()/1e3", 50, 66, 116 ]
 
 # 2D
-- ["mllGeV_ZpT;       m_{ll} [GeV]; Z p_{T} [GeV]",                  "1>0", "recoZ_tlv.M()/1e3", 50, 66, 116, "recoZ_tlv.Pt()/1e3", "0,20,40,60,80,120,300" ]
+- ["mllGeV_ZpT; Z p_{T} [GeV]; m_{ll} [GeV]",   "1>0", "recoZ_tlv.Pt()/1e3", "0,20,40,60,80,120,300", "recoZ_tlv.M()/1e3", 50, 66, 116 ]
