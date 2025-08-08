@@ -6,16 +6,16 @@ rundir=$WZDIR/run/testprod
 cd $rundir
 
 # submit jobs for nominal
-calibration type can be MCP or SimFit
+# calibration type can be MCP or SimFit
 calibtype="SimFit"
 
 # nominal
-$WZDIR/Scripts/Production/Zmass/Nominal_zmass.sh -c SimFit
-$WZDIR/Scripts/Production/Zmass/Nominal_zmass_emu.sh -c SimFit
+$WZDIR/Scripts/Production/Zmass/Nominal_zmass.sh -c ${calibtype}
+$WZDIR/Scripts/Production/Zmass/Nominal_zmass_emu.sh -c ${calibtype}
 
 # systs
-$WZDIR/Scripts/Production/Zmass/mucalibSyst_zmass.sh -c SimFit
-$WZDIR/Scripts/Production/Zmass/otherSyst_zmass.sh -c SimFit
+$WZDIR/Scripts/Production/Zmass/mucalibSyst_zmass.sh -c ${calibtype}
+$WZDIR/Scripts/Production/Zmass/otherSyst_zmass.sh -c ${calibtype}
 
 # wait for the jobs to finish...
 # check output
