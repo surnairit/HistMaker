@@ -17,10 +17,6 @@ bool IsolationEfficiencyAnalysis::ExecuteBeforeSelection() {
 bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
     m_weight_event = m_treeOut->eventWeight;
 
-    // Disambiguate channel cases and set common variables
-    bool isMuonChannel = false;
-    bool isElectronChannel = false;
-
     if (!((m_treeOut->mucut_n == 2) || (m_treeOut->elcut_n == 2))) {
         return false;
     }
@@ -28,9 +24,6 @@ bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
     // std::cout << "------- Filling leptons" << std::endl;
     std::vector<LeptonInfo> leptons(2);
     if (m_treeOut->mucut_n == 2) {
-        isMuonChannel = true;
-        isElectronChannel = false;
-
         for (unsigned int i = 0; i < 2; i++) {
             // std::cout << "------- Storing muon " << i << std::endl;
             leptons[i].charge = m_treeOut->mucut_charge[i];
@@ -50,9 +43,6 @@ bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
             leptons[i].tlv = m_treeOut->mucut_tlv[i];
         }
     } else if (m_treeOut->elcut_n == 2) {
-        isMuonChannel = false;
-        isElectronChannel = true;
-
         for (unsigned int i = 0; i < 2; i++) {
             // std::cout << "------- Storing electron " << i << std::endl;
             leptons[i].charge = m_treeOut->elcut_charge[i];
@@ -74,7 +64,7 @@ bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
     }
     for (unsigned int i = 0; i < 2; i++) {
         leptons[i].deltaR_jet = 9999.;
-        for (unsigned int i = 0; i < m_treeOut->jetcut_n; i++) {
+        for (int i = 0; i < m_treeOut->jetcut_n; i++) {
             const double dr = leptons[i].tlv.DeltaR(m_treeOut->jetcut_tlv[i]);
             if (dr < leptons[i].deltaR_jet) {
                 leptons[i].deltaR_jet = dr;
