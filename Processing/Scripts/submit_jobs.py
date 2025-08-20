@@ -334,7 +334,7 @@ os.system("cp " + scriptname + " " + out)
 
 # git info
 git_branch = subprocess.check_output(['git', '-C', WZDIR, 'rev-parse', '--abbrev-ref', 'HEAD']).decode('utf-8').strip()
-git_commit = subprocess.check_output(['git', '-C', WZDIR,  'rev-parse', 'HEAD']).decode('utf-8').strip()
+git_commit = subprocess.check_output(['git', '-C', WZDIR, 'rev-parse', 'HEAD']).decode('utf-8').strip()
 git_tag = subprocess.check_output(['git', '-C', WZDIR, 'describe', '--tags', '--abbrev=0', '--always']).decode('utf-8').strip()
 if os.path.exists(out + '/git_info.txt'):
     # check git info
