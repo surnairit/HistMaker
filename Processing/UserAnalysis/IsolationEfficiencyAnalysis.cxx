@@ -15,19 +15,95 @@ bool IsolationEfficiencyAnalysis::ExecuteBeforeSelection() {
 }
 
 bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
-    double lep_pt = -99;
+    m_weight_event = m_treeOut->eventWeight;
 
-    // std::cout << "Before accessing in UserAnalysis..." << std::endl;
-    if (m_treeOut->mucut_tlv.size() > 0)
-        lep_pt = (m_treeOut->mucut_tlv)[0].Pt() / 1000.;
-    else if (m_treeOut->elcut_tlv.size() > 0)
-        lep_pt = (m_treeOut->elcut_tlv)[0].Pt() / 1000.;
+    // Disambiguate channel cases and set common variables
+    bool isMuonChannel = false;
+    bool isElectronChannel = false;
 
-    m_hist_lep_pt->Fill(lep_pt);
+    if (!((m_treeOut->mucut_n == 2) || (m_treeOut->elcut_n == 2))) {
+        return false;
+    }
 
-    m_hist_nJets->Fill(m_treeOut->jetcut_n);
-    // std::cout << "After accessing in UserAnalysis..." << std::endl;
+    // std::cout << "------- Filling leptons" << std::endl;
+    std::vector<LeptonInfo> leptons(2);
+    if (m_treeOut->mucut_n == 2) {
+        isMuonChannel = true;
+        isElectronChannel = false;
 
+        for (unsigned int i = 0; i < 2; i++) {
+            // std::cout << "------- Storing muon " << i << std::endl;
+            leptons[i].charge = m_treeOut->mucut_charge[i];
+            leptons[i].pdgId = 13;
+            leptons[i].LooseID = 0;
+            leptons[i].MediumID = 0;
+            leptons[i].TightID = m_treeOut->mucut_TightID[i];
+            leptons[i].offlineWeight = m_treeOut->mucut_offlineWeight[i];
+            leptons[i].offlineMCEff = m_treeOut->mucut_offlineMCEff[i];
+            leptons[i].triggerWeight = m_treeOut->mucut_triggerWeight[i];
+            leptons[i].triggerMCEff = m_treeOut->mucut_triggerMCEff[i];
+            leptons[i].triggerMatched = m_treeOut->mucut_triggerMatched[i];
+            leptons[i].isIsolated = m_treeOut->mucut_isIsolated[i];
+            leptons[i].ptcone20 = m_treeOut->mucut_ptcone20[i];
+            leptons[i].topoetcone20 = m_treeOut->mucut_topoetcone20[i];
+            leptons[i].ptvarcone20topT = m_treeOut->mucut_ptvarcone20topT[i];
+            leptons[i].tlv = m_treeOut->mucut_tlv[i];
+        }
+    } else if (m_treeOut->elcut_n == 2) {
+        isMuonChannel = false;
+        isElectronChannel = true;
+
+        for (unsigned int i = 0; i < 2; i++) {
+            // std::cout << "------- Storing electron " << i << std::endl;
+            leptons[i].charge = m_treeOut->elcut_charge[i];
+            leptons[i].pdgId = 11;
+            leptons[i].LooseID = 0;
+            leptons[i].MediumID = 0;
+            leptons[i].TightID = m_treeOut->elcut_TightID[i];
+            leptons[i].offlineWeight = m_treeOut->elcut_offlineWeight[i];
+            leptons[i].offlineMCEff = m_treeOut->elcut_offlineMCEff[i];
+            leptons[i].triggerWeight = m_treeOut->elcut_triggerWeight[i];
+            leptons[i].triggerMCEff = m_treeOut->elcut_triggerMCEff[i];
+            leptons[i].triggerMatched = m_treeOut->elcut_triggerMatched[i];
+            leptons[i].isIsolated = m_treeOut->elcut_isIsolated[i];
+            leptons[i].ptcone20 = m_treeOut->elcut_ptcone20[i];
+            leptons[i].topoetcone20 = m_treeOut->elcut_topoetcone20[i];
+            leptons[i].ptvarcone20topT = m_treeOut->elcut_ptvarcone20topT[i];
+            leptons[i].tlv = m_treeOut->elcut_tlv[i];
+        }
+    }
+    for (unsigned int i = 0; i < 2; i++) {
+        leptons[i].deltaR_jet = 9999.;
+        for (unsigned int i = 0; i < m_treeOut->jetcut_n; i++) {
+            const double dr = leptons[i].tlv.DeltaR(m_treeOut->jetcut_tlv[i]);
+            if (dr < leptons[i].deltaR_jet) {
+                leptons[i].deltaR_jet = dr;
+            }
+        }
+
+        leptons[i].uParBoson = m_treeOut->uParBoson;
+
+        leptons[i].deltaR_ut = leptons[i].tlv.DeltaR(m_treeOut->ut_tlv);
+        leptons[i].deltaPhi_ut = TVector2::Phi_mpi_pi(leptons[i].tlv.Phi() - m_treeOut->ut_tlv.Phi());
+        leptons[i].ut = m_treeOut->ut_tlv;
+    }
+
+    // std::cout << "------- Event Selection" << std::endl;
+    // Event selection
+    if (!eventSelection(leptons)) {
+        return false;
+    }
+
+    // std::cout << "------- Probe pass selection" << std::endl;
+    // Testing the selection criteria
+    leptons[0].passSelection = passesSelection(leptons[0]);
+    leptons[1].passSelection = passesSelection(leptons[1]);
+
+    // std::cout << "------- Filling" << std::endl;
+    // Filling the histograms
+    fill(leptons);
+
+    // std::cout << "-------<<<<<<<<<<<<<" << std::endl;
     return true;
 }
 
@@ -35,33 +111,308 @@ bool IsolationEfficiencyAnalysis::ExecuteAfterSelectionFail() {
     return true;
 }
 
+bool IsolationEfficiencyAnalysis::eventSelection(std::vector<LeptonInfo>& leptons) {
+    m_hist_cutflow_TagEventSelection->Fill(0.0, m_weight_event);
+
+    // Opposite charges
+    if (leptons[0].charge * leptons[1].charge > 0) {
+        // std::cout << "Failed charge selection: " << leptons[0].charge << " and "
+        //           << leptons[1].charge << std::endl;
+        return false;
+    }
+    m_hist_cutflow_TagEventSelection->Fill(1.0, m_weight_event);
+    // Invariant mass cut
+    const double invariantMass = (leptons[0].tlv + leptons[1].tlv).M() / 1000.0;
+    m_hist_cutflow_control_invariantMass->Fill(invariantMass, m_weight_event);
+    if (invariantMass < 81.0 || invariantMass > 101.0) {
+        // std::cout << "Failed invariant mass selection: " << invariantMass
+        //           << std::endl;
+        return false;
+    }
+    m_hist_cutflow_TagEventSelection->Fill(2.0, m_weight_event);
+
+    // Tag-probe separation
+    // Ensure leptons are separated by at least 0.2 in delta R
+    double deltaR = leptons[0].tlv.DeltaR(leptons[1].tlv);
+    m_hist_cutflow_control_TagProbeSeparation->Fill(deltaR, m_weight_event);
+    if (deltaR < 0.2) {
+        // std::cout << "Failed delta R selection: " << deltaR << std::endl;
+        return false;
+    }
+    m_hist_cutflow_TagEventSelection->Fill(3.0, m_weight_event);
+
+    // Tagging
+    leptons[0].isTag = isTag(leptons[0]);
+    leptons[1].isTag = isTag(leptons[1]);
+
+    // Probe cuts
+    leptons[0].isProbe = isProbe(leptons[0]);
+    leptons[1].isProbe = isProbe(leptons[1]);
+
+    const unsigned int nValidTagPairs = leptons[0].isTag * leptons[1].isProbe
+                                      + leptons[1].isTag * leptons[0].isProbe;
+    m_hist_cutflow_control_nTaggedLeptons->Fill(nValidTagPairs, m_weight_event);
+
+    // Applying selection criteria
+    if (nValidTagPairs == 0) {
+        // std::cout << "No leptons tagged." << std::endl;
+        return false;
+    }
+
+    m_hist_cutflow_TagEventSelection->Fill(4.0, m_weight_event);
+
+    m_hist_cutflow_control_nTriggerMatchedLeptons->Fill((leptons[0].triggerMatched > 0.5) + (leptons[1].triggerMatched > 0.5), m_weight_event);
+    m_hist_cutflow_control_nJets->Fill(m_treeOut->jetcut_n, m_weight_event);
+
+    return true;
+}
+
+bool IsolationEfficiencyAnalysis::isTag(const LeptonInfo& lepton) {
+    // Implement the logic to determine if the lepton is a tag
+
+    m_hist_cutflow_TagLeptonSelection->Fill(0.0, m_weight_event);
+
+    // ID cut
+    // Leptons automatically pass the Medium ID cut, because only Medium ID
+    // leptons are included in the minitrees.
+    m_hist_cutflow_TagLeptonSelection->Fill(1.0, m_weight_event);
+
+    // Kinematics
+    m_hist_cutflow_control_Tag_Eta->Fill(lepton.tlv.Eta(), m_weight_event);
+    m_hist_cutflow_control_Tag_Pt->Fill(lepton.tlv.Pt() / 1000.0, m_weight_event);
+    if (lepton.tlv.Pt() < 28.0 || std::abs(lepton.tlv.Eta()) > 2.5) {
+        return false;
+    }
+    m_hist_cutflow_TagLeptonSelection->Fill(2.0, m_weight_event);
+
+    // Impact parameter
+    m_hist_cutflow_TagLeptonSelection->Fill(3.0, m_weight_event);
+
+    // Trigger match
+    if (lepton.triggerMatched < 0.5) {
+        return false;
+    }
+    m_hist_cutflow_TagLeptonSelection->Fill(4.0, m_weight_event);
+
+    // Isolation
+    // ToDo: This should be loose working point
+    if (lepton.isIsolated < 0.5) {
+        return false;
+    }
+    m_hist_cutflow_TagLeptonSelection->Fill(5.0, m_weight_event);
+
+    return true;
+}
+
+bool IsolationEfficiencyAnalysis::isProbe(const LeptonInfo& lepton) {
+    // Implement the logic to determine if the lepton is selected
+
+    m_hist_cutflow_ProbeLeptonSelection->Fill(0.0, m_weight_event);
+
+    // ID
+    // Leptons automatically pass the Medium ID cut, because only Medium ID
+    // leptons are included in the minitrees.
+    m_hist_cutflow_ProbeLeptonSelection->Fill(1.0, m_weight_event);
+
+    // Kinematics
+    m_hist_cutflow_control_Probe_Eta->Fill(lepton.tlv.Eta(), m_weight_event);
+    m_hist_cutflow_control_Probe_Pt->Fill(lepton.tlv.Pt() / 1000.0, m_weight_event);
+    if (lepton.tlv.Pt() < 4.0 || std::abs(lepton.tlv.Eta()) > 2.4) {
+        return false;
+    }
+    m_hist_cutflow_ProbeLeptonSelection->Fill(2.0, m_weight_event);
+
+    // Impact parameter
+    m_hist_cutflow_ProbeLeptonSelection->Fill(3.0, m_weight_event);
+
+    // Jet separation
+    // Take the closest jet to the lepton and check if it is separated
+    // from the lepton by at least 0.4 in delta R
+    m_hist_cutflow_control_Probe_DeltaRJet->Fill(lepton.deltaR_jet, m_weight_event);
+    if (lepton.deltaR_jet < 0.4) {
+        // std::cout << "Failed jet separation: " << lepton.deltaR_jet << std::endl;
+        return false;
+    }
+    m_hist_cutflow_ProbeLeptonSelection->Fill(4.0, m_weight_event);
+
+    return true;
+}
+
+bool IsolationEfficiencyAnalysis::passesSelection(const LeptonInfo& lepton) {
+    // Implement the logic to determine if the lepton passes the selection criteria
+
+    if (lepton.isIsolated < 0.5) {
+        return false;
+    } else {
+        return true;
+    }
+}
+
 bool IsolationEfficiencyAnalysis::Initialize() {
-    std::cout << "================================================" << std::endl;
-    std::cout << "Initializing IsolationEfficiencyAnalysis..." << std::endl;
-    std::cout << "================================================" << std::endl;
+    m_hist_cutflow_TagEventSelection = new TH1D("cutflow_TagEventSelection", "cutflow_TagEventSelection", 10, 0, 10);
+    m_hist_cutflow_TagEventSelection->GetXaxis()->SetBinLabel(1, "Total");
+    m_hist_cutflow_TagEventSelection->GetXaxis()->SetBinLabel(2, "Opposite charge");
+    m_hist_cutflow_TagEventSelection->GetXaxis()->SetBinLabel(3, "Invariant mass cut");
+    m_hist_cutflow_TagEventSelection->GetXaxis()->SetBinLabel(4, "Tag-probe separation");
+    m_hist_cutflow_TagEventSelection->GetXaxis()->SetBinLabel(5, "Tagging");
 
-    m_hist_lep_pt = new TH1F("lep_pt", "lep_pt", 100, 0, 100);
-    m_hist_lep_eta = new TH1F("lep_eta", "lep_eta", 100, -5, 5);
-    m_hist_lep_phi = new TH1F("lep_phi", "lep_phi", 100, -3.14, 3.14);
+    m_hist_cutflow_TagLeptonSelection = new TH1D("cutflow_TagLeptonSelection", "cutflow_TagLeptonSelection", 10, 0, 10);
+    m_hist_cutflow_TagLeptonSelection->GetXaxis()->SetBinLabel(1, "Total");
+    m_hist_cutflow_TagLeptonSelection->GetXaxis()->SetBinLabel(2, "ID");
+    m_hist_cutflow_TagLeptonSelection->GetXaxis()->SetBinLabel(3, "Kinematics");
+    m_hist_cutflow_TagLeptonSelection->GetXaxis()->SetBinLabel(4, "Impact parameter");
+    m_hist_cutflow_TagLeptonSelection->GetXaxis()->SetBinLabel(5, "Trigger match");
+    m_hist_cutflow_TagLeptonSelection->GetXaxis()->SetBinLabel(6, "Isolation");
 
-    m_hist_nJets = new TH1F("nJets", "Number of Jets", 20, 0, 20);
+    m_hist_cutflow_ProbeLeptonSelection = new TH1D("cutflow_ProbeLeptonSelection", "cutflow_ProbeLeptonSelection", 10, 0, 10);
+    m_hist_cutflow_ProbeLeptonSelection->GetXaxis()->SetBinLabel(1, "Total");
+    m_hist_cutflow_ProbeLeptonSelection->GetXaxis()->SetBinLabel(2, "ID");
+    m_hist_cutflow_ProbeLeptonSelection->GetXaxis()->SetBinLabel(3, "Kinematics");
+    m_hist_cutflow_ProbeLeptonSelection->GetXaxis()->SetBinLabel(4, "Impact parameter");
+    m_hist_cutflow_ProbeLeptonSelection->GetXaxis()->SetBinLabel(5, "Jet separation");
+
+    m_hist_cutflow_control_invariantMass = new TH1D("cutflow_control_invariantMass", "cutflow_control_invariantMass", 100, 50, 120);
+    m_hist_cutflow_control_TagProbeSeparation = new TH1D("cutflow_control_TagProbeSeparation", "cutflow_control_TagProbeSeparation", 100, 0, 5);
+    m_hist_cutflow_control_Tag_Pt = new TH1D("cutflow_control_Tag_Pt", "cutflow_control_Tag_Pt", 100, 0, 100);
+    m_hist_cutflow_control_Tag_Eta = new TH1D("cutflow_control_Tag_Eta", "cutflow_control_Tag_Eta", 100, -3.5, 3.5);
+    m_hist_cutflow_control_Probe_Pt = new TH1D("cutflow_control_Probe_Pt", "cutflow_control_Probe_Pt", 100, 0, 100);
+    m_hist_cutflow_control_Probe_Eta = new TH1D("cutflow_control_Probe_Eta", "cutflow_control_Probe_Eta", 100, -3.5, 3.5);
+    m_hist_cutflow_control_Probe_DeltaRJet = new TH1D("cutflow_control_Probe_DeltaRJet", "cutflow_control_Probe_DeltaRJet", 100, 0, 5);
+
+    m_hist_cutflow_control_nTaggedLeptons = new TH1D("cutflow_control_nTaggedLeptons", "cutflow_control_nTaggedLeptons", 4, 0, 4);
+    m_hist_cutflow_control_nTriggerMatchedLeptons = new TH1D("cutflow_control_nTriggerMatchedLeptons", "cutflow_control_nTriggerMatchedLeptons", 4, 0, 4);
+    m_hist_cutflow_control_nJets = new TH1D("cutflow_control_nJets", "cutflow_control_nJets", 10, 0, 10);
+
+    INITIALIZE_1D_EFFICIENCY_HISTS(eta, 100, -3.5, 3.5);
+    INITIALIZE_1D_EFFICIENCY_HISTS(pt, 100, 0, 100);
+    INITIALIZE_1D_EFFICIENCY_HISTS(phi, 100, -3.14, 3.14);
+    INITIALIZE_1D_EFFICIENCY_HISTS(uParBoson, 100, -50, 50);
+    INITIALIZE_1D_EFFICIENCY_HISTS(DeltaRLepUt, 100, 0, 5);
+    INITIALIZE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt, 100, 0, 3.15);
+
+    INITIALIZE_2D_EFFICIENCY_HISTS(pt, eta, 100, 0, 100, 100, -3.5, 3.5);
+    INITIALIZE_2D_EFFICIENCY_HISTS(pt, phi, 100, 0, 100, 100, -3.14, 3.14);
+    INITIALIZE_2D_EFFICIENCY_HISTS(pt, uParBoson, 100, 0, 100, 100, -50, 50);
+    INITIALIZE_2D_EFFICIENCY_HISTS(pt, DeltaRLepUt, 100, 0, 100, 100, 0, 5);
+    INITIALIZE_2D_EFFICIENCY_HISTS(pt, DeltaPhiLepUt, 100, 0, 100, 100, 0, 3.15);
+    INITIALIZE_2D_EFFICIENCY_HISTS(eta, phi, 100, -3.5, 3.5, 100, -3.14, 3.14);
+    INITIALIZE_2D_EFFICIENCY_HISTS(eta, uParBoson, 100, -3.5, 3.5, 100, -50, 50);
+    INITIALIZE_2D_EFFICIENCY_HISTS(eta, DeltaRLepUt, 100, -3.5, 3.5, 100, 0, 5);
+    INITIALIZE_2D_EFFICIENCY_HISTS(eta, DeltaPhiLepUt, 100, -3.5, 3.5, 100, 0, 3.15);
+    INITIALIZE_2D_EFFICIENCY_HISTS(phi, uParBoson, 100, -3.14, 3.14, 100, -50, 50);
+    INITIALIZE_2D_EFFICIENCY_HISTS(phi, DeltaRLepUt, 100, -3.14, 3.14, 100, 0, 5);
+    INITIALIZE_2D_EFFICIENCY_HISTS(phi, DeltaPhiLepUt, 100, -3.14, 3.14, 100, 0, 3.15);
+    INITIALIZE_2D_EFFICIENCY_HISTS(uParBoson, DeltaRLepUt, 100, -50, 50, 100, 0, 5);
+    INITIALIZE_2D_EFFICIENCY_HISTS(uParBoson, DeltaPhiLepUt, 100, -50, 50, 100, 0, 3.15);
+    INITIALIZE_2D_EFFICIENCY_HISTS(DeltaRLepUt, DeltaPhiLepUt, 100, 0, 5, 100, 0, 3.15);
+
+    m_hist_weight_eventWeight = new TH1D("weight_eventWeight", "weight_eventWeight", 100, -2, 4);
+    m_hist_weight_pileupWeight = new TH1D("weight_pileupWeight", "weight_pileupWeight", 100, -10, 10);
+    m_hist_weight_sumetWeight = new TH1D("weight_sumetWeight", "weight_sumetWeight", 100, -10, 10);
+    m_hist_weight_vertexWeight = new TH1D("weight_vertexWeight", "weight_vertexWeight", 100, -10, 10);
+    m_hist_weight_pvlepWeight = new TH1D("weight_pvlepWeight", "weight_pvlepWeight", 100, -10, 10);
+    m_hist_weight_objectWeight = new TH1D("weight_objectWeight", "weight_objectWeight", 100, -10, 10);
+    m_hist_weight_vxp_z0Rew = new TH1D("weight_vxp_z0Rew", "weight_vxp_z0Rew", 100, -10, 10);
+
+    return true;
+}
+
+bool IsolationEfficiencyAnalysis::fill(std::vector<LeptonInfo>& leptons) {
+    unsigned int index_lepPos = 0;
+    unsigned int index_lepNeg = 0;
+    if (leptons[0].charge > 0) {
+        index_lepPos = 0;
+        index_lepNeg = 1;
+    } else {
+        index_lepPos = 1;
+        index_lepNeg = 0;
+    }
+
+    FILL_1D_EFFICIENCY_HISTS(pt, tlv.Pt() / 1000.0);
+    FILL_1D_EFFICIENCY_HISTS(eta, tlv.Eta());
+    FILL_1D_EFFICIENCY_HISTS(phi, tlv.Phi());
+    FILL_1D_EFFICIENCY_HISTS(uParBoson, uParBoson / 1000.0);
+    FILL_1D_EFFICIENCY_HISTS(DeltaRLepUt, deltaR_ut);
+    FILL_1D_EFFICIENCY_HISTS(DeltaPhiLepUt, deltaPhi_ut);
+
+    FILL_2D_EFFICIENCY_HISTS(pt, eta, tlv.Pt() / 1000.0, tlv.Eta());
+    FILL_2D_EFFICIENCY_HISTS(pt, phi, tlv.Pt() / 1000.0, tlv.Phi());
+    FILL_2D_EFFICIENCY_HISTS(pt, uParBoson, tlv.Pt() / 1000.0, uParBoson / 1000.0);
+    FILL_2D_EFFICIENCY_HISTS(pt, DeltaRLepUt, tlv.Pt() / 1000.0, deltaR_ut);
+    FILL_2D_EFFICIENCY_HISTS(pt, DeltaPhiLepUt, tlv.Pt() / 1000.0, deltaPhi_ut);
+    FILL_2D_EFFICIENCY_HISTS(eta, phi, tlv.Eta(), tlv.Phi());
+    FILL_2D_EFFICIENCY_HISTS(eta, uParBoson, tlv.Eta(), uParBoson / 1000.0);
+    FILL_2D_EFFICIENCY_HISTS(eta, DeltaRLepUt, tlv.Eta(), deltaR_ut);
+    FILL_2D_EFFICIENCY_HISTS(eta, DeltaPhiLepUt, tlv.Eta(), deltaPhi_ut);
+    FILL_2D_EFFICIENCY_HISTS(phi, uParBoson, tlv.Phi(), uParBoson / 1000.0);
+    FILL_2D_EFFICIENCY_HISTS(phi, DeltaRLepUt, tlv.Phi(), deltaR_ut);
+    FILL_2D_EFFICIENCY_HISTS(phi, DeltaPhiLepUt, tlv.Phi(), deltaPhi_ut);
+    FILL_2D_EFFICIENCY_HISTS(uParBoson, DeltaRLepUt, uParBoson / 1000.0, deltaR_ut);
+    FILL_2D_EFFICIENCY_HISTS(uParBoson, DeltaPhiLepUt, uParBoson / 1000.0, deltaPhi_ut);
+    FILL_2D_EFFICIENCY_HISTS(DeltaRLepUt, DeltaPhiLepUt, deltaR_ut, deltaPhi_ut);
+
+    m_hist_weight_eventWeight->Fill(m_treeOut->eventWeight);
+    m_hist_weight_pileupWeight->Fill(m_treeOut->pileupWeight);
+    m_hist_weight_sumetWeight->Fill(m_treeOut->sumetWeight);
+    m_hist_weight_vertexWeight->Fill(m_treeOut->vertexWeight);
+    m_hist_weight_pvlepWeight->Fill(m_treeOut->pvlepWeight);
+    m_hist_weight_objectWeight->Fill(m_treeOut->objectWeight);
+    m_hist_weight_vxp_z0Rew->Fill(m_treeOut->vxp_z0Rew);
 
     return true;
 }
 
 bool IsolationEfficiencyAnalysis::Finalize() {
-    std::cout << "================================================" << std::endl;
-    std::cout << "Finalizing IsolationEfficiencyAnalysis..." << std::endl;
-    std::cout << "================================================" << std::endl;
     TDirectory* dir = gFile->mkdir("IsolationEfficiencyAnalysis");
     dir->cd();
     gDirectory->pwd();
 
-    m_hist_lep_pt->Write();
-    m_hist_lep_eta->Write();
-    m_hist_lep_phi->Write();
+    m_hist_cutflow_TagEventSelection->Write();
+    m_hist_cutflow_TagLeptonSelection->Write();
+    m_hist_cutflow_ProbeLeptonSelection->Write();
 
-    m_hist_nJets->Write();
+    m_hist_cutflow_control_invariantMass->Write();
+    m_hist_cutflow_control_TagProbeSeparation->Write();
+    m_hist_cutflow_control_Tag_Pt->Write();
+    m_hist_cutflow_control_Tag_Eta->Write();
+    m_hist_cutflow_control_Probe_Pt->Write();
+    m_hist_cutflow_control_Probe_Eta->Write();
+    m_hist_cutflow_control_Probe_DeltaRJet->Write();
+    
+    m_hist_cutflow_control_nTaggedLeptons->Write();
+    m_hist_cutflow_control_nTriggerMatchedLeptons->Write();
+    m_hist_cutflow_control_nJets->Write();
+
+    WRITE_1D_EFFICIENCY_HISTS(eta);
+    WRITE_1D_EFFICIENCY_HISTS(pt);
+    WRITE_1D_EFFICIENCY_HISTS(phi);
+    WRITE_1D_EFFICIENCY_HISTS(uParBoson);
+    WRITE_1D_EFFICIENCY_HISTS(DeltaRLepUt);
+    WRITE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt);
+
+    WRITE_2D_EFFICIENCY_HISTS(pt, eta);
+    WRITE_2D_EFFICIENCY_HISTS(pt, phi);
+    WRITE_2D_EFFICIENCY_HISTS(pt, uParBoson);
+    WRITE_2D_EFFICIENCY_HISTS(pt, DeltaRLepUt);
+    WRITE_2D_EFFICIENCY_HISTS(pt, DeltaPhiLepUt);
+    WRITE_2D_EFFICIENCY_HISTS(eta, phi);
+    WRITE_2D_EFFICIENCY_HISTS(eta, uParBoson);
+    WRITE_2D_EFFICIENCY_HISTS(eta, DeltaRLepUt);
+    WRITE_2D_EFFICIENCY_HISTS(eta, DeltaPhiLepUt);
+    WRITE_2D_EFFICIENCY_HISTS(phi, uParBoson);
+    WRITE_2D_EFFICIENCY_HISTS(phi, DeltaRLepUt);
+    WRITE_2D_EFFICIENCY_HISTS(phi, DeltaPhiLepUt);
+    WRITE_2D_EFFICIENCY_HISTS(uParBoson, DeltaRLepUt);
+    WRITE_2D_EFFICIENCY_HISTS(uParBoson, DeltaPhiLepUt);
+    WRITE_2D_EFFICIENCY_HISTS(DeltaRLepUt, DeltaPhiLepUt);
+
+    m_hist_weight_eventWeight->Write();
+    m_hist_weight_pileupWeight->Write();
+    m_hist_weight_sumetWeight->Write();
+    m_hist_weight_vertexWeight->Write();
+    m_hist_weight_pvlepWeight->Write();
+    m_hist_weight_objectWeight->Write();
+    m_hist_weight_vxp_z0Rew->Write();
 
     return true;
 }
