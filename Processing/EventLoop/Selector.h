@@ -135,7 +135,7 @@ class Selector {
 
     // iso config
 
-    string iso_topoetcone;
+    string iso_topoetcone_type;
     float iso_topoet_minval;
     float iso_topoet_maxval;
     bool iso_topoet_dividebypt;
