@@ -98,15 +98,15 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
     iso_topoet_dividebypt =
         m_config->getBoolParam("ELECISO_TOPOETCONE_DIVIDEBYPT", true);
 
-    iso_ptvarcone = m_config->getStringParam("ELECISO_PTVARCONE", "");
+    iso_ptvarcone = m_config->getStringParam("ELECISO_PTCONE_TYPE", "");
     iso_ptvar_minval =
-        m_config->getFloatParam("ELECISO_PTVARCONE_MINVAL", -99999999.);
+        m_config->getFloatParam("ELECISO_PTCONE_MINVAL", -99999999.);
     iso_ptvar_maxval =
-        m_config->getFloatParam("ELECISO_PTVARCONE_MAXVAL", 99999999.);
+        m_config->getFloatParam("ELECISO_PTCONE_MAXVAL", 99999999.);
     iso_ptvar_dividebypt =
-        m_config->getBoolParam("ELECISO_PTVARCONE_DIVIDEBYPT", true);
+        m_config->getBoolParam("ELECISO_PTCONE_DIVIDEBYPT", true);
     iso_ptvar_applyptcap =
-        m_config->getBoolParam("ELECISO_PTVARCONE_APPLY_PT_CAP", false);
+        m_config->getBoolParam("ELECISO_PTCONE_APPLY_PT_CAP", false);
 
     // ... spam
 
