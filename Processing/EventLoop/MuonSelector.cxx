@@ -202,8 +202,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_config->getFloatParam("MUONISO_PTVARCONE_MINVAL", -99999999.);
     iso_ptvar_maxval =
         m_config->getFloatParam("MUONISO_PTVARCONE_MAXVAL", 99999999.);
-    iso_ptvar_dontdividebypt =
-        m_config->getBoolParam("MUONISO_PTVARCONE_DONTDIVIDEBYPT", false);
+    iso_ptvar_dividebypt =
+        m_config->getBoolParam("MUONISO_PTVARCONE_DIVIDEBYPT", true);
     iso_ptvar_applyptcap =
         m_config->getBoolParam("MUONISO_PTVARCONE_APPLY_PT_CAP", false);
 
@@ -404,7 +404,7 @@ bool MuonSelector::fillSelected() {
             (*m_treeIn->mu_isolation)[*it], pt, iso_topoet_dontdividebypt);
         bool passptvarIso = passPtVarConeIso(
             iso_ptvarcone, iso_ptvar_minval, iso_ptvar_maxval,
-            (*m_treeIn->mu_isolation)[*it], pt, iso_ptvar_dontdividebypt,
+            (*m_treeIn->mu_isolation)[*it], pt, iso_ptvar_dividebypt,
             iso_ptvar_applyptcap);
         bool isIsolated = passtopoetIso && passptvarIso;
 
