@@ -111,16 +111,17 @@ Options with their default values are given below. For muons replace in the conf
 You define the iso WP by choosing the cone type to cut on, a lower and an upper bound and whether to divide by pt (with their default values):
 
 ```
-ELECISO_TOPOETCONE                : ""    (possible: topoetcone20/30/40; additionally, only for electrons: topoetcone20/30/40ptCorrection )
+ELECISO_TOPOETCONE_TYPE           : ""    (possible: topoetcone20/30/40; additionally, only for electrons: topoetcone20/30/40ptCorrection )
 ELECISO_TOPOETCONE_MAXVAL         : 99999999.
 ELECISO_TOPOETCONE_MINVAL         : -99999999.
-ELECISO_TOPOETCONE_DONTDIVIDEBYPT : false
+ELECISO_TOPOETCONE_DIVIDEBYPT     : true
 
-ELECISO_PTVARCONE                 : "" (possible : ptcone20, ptvarcone20/30/40)
-ELECISO_PTVARCONE_MAXVAL          : 99999999.
-ELECISO_PTVARCONE_MINVAL          : -99999999.
-ELECISO_PTVARCONE_DONTDIVIDEBYPT  : false
-ELECISO_PTVARCONE_APPLY_PT_CAP    : false
+ELECISO_PTCONE_TYPE            : "" (possible : ptcone20, ptvarcone20/30/40)
+ELECISO_PTCONE_MAXVAL          : 99999999.
+ELECISO_PTCONE_MINVAL          : -99999999.
+ELECISO_PTCONE_DIVIDEBYPT      : true
+ELECISO_PTCONE_APPLY_PT_CAP    : false
+ELECISO_PTCONE_PT_CAP_VALUE    : 50000 # MeV
 ```
   The current "default isolation" is specified in the include file
   [Setup_Isolation_FixedCutLoose_elec_mu.config](Processing/Config/Setup_Isolation_FixedCutLoose_elec_mu.config).
