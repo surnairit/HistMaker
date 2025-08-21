@@ -194,8 +194,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_config->getFloatParam("MUONISO_TOPOETCONE_MINVAL", -99999999.);
     iso_topoet_maxval =
         m_config->getFloatParam("MUONISO_TOPOETCONE_MAXVAL", 99999999.);
-    iso_topoet_dontdividebypt =
-        m_config->getBoolParam("MUONISO_TOPOETCONE_DONTDIVIDEBYPT", false);
+    iso_topoet_dividebypt =
+        m_config->getBoolParam("MUONISO_TOPOETCONE_DIVIDEBYPT", true);
 
     iso_ptvarcone = m_config->getStringParam("MUONISO_PTVARCONE", "");
     iso_ptvar_minval =
@@ -401,7 +401,7 @@ bool MuonSelector::fillSelected() {
 
         bool passtopoetIso = passTopoEtConeIso(
             iso_topoetcone, iso_topoet_minval, iso_topoet_maxval,
-            (*m_treeIn->mu_isolation)[*it], pt, iso_topoet_dontdividebypt);
+            (*m_treeIn->mu_isolation)[*it], pt, iso_topoet_dividebypt);
         bool passptvarIso = passPtVarConeIso(
             iso_ptvarcone, iso_ptvar_minval, iso_ptvar_maxval,
             (*m_treeIn->mu_isolation)[*it], pt, iso_ptvar_dividebypt,

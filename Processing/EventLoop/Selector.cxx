@@ -378,10 +378,10 @@ bool Selector::passPtVarConeIso(string conetype, float minval, float maxval,
 
 bool Selector::passTopoEtConeIso(string conetype, float minval, float maxval,
                                  std::map<std::string, float> isomap, float pt,
-                                 bool dontdividebypt = false) {
+                                 bool dividebypt = false) {
     if (conetype == "")
         return true;
-    if (dontdividebypt)
+    if (!dividebypt)
         pt = 1.;
     if (conetype != "topoetcone20" && conetype != "topoetcone30" &&
         conetype != "topoetcone40" && conetype != "topoetcone20ptCorrection" &&

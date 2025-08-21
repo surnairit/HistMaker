@@ -138,7 +138,7 @@ class Selector {
     string iso_topoetcone;
     float iso_topoet_minval;
     float iso_topoet_maxval;
-    bool iso_topoet_dontdividebypt;
+    bool iso_topoet_dividebypt;
     string iso_ptvarcone;
     float iso_ptvar_minval;
     float iso_ptvar_maxval;
@@ -195,7 +195,7 @@ class Selector {
                           bool applyptcap);
     bool passTopoEtConeIso(string conetype, float minval, float maxval,
                            std::map<std::string, float> isomap, float pt,
-                           bool dontdividebypt);
+                           bool dividebypt);
 
     int getCutSize();
     virtual TH1D* getCutFlow(float scale = 1.);

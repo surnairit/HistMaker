@@ -95,8 +95,8 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
         m_config->getFloatParam("ELECISO_TOPOETCONE_MINVAL", -99999999.);
     iso_topoet_maxval =
         m_config->getFloatParam("ELECISO_TOPOETCONE_MAXVAL", 99999999.);
-    iso_topoet_dontdividebypt =
-        m_config->getBoolParam("ELECISO_TOPOETCONE_DONTDIVIDEBYPT", false);
+    iso_topoet_dividebypt =
+        m_config->getBoolParam("ELECISO_TOPOETCONE_DIVIDEBYPT", true);
 
     iso_ptvarcone = m_config->getStringParam("ELECISO_PTVARCONE", "");
     iso_ptvar_minval =
@@ -251,7 +251,7 @@ bool ElectronSelector::fillSelected() {
 
         bool passtopoetIso = passTopoEtConeIso(
             iso_topoetcone, iso_topoet_minval, iso_topoet_maxval,
-            (*m_treeIn->el_isolation)[*it], pt, iso_topoet_dontdividebypt);
+            (*m_treeIn->el_isolation)[*it], pt, iso_topoet_dividebypt);
         bool passptvarIso = passPtVarConeIso(
             iso_ptvarcone, iso_ptvar_minval, iso_ptvar_maxval,
             (*m_treeIn->el_isolation)[*it], pt, iso_ptvar_dividebypt,
