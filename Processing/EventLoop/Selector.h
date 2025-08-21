@@ -139,11 +139,11 @@ class Selector {
     float iso_topoet_minval;
     float iso_topoet_maxval;
     bool iso_topoet_dividebypt;
-    string iso_ptvarcone;
-    float iso_ptvar_minval;
-    float iso_ptvar_maxval;
-    bool iso_ptvar_dividebypt;
-    bool iso_ptvar_applyptcap;
+    string iso_ptcone_type;
+    float iso_pt_minval;
+    float iso_pt_maxval;
+    bool iso_pt_dividebypt;
+    bool iso_pt_applyptcap;
 
     // ... general debugging
 
