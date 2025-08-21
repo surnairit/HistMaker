@@ -206,6 +206,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_config->getBoolParam("MUONISO_PTCONE_DIVIDEBYPT", true);
     iso_pt_applyptcap =
         m_config->getBoolParam("MUONISO_PTCONE_APPLY_PT_CAP", false);
+    iso_pt_cap_value =
+        m_config->getFloatParam("MUONISO_PTCONE_PT_CAP_VALUE", 50000.);
 
     // ... spam
 
@@ -405,7 +407,7 @@ bool MuonSelector::fillSelected() {
         bool passptvarIso = passPtVarConeIso(
             iso_ptcone_type, iso_pt_minval, iso_pt_maxval,
             (*m_treeIn->mu_isolation)[*it], pt, iso_pt_dividebypt,
-            iso_pt_applyptcap);
+            iso_pt_applyptcap, iso_pt_cap_value);
         bool isIsolated = passtopoetIso && passptvarIso;
 
         // isolation for MJ estimation 1/3

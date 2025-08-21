@@ -107,6 +107,8 @@ ElectronSelector::ElectronSelector(MiniTreeMakerCommon* treeIn,
         m_config->getBoolParam("ELECISO_PTCONE_DIVIDEBYPT", true);
     iso_pt_applyptcap =
         m_config->getBoolParam("ELECISO_PTCONE_APPLY_PT_CAP", false);
+    iso_pt_cap_value =
+        m_config->getFloatParam("ELECISO_PTCONE_PT_CAP_VALUE", 50000.);
 
     // ... spam
 
@@ -255,7 +257,7 @@ bool ElectronSelector::fillSelected() {
         bool passptvarIso = passPtVarConeIso(
             iso_ptcone_type, iso_pt_minval, iso_pt_maxval,
             (*m_treeIn->el_isolation)[*it], pt, iso_pt_dividebypt,
-            iso_pt_applyptcap);
+            iso_pt_applyptcap, iso_pt_cap_value);
         bool isIsolated = passtopoetIso && passptvarIso;
 
         // isolation for MJ estimation 1/3
