@@ -406,8 +406,8 @@ bool MuonSelector::fillSelected() {
             (*m_treeIn->mu_isolation)[*it], pt, iso_topoet_dividebypt);
         bool passptvarIso = passPtVarConeIso(
             iso_ptcone_type, iso_pt_minval, iso_pt_maxval,
-            (*m_treeIn->mu_isolation)[*it], pt, iso_pt_dividebypt,
-            iso_pt_applyptcap, iso_pt_cap_value);
+            (*m_treeIn->mu_isolation)[*it], pt, iso_pt_cap_value,
+            iso_pt_dividebypt, iso_pt_applyptcap);
         bool isIsolated = passtopoetIso && passptvarIso;
 
         // isolation for MJ estimation 1/3
