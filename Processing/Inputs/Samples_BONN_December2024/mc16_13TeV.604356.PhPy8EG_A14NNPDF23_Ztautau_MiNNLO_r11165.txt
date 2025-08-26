@@ -1,0 +1,8 @@
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/61/b7/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r11165_p3665_December2024_0.root
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/ce/12/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r11165_p3665_December2024_1.root
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/1f/89/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r11165_p3665_December2024_2.root
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/01/12/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r11165_p3665_December2024_3.root
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/b4/ca/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r11165_p3665_December2024_4.root
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/ca/9c/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r11165_p3665_December2024_5.root
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/d0/ff/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r11165_p3665_December2024_6.root
+root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/c0/65/mc16_13TeV.604356.PhPy8EG_A14NNPDF23_Ztautau_MiNNLO.e8552_s3126_r11165_p3665_December2024_7.root
