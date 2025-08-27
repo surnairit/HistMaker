@@ -127,6 +127,7 @@ struct LeptonInfo {
     
     // Isolation variables
     double isIsolated;
+    double isolation; // This is the quantity on which isolation is cut
     double ptcone20;
     double topoetcone20;
     double ptvarcone20topT;
@@ -206,6 +207,9 @@ class IsolationEfficiencyAnalysis : public UserBase {
         TH1D* m_hist_cutflow_control_nTaggedLeptons;
         TH1D* m_hist_cutflow_control_nTriggerMatchedLeptons;
         TH1D* m_hist_cutflow_control_nJets;
+
+        TH1D* m_hist_cutflow_control_isolation_before;
+        TH1D* m_hist_cutflow_control_isolation_after;
 
         // Weights
         TH1D* m_hist_weight_eventWeight;

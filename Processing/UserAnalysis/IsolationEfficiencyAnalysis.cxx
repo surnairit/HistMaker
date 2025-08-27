@@ -37,6 +37,7 @@ bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
             leptons[i].triggerMCEff = m_treeOut->mucut_triggerMCEff[i];
             leptons[i].triggerMatched = m_treeOut->mucut_triggerMatched[i];
             leptons[i].isIsolated = m_treeOut->mucut_isIsolated[i];
+            leptons[i].isolation = m_treeOut->mucut_ptcone20[i] / (m_treeOut->mucut_tlv[i].Pt() ? 50000 : m_treeOut->mucut_tlv[i].Pt());
             leptons[i].ptcone20 = m_treeOut->mucut_ptcone20[i];
             leptons[i].topoetcone20 = m_treeOut->mucut_topoetcone20[i];
             leptons[i].ptvarcone20topT = m_treeOut->mucut_ptvarcone20topT[i];
@@ -56,6 +57,7 @@ bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
             leptons[i].triggerMCEff = m_treeOut->elcut_triggerMCEff[i];
             leptons[i].triggerMatched = m_treeOut->elcut_triggerMatched[i];
             leptons[i].isIsolated = m_treeOut->elcut_isIsolated[i];
+            leptons[i].isolation = m_treeOut->elcut_ptcone20[i] / (m_treeOut->elcut_tlv[i].Pt() ? 50000 : m_treeOut->elcut_tlv[i].Pt());
             leptons[i].ptcone20 = m_treeOut->elcut_ptcone20[i];
             leptons[i].topoetcone20 = m_treeOut->elcut_topoetcone20[i];
             leptons[i].ptvarcone20topT = m_treeOut->elcut_ptvarcone20topT[i];
@@ -273,6 +275,9 @@ bool IsolationEfficiencyAnalysis::Initialize() {
     m_hist_cutflow_control_nTriggerMatchedLeptons = new TH1D("cutflow_control_nTriggerMatchedLeptons", "cutflow_control_nTriggerMatchedLeptons", 4, 0, 4);
     m_hist_cutflow_control_nJets = new TH1D("cutflow_control_nJets", "cutflow_control_nJets", 10, 0, 10);
 
+    m_hist_cutflow_control_isolation_before = new TH1D("cutflow_control_ptcone20DivPt_before", "cutflow_control_ptcone20DivPt_before", 100, 0, 2);
+    m_hist_cutflow_control_isolation_after = new TH1D("cutflow_control_ptcone20DivPt_after", "cutflow_control_ptcone20DivPt_after", 100, 0, 2);
+
     INITIALIZE_1D_EFFICIENCY_HISTS(eta, 100, -3.5, 3.5);
     INITIALIZE_1D_EFFICIENCY_HISTS(pt, 100, 0, 100);
     INITIALIZE_1D_EFFICIENCY_HISTS(phi, 100, -3.14, 3.14);
@@ -349,6 +354,19 @@ bool IsolationEfficiencyAnalysis::fill(std::vector<LeptonInfo>& leptons) {
     m_hist_weight_objectWeight->Fill(m_treeOut->objectWeight);
     m_hist_weight_vxp_z0Rew->Fill(m_treeOut->vxp_z0Rew);
 
+    if (leptons[0].isTag) {
+        m_hist_cutflow_control_isolation_before->Fill(leptons[1].isolation, m_weight_event);
+        if (leptons[1].passSelection) {
+            m_hist_cutflow_control_isolation_after->Fill(leptons[1].isolation, m_weight_event);
+        }
+    }
+    if (leptons[1].isTag) {
+        m_hist_cutflow_control_isolation_before->Fill(leptons[0].isolation, m_weight_event);
+        if (leptons[0].passSelection) {
+            m_hist_cutflow_control_isolation_after->Fill(leptons[0].isolation, m_weight_event);
+        }
+    }
+
     return true;
 }
 
@@ -372,6 +390,9 @@ bool IsolationEfficiencyAnalysis::Finalize() {
     m_hist_cutflow_control_nTaggedLeptons->Write();
     m_hist_cutflow_control_nTriggerMatchedLeptons->Write();
     m_hist_cutflow_control_nJets->Write();
+
+    m_hist_cutflow_control_isolation_before->Write();
+    m_hist_cutflow_control_isolation_after->Write();
 
     WRITE_1D_EFFICIENCY_HISTS(eta);
     WRITE_1D_EFFICIENCY_HISTS(pt);
