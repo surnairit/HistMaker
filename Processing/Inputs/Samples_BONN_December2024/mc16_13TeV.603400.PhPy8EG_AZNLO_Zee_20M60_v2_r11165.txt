@@ -1,1 +1,1 @@
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/3b/cd/mc16_13TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.e8552_e7400_s3126_r11165_r10726_p3665.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/3b/cd/mc16_13TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2.e8552_e7400_s3126_r11165_r10726_p3665.root

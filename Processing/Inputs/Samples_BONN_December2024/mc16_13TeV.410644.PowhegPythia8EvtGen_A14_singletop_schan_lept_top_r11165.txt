@@ -1,1 +1,1 @@
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/0e/6c/mc16_13TeV.410644.PowhegPythia8EvtGen_A14_singletop_schan_lept_top.e6527_s3126_r11165_p3663_December2024.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/0e/6c/mc16_13TeV.410644.PowhegPythia8EvtGen_A14_singletop_schan_lept_top.e6527_s3126_r11165_p3663_December2024.root

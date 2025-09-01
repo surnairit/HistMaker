@@ -1,8 +1,8 @@
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/43/68/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_0.root
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/f2/ee/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_1.root
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/45/af/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_2.root
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/d7/97/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_3.root
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/b2/70/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_4.root
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/02/71/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_5.root
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/4b/89/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_6.root
-root://xrootd.physik.uni-bonn.de:1094//cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/e0/62/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_7.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/43/68/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_0.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/f2/ee/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_1.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/45/af/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_2.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/d7/97/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_3.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/b2/70/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_4.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/02/71/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_5.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/4b/89/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_6.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/e0/62/mc16_13TeV.604354.PhPy8EG_A14NNPDF23_Zee_MiNNLO.e8552_s3126_r11165_p3665_December2024_7.root
