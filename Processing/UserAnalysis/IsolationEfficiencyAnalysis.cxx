@@ -17,6 +17,8 @@ bool IsolationEfficiencyAnalysis::ExecuteBeforeSelection() {
 bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
     m_weight_event = m_treeOut->eventWeight;
 
+    m_hist_crosscheck_invariantMass->Fill(m_treeOut->recoZ_tlv.M()/1e3, m_weight_event);
+
     if (!((m_treeOut->mucut_n == 2) || (m_treeOut->elcut_n == 2))) {
         return false;
     }
@@ -307,6 +309,8 @@ bool IsolationEfficiencyAnalysis::Initialize() {
     m_hist_weight_objectWeight = new TH1D("weight_objectWeight", "weight_objectWeight", 100, -10, 10);
     m_hist_weight_vxp_z0Rew = new TH1D("weight_vxp_z0Rew", "weight_vxp_z0Rew", 100, -10, 10);
 
+    m_hist_crosscheck_invariantMass = new TH1D("crosscheck_invariantMass", "crosscheck_invariantMass", 60, 60, 120);
+
     return true;
 }
 
@@ -408,6 +412,8 @@ bool IsolationEfficiencyAnalysis::Finalize() {
     m_hist_weight_pvlepWeight->Write();
     m_hist_weight_objectWeight->Write();
     m_hist_weight_vxp_z0Rew->Write();
+
+    m_hist_crosscheck_invariantMass->Write();
 
     return true;
 }

@@ -217,6 +217,9 @@ class IsolationEfficiencyAnalysis : public UserBase {
         TH1D* m_hist_weight_pvlepWeight;
         TH1D* m_hist_weight_objectWeight;
         TH1D* m_hist_weight_vxp_z0Rew;
+
+        // Crosscheck histograms
+        TH1D* m_hist_crosscheck_invariantMass;
 };
 
 #endif
