@@ -174,6 +174,7 @@ class IsolationEfficiencyAnalysis : public UserBase {
         DECLARE_1D_EFFICIENCY_HISTS(uParBoson);
         DECLARE_1D_EFFICIENCY_HISTS(DeltaRLepUt);
         DECLARE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt);
+        DECLARE_1D_EFFICIENCY_HISTS(isolation);
 
         DECLARE_2D_EFFICIENCY_HISTS(pt, eta);
         DECLARE_2D_EFFICIENCY_HISTS(pt, phi);
@@ -207,9 +208,6 @@ class IsolationEfficiencyAnalysis : public UserBase {
         TH1D* m_hist_cutflow_control_nTaggedLeptons;
         TH1D* m_hist_cutflow_control_nTriggerMatchedLeptons;
         TH1D* m_hist_cutflow_control_nJets;
-
-        TH1D* m_hist_cutflow_control_isolation_before;
-        TH1D* m_hist_cutflow_control_isolation_after;
 
         // Weights
         TH1D* m_hist_weight_eventWeight;
