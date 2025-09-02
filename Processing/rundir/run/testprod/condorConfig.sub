@@ -1,8 +1,0 @@
-executable = submission_script_20250703_092301.sh
-arguments = $(ProcId) /eos/user/m/mbiyabi/SimFit_Calibration//histograms/v20250703_mbiyabi_prod_ZmassAnalysis_SimFit/archive_20250703_074244.tgz
-output = condor/$(ClusterId).$(ProcId).out
-error = condor/$(ClusterId).$(ProcId).err
-log = condor/$(ClusterId).log
-MY.SendCredential = True
-+JobFlavour = "longlunch"
-queue 8
