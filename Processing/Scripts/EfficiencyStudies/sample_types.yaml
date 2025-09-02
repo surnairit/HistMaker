@@ -1,0 +1,39 @@
+wplusenu:
+- 603391 # Wplusenu
+wminusenu:
+- 603394 # Wminusenu
+wplusmunu:
+- 603392 # Wplusmunu
+wminusmunu:
+- 603395 # Wminusmunu
+wtaunu:
+- 603393 # Wplustaunu
+- 603396 # Wminustaunu
+zee:
+- 603397 # Zee
+zmumu:
+- 603398 # Zmumu
+zbkg:
+- 603399 # Ztautau
+- 603400 # Zee_20M60_v2
+- 603401 # Zmumu_20M60_v2
+top:
+- 410470 # ttbar
+- 410644 # singletop_schan_lept_top
+- 410645 # singletop_schan_lept_antitop
+- 410658 # tchan_BW50_lept_top
+- 410659 # tchan_BW50_lept_antitop
+- 601352 # tW_dyn_DR_incl_antitop
+- 601355 # tW_dyn_DR_incl_top
+- 410646 # Wt_DR_inclusive_top
+- 410647 # Wt_DR_inclusive_antitop
+diboson:
+- 604493 # WWlvlv
+- 604494 # WWlvqq
+- 604495 # WZlvll
+- 604496 # WZlvqq
+- 604497 # WZlvvv
+- 604498 # WZqqll
+- 604499 # ZZllll
+- 604500 # ZZqqll
+- 604501 # ZZvvll
