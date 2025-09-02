@@ -3,7 +3,7 @@
 
 - Install the ATLAS python plot package by running ```pip install atlasplots```
 - Initialise ```source HistMaker/setup.sh```
-- Submit jobs py running ```source  HistMaker/Processing/Scripts/mWScripts/mWscript_Zchecks.sh```. [This is not necessary if you use an official production. Just set the right path.]
+- Submit jobs by running ```source  HistMaker/Processing/Scripts/mWScripts/mWscript_Zchecks.sh```. [This is not necessary if you use an official production. Just set the right path.]
 - Adapt the path, channel and CME in the shell script with ```vim doPlots.sh```
 - You can specify the histograms that you want to plot.
 - Execute the plotting routine with  ```source doPlots.sh```

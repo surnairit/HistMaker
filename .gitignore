@@ -1,5 +1,6 @@
 # file to exclude 
 Processing/run/*
+Processing/build/*
 !Processing/run/EXAMPLE
 Processing/.*
 Processing/Corrections/.*
@@ -20,4 +21,9 @@ Plotting/RooUnfold/tmp/*
 !CalibCorr/*/*/*.root
 !Processing/Inputs/Samples_CItests/*.root
 !Processing/Corrections/onnx/lib/libonnxruntime.so
-
+*.log
+__pycache__/
+*.pyc
+*.sub
+*.tgz
+!Processing/Inputs/Samples_CItests/mw_plot.pdf

@@ -102,6 +102,14 @@ std::optional<TLorentzVector> getMatchedTruthTLV(
     const float& rec_eta, const float& rec_phi, const int& pdgId,
     float maxDR = 0.2);
 
+// a function for reco-truth matching for electron charge flips
+int getMatchedTruthPDGID(const std::vector<float>* tlep_pt,
+                         const std::vector<float>* tlep_eta,
+                         const std::vector<float>* tlep_phi,
+                         const std::vector<int>* tlep_pdgId,
+                         const float& rec_eta, const float& rec_phi,
+                         float maxDR = 0.2);
+
 }  // namespace TLVUtils
 
 #endif

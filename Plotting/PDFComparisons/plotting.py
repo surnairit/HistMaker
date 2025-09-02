@@ -7,7 +7,7 @@ root.gROOT.SetBatch()
 
 
 #===================================================================================================================================================================================================================================================================================
-# Settings
+# Loading settings from the config
 #===================================================================================================================================================================================================================================================================================
 
 parser = argparse.ArgumentParser(formatter_class=argparse.ArgumentDefaultsHelpFormatter)
@@ -24,47 +24,8 @@ path = args.path
 sqrts = args.sqrts
 channel = args.channel
 full_ptym_list = args.hlist
-
 args.ptymIndices = list(map(int, args.ptymIndices))
-
-
 ptym_indices = args.ptymIndices
-
-print(ptym_indices)
-
-# sqrts_list = [5]
-# zchannel_list = [] #["mumu", "ee"]
-# wchannel_list = ["minusmunu", "plusenu"]
-
-# ptym_indices = [1,2,3]
-
-
-# path = "/eos/user/b/backes/W/v20250621_prod_WmassAnalysis/"
-
-# full_ptym_list_5 = ["NoQCD", 
-#                   "OldQCD", 
-#                   "DYTURBO_NNLL_CT18NNLO_5TeV_g1_0.5_as_0118", 
-#                   "DYTURBO_NNLL_NNPDF40_5TeV_g1_0.5_as_01180", 
-#                   "DYTURBO_NNLL_CT18NNLO_5TeV_g1_0.3_as_0118"]
-
-# full_sig_hist_labels_5 = ["No QCD reweighting",
-#                    "Old QCD reweighting",
-#                    "DYTURBO_NNLL_CT18NNLO_5TeV_g1_0.5_as_0118", 
-#                    "DYTURBO_NNLL_NNPDF40_5TeV_g1_0.5_as_01180", 
-#                    "DYTURBO_NNLL_CT18NNLO_5TeV_g1_0.3_as_0118"]
-
-# full_ptym_list_13 = ["NoQCDReweighting", 
-#                   "OldQCDReweighting", 
-#                   "DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0118", 
-#                   "DYTURBO_NNLL_NNPDF40_13TeV_g1_0.5_as_01180", 
-#                   "DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.3_as_0118"]
-
-# full_sig_hist_labels_13 = ["PowHeg",
-#                    "Old QCD reweighting",
-#                    "DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0118", 
-#                    "DYTURBO_NNLL_NNPDF40_13TeV_g1_0.5_as_01180", 
-#                    "DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.3_as_0118"]
-
 
 #===================================================================================================================================================================================================================================================================================
 # Plot function
@@ -154,6 +115,8 @@ def plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels, xlabel, ylabel, xm
         norm_data_hist.Scale(1.0 / norm_data_hist.Integral())
         ratio_hist_2.Divide(norm_data_hist)
         
+        # The section below should yield the same result, kept for historical reasons.
+
         # ratio_hist_2.Add(bkg_hist)
         # ratio_hist_2.Scale(data_hist.Integral()/ratio_hist_2.Integral())
         # norm_data_hist = data_hist.Clone("norm_data_hist")
@@ -173,7 +136,7 @@ def plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels, xlabel, ylabel, xm
     ax1.add_margins(top=0.25)
     ax2.set_ylim(0.81, 1.19)
     ax3.set_ylim(0.81, 1.19)
-    ymin=3 if boson=="Z" else 3e2
+    ymin=3e2 #ymin=3 if boson=="Z" else 3e2
     ax1.set_ylim(ymin, 4e6)
     ax3.set_xlabel(xlabel, titleoffset=1)
     ax2.set_ylabel("Pred. / Data", loc="centre", titleoffset=1.7)
@@ -184,30 +147,81 @@ def plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels, xlabel, ylabel, xm
 
     legend.Draw()
     aplt.atlas_label(text="Work in Progress", loc="upper left")
-    ax1.text(0.2, 0.8, "#sqrt{s} = "+ str(sqrts) + " TeV, " + boson + " #rightarrow" + channel, size=22, align=13)
+    ax1.text(0.2, 0.8, "#sqrt{s} = "+ str(sqrts) + " TeV, " + "W" + " #rightarrow" + channel, size=22, align=13)
     
     fig.savefig(name + ".pdf")
-
-
-
-
 
 
 # =========================================================================================================================================================
 # Executing
 # =========================================================================================================================================================
 
-# ptym_list = [full_ptym_list_5[i] for i in ptym_indices] if sqrts==5 else [full_ptym_list_13[i] for i in ptym_indices]
-# sig_hist_labels = [full_sig_hist_labels_5[i] for i in ptym_indices] if sqrts==5 else [full_sig_hist_labels_13[i] for i in ptym_indices]
-
+cut = "_cut7" # _cut7 for nominal selection, _cut8 for additional uT<25GeV cut
 
 ptym_list = [full_ptym_list[i] for i in ptym_indices] 
-sig_hist_labels = ptym_list #[full_sig_hist_labels[i] for i in ptym_indices]
+file_DATA = root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/data.root")  
+file_bkg = root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/bkg.root")
 
-# outdirZ = "Plots_" + str(sqrts) + "TeV/Z/"
-# os.makedirs(outdirZ, exist_ok=True) 
-# outdirW = "Plots_" + str(sqrts) + "TeV/W/"
-# os.makedirs(outdirW, exist_ok=True) 
+file_MC_list = []
+for ptym in ptym_list:
+    file_MC_list.append(root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/" + ptym + ".root"))
+
+# uT
+data_hist = file_DATA.Get("W" + channel + "Selection/uT" + cut).Rebin(2)
+bkg_hist = file_bkg.Get("W" + channel + "Selection/uT" + cut).Rebin(2)
+sig_hist_list = []
+for file_MC in file_MC_list:
+    sig_hist_list.append(file_MC.Get("W" + channel + "Selection/uT" + cut).Rebin(2))
+plot(data_hist, bkg_hist, sig_hist_list , ptym_list , r"u_{T} [GeV]", "Number of Events", 0, 50, str(sqrts) + "TeV_W" + channel + "_Plots/" + "W" +channel + "_ut")
+
+# mT
+data_hist = file_DATA.Get("W" + channel + "Selection/mT" + cut).Rebin(2)
+bkg_hist = file_bkg.Get("W" + channel + "Selection/mT" + cut).Rebin(2)
+sig_hist_list = []
+for file_MC in file_MC_list:
+    sig_hist_list.append(file_MC.Get("W" + channel + "Selection/mT" + cut).Rebin(2))
+plot(data_hist, bkg_hist, sig_hist_list, ptym_list , r"m_{T} [GeV]", "Number of Events", 50, 200, str(sqrts) + "TeV_W" + channel + "_Plots/" + "W" +channel + "_mt")
+
+# leptonPt
+lep_str = "mu" if "mu" in channel else "el"
+data_hist = file_DATA.Get("W" + channel + "Selection/" + lep_str +"Pt" + cut).Rebin(2)
+bkg_hist = file_bkg.Get("W" + channel + "Selection/" + lep_str +"Pt" + cut).Rebin(2)
+sig_hist_list = []
+for file_MC in file_MC_list:
+    sig_hist_list.append(file_MC.Get("W" + channel + "Selection/" + lep_str +"Pt" + cut).Rebin(2))
+plot(data_hist, bkg_hist, sig_hist_list, ptym_list , r"p_{T}^{l}  [GeV]", "Number of Events", 25, 100, str(sqrts) + "TeV_W" + channel + "_Plots/" + "W" +channel + "_"+lep_str+"pt")
+
+
+
+# Can be included once the parameters are added to the production config files
+
+# # uPerp
+# data_hist = file_DATA.Get("W" + channel + "Selection/uPerp" + cut).Rebin(2)
+# bkg_hist = file_bkg.Get("W" + channel + "Selection/uPerp" + cut).Rebin(2)
+# sig_hist_list = []
+# for file_MC in file_MC_list:
+#     sig_hist_list.append(file_MC.Get("W" + channel + "Selection/uPerp" + cut).Rebin(2))
+# plot(data_hist, bkg_hist, sig_hist_list, ptym_list , r"u_{#perp}  [GeV]", "Number of Events", -50, 50, str(sqrts) + "TeV_W" + channel + "_Plots/" + "W" +channel + "_uperp")
+
+# # uPar
+# data_hist = file_DATA.Get("W" + channel + "Selection/uPar" + cut).Rebin(2)
+# bkg_hist = file_bkg.Get("W" + channel + "Selection/uPar" + cut).Rebin(2)
+# sig_hist_list = []
+# for file_MC in file_MC_list:
+#     sig_hist_list.append(file_MC.Get("W" + channel + "Selection/uPar" + cut).Rebin(2))
+# plot(data_hist, bkg_hist, sig_hist_list, ptym_list , r"u_{||}  [GeV]", "Number of Events", -50, 50, str(sqrts) + "TeV_W" + channel + "_Plots/" + "W" +channel + "_upar")
+
+
+
+
+
+
+
+
+
+
+
+# Keep this for a possible future implementation
 
 #===================================================================================================================================================================================================================================================================================
     # Z
@@ -232,7 +246,7 @@ sig_hist_labels = ptym_list #[full_sig_hist_labels[i] for i in ptym_indices]
     #     sig_hist_list = []
     #     for file_MC in file_MC_list:
     #         sig_hist_list.append(file_MC.Get(boson + channel + "Selection/uT" + cut).Rebin(2))
-    #     plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"u_{T} [GeV]", "Number of Events", 0, 50, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_ut")
+    #     plot(data_hist, bkg_hist, sig_hist_list, ptym_list ,  r"u_{T} [GeV]", "Number of Events", 0, 50, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_ut")
 
 
     #     # uPerp
@@ -241,7 +255,7 @@ sig_hist_labels = ptym_list #[full_sig_hist_labels[i] for i in ptym_indices]
     #     sig_hist_list = []
     #     for file_MC in file_MC_list:
     #         sig_hist_list.append(file_MC.Get(boson + channel + "Selection/uPerp" + cut).Rebin(2))
-    #     plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"u_{#perp}  [GeV]", "Number of Events", -50, 50, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_uperp")
+    #     plot(data_hist, bkg_hist, sig_hist_list,  ptym_list , r"u_{#perp}  [GeV]", "Number of Events", -50, 50, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_uperp")
 
     #     # uPar
     #     data_hist = file_DATA.Get(boson + channel + "Selection/uPar" + cut).Rebin(2)
@@ -249,7 +263,7 @@ sig_hist_labels = ptym_list #[full_sig_hist_labels[i] for i in ptym_indices]
     #     sig_hist_list = []
     #     for file_MC in file_MC_list:
     #         sig_hist_list.append(file_MC.Get(boson + channel + "Selection/uPar" + cut).Rebin(2))
-    #     plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"u_{||}  [GeV]", "Number of Events", -50, 50, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_upar")
+    #     plot(data_hist, bkg_hist, sig_hist_list, ptym_list ,  r"u_{||}  [GeV]", "Number of Events", -50, 50, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_upar")
 
     #     # leptonPt
     #     lep_str = "mu" if "mu" in channel else "e"
@@ -258,7 +272,7 @@ sig_hist_labels = ptym_list #[full_sig_hist_labels[i] for i in ptym_indices]
     #     sig_hist_list = []
     #     for file_MC in file_MC_list:
     #         sig_hist_list.append(file_MC.Get(boson + channel + "Selection/pT" + lep_str + cut).Rebin(2))
-    #     plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"p_{T}^{l}  [GeV]", "Number of Events", 25, 100, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_"+lep_str+"pt")
+    #     plot(data_hist, bkg_hist, sig_hist_list, ptym_list ,  r"p_{T}^{l}  [GeV]", "Number of Events", 25, 100, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_"+lep_str+"pt")
 
     #     # Z boson rapidity
     #     lep_str = "mu" if "mu" in channel else "el"
@@ -267,7 +281,7 @@ sig_hist_labels = ptym_list #[full_sig_hist_labels[i] for i in ptym_indices]
     #     sig_hist_list = []
     #     for file_MC in file_MC_list:
     #         sig_hist_list.append(file_MC.Get(boson + channel + "Selection/y"+ channel + "_fineBins" + cut).Rebin(2))
-    #     plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"y^{Z}", "Number of Events", 0, 2.4, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_Zrapidity")
+    #     plot(data_hist, bkg_hist, sig_hist_list, ptym_list ,  r"y^{Z}", "Number of Events", 0, 2.4, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_Zrapidity")
 
     #     # Z boson pT
     #     lep_str = "mu" if "mu" in channel else "el"
@@ -276,65 +290,5 @@ sig_hist_labels = ptym_list #[full_sig_hist_labels[i] for i in ptym_indices]
     #     sig_hist_list = []
     #     for file_MC in file_MC_list:
     #         sig_hist_list.append(file_MC.Get(boson + channel + "Selection/pT"+ channel + cut).Rebin(2))
-    #     plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"p_{T}^{Z}  [GeV]", "Number of Events", 0, 100, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_Zpt")
-
-
-#===================================================================================================================================================================================================================================================================================
-    # W
-#===================================================================================================================================================================================================================================================================================
-
-cut = "_cut7" # _cut7 for nominal selection, _cut8 for additional uT<25GeV cut
-boson="W"
-
-
-file_DATA = root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/data.root")  
-file_bkg = root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/bkg.root")
-
-file_MC_list = []
-for ptym in ptym_list:
-    file_MC_list.append(root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/" + ptym + ".root"))
-
-# uT
-data_hist = file_DATA.Get(boson + channel + "Selection/uT" + cut).Rebin(2)
-bkg_hist = file_bkg.Get(boson + channel + "Selection/uT" + cut).Rebin(2)
-sig_hist_list = []
-for file_MC in file_MC_list:
-    sig_hist_list.append(file_MC.Get(boson + channel + "Selection/uT" + cut).Rebin(2))
-plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"u_{T} [GeV]", "Number of Events", 0, 50, str(sqrts) + "TeV_W" + channel + "_Plots/" + boson +channel + "_ut")
-
-
-
-# mT
-data_hist = file_DATA.Get(boson + channel + "Selection/mT" + cut).Rebin(2)
-bkg_hist = file_bkg.Get(boson + channel + "Selection/mT" + cut).Rebin(2)
-sig_hist_list = []
-for file_MC in file_MC_list:
-    sig_hist_list.append(file_MC.Get(boson + channel + "Selection/mT" + cut).Rebin(2))
-plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"m_{T} [GeV]", "Number of Events", 50, 200, str(sqrts) + "TeV_W" + channel + "_Plots/" + boson +channel + "_mt")
-
-
-# # uPerp
-# data_hist = file_DATA.Get(boson + channel + "Selection/uPerp" + cut).Rebin(2)
-# bkg_hist = file_bkg.Get(boson + channel + "Selection/uPerp" + cut).Rebin(2)
-# sig_hist_list = []
-# for file_MC in file_MC_list:
-#     sig_hist_list.append(file_MC.Get(boson + channel + "Selection/uPerp" + cut).Rebin(2))
-# plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"u_{#perp}  [GeV]", "Number of Events", -50, 50, str(sqrts) + "TeV_W" + channel + "_Plots/" + boson +channel + "_uperp")
-
-# # uPar
-# data_hist = file_DATA.Get(boson + channel + "Selection/uPar" + cut).Rebin(2)
-# bkg_hist = file_bkg.Get(boson + channel + "Selection/uPar" + cut).Rebin(2)
-# sig_hist_list = []
-# for file_MC in file_MC_list:
-#     sig_hist_list.append(file_MC.Get(boson + channel + "Selection/uPar" + cut).Rebin(2))
-# plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"u_{||}  [GeV]", "Number of Events", -50, 50, str(sqrts) + "TeV_W" + channel + "_Plots/" + boson +channel + "_upar")
-
-# leptonPt
-lep_str = "mu" if "mu" in channel else "el"
-data_hist = file_DATA.Get(boson + channel + "Selection/" + lep_str +"Pt" + cut).Rebin(2)
-bkg_hist = file_bkg.Get(boson + channel + "Selection/" + lep_str +"Pt" + cut).Rebin(2)
-sig_hist_list = []
-for file_MC in file_MC_list:
-    sig_hist_list.append(file_MC.Get(boson + channel + "Selection/" + lep_str +"Pt" + cut).Rebin(2))
-plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels , r"p_{T}^{l}  [GeV]", "Number of Events", 25, 100, str(sqrts) + "TeV_W" + channel + "_Plots/" + boson +channel + "_"+lep_str+"pt")
+    #     plot(data_hist, bkg_hist, sig_hist_list, ptym_list ,  r"p_{T}^{Z}  [GeV]", "Number of Events", 0, 100, "Plots_" + str(sqrts) + "TeV/" + boson +"/" + boson +channel + "_Zpt")
 

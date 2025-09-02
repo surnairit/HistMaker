@@ -36,6 +36,7 @@ args_genconfig.add_argument("-t", "--vartag", type=str, default="Nominal", help=
 args_genconfig.add_argument("-o", "--output", type=str, default=output_default, help="place where to write files")
 args_genconfig.add_argument("-v", "--versiontag", type=str, default="", help="Version tag")
 args_genconfig.add_argument("-n", "--nEvtPerJob", type=int, default=2500000, help="Number of events processed per job")
+args_genconfig.add_argument("-l", "--eventfraction", type=float, default=1.0, help="Fraction of total events to be processed")
 args_genconfig.add_argument("-f", "--outsuff", type=str, default="", help="Suffix to be added to output files")
 args_genconfig.add_argument("-m", "--hmopts", type=str, default="", help="Additional arguments for HistMaker")
 args_genconfig.add_argument("-c",
@@ -172,7 +173,7 @@ if newscript:
             output = input.split('/')[-1].replace('.txt', '')
 
             # slice jobs
-            nevt = int(line[1])
+            nevt = int(int(line[1]) * args.eventfraction)
             first = 0
             idx = 0
             while first < nevt:
@@ -332,9 +333,9 @@ if not tarfilename[0] == '/':
 os.system("cp " + scriptname + " " + out)
 
 # git info
-git_branch = subprocess.check_output(['git', 'rev-parse', '--abbrev-ref', 'HEAD']).decode('utf-8').strip()
-git_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD']).decode('utf-8').strip()
-git_tag = subprocess.check_output(['git', 'describe', '--tags', '--abbrev=0', '--always']).decode('utf-8').strip()
+git_branch = subprocess.check_output(['git', '-C', WZDIR, 'rev-parse', '--abbrev-ref', 'HEAD']).decode('utf-8').strip()
+git_commit = subprocess.check_output(['git', '-C', WZDIR, 'rev-parse', 'HEAD']).decode('utf-8').strip()
+git_tag = subprocess.check_output(['git', '-C', WZDIR, 'describe', '--tags', '--abbrev=0', '--always']).decode('utf-8').strip()
 if os.path.exists(out + '/git_info.txt'):
     # check git info
     lines = []
@@ -363,6 +364,7 @@ else:
 if args.batch == "HTCondor":
     # the submission file
     jobdict = {
+        "JobBatchName": args.versiontag + "_" + mainconfig_nopath,
         "executable": scriptname,
         "arguments": "$(ProcId) %s" % tarfilename,
         "output": "condor/$(ClusterId).$(ProcId).out",
