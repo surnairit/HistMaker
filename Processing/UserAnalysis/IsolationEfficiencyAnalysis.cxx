@@ -285,9 +285,6 @@ bool IsolationEfficiencyAnalysis::Initialize() {
     INITIALIZE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt, 100, 0, 3.15);
     INITIALIZE_1D_EFFICIENCY_HISTS(isolation, 80, 0, 2.0);
 
-    INITIALIZE_1D_EFFICIENCY_HISTS(eta_pTWBinning, 24, -2.47, 2.47);
-    INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(pt_pTWBinning, 8, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 80, 120, 200);
-
     INITIALIZE_2D_EFFICIENCY_HISTS(pt, eta, 100, 0, 100, 100, -3.5, 3.5);
     INITIALIZE_2D_EFFICIENCY_HISTS(pt, phi, 100, 0, 100, 100, -3.14, 3.14);
     INITIALIZE_2D_EFFICIENCY_HISTS(pt, uParBoson, 100, 0, 100, 100, -50, 50);
@@ -303,6 +300,23 @@ bool IsolationEfficiencyAnalysis::Initialize() {
     INITIALIZE_2D_EFFICIENCY_HISTS(uParBoson, DeltaRLepUt, 100, -50, 50, 100, 0, 5);
     INITIALIZE_2D_EFFICIENCY_HISTS(uParBoson, DeltaPhiLepUt, 100, -50, 50, 100, 0, 3.15);
     INITIALIZE_2D_EFFICIENCY_HISTS(DeltaRLepUt, DeltaPhiLepUt, 100, 0, 5, 100, 0, 3.15);
+
+    INITIALIZE_1D_EFFICIENCY_HISTS(eta_pTWBinning, 24, -2.47, 2.47);
+    INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(pt_pTWBinning, 8, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 80, 120, 200);
+
+    INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(pt_mWBinning, 8, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 80, 120, 200);
+    // INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(pt_mWBinning, 4, 5, 6, 7, 8, 9, 10, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 1000);
+    // INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(eta_mWBinning, -2.4, -1.918, -1.348, -1.1479, -1.05,  -0.908, -0.476, 0, 0.476, 0.908, 1.05, 1.1479, 1.348, 1.918, 2.4);
+    INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(eta_mWBinning, -2.5, -2.4, -2.18, -1.95, -1.74, -1.52, -1.37, -1.05, -0.84, -0.63, -0.42, -0.21, 0.00, 0.21, 0.42, 0.63, 0.84, 1.05, 1.37, 1.52, 1.74, 1.95, 2.18, 2.4, 2.5);
+    INITIALIZE_1D_EFFICIENCY_HISTS(uParBoson_mWBinning, 30, -50, 50);
+    INITIALIZE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt_mWBinning, 30, 0, 3.15);
+    
+    INITIALIZE_2D_EFFICIENCY_HISTS(pt_mWBinning, eta_mWBinning, 20, 0, 100, 20, -2.4, 2.4);
+    INITIALIZE_2D_EFFICIENCY_HISTS(pt_mWBinning, uParBoson_mWBinning, 20, 0, 100, 100, 0, 1);
+    INITIALIZE_2D_EFFICIENCY_HISTS(pt_mWBinning, DeltaPhiLepUt_mWBinning, 20, 0, 100, 100, 0, 1);
+    INITIALIZE_2D_EFFICIENCY_HISTS(eta_mWBinning, uParBoson_mWBinning, 100, 0, 1, 100, 0, 1);
+    INITIALIZE_2D_EFFICIENCY_HISTS(eta_mWBinning, DeltaPhiLepUt_mWBinning, 100, 0, 1, 100, 0, 1);
+    INITIALIZE_2D_EFFICIENCY_HISTS(uParBoson_mWBinning, DeltaPhiLepUt_mWBinning, 100, 0, 1, 100, 0, 1);
 
     m_hist_weight_eventWeight = new TH1D("weight_eventWeight", "weight_eventWeight", 100, -2, 4);
     m_hist_weight_pileupWeight = new TH1D("weight_pileupWeight", "weight_pileupWeight", 100, -10, 10);
@@ -336,9 +350,6 @@ bool IsolationEfficiencyAnalysis::fill(std::vector<LeptonInfo>& leptons) {
     FILL_1D_EFFICIENCY_HISTS(DeltaPhiLepUt, deltaPhi_ut);
     FILL_1D_EFFICIENCY_HISTS(isolation, isolation);
 
-    FILL_1D_EFFICIENCY_HISTS(pt_pTWBinning, tlv.Pt() / 1000.0);
-    FILL_1D_EFFICIENCY_HISTS(eta_pTWBinning, tlv.Eta());
-
     FILL_2D_EFFICIENCY_HISTS(pt, eta, tlv.Pt() / 1000.0, tlv.Eta());
     FILL_2D_EFFICIENCY_HISTS(pt, phi, tlv.Pt() / 1000.0, tlv.Phi());
     FILL_2D_EFFICIENCY_HISTS(pt, uParBoson, tlv.Pt() / 1000.0, uParBoson / 1000.0);
@@ -354,6 +365,21 @@ bool IsolationEfficiencyAnalysis::fill(std::vector<LeptonInfo>& leptons) {
     FILL_2D_EFFICIENCY_HISTS(uParBoson, DeltaRLepUt, uParBoson / 1000.0, deltaR_ut);
     FILL_2D_EFFICIENCY_HISTS(uParBoson, DeltaPhiLepUt, uParBoson / 1000.0, deltaPhi_ut);
     FILL_2D_EFFICIENCY_HISTS(DeltaRLepUt, DeltaPhiLepUt, deltaR_ut, deltaPhi_ut);
+
+    FILL_1D_EFFICIENCY_HISTS(pt_pTWBinning, tlv.Pt() / 1000.0);
+    FILL_1D_EFFICIENCY_HISTS(eta_pTWBinning, tlv.Eta());
+
+    FILL_1D_EFFICIENCY_HISTS(pt_mWBinning, tlv.Pt() / 1000.0);
+    FILL_1D_EFFICIENCY_HISTS(eta_mWBinning, tlv.Eta());
+    FILL_1D_EFFICIENCY_HISTS(uParBoson_mWBinning, uParBoson / 1000.0);
+    FILL_1D_EFFICIENCY_HISTS(DeltaPhiLepUt_mWBinning, deltaPhi_ut);
+
+    FILL_2D_EFFICIENCY_HISTS(pt_mWBinning, eta_mWBinning, tlv.Pt() / 1000.0, tlv.Eta());
+    FILL_2D_EFFICIENCY_HISTS(pt_mWBinning, uParBoson_mWBinning, tlv.Pt() / 1000.0, uParBoson / 1000.0);
+    FILL_2D_EFFICIENCY_HISTS(pt_mWBinning, DeltaPhiLepUt_mWBinning, tlv.Pt() / 1000.0, deltaPhi_ut);
+    FILL_2D_EFFICIENCY_HISTS(eta_mWBinning, uParBoson_mWBinning, tlv.Eta(), uParBoson / 1000.0);
+    FILL_2D_EFFICIENCY_HISTS(eta_mWBinning, DeltaPhiLepUt_mWBinning, tlv.Eta(), deltaPhi_ut);
+    FILL_2D_EFFICIENCY_HISTS(uParBoson_mWBinning, DeltaPhiLepUt_mWBinning, uParBoson / 1000.0, deltaPhi_ut);
 
     m_hist_weight_eventWeight->Fill(m_treeOut->eventWeight);
     m_hist_weight_pileupWeight->Fill(m_treeOut->pileupWeight);
@@ -396,9 +422,6 @@ bool IsolationEfficiencyAnalysis::Finalize() {
         SCALE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt);
         SCALE_1D_EFFICIENCY_HISTS(isolation);
 
-        SCALE_1D_EFFICIENCY_HISTS(eta_pTWBinning);
-        SCALE_1D_EFFICIENCY_HISTS(pt_pTWBinning);
-
         SCALE_2D_EFFICIENCY_HISTS(pt, eta);
         SCALE_2D_EFFICIENCY_HISTS(pt, phi);
         SCALE_2D_EFFICIENCY_HISTS(pt, uParBoson);
@@ -414,6 +437,21 @@ bool IsolationEfficiencyAnalysis::Finalize() {
         SCALE_2D_EFFICIENCY_HISTS(uParBoson, DeltaRLepUt);
         SCALE_2D_EFFICIENCY_HISTS(uParBoson, DeltaPhiLepUt);
         SCALE_2D_EFFICIENCY_HISTS(DeltaRLepUt, DeltaPhiLepUt);
+
+        SCALE_1D_EFFICIENCY_HISTS(eta_pTWBinning);
+        SCALE_1D_EFFICIENCY_HISTS(pt_pTWBinning);
+
+        SCALE_1D_EFFICIENCY_HISTS(eta_mWBinning);
+        SCALE_1D_EFFICIENCY_HISTS(pt_mWBinning);
+        SCALE_1D_EFFICIENCY_HISTS(uParBoson_mWBinning);
+        SCALE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt_mWBinning);
+
+        SCALE_2D_EFFICIENCY_HISTS(pt_mWBinning, eta_mWBinning);
+        SCALE_2D_EFFICIENCY_HISTS(pt_mWBinning, uParBoson_mWBinning);
+        SCALE_2D_EFFICIENCY_HISTS(pt_mWBinning, DeltaPhiLepUt_mWBinning);
+        SCALE_2D_EFFICIENCY_HISTS(eta_mWBinning, uParBoson_mWBinning);
+        SCALE_2D_EFFICIENCY_HISTS(eta_mWBinning, DeltaPhiLepUt_mWBinning);
+        SCALE_2D_EFFICIENCY_HISTS(uParBoson_mWBinning, DeltaPhiLepUt_mWBinning);
 
         m_hist_crosscheck_invariantMass->Scale(m_normFactor);
     }
@@ -442,9 +480,6 @@ bool IsolationEfficiencyAnalysis::Finalize() {
     WRITE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt);
     WRITE_1D_EFFICIENCY_HISTS(isolation);
 
-    WRITE_1D_EFFICIENCY_HISTS(eta_pTWBinning);
-    WRITE_1D_EFFICIENCY_HISTS(pt_pTWBinning);
-
     WRITE_2D_EFFICIENCY_HISTS(pt, eta);
     WRITE_2D_EFFICIENCY_HISTS(pt, phi);
     WRITE_2D_EFFICIENCY_HISTS(pt, uParBoson);
@@ -460,6 +495,21 @@ bool IsolationEfficiencyAnalysis::Finalize() {
     WRITE_2D_EFFICIENCY_HISTS(uParBoson, DeltaRLepUt);
     WRITE_2D_EFFICIENCY_HISTS(uParBoson, DeltaPhiLepUt);
     WRITE_2D_EFFICIENCY_HISTS(DeltaRLepUt, DeltaPhiLepUt);
+
+    WRITE_1D_EFFICIENCY_HISTS(eta_pTWBinning);
+    WRITE_1D_EFFICIENCY_HISTS(pt_pTWBinning);
+
+    WRITE_1D_EFFICIENCY_HISTS(eta_mWBinning);
+    WRITE_1D_EFFICIENCY_HISTS(pt_mWBinning);
+    WRITE_1D_EFFICIENCY_HISTS(uParBoson_mWBinning);
+    WRITE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt_mWBinning);
+
+    WRITE_2D_EFFICIENCY_HISTS(pt_mWBinning, eta_mWBinning);
+    WRITE_2D_EFFICIENCY_HISTS(pt_mWBinning, uParBoson_mWBinning);
+    WRITE_2D_EFFICIENCY_HISTS(pt_mWBinning, DeltaPhiLepUt_mWBinning);
+    WRITE_2D_EFFICIENCY_HISTS(eta_mWBinning, uParBoson_mWBinning);
+    WRITE_2D_EFFICIENCY_HISTS(eta_mWBinning, DeltaPhiLepUt_mWBinning);
+    WRITE_2D_EFFICIENCY_HISTS(uParBoson_mWBinning, DeltaPhiLepUt_mWBinning);
 
     m_hist_weight_eventWeight->Write();
     m_hist_weight_pileupWeight->Write();

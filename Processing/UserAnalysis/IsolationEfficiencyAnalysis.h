@@ -198,9 +198,6 @@ class IsolationEfficiencyAnalysis : public UserBase {
         DECLARE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt);
         DECLARE_1D_EFFICIENCY_HISTS(isolation);
 
-        DECLARE_1D_EFFICIENCY_HISTS(eta_pTWBinning)
-        DECLARE_1D_EFFICIENCY_HISTS(pt_pTWBinning)
-
         DECLARE_2D_EFFICIENCY_HISTS(pt, eta);
         DECLARE_2D_EFFICIENCY_HISTS(pt, phi);
         DECLARE_2D_EFFICIENCY_HISTS(pt, uParBoson);
@@ -216,6 +213,21 @@ class IsolationEfficiencyAnalysis : public UserBase {
         DECLARE_2D_EFFICIENCY_HISTS(uParBoson, DeltaRLepUt);
         DECLARE_2D_EFFICIENCY_HISTS(uParBoson, DeltaPhiLepUt);
         DECLARE_2D_EFFICIENCY_HISTS(DeltaRLepUt, DeltaPhiLepUt);
+
+        DECLARE_1D_EFFICIENCY_HISTS(eta_pTWBinning);
+        DECLARE_1D_EFFICIENCY_HISTS(pt_pTWBinning);
+
+        DECLARE_1D_EFFICIENCY_HISTS(eta_mWBinning);
+        DECLARE_1D_EFFICIENCY_HISTS(pt_mWBinning);
+        DECLARE_1D_EFFICIENCY_HISTS(uParBoson_mWBinning);
+        DECLARE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt_mWBinning);
+
+        DECLARE_2D_EFFICIENCY_HISTS(pt_mWBinning, eta_mWBinning);
+        DECLARE_2D_EFFICIENCY_HISTS(pt_mWBinning, uParBoson_mWBinning);
+        DECLARE_2D_EFFICIENCY_HISTS(pt_mWBinning, DeltaPhiLepUt_mWBinning);
+        DECLARE_2D_EFFICIENCY_HISTS(eta_mWBinning, uParBoson_mWBinning);
+        DECLARE_2D_EFFICIENCY_HISTS(eta_mWBinning, DeltaPhiLepUt_mWBinning);
+        DECLARE_2D_EFFICIENCY_HISTS(uParBoson_mWBinning, DeltaPhiLepUt_mWBinning);
 
         // Cutflow histograms
         TH1D* m_hist_cutflow_TagEventSelection;
