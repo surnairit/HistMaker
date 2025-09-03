@@ -7,6 +7,7 @@
 #include "TruthAnalysis.h"
 #include "UserBase.h"
 #include "IsolationEfficiencyAnalysis.h"
+#include "TestUserAnalysis.h"
 
 class UserAnalysis {
 
