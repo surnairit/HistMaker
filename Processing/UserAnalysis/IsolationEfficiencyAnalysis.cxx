@@ -285,6 +285,9 @@ bool IsolationEfficiencyAnalysis::Initialize() {
     INITIALIZE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt, 100, 0, 3.15);
     INITIALIZE_1D_EFFICIENCY_HISTS(isolation, 80, 0, 2.0);
 
+    INITIALIZE_1D_EFFICIENCY_HISTS(eta_pTWBinning, 24, -2.47, 2.47);
+    INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(pt_pTWBinning, 8, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 80, 120, 200);
+
     INITIALIZE_2D_EFFICIENCY_HISTS(pt, eta, 100, 0, 100, 100, -3.5, 3.5);
     INITIALIZE_2D_EFFICIENCY_HISTS(pt, phi, 100, 0, 100, 100, -3.14, 3.14);
     INITIALIZE_2D_EFFICIENCY_HISTS(pt, uParBoson, 100, 0, 100, 100, -50, 50);
@@ -332,6 +335,9 @@ bool IsolationEfficiencyAnalysis::fill(std::vector<LeptonInfo>& leptons) {
     FILL_1D_EFFICIENCY_HISTS(DeltaRLepUt, deltaR_ut);
     FILL_1D_EFFICIENCY_HISTS(DeltaPhiLepUt, deltaPhi_ut);
     FILL_1D_EFFICIENCY_HISTS(isolation, isolation);
+
+    FILL_1D_EFFICIENCY_HISTS(pt_pTWBinning, tlv.Pt() / 1000.0);
+    FILL_1D_EFFICIENCY_HISTS(eta_pTWBinning, tlv.Eta());
 
     FILL_2D_EFFICIENCY_HISTS(pt, eta, tlv.Pt() / 1000.0, tlv.Eta());
     FILL_2D_EFFICIENCY_HISTS(pt, phi, tlv.Pt() / 1000.0, tlv.Phi());
@@ -435,6 +441,9 @@ bool IsolationEfficiencyAnalysis::Finalize() {
     WRITE_1D_EFFICIENCY_HISTS(DeltaRLepUt);
     WRITE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt);
     WRITE_1D_EFFICIENCY_HISTS(isolation);
+
+    WRITE_1D_EFFICIENCY_HISTS(eta_pTWBinning);
+    WRITE_1D_EFFICIENCY_HISTS(pt_pTWBinning);
 
     WRITE_2D_EFFICIENCY_HISTS(pt, eta);
     WRITE_2D_EFFICIENCY_HISTS(pt, phi);

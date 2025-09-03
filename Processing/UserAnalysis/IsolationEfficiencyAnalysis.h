@@ -1,4 +1,3 @@
-
 #ifndef ISOLATIONEFFICIENCYANALYSIS_H
 #define ISOLATIONEFFICIENCYANALYSIS_H
 
@@ -30,6 +29,16 @@
     m_hist_##var##_lepPos_pass = new TH1D(#var "_lepPos_pass", #var "_lepPos_pass", nbins, xmin, xmax); \
     m_hist_##var##_lepNeg_total = new TH1D(#var "_lepNeg_total", #var "_lepNeg_total", nbins, xmin, xmax); \
     m_hist_##var##_lepNeg_pass = new TH1D(#var "_lepNeg_pass", #var "_lepNeg_pass", nbins, xmin, xmax);
+
+#define INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(var, ...) \
+    Double_t bins_##var[] = {__VA_ARGS__}; \
+    Int_t nbins_##var = sizeof(bins_##var)/sizeof(bins_##var[0]) - 1; \
+    m_hist_##var##_lep_total = new TH1D(#var "_lep_total", #var "_lep_total", nbins_##var, bins_##var); \
+    m_hist_##var##_lep_pass = new TH1D(#var "_lep_pass", #var "_lep_pass", nbins_##var, bins_##var); \
+    m_hist_##var##_lepPos_total = new TH1D(#var "_lepPos_total", #var "_lepPos_total", nbins_##var, bins_##var); \
+    m_hist_##var##_lepPos_pass = new TH1D(#var "_lepPos_pass", #var "_lepPos_pass", nbins_##var, bins_##var); \
+    m_hist_##var##_lepNeg_total = new TH1D(#var "_lepNeg_total", #var "_lepNeg_total", nbins_##var, bins_##var); \
+    m_hist_##var##_lepNeg_pass = new TH1D(#var "_lepNeg_pass", #var "_lepNeg_pass", nbins_##var, bins_##var);
 
 #define INITIALIZE_2D_EFFICIENCY_HISTS(var1, var2, nbins1, xmin1, xmax1, nbins2, xmin2, xmax2) \
     m_hist_##var1##_##var2##_lep_total = new TH2D(#var1 "_" #var2 "_lep_total", #var1 "_" #var2 "_lep_total", nbins1, xmin1, xmax1, nbins2, xmin2, xmax2); \
@@ -188,6 +197,9 @@ class IsolationEfficiencyAnalysis : public UserBase {
         DECLARE_1D_EFFICIENCY_HISTS(DeltaRLepUt);
         DECLARE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt);
         DECLARE_1D_EFFICIENCY_HISTS(isolation);
+
+        DECLARE_1D_EFFICIENCY_HISTS(eta_pTWBinning)
+        DECLARE_1D_EFFICIENCY_HISTS(pt_pTWBinning)
 
         DECLARE_2D_EFFICIENCY_HISTS(pt, eta);
         DECLARE_2D_EFFICIENCY_HISTS(pt, phi);
