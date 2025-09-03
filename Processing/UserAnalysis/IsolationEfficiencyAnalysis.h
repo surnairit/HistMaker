@@ -89,6 +89,19 @@
         } \
     } while(0)
 
+#define SCALE_1D_EFFICIENCY_HISTS(var) \
+    m_hist_##var##_lep_total->Scale(m_normFactor); \
+    m_hist_##var##_lep_pass->Scale(m_normFactor); \
+    m_hist_##var##_lepPos_total->Scale(m_normFactor);
+
+#define SCALE_2D_EFFICIENCY_HISTS(var1, var2) \
+    m_hist_##var1##_##var2##_lep_total->Scale(m_normFactor); \
+    m_hist_##var1##_##var2##_lep_pass->Scale(m_normFactor); \
+    m_hist_##var1##_##var2##_lepPos_total->Scale(m_normFactor); \
+    m_hist_##var1##_##var2##_lepPos_pass->Scale(m_normFactor); \
+    m_hist_##var1##_##var2##_lepNeg_total->Scale(m_normFactor); \
+    m_hist_##var1##_##var2##_lepNeg_pass->Scale(m_normFactor);
+
 #define WRITE_1D_EFFICIENCY_HISTS(var) \
     m_hist_##var##_lep_total->Write(); \
     m_hist_##var##_lep_pass->Write(); \
@@ -112,19 +125,19 @@ struct LeptonInfo {
     TLorentzVector tlv;
     TLorentzVector ut;
     double uParBoson;
-    
+
     // ID criteria
     double LooseID;
     double MediumID;
     double TightID;
-    
+
     // Weights and efficiencies
     double offlineWeight;
     double offlineMCEff;
     double triggerWeight;
     double triggerMCEff;
     double triggerMatched;
-    
+
     // Isolation variables
     double isIsolated;
     double isolation; // This is the quantity on which isolation is cut
@@ -135,7 +148,7 @@ struct LeptonInfo {
     double deltaR_jet; // Delta R to the closest jet
     double deltaR_ut;
     double deltaPhi_ut;
-    
+
     // Tag and selection
     bool isTag;
     bool isProbe;

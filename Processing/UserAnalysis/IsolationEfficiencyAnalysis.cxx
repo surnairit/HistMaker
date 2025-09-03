@@ -364,6 +364,53 @@ bool IsolationEfficiencyAnalysis::Finalize() {
     TDirectory* dir = gFile->mkdir("IsolationEfficiencyAnalysis");
     dir->cd();
     gDirectory->pwd();
+    {
+        // Norm all MC histograms to the appropriate integrated luminosity
+        m_hist_cutflow_TagEventSelection->Scale(m_normFactor);
+        m_hist_cutflow_TagLeptonSelection->Scale(m_normFactor);
+        m_hist_cutflow_ProbeLeptonSelection->Scale(m_normFactor);
+
+        m_hist_cutflow_control_invariantMass->Scale(m_normFactor);
+        m_hist_cutflow_control_TagProbeSeparation->Scale(m_normFactor);
+        m_hist_cutflow_control_Tag_Pt->Scale(m_normFactor);
+        m_hist_cutflow_control_Tag_Eta->Scale(m_normFactor);
+        m_hist_cutflow_control_Probe_Pt->Scale(m_normFactor);
+        m_hist_cutflow_control_Probe_Eta->Scale(m_normFactor);
+        m_hist_cutflow_control_Probe_DeltaRJet->Scale(m_normFactor);
+        
+        m_hist_cutflow_control_nTaggedLeptons->Scale(m_normFactor);
+        m_hist_cutflow_control_nTriggerMatchedLeptons->Scale(m_normFactor);
+        m_hist_cutflow_control_nJets->Scale(m_normFactor);
+
+        SCALE_1D_EFFICIENCY_HISTS(eta);
+        SCALE_1D_EFFICIENCY_HISTS(pt);
+        SCALE_1D_EFFICIENCY_HISTS(phi);
+        SCALE_1D_EFFICIENCY_HISTS(uParBoson);
+        SCALE_1D_EFFICIENCY_HISTS(DeltaRLepUt);
+        SCALE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt);
+        SCALE_1D_EFFICIENCY_HISTS(isolation);
+
+        SCALE_1D_EFFICIENCY_HISTS(eta_pTWBinning);
+        SCALE_1D_EFFICIENCY_HISTS(pt_pTWBinning);
+
+        SCALE_2D_EFFICIENCY_HISTS(pt, eta);
+        SCALE_2D_EFFICIENCY_HISTS(pt, phi);
+        SCALE_2D_EFFICIENCY_HISTS(pt, uParBoson);
+        SCALE_2D_EFFICIENCY_HISTS(pt, DeltaRLepUt);
+        SCALE_2D_EFFICIENCY_HISTS(pt, DeltaPhiLepUt);
+        SCALE_2D_EFFICIENCY_HISTS(eta, phi);
+        SCALE_2D_EFFICIENCY_HISTS(eta, uParBoson);
+        SCALE_2D_EFFICIENCY_HISTS(eta, DeltaRLepUt);
+        SCALE_2D_EFFICIENCY_HISTS(eta, DeltaPhiLepUt);
+        SCALE_2D_EFFICIENCY_HISTS(phi, uParBoson);
+        SCALE_2D_EFFICIENCY_HISTS(phi, DeltaRLepUt);
+        SCALE_2D_EFFICIENCY_HISTS(phi, DeltaPhiLepUt);
+        SCALE_2D_EFFICIENCY_HISTS(uParBoson, DeltaRLepUt);
+        SCALE_2D_EFFICIENCY_HISTS(uParBoson, DeltaPhiLepUt);
+        SCALE_2D_EFFICIENCY_HISTS(DeltaRLepUt, DeltaPhiLepUt);
+
+        m_hist_crosscheck_invariantMass->Scale(m_normFactor);
+    }
 
     m_hist_cutflow_TagEventSelection->Write();
     m_hist_cutflow_TagLeptonSelection->Write();
