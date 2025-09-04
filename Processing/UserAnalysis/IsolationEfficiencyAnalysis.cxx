@@ -308,8 +308,8 @@ bool IsolationEfficiencyAnalysis::Initialize() {
     // INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(pt_mWBinning, 4, 5, 6, 7, 8, 9, 10, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 1000);
     // INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(eta_mWBinning, -2.4, -1.918, -1.348, -1.1479, -1.05,  -0.908, -0.476, 0, 0.476, 0.908, 1.05, 1.1479, 1.348, 1.918, 2.4);
     INITIALIZE_1D_EFFICIENCY_HISTS_CUSTOM_BINNING(eta_mWBinning, -2.5, -2.4, -2.18, -1.95, -1.74, -1.52, -1.37, -1.05, -0.84, -0.63, -0.42, -0.21, 0.00, 0.21, 0.42, 0.63, 0.84, 1.05, 1.37, 1.52, 1.74, 1.95, 2.18, 2.4, 2.5);
-    INITIALIZE_1D_EFFICIENCY_HISTS(uParBoson_mWBinning, 30, -50, 50);
-    INITIALIZE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt_mWBinning, 30, 0, 3.15);
+    INITIALIZE_1D_EFFICIENCY_HISTS(uParBoson_mWBinning, 20, -50, 50);
+    INITIALIZE_1D_EFFICIENCY_HISTS(DeltaPhiLepUt_mWBinning, 20, 0, 3.15);
     
     INITIALIZE_2D_EFFICIENCY_HISTS(pt_mWBinning, eta_mWBinning, 20, 0, 100, 20, -2.4, 2.4);
     INITIALIZE_2D_EFFICIENCY_HISTS(pt_mWBinning, uParBoson_mWBinning, 20, 0, 100, 100, 0, 1);
