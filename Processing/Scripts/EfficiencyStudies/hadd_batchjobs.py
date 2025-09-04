@@ -169,6 +169,27 @@ def process_channel_directory(channel_dir, categories, supergroups):
     hadd_supergroups(channel_dir, supergroups)
     hadd_samples_to_total(channel_dir)
 
+def combine_years(output_dir, nominal_dirs):
+    """Combine nominal directories for different years"""
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(exist_ok=True)
+    output_nominal_dir = output_dir / "Nominal"
+    output_nominal_dir.mkdir(exist_ok=True)
+
+    output_merged_category_dir = output_nominal_dir / "merged_categories"
+    output_merged_category_dir.mkdir(exist_ok=True)
+
+    category_path = nominal_dirs[0] / "merged_categories"
+
+    # Go through all files in the nominal directories
+    category_files = [str(f.name) for f in category_path.glob("*.root")]
+
+    for c in category_files:
+        target = str(output_merged_category_dir / c)
+        sources = [str(n / "merged_categories" / c) for n in nominal_dirs]
+        run_hadd(target, sources)
+
 def hadd_channel(workdir, lep, energy, categories, supergroups):
     """Process a specific lepton channel and energy"""
     workdir = Path(workdir)
@@ -206,6 +227,14 @@ def hadd_channel(workdir, lep, energy, categories, supergroups):
                 if nominal_dir.exists():
                     colored_print(f"Processing MC {year}: {nominal_dir}", Colors.YELLOW)
                     process_channel_directory(nominal_dir, categories, supergroups)
+
+        mc_pattern = f"*_{lep}_MC_*_{energy}TeV"
+        mc_dirs = list(workdir.glob(mc_pattern))
+        # Take the first path in mc_dirs, remove the Y17 part and take it as the output directory name
+        output_dir = str(mc_dirs[0]).replace(f"_Y17_", "_").replace(f"_Y18_", "_")
+        nominal_dirs = [mc_dir / "Nominal" for mc_dir in mc_dirs]
+        colored_print(f"Processing MC: {nominal_dir}", Colors.YELLOW)
+        combine_years(output_dir, nominal_dirs)
 
 def main():
     parser = argparse.ArgumentParser(
