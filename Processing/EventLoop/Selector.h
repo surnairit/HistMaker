@@ -143,6 +143,7 @@ class Selector {
     float iso_ptvar_minval;
     float iso_ptvar_maxval;
     bool iso_ptvar_dontdividebypt;
+    bool iso_ptvar_applyptcap;
 
     // ... general debugging
 
@@ -190,7 +191,8 @@ class Selector {
     virtual bool selectionLoop();
     bool passPtVarConeIso(string conetype, float minval, float maxval,
                           std::map<std::string, float> isomap, float pt,
-                          bool dontdividebypt);
+                          bool dontdividebypt,
+                          bool applyptcap);
     bool passTopoEtConeIso(string conetype, float minval, float maxval,
                            std::map<std::string, float> isomap, float pt,
                            bool dontdividebypt);

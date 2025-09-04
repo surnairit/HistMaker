@@ -45,7 +45,8 @@ format_code:
     - |
       filtered_strings=()
       for str in $clang_files; do
-        if [[ $str == Processing/* ]]; then
+        # only try to clang-format C/C++ files
+        if [[ `file $str | grep -E 'C source|C\+\+ source'` ]]; then
           filtered_strings+=("$str")
         fi
       done
