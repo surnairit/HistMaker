@@ -21,6 +21,11 @@ class LHAPDFHelper {
   string getErrorType(int iset);
   double getErrorScale(int iset);
 
+  int    getIndex(string name);
+  int    getNMembers(string name);
+  string getErrorType(string name);
+  double getErrorScale(string name);
+
 private:
 
   vector<int>    m_setIndex;

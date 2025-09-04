@@ -31,6 +31,8 @@ LHAPDFHelper::~LHAPDFHelper() {
 }
 
 
+// access by set index
+
 string LHAPDFHelper::getName(int iset) {
 
   int index=-1;
@@ -46,7 +48,7 @@ string LHAPDFHelper::getName(int iset) {
   
 }
 
-int    LHAPDFHelper::getNMembers(int iset) {
+int LHAPDFHelper::getNMembers(int iset) {
 
   int index=-1;
   for(unsigned i=0; i<m_setIndex.size(); i++)
@@ -81,6 +83,73 @@ double LHAPDFHelper::getErrorScale(int iset) {
   int index=-1;
   for(unsigned i=0; i<m_setIndex.size(); i++)
     if(m_setIndex[i]==iset) {
+      index=i;
+      break;
+    }
+  if(index>0) {
+    if(m_setErrorScale[index]==68.)
+      return 1.;
+    else if(m_setErrorScale[index]==90.)
+      return 1.654;
+  }
+  
+  return -999.;
+  
+}
+
+
+// access by set name
+
+int LHAPDFHelper::getIndex(string name) {
+
+  int index=-1;
+  for(unsigned i=0; i<m_setName.size(); i++)
+    if(m_setName[i]==name) {
+      index=i;
+      break;
+    }
+  if(index>0)
+    return m_setIndex[index];
+
+  return -1;
+  
+}
+
+int LHAPDFHelper::getNMembers(string name) {
+
+  int index=-1;
+  for(unsigned i=0; i<m_setName.size(); i++)
+    if(m_setName[i]==name) {
+      index=i;
+      break;
+    }
+  if(index>0)
+    return m_setNMembers[index];
+
+  return -1;
+  
+}
+
+string LHAPDFHelper::getErrorType(string name) {
+
+  int index=-1;
+  for(unsigned i=0; i<m_setName.size(); i++)
+    if(m_setName[i]==name) {
+      index=i;
+      break;
+    }
+  if(index>0)
+    return m_setErrorType[index];
+
+  return "Unknown";
+  
+}
+
+double LHAPDFHelper::getErrorScale(string name) {
+  
+  int index=-1;
+  for(unsigned i=0; i<m_setName.size(); i++)
+    if(m_setName[i]==name) {
       index=i;
       break;
     }
