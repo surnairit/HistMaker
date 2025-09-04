@@ -80,6 +80,9 @@ Added pTnu and 2D (pTl,mT), (pTl,pTn), (mT,pTn) histograms.
 
 [HistMaker/Plotting/Validation/README.md](https://gitlab.cern.ch/atlas-physics/sm/wz/mw-lowmu/HistMaker/-/blob/master/Plotting/Validation/README.md?ref_type=heads)
 
+### Merge 17 + 18 jobs at 13 TeV (Inluding 5TeV if)
+[HistMaker/Plotting/Scripts/README.md](https://gitlab.cern.ch/atlas-physics/sm/wz/mw-lowmu/HistMaker/-/blob/master/Processing/Scripts/README.md?ref_type=heads)
+
 ### Fit inputs
 
 ... Fit input README ...
