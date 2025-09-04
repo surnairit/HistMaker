@@ -11,6 +11,8 @@ if [ -z ${WZDIR} ]; then
    if [ -z ${WZDIR} ]; then exit 0; fi
 fi
 
+set -e
+
 cd ${WZDIR}
 mkdir -p build
 cmake -S . -B build/ -Wno-dev # -DCMAKE_BUILD_TYPE=Debug
