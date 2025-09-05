@@ -1,5 +1,34 @@
 #!/bin/bash
 
+# ========== ARGUMENT PARSING ==========
+# defaults
+output_dir=""
+input_dir=""
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --inputdir)
+      input_dir="$2"
+      shift 2
+      ;;
+    --outdir)
+      output_dir="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown option: $1"
+      echo "Usage: source submit_jobmerger.sh --inputdir <dir> [--outdir <dir>]"
+      return 1 2>/dev/null || exit 1
+      ;;
+  esac
+done
+
+if [[ -z "$input_dir" ]]; then
+  echo "Error: --inputdir is required"
+  echo "Usage: source submit_jobmerger.sh --inputdir <dir> [--outdir <dir>]"
+  return 1 2>/dev/null || exit 1
+fi
+
 # ========== CONFIGURATION ==========
 current_dir="$(pwd)"
 WORKDIR="$(pwd)/condor_output"
@@ -19,13 +48,13 @@ queue="espresso"
 # haddall option for merging HistMaker output
 run_haddall=true
 merge_5TeV=true  #whether to run 5TeV haddall step
-HM_Samples="/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250822_boonekam_prod_WmassAnalysis/"
-hadd_output="/eos/home-a/anpintop/HM_v55/HaddOutput_August2025/"
+HM_Samples="$HISTDIR/histograms/$input_dir"
+hadd_output="${HM_raw_samples}_hadd"
 
 # Python script arguments
 run_merge=true
-main_dir="/eos/home-a/anpintop/HM_v55/HaddOutput_August2025/"
-output_dir="/eos/home-a/anpintop/HM_v55/MergeCondorCheck_August2025/"
+main_dir=$hadd_output
+output_dir="${HM_raw_samples}_hadd"
 
 # Analysis types to process
 analysis_types=("RapidityCrossChecks")

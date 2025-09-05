@@ -1,5 +1,28 @@
 #!/bin/bash
 
+# ========== ARGUMENT PARSING ==========
+# defaults
+output_dir=""
+input_dir=""
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --inputdir)
+      input_dir="$2"
+      shift 2
+      ;;
+    --outdir)
+      output_dir="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown option: $1"
+      echo "Usage: source submit_jobmerger.sh --inputdir <dir> [--outdir <dir>]"
+      return 1 2>/dev/null || exit 1
+      ;;
+  esac
+done
+
 # Define job parameters in case we need more time, memory or CPU
 jobtime="1-00:00"
 mem="6G"
@@ -8,17 +31,17 @@ nCPU="1"
 ####if you want to run haddall only
 #haddall
 # New: define HM_Samples and hadd_output
-run_haddall=false
+run_haddall=true
 merge_5TeV=true  # add this if you want to include the 5TeV too
-HM_Samples="/sps/atlas/groups/WMass/histograms/v20250628_maarten_prod_WmassAnalysis"
-hadd_output="/sps/atlas/a/apintopi/MergeHistMaker13TeV/MergeHadd" #path before merging 17+18
+HM_Samples="$HISTDIR/histograms/$input_dir"
+hadd_output="${HM_raw_samples}_hadd" #path before merging 17+18
 
 #if you want to merge after haddall set to true
 #step to merge 17+18 TeV
 #set the path main_dir to the output of haddall
 run_merge=true
-main_dir=/sps/atlas/groups/WMass/histograms/v20250902_maarten_prod_WmassAnalysis #$hadd_output
-output_dir="/sps/atlas/a/apintopi/ForMaarten/MergeFiles/" #This is the final directory where all merged files will be saved
+main_dir=$hadd_output #$hadd_output
+output_dir="${HM_raw_samples}_hadd"  #This is the final directory where all merged files will be saved
 
 analysis_types=("WmassAnalysis" "MJ_Wmass")
 decays=("wplusenu" "wminusenu" "wplusmunu" "wminusmunu")

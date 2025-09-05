@@ -1,5 +1,34 @@
 #!/bin/bash
 
+# ========== ARGUMENT PARSING ==========
+# defaults
+output_dir=""
+input_dir=""
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --inputdir)
+      input_dir="$2"
+      shift 2
+      ;;
+    --outdir)
+      output_dir="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown option: $1"
+      echo "Usage: source submit_jobmerger.sh --inputdir <dir> [--outdir <dir>]"
+      return 1 2>/dev/null || exit 1
+      ;;
+  esac
+done
+
+if [[ -z "$input_dir" ]]; then
+  echo "Error: --inputdir is required"
+  echo "Usage: source submit_jobmerger.sh --inputdir <dir> [--outdir <dir>]"
+  return 1 2>/dev/null || exit 1
+fi
+
 # ========== CONFIGURATION ==========
 current_dir="$(pwd)"
 WORKDIR="$(pwd)/condor_output_v3"
@@ -19,14 +48,14 @@ queue="tomorrow"
 # haddall option for merging HistMaker output
 run_haddall=true
 merge_5TeV=true  #whether to run 5TeV haddall step
-HM_raw_samples="/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250822_boonekam_prod_WmassAnalysis/" #before hadd
-hadd_output="/eos/home-a/anpintop/HM_v55/HaddOutput_September2025/" #after hadd
+HM_raw_samples="$HISTDIR/histograms/$input_dir"
+hadd_output="${HM_raw_samples}_hadd" 
 
 # merging 17+18 after haddall. Set the HM_hadd_samples to the output of haddall if you want to merge the previous step
 #output_dir is the output path for final merge samples 
 run_merge=true
-HM_hadd_samples=/eos/home-a/anpintop/HM_v55/HaddOutput_September2025/ #"/eos/home-a/anpintop/HM_v55/HaddOutput_September2025/" #samples that passed through hadd
-output_dir="/eos/home-a/anpintop/HM_v55/MergeCondorCheck_September2025_v1/" #final merged samples
+HM_hadd_samples=$hadd_output #samples that passed through hadd
+output_dir="${HM_raw_samples}_hadd" 
 
 # Analysis types to process
 analysis_types=("WmassAnalysis" "MJ_Wmass")
