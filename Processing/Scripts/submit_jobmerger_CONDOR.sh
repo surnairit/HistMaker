@@ -31,7 +31,6 @@ fi
 
 # ========== CONFIGURATION ==========
 current_dir="$(pwd)"
-WORKDIR="$(pwd)/condor_output_v3"
 system="AlmaLinux9"
 queue="tomorrow"
 
@@ -56,6 +55,15 @@ hadd_output="${HM_raw_samples}_hadd"
 run_merge=true
 HM_hadd_samples=$hadd_output #samples that passed through hadd
 output_dir="${HM_raw_samples}_hadd" 
+
+WORKDIR="$(pwd)/condor_output_$input_dir"
+
+
+# ==================== CONFIG ====================
+echo "TUPLES TO MERGE: $HM_raw_samples"
+echo "OUTPUT DIRECTORY: $output_dir"
+echo "CONDOR LOGS OUTPUT: $WORKDIR"
+# ==================================================
 
 # Analysis types to process
 analysis_types=("WmassAnalysis" "MJ_Wmass")

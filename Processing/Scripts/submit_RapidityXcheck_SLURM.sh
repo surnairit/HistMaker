@@ -34,22 +34,29 @@ nCPU="1"
 run_haddall=true
 merge_5TeV=true  # add this if you want to include the 5TeV too
 HM_Samples="$HISTDIR/histograms/$input_dir"
-hadd_output="${HM_raw_samples}_hadd" #path before merging 17+18
+hadd_output="${HM_Samples}_hadd" #path before merging 17+18
 
 #if you want to merge after haddall set to true
 #step to merge 17+18 TeV
 #set the path main_dir to the output of haddall
 run_merge=true
 main_dir=$hadd_output #$hadd_output
-output_dir="${HM_raw_samples}_hadd"  #This is the final directory where all merged files will be saved
+output_dir="${HM_Samples}_hadd"  #This is the final directory where all merged files will be saved
 
+job_dir="slurmout_RapidityCrossChecks_$input_dir"
+job_script="runMerge"
+
+# ==================== CONFIG ====================
+echo "TUPLES TO MERGE: $HM_Samples"
+echo "OUTPUT DIRECTORY: $output_dir"
+echo "SLURMOUT: $job_script"
+# ==================================================
 
 analysis_types=("RapidityCrossChecks")
 decays=("zmumu" "zee")
 modes=("MC" "DATA")
 
-job_dir="slurmout_RapidityCrossChecks"
-job_script="runMerge"
+
 
 
 # Get the current directory

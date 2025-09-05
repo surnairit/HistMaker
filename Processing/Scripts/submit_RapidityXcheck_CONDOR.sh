@@ -31,9 +31,8 @@ fi
 
 # ========== CONFIGURATION ==========
 current_dir="$(pwd)"
-WORKDIR="$(pwd)/condor_output"
 system="AlmaLinux9"
-queue="espresso"
+queue="tomorrow"
 
 ########################
 #queue on lxplus condor:
@@ -55,6 +54,14 @@ hadd_output="${HM_raw_samples}_hadd"
 run_merge=true
 main_dir=$hadd_output
 output_dir="${HM_raw_samples}_hadd"
+
+WORKDIR="$(pwd)/condor_output_RapidityXcheck_$input_dir"
+
+# ==================== CONFIG ====================
+echo "TUPLES TO MERGE: $HM_raw_samples"
+echo "OUTPUT DIRECTORY: $output_dir"
+echo "CONDOR LOGS OUTPUT: $WORKDIR"
+# ==================================================
 
 # Analysis types to process
 analysis_types=("RapidityCrossChecks")
