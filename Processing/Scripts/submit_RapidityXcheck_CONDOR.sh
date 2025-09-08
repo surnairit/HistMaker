@@ -47,15 +47,23 @@ queue="tomorrow"
 # haddall option for merging HistMaker output
 run_haddall=true
 merge_5TeV=true  #whether to run 5TeV haddall step
-HM_Samples="$HISTDIR/histograms/$input_dir"
-hadd_output="${HM_raw_samples}_hadd"
+HM_raw_samples="$HISTDIR/histograms/$input_dir"
 
-# Python script arguments
+# merging 17+18 after haddall. Set the HM_hadd_samples to the output of haddall if you want to merge the previous step
+#output_dir is the output path for final merge samples 
 run_merge=true
-main_dir=$hadd_output
-output_dir="${HM_raw_samples}_hadd"
+
+# If outdir not provided, fallback to default
+if [[ -z "$output_dir" ]]; then
+  output_dir="${HISTDIR}/histograms/"
+fi
+
+output_dir=$output_dir/${input_dir}_hadd
+hadd_output=$output_dir #output for hadd samples (17 at 5TeV, 17 at 13TeV and 18 at 13TeV)
+HM_hadd_samples=$hadd_output #samples that passed through hadd
 
 WORKDIR="$(pwd)/condor_output_RapidityXcheck_$input_dir"
+
 
 # ==================== CONFIG ====================
 echo "TUPLES TO MERGE: $HM_raw_samples"
@@ -69,16 +77,6 @@ analysis_types=("RapidityCrossChecks")
 modes=("MC" "DATA")
 # W decay modes to process
 decays=("zmumu" "zee")
-
-########################
-#queue on lxplus condor:
-#espresso     = 20 minutes
-#microcentury = 1 hour
-#longlunch    = 2 hours
-#workday      = 8 hours
-#tomorrow     = 1 day
-#testmatch    = 3 days
-#nextweek     = 1 week
 
 # ========== SETUP ==========
 mkdir -p "$WORKDIR/logs"
@@ -101,7 +99,7 @@ when_to_transfer_output = ON_EXIT
 +JobFlavour = "$queue"
 requirements = (OpSysAndVer =?= "$system")
 
-arguments = $main_dir $output_dir $current_dir \$(decay) \$(mode) \$(analysis_type) $HM_Samples $hadd_output $run_haddall $run_merge $merge_5TeV
+arguments = $HM_hadd_samples $output_dir $current_dir \$(decay) \$(mode) \$(analysis_type) $HM_raw_samples $hadd_output $run_haddall $run_merge $merge_5TeV $WZDIR
 queue decay, mode, analysis_type from (
 EOF
 
@@ -120,17 +118,18 @@ cat > "$WORKDIR/run.sh" <<'EOF'
 #!/bin/bash
 
 # Parse arguments
-main_dir="$1"
+HM_hadd_samples="$1"
 output_dir="$2"
 current_dir="$3"
 decay="$4"
 mode="$5"
 analysis_type="$6"
-HM_Samples="$7"
+HM_raw_samples="$7"
 hadd_output="$8"
 run_haddall="$9"
 run_merge="${10}"
 merge_5TeV="${11}"
+HMPATH="${12}"
 
 echo "=== Condor Job ==="
 echo "Decay: $decay"
@@ -150,42 +149,40 @@ export ATLAS_LOCAL_ROOT_BASE=/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
 source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh --quiet
 lsetup "root 6.32.06-x86_64-el9-gcc13-opt"
 
-cd "$current_dir"
 
 # Run haddall if enabled
 if [ "$run_haddall" = true ]; then
     echo "Running haddall.sh for mode: $mode"
 
     if [ "$mode" = "DATA" ]; then
-        sample_path="$HM_Samples/${analysis_type}_${decay}_${mode}_13TeV"
+        sample_path="$HM_raw_samples/${analysis_type}_${decay}_${mode}_13TeV"
         output_path="$hadd_output/${analysis_type}_${decay}_${mode}_13TeV"
         echo "  → source haddall.sh \"$sample_path\" \"$output_path\""
-        source haddall.sh "$sample_path" "$output_path"
+        source ${HMPATH}/Scripts/haddall.sh "$sample_path" "$output_path"
 
     elif [ "$mode" = "MC" ]; then
         for year in 17 18; do
-            sample_path="$HM_Samples/${analysis_type}_${decay}_${mode}_${year}_13TeV"
+            sample_path="$HM_raw_samples/${analysis_type}_${decay}_${mode}_${year}_13TeV"
             output_path="$hadd_output/${analysis_type}_${decay}_${mode}_${year}_13TeV"
             echo "  → source haddall.sh \"$sample_path\" \"$output_path\""
-            source haddall.sh "$sample_path" "$output_path"
+            source ${HMPATH}/Scripts/haddall.sh "$sample_path" "$output_path"
         done
     fi
 
     # run for 5TeV if enabled
     if [ "$merge_5TeV" = true ]; then
         echo "Running haddall.sh for 5TeV"
-        sample_path="$HM_Samples/${analysis_type}_${decay}_${mode}_5TeV"
-        output_path="${output_dir}/${analysis_type}_${decay}_${mode}_5TeV"
+        sample_path="$HM_raw_samples/${analysis_type}_${decay}_${mode}_5TeV"
+        output_path="${hadd_output}/${analysis_type}_${decay}_${mode}_5TeV"
         echo "  → source haddall.sh \"$sample_path\" \"$output_path\""
-        source haddall.sh "$sample_path" "$output_path"
-        cp -r $output_path $hadd_output
+        source ${HMPATH}/Scripts/haddall.sh "$sample_path" "$output_path"
     fi
 fi
 
 # Run mergeFiles_13TeV.py if enabled
 if [ "$run_merge" = true ]; then
     echo "Running merge for analysis: $analysis_type, decay: $decay, mode: $mode"
-    python mergeFiles_13TeV.py "$main_dir" "$output_dir" "$analysis_type" "$decay" "$mode"
+    python ${HMPATH}/Scripts/mergeFiles_13TeV.py "$HM_hadd_samples" "$output_dir" "$analysis_type" "$decay" "$mode"
 fi
 
 echo "Job for $decay $mode $analysis_type completed."

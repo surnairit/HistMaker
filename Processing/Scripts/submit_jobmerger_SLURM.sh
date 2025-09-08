@@ -30,18 +30,25 @@ nCPU="1"
 
 ####if you want to run haddall only
 #haddall
-# New: define HM_Samples and hadd_output
+# New: define HM_raw_samples and hadd_output
 run_haddall=true
 merge_5TeV=true  # add this if you want to include the 5TeV too
-HM_Samples="$HISTDIR/histograms/$input_dir"
-hadd_output="${HM_Samples}_hadd" #path before merging 17+18
+HM_raw_samples="$HISTDIR/histograms/$input_dir"
 
-#if you want to merge after haddall set to true
-#step to merge 17+18 TeV
-#set the path main_dir to the output of haddall
+
+# merging 17+18 after haddall. Set the HM_hadd_samples to the output of haddall if you want to merge the previous step
+#output_dir is the output path for final merge samples 
 run_merge=true
-main_dir=$hadd_output #$hadd_output
-output_dir="${HM_Samples}_hadd"  #This is the final directory where all merged files will be saved
+
+# If outdir not provided, fallback to default
+if [[ -z "$output_dir" ]]; then
+  output_dir="${HISTDIR}/histograms/"
+fi
+
+
+output_dir=$output_dir/${input_dir}_hadd
+hadd_output=$output_dir #output for hadd samples (17 at 5TeV, 17 at 13TeV and 18 at 13TeV)
+HM_hadd_samples=$hadd_output #samples that passed through hadd
 
 analysis_types=("WmassAnalysis" "MJ_Wmass")
 decays=("wplusenu" "wminusenu" "wplusmunu" "wminusmunu")
@@ -51,7 +58,7 @@ job_dir="slurmout_RapidityCrossChecks_$input_dir"
 job_script="runMerge"
 
 # ==================== CONFIG ====================
-echo "TUPLES TO MERGE: $HM_Samples"
+echo "TUPLES TO MERGE: $HM_raw_samples"
 echo "OUTPUT DIRECTORY: $output_dir"
 echo "SLURMOUT: $job_script"
 # ==================================================
@@ -76,8 +83,8 @@ for analysis in "${analysis_types[@]}"; do
             sbatch_command="sbatch -t $jobtime -n $nCPU --mem=${mem} \
               -o $current_path/$job_dir/slurm_${job_script}_${analysis}_${decay}_${mode}.out \
               $current_path/$job_script.sh \
-              $main_dir $output_dir $analysis $decay $mode \
-              $HM_Samples $hadd_output $run_haddall $run_merge $merge_5TeV"
+              $HM_hadd_samples $output_dir $analysis $decay $mode \
+              $HM_raw_samples $hadd_output $run_haddall $run_merge $merge_5TeV $WZDIR"
 
             echo "Submitting job: analysis=$analysis, decay=$decay, mode=$mode"
             echo "Command: $sbatch_command"
