@@ -57,13 +57,13 @@ another loop one level above to process multiple selections.
 
 Look at runBatch_Liverpool.py and carefully adjust options as necessary
 
-## Merging 13TeV jobs (17 + 18) (Inluding 5TeV if needed)
-This file is in charge of merging the samples obtained from HistMaker. It runs ```haddall.sh``` internally. The only script to be use is ```submit_jobmerger_CONDOR.sh``` if you are running in CONDOR LXPLUS or ```submit_jobmerge_SLURM.sh``` if CC IN2P3 (LYON). The script should be use as:
+## Merging HistMaker jobs 5TeV and 13TeV (17 + 18)
+This file is in charge of merging the samples obtained from HistMaker. It runs ```haddall.sh``` internally. The only script to be used is ```submit_jobmerger_CONDOR.sh``` if you are running in CONDOR LXPLUS or ```submit_jobmerge_SLURM.sh``` if CC IN2P3 (LYON). The script should be use as:
 ```
 source submit_jobmerger_CONDOR.sh --inputdir vXXXXYYZZ_username_prod_WmassAnalysis
 ```
-Samples should be located in the ```atlasgroupdisk```. The final merged files will be localted in the same disk in a directory  ```vXXXXYYZZ_username_prod_WmassAnalysis_hadd``` (_hadd added at the end). In case the files want to be saved in another path, the option ```--outdir``` can be used.
+Samples should be located in the ```atlasgroupdisk```. The final merged files will be localted in the same disk, in a directory  ```vXXXXYYZZ_username_prod_WmassAnalysis_hadd``` (_hadd added at the end). In case the files need to be saved in another path, the option ```--outdir``` can be used.
 ```
 source submit_jobmerger_CONDOR.sh --inputdir vXXXXYYZZ_username_prod_WmassAnalysis --outdir /my/output/path/
 ```
-For Rapidity Cross Checks the scripts ```submit_RapidityXcheck_CONDOR(SLURM).sh``` are available using the same format.
+Inside the outdir a directory ```vXXXXYYZZ_username_prod_WmassAnalysis_hadd``` will be created. For Rapidity Cross Checks the scripts ```submit_RapidityXcheck_CONDOR(SLURM).sh``` are available using the same format.
