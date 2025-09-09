@@ -1,0 +1,6 @@
+TagAndProbe:
+- [ "mucut_n==2", "Two Muons"]
+- [ "mucut_charge[0]*mucut_charge[1]<0", "Opposite charge"]
+- [ "mucut_tlv[0].Pt() > 25000 && mucut_tlv[1].Pt() > 25000 ",  "Both p_{T}^{e}>25 GeV"]
+- [ "recoZ_tlv.M()>66000 && recoZ_tlv.M()<116000", "66<m_{ee}<116 GeV"]
+- [ "(mucut_triggerMatched[0] && mucut_isIsolated[0]) || (mucut_triggerMatched[1] && mucut_isIsolated[1])", "Tagging" ]

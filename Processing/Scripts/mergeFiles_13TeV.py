@@ -4,6 +4,7 @@ import os
 import sys
 import subprocess
 
+
 def extract_tag(filename):
     """
     Extract the rXXXXX tag from a filename robustly.
@@ -16,6 +17,7 @@ def extract_tag(filename):
                 return tag
     return None
 
+
 def strip_tag(filename):
     """
     Return filename with rXXXXX tag removed for matching purposes.
@@ -24,6 +26,7 @@ def strip_tag(filename):
     if tag:
         return filename.replace(f"_{tag}", "")
     return filename
+
 
 def merge_root_files(main_dir, output_dir=None, analysis="WmassAnalysis", process="wplusenu"):
     dir17 = os.path.join(main_dir, f'{analysis}_{process}_MC_17_13TeV/')
@@ -48,7 +51,7 @@ def merge_root_files(main_dir, output_dir=None, analysis="WmassAnalysis", proces
         if not os.path.exists(subdir18):
             print(f"Warning: {subdir18} does not exist. Skipping.")
             continue
-        
+
         print("Checking : ", subdir)
 
         files17 = [f for f in os.listdir(subdir) if f.endswith('.root')]
@@ -112,13 +115,14 @@ def merge_root_files(main_dir, output_dir=None, analysis="WmassAnalysis", proces
         if not missing_in_18 and not missing_in_17:
             print(f"✅ 17 and 18 have the same files in {rel_path}.")
 
+
 def merge_data(main_dir, output_dir=None, analysis="WmassAnalysis", process="wplusenu"):
     """
     Merge data17 and data18 files in WmassAnalysis_wplusenu_DATA_13TeV folder.
     """
     data_dir = os.path.join(main_dir, f'{analysis}_{process}_DATA_13TeV/')
     outdir = os.path.join(output_dir, f'{analysis}_{process}_DATA_13TeV/')
-    
+
     if not os.path.exists(outdir):
         os.makedirs(outdir)
 
@@ -150,6 +154,7 @@ def merge_data(main_dir, output_dir=None, analysis="WmassAnalysis", process="wpl
             subprocess.run(cmd, check=True)
         except subprocess.CalledProcessError as e:
             print(f"Error merging data files in {subdir}: {e}")
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 6:
