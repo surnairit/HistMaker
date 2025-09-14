@@ -43,4 +43,4 @@ ${WZDIR}/Scripts/mWScripts/mWscript_WpTsyst.sh -a ${analysis} -c wplusmunu -s $s
 ${WZDIR}/Scripts/mWScripts/mWscript_MJ.sh -a ${analysis} -c wminusmunu -s $sqrts -n 10000000
 ${WZDIR}/Scripts/mWScripts/mWscript_MJ.sh -a ${analysis} -c wplusmunu -s $sqrts -n 10000000
 
-${WZDIR}/Scripts/mWScripts/mWscript_Zchecks.sh -a ${analysis} -c zmumu -s $sqrts -n 20000000
+${WZDIR}/Scripts/mWScripts/mWscript_Zchecks.sh -a ${analysis} -c zmumu -s $sqrts -n 10000000
