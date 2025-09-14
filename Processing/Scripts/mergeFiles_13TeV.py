@@ -38,10 +38,10 @@ def merge_root_files(main_dir, output_dir=None, analysis="WmassAnalysis", proces
     print("outdir : ", outdir)
 
     if os.path.exists(dir17) and os.path.exists(dir18):
-        os.makedirs(outdir,exist_ok=True)
+        os.makedirs(outdir, exist_ok=True)
     else:
         return
-    
+
     for subdir, dirs, files in os.walk(dir17):
         rel_path = os.path.relpath(subdir, dir17)
         subdir18 = os.path.join(dir18, rel_path)
