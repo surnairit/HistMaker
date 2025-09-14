@@ -2,7 +2,9 @@
 ## setup, from the main HistMaker directory
 
    source setup.sh
+
    mkdir /your/working/directory
+   
    cd /your/working/directory
 
 ## Jobs (few days)
