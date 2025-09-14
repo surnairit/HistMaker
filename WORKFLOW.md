@@ -29,5 +29,16 @@ Results are found in $HISTDIR/histograms/OUTPUT_DIR_merge/MultijetResults
 
 ## Systematics validation
 
+   TODO
+   
 ## Data/MC Control plots
 
+   TODO
+   
+## Fit inputs
+
+   TODO
+   
+## Fit
+
+   TODO
