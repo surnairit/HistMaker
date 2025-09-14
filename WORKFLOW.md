@@ -13,6 +13,8 @@
    $WZDIR/Processing/Scripts/mWscript_doAllMuons.sh -s 5
    $WZDIR/Processing/Scripts/mWscript_doAllMuons.sh -s 13
 
+   TODO : add check_jobs bit
+   
 Results are found in $HISTDIR/histograms/OUTPUT_DIR
 
 ## Merging
