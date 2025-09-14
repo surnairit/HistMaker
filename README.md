@@ -1,30 +1,36 @@
 
+
 # VERSIONS
 
-### for next version
+### For next version
 
-Todo : see #60
+TODO : see #61
 
-Merge request : !155
+### v20250801
+
+Histograms : 
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/Official/v20250801
+
+Updates : see #60
 
 ### v20250628
 
 Histograms : 
-/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250628
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/Official/v20250628
 
 Updates : #57
 
 ### v20250621
 
 Histograms : 
-/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250621
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/Official/v20250621
 
 Updates : #55
 
 ### v20250526
 
 Histograms : 
-/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250526
+/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/Official/v20250526
 
 Updates : see #53
 
@@ -60,7 +66,12 @@ Developments for post-processing checks : electron and muon calibdation
 Version from Zhibo's thesis, migrated to new repository.
 Added pTnu and 2D (pTl,mT), (pTl,pTn), (mT,pTn) histograms.
 
-# HOW TO
+
+# COMPACT WORKFLOW
+
+[HistMaker/WORKFLOW.md](https://gitlab.cern.ch/atlas-physics/sm/wz/mw-lowmu/HistMaker/-/blob/master/WORKFLOW.md?ref_type=heads)
+
+# DETAILED HOW-TO
 
 ### Running jobs
 

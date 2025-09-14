@@ -58,7 +58,7 @@ if [[ -z "$output_dir" ]]; then
   output_dir="${HISTDIR}/histograms/"
 fi
 
-output_dir=$output_dir/${input_dir}_hadd
+output_dir=$output_dir/${input_dir}_merge
 hadd_output=$output_dir #output for hadd samples (17 at 5TeV, 17 at 13TeV and 18 at 13TeV)
 HM_hadd_samples=$hadd_output #samples that passed through hadd
 
@@ -72,11 +72,11 @@ echo "CONDOR LOGS OUTPUT: $WORKDIR"
 # ==================================================
 
 # Analysis types to process
-analysis_types=("WmassAnalysis" "MJ_Wmass")
+analysis_types=("WmassAnalysis" "MJ_Wmass" "RapidityCrossChecks")
 # Modes to process
 modes=("MC" "DATA")
 # W decay modes to process
-decays=("wplusenu" "wminusenu" "wplusmunu" "wminusmunu")
+decays=("wplusenu" "wminusenu" "wplusmunu" "wminusmunu" "zmumu" "zee")
 
 # ========== SETUP ==========
 mkdir -p "$WORKDIR/logs"
@@ -85,9 +85,9 @@ mkdir -p "$WORKDIR/logs"
 cat > "$WORKDIR/submit" <<EOF
 executable              = run.sh
 universe                = vanilla
-log                     = logs/\$(decay).log
-output                  = logs/\$(decay).out
-error                   = logs/\$(decay).err
+log                     = logs/\$(decay)_\$(mode)_\$(analysis_type).log
+output                  = logs/\$(decay)_\$(mode)_\$(analysis_type).out
+error                   = logs/\$(decay)_\$(mode)_\$(analysis_type).err
 initialdir              = $WORKDIR
 
 transfer_output         = true
