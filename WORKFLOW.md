@@ -2,6 +2,7 @@
 ## setup, from the main HistMaker directory
 ```
    source setup.sh
+   cd Processing; source ./compile.sh
    export WORKDIR=/your/working/directory
    mkdir -p $WORKDIR
    cd $WORKDIR
