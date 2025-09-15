@@ -27,8 +27,7 @@ Results are in $HISTDIR/histograms/OUTPUTDIR_merge
 ## Multijet background (<one hour)
 ```
    cd $WORKDIR
-   ln -s $HISTDIR/histograms/OUTPUT_DIR_merge .
-   $WZDIR/../Scripts/MultijetScripts/runMJ.sh --inputdir ./OUTPUTDIR_merge
+   $WZDIR/../Scripts/MultijetScripts/runMJ.sh --inputdir $HISTDIR/histograms/OUTPUTDIR_merge
 ```   
 Results are in $WORKDIR/MultijetResults
 
