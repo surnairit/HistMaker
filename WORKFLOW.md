@@ -30,31 +30,31 @@ Results are in $HISTDIR/histograms/OUTPUTDIR_merge
    ln -s $HISTDIR/histograms/OUTPUT_DIR_merge .
    $WZDIR/../Scripts/MultijetScripts/runMJ.sh --inputdir ./OUTPUTDIR_merge
 ```   
-Results are in $WORKDIR/OUTPUTDIR_merge/MultijetResults
+Results are in $WORKDIR/MultijetResults
 
 ## Systematics validation
 ```
    TODO
 ```
-Results are in $WORKDIR/OUTPUTDIR_merge/Validation
+Results are in $WORKDIR/Validation
 
 ## Data/MC Control plots
 ```
    TODO
 ```
-Results are in $WORKDIR/OUTPUTDIR_merge/ControlPlots
+Results are in $WORKDIR/ControlPlots
 
 ## Fit inputs
 ```
    TODO
 ```  
-Results are in $WORKDIR/OUTPUTDIR_merge/FitInputs
+Results are in $WORKDIR/FitInputs
 
 ## Fit
 ```
    TODO
 ```
-Results are in $WORKDIR/OUTPUTDIR_merge/FitResults
+Results are in $WORKDIR/FitResults
 
 ## Move to Official area (careful!!)
 
