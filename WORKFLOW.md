@@ -1,14 +1,13 @@
 
 ## setup, from the main HistMaker directory
-
+```
    source setup.sh
-
-   mkdir /your/working/directory
-   
-   cd /your/working/directory
-
+   export WORKDIR=/your/working/directory
+   mkdir -p $WORKDIR
+   cd $WORKDIR
+```
 ## Jobs (few days)
-
+```
    $WZDIR/Processing/Scripts/mWscript_doAllElectrons.sh -s 5
    $WZDIR/Processing/Scripts/mWscript_doAllElectrons.sh -s 13
 
@@ -16,33 +15,45 @@
    $WZDIR/Processing/Scripts/mWscript_doAllMuons.sh -s 13
 
    TODO : add check_jobs bit
-   
-Results are found in $HISTDIR/histograms/OUTPUT_DIR
+```
+Results are in $HISTDIR/histograms/OUTPUTDIR
 
-## Merging
-
+## Merging (few hours)
+```
    $WZDIR/Processing/Scripts/submit_jobmerger_CONDOR.sh --inputdir $HISTDIR/histograms/OUTPUT_DIR
-   
-Results are found in $HISTDIR/histograms/OUTPUT_DIR_merge
+```   
+Results are in $HISTDIR/histograms/OUTPUTDIR_merge
 
-## Multijet background
-
-   $WZDIR/../Scripts/MultijetScripts/runMJ.sh --inputdir $HISTDIR/histograms/OUTPUT_DIR_merge
-   
-Results are found in $HISTDIR/histograms/OUTPUT_DIR_merge/MultijetResults
+## Multijet background (<one hour)
+```
+   cd $WORKDIR
+   ln -s $HISTDIR/histograms/OUTPUT_DIR_merge .
+   $WZDIR/../Scripts/MultijetScripts/runMJ.sh --inputdir ./OUTPUTDIR_merge
+```   
+Results are found in ./OUTPUTDIR_merge/MultijetResults
 
 ## Systematics validation
-
+```
    TODO
-   
+```
+Results are found in ./OUTPUTDIR_merge/Validation
+
 ## Data/MC Control plots
-
+```
    TODO
-   
+```
+Results are found in ./OUTPUTDIR_merge/ControlPlots
+
 ## Fit inputs
-
+```
    TODO
-   
+```  
+Results are found in ./OUTPUTDIR_merge/FitInputs
+
 ## Fit
-
+```
    TODO
+```
+Results are found in ./OUTPUTDIR_merge/FitResults
+
+## Move to Official area
