@@ -1,5 +1,4 @@
 
-
 void findAndReplaceAll( std::string& data,  
                         const std::string& match,  
                         const std::string& replace) 
@@ -32,6 +31,15 @@ void beamer_begin(ofstream& out, string title) {
 void beamer_end(ofstream& out) {
 
   out << "\\end{document}" << endl;
+
+}
+
+void beamer_slide(ofstream& out, string title, string plot1) {
+
+  out << "\\begin{frame}" << endl;
+  out << "\\frametitle{"+title+"}" << endl;
+  out << "\\includegraphics[width=0.7\\textwidth]{"+plot1+"}" << endl;
+  out << "\\end{frame}" << endl;
 
 }
 

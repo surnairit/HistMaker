@@ -11,7 +11,7 @@ usage() {
     echo "Example:"
     echo "./validation.sh -d $dir -c $chan -v $var"
     echo
-    echo "Allowed variations : MuCalibVar, ElCalibVar, .." # to be completed
+    echo "Allowed variations : MuCalibVar, ElCalibVar, PDFVar, PDF, ElecSF_id, ElecSF_iso, ElecSF_reco, ElecSF_trig, MuonSF_iso, MuonSF_reco, MuonSF_trig, MuonSF_ttva" # to be completed
     echo
     exit 0
 }
@@ -25,9 +25,9 @@ while getopts "hd:c:v:" option; do
     esac
 done
 
-mkdir -p Validation_${var};
+rm -rf Validation_${var}
+mkdir -p Validation_${var}
 cd Validation_${var}
-rm -f tmp_nominal.txt tmp*variations.txt *.pdf
 
 if [[ $chan =~ "wplusmunu" ]]; then
     path=Wplusmunu
@@ -45,8 +45,10 @@ fi
 
 if [[ $chan =~ "13TeV" ]]; then
     sqrts=13TeV
+    rtag=r10244_r11165
 elif [[ $chan =~ "5TeV" ]]; then
     sqrts=5TeV
+    rtag=r10243
 fi
 
 case $var in
@@ -61,7 +63,7 @@ case $var in
 	;;
 
     ElCalibVar)
-	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*r10244_r11165.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
+	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*${rtag}.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
 	for aaa in `grep 1up $WZDIR/Scripts/SystLists/ecalib_sysnames.txt`; do
 	    bbb=`find $HISTDIR/histograms/$dir/$chan/$var/*${aaa}*root | grep \/ || echo "Missing"`
 	    echo $aaa $bbb >> tmp_upvariations.txt
@@ -76,39 +78,53 @@ case $var in
     PDFVar)
 	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*_var_NoQCD.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
 	echo OldQCD `find $HISTDIR/histograms/$dir/$chan/$var/*_var_OldQCD.root | grep \/ || echo "Not Found"` > tmp_oldqcd.txt
-	for aaa in `cat $WZDIR/Scripts/SystLists/qcd_sysnames_${sqrts}.txt`; do
-	    bbb=`find $HISTDIR/histograms/$dir/$chan/$var/*${aaa}.root | grep \/ || echo "Missing"`
-	    echo $aaa $bbb >> tmp_qcdvariations.txt
-	done
-	for aaa in CT18ANNLO CT18NNLO NNPDF31 NNPDF40; do
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_0118 >  tmp_${aaa}_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_0116 >> tmp_${aaa}_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_0120 >> tmp_${aaa}_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.3_as_0118 >> tmp_${aaa}_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.7_as_0118 >> tmp_${aaa}_variations.txt
-	done
-	for aaa in HERAPDF20; do
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_118 >  tmp_${aaa}_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_116 >> tmp_${aaa}_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_120 >> tmp_${aaa}_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.3_as_118 >> tmp_${aaa}_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.7_as_118 >> tmp_${aaa}_variations.txt
+	for aaa in CT18ANNLO CT18NNLO NNPDF31 NNPDF40 HERAPDF20; do
+	    bbb=`cat $WZDIR/Scripts/SystLists/qcd_nominals_DYTURBO_${aaa}_${sqrts}.txt`
+	    ccc=`find $HISTDIR/histograms/$dir/$chan/$var/*${bbb}.root | grep \/ || echo "Missing"`
+	    echo $bbb $ccc  >  tmp_${aaa}_variations.txt
+	    for ddd in `cat $WZDIR/Scripts/SystLists/qcd_sysnames_DYTURBO_${aaa}_${sqrts}.txt`; do
+		eee=`find $HISTDIR/histograms/$dir/$chan/$var/*${ddd}.root | grep \/ || echo "Missing"`
+		echo $ddd $eee >> tmp_${aaa}_variations.txt
+	    done
 	done
 	for aaa in MSHT20nnlo; do
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_as118 | grep -v _mem   >  tmp_${aaa}_ag_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_mem9                   >> tmp_${aaa}_ag_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_mem12                  >> tmp_${aaa}_ag_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.3_as_as118                  >> tmp_${aaa}_ag_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.7_as_as118                  >> tmp_${aaa}_ag_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_as118 | grep -v _mem   >  tmp_${aaa}_mq_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_as118_mb_mem1          >> tmp_${aaa}_mq_variations.txt    
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_as118_mb_mem6          >> tmp_${aaa}_mq_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_as118_mc_mem1          >> tmp_${aaa}_mq_variations.txt
-	    grep $aaa tmp_qcdvariations.txt  | grep g1_0.5_as_as118_mc_mem8          >> tmp_${aaa}_mq_variations.txt
+	    bbb=`cat $WZDIR/Scripts/SystLists/qcd_nominals_DYTURBO_${aaa}_${sqrts}.txt`
+	    ccc=`find $HISTDIR/histograms/$dir/$chan/$var/*${bbb}.root | grep \/ || echo "Missing"`
+	    echo $bbb $ccc  >  tmp_${aaa}_ag_variations.txt
+	    for ddd in `cat $WZDIR/Scripts/SystLists/qcd_sysnames_DYTURBO_${aaa}_ag_${sqrts}.txt`; do
+		eee=`find $HISTDIR/histograms/$dir/$chan/$var/*${ddd}.root | grep \/ || echo "Missing"`
+		echo $ddd $eee >> tmp_${aaa}_ag_variations.txt
+	    done
+	    echo $bbb $ccc  >  tmp_${aaa}_mq_variations.txt
+	    for ddd in `cat $WZDIR/Scripts/SystLists/qcd_sysnames_DYTURBO_${aaa}_mq_${sqrts}.txt`; do
+		eee=`find $HISTDIR/histograms/$dir/$chan/$var/*${ddd}.root | grep \/ || echo "Missing"`
+		echo $ddd $eee >> tmp_${aaa}_mq_variations.txt
+	    done
 	done
 	root -b -l -q '$WZDIR/../Plotting/Validation/plots_qcd.C("'${path}'")'
 	ls */*.pdf > plotlist.txt
-	root -b -l -q '$WZDIR/../Plotting/Validation/slides_qcd.C("plots_QCD.tex", "QCD variations", "plotlist.txt")'
+	root -b -l -q '$WZDIR/../Plotting/Validation/autoSlides.C("plots_QCD.tex", "QCD variations", "plotlist.txt")'
+	;;
+    
+    PDF)
+	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*${rtag}.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
+	root -b -l -q '$WZDIR/../Plotting/Validation/plots_pdf.C("'${path}'")'
+	ls */*.pdf > plotlist.txt
+	root -b -l -q '$WZDIR/../Plotting/Validation/autoSlides.C("plots_PDF.tex", "PDF variations", "plotlist.txt")'
+	;;
+
+    ElecSF_id | ElecSF_iso | ElecSF_reco | ElecSF_trig)
+	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*${rtag}.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
+	root -b -l -q '$WZDIR/../Plotting/Validation/plots_elsf.C("'${path}'","'${var}'")'
+	ls */*.pdf > plotlist.txt
+	root -b -l -q '$WZDIR/../Plotting/Validation/autoSlides.C("plots_'${var}'.tex", "'${var}' variations", "plotlist.txt")'
+	;;
+
+    MuonSF_iso | MuonSF_reco | MuonSF_trig | MuonSF_ttva)
+	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*${rtag}.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
+	root -b -l -q '$WZDIR/../Plotting/Validation/plots_musf.C("'${path}'","'${var}'")'
+	ls */*.pdf > plotlist.txt
+	root -b -l -q '$WZDIR/../Plotting/Validation/autoSlides.C("plots_'${var}'.tex", "'${var}' variations", "plotlist.txt")'
 	;;
     
     *)
@@ -118,4 +134,3 @@ case $var in
 esac
 
 cd -
-

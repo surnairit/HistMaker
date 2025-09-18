@@ -6,10 +6,12 @@
 using namespace std;
 
 LHAPDFHelper::LHAPDFHelper() {
-  
-  ifstream file("LHAPDF.info");
+
+  string filepath = (string)std::getenv("WZDIR") + "/../Plotting/Validation/LHAPDF.info";
+  ifstream file(filepath);
   string line;
   while (getline(file, line)) {
+    //    cout << line << endl;
     if (line.empty() || line.find("#") == 0) continue;
     istringstream tokens(line);
     int id, nmem; string setname, errortype; double scale;
