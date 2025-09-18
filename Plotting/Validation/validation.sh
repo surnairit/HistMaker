@@ -25,9 +25,9 @@ while getopts "hd:c:v:" option; do
     esac
 done
 
-mkdir -p $HISTDIR/histograms/$dir/$chan/Validation_${var};
-cd $HISTDIR/histograms/$dir/$chan/Validation_${var}
-rm -f tmp_nominal.txt tmp_upvariations.txt tmp_dnvariations.txt tmp_qcdvariations.txt *.pdf
+mkdir -p Validation_${var};
+cd Validation_${var}
+rm -f tmp_nominal.txt tmp*variations.txt *.pdf
 
 if [[ $chan =~ "wplusmunu" ]]; then
     path=Wplusmunu
@@ -52,20 +52,16 @@ fi
 case $var in
     
     MuCalibVar)
-	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*CPCalib*root | grep \/ || echo "Not Found"` > tmp_nominal.txt
-	for aaa in `grep 1up $WZDIR/Scripts/SystLists/mucalib_sysnames.txt`; do
-	    bbb=`find $HISTDIR/histograms/$dir/$chan/$var/*${aaa}*root | grep \/ || echo "Missing"`
-	    echo $aaa $bbb >> tmp_upvariations.txt
+	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*CBnom*root | grep \/ || echo "Not Found"` > tmp_nominal.txt
+	for aaa in `cat $WZDIR/Scripts/SystLists/mucalib_sysnames.txt`; do
+	    bbb=`find $HISTDIR/histograms/$dir/$chan/$var/*CBvar*${aaa}*root | grep \/ || echo "Missing"`
+	    echo $aaa $bbb >> tmp_variations.txt
 	done
-	for aaa in `grep 1down $WZDIR/Scripts/SystLists/mucalib_sysnames.txt`; do
-	    bbb=`find $HISTDIR/histograms/$dir/$chan/$var/*${aaa}*root | grep \/ || echo "Missing"`
-	    echo $aaa $bbb >> tmp_dnvariations.txt
-	done
-	root -b -l -q '$WZDIR/../Plotting/Validation/plots_leptons.C("plots_MCP.tex", "MCP Calibration variations", "${path}Selection/ptl_eta_cut0")'
+	root -b -l -q '$WZDIR/../Plotting/Validation/validate_muons.C("plots_muons.tex", "Muon Calibration variations", "'${path}'Selection/ptl_eta_cut0")'
 	;;
 
     ElCalibVar)
-	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*CPCalib*root | grep \/ || echo "Not Found"` > tmp_nominal.txt
+	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*r10244_r11165.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
 	for aaa in `grep 1up $WZDIR/Scripts/SystLists/ecalib_sysnames.txt`; do
 	    bbb=`find $HISTDIR/histograms/$dir/$chan/$var/*${aaa}*root | grep \/ || echo "Missing"`
 	    echo $aaa $bbb >> tmp_upvariations.txt
@@ -74,7 +70,7 @@ case $var in
 	    bbb=`find $HISTDIR/histograms/$dir/$chan/$var/*${aaa}*root | grep \/ || echo "Missing"`
 	    echo $aaa $bbb >> tmp_dnvariations.txt
 	done
-	root -b -l -q '$WZDIR/../Plotting/Validation/plots_leptons.C("plots_EGamma.tex", "EGamma Calibration variations", "${path}Selection/ptl_eta_cut0")'
+	root -b -l -q '$WZDIR/../Plotting/Validation/validate_electrons.C("plots_electrons.tex", "Electron Calibration variations", "'${path}'Selection/ptl_eta_cut0")'
 	;;
 
     PDFVar)

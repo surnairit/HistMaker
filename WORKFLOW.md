@@ -17,26 +17,35 @@
 
    TODO : add check_jobs bit
 ```
-Results are in $HISTDIR/histograms/OUTPUTDIR
+Results are in $HISTDIR/histograms/$OUTDIR, eg.
+```
+   OUTDIR=v20250822_boonekam_prod_WmassAnalysis
+```
 
 ## Merging (few hours)
 ```
-   $WZDIR/Processing/Scripts/submit_jobmerger_CONDOR.sh --inputdir $HISTDIR/histograms/OUTPUT_DIR
+   $WZDIR/Processing/Scripts/submit_jobmerger_CONDOR.sh --inputdir $HISTDIR/histograms/$OUTDIR
 ```   
-Results are in $HISTDIR/histograms/OUTPUTDIR_merge
+Results are in $HISTDIR/histograms/OUTDIR_merge
 
 ## Multijet background (<one hour)
 ```
    cd $WORKDIR
-   $WZDIR/../Scripts/MultijetScripts/runMJ.sh --inputdir $HISTDIR/histograms/OUTPUTDIR_merge
+   $WZDIR/../Scripts/MultijetScripts/runMJ.sh --inputdir $HISTDIR/histograms/${OUTDIR}_merge
 ```   
 Results are in $WORKDIR/MultijetResults
 
 ## Systematics validation
 ```
-   TODO
+   cd $WORKDIR
+   $WZDIR/../Plotting/Validation/validation.sh -d ${OUTDIR}_merge -c CHANNEL -v VARIATION
 ```
-Results are in $WORKDIR/Validation
+where
+```
+   CHANNEL=WmassAnalysis_wplusenu_MC_13TeV, etc
+   VARIATION=MuCalibVar, ElCalibVar, PDFVar, PDF, ...
+```
+Results are in $WORKDIR/Validation_$VARIATION
 
 ## Data/MC Control plots
 ```
