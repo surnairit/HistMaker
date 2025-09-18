@@ -43,9 +43,12 @@ Results are in \$WORKDIR/MultijetResults
 where
 ```
    CHANNEL=WmassAnalysis_wplusenu_MC_13TeV, etc
-   VARIATION=MuCalibVar, ElCalibVar, PDFVar, PDF, ...
+   VARIATION=MuCalibVar, ElCalibVar, PDFVar, PDF # to be completed : Recoil, SFs
 ```
+Use "-h" for examples and options.
+
 Results are in $WORKDIR/Validation_VARIATION
+
 
 ## Data/MC Control plots
 ```
