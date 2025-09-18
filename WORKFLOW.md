@@ -9,11 +9,11 @@
 ```
 ## Jobs (few days)
 ```
-   $WZDIR/Processing/Scripts/mWscript_doAllElectrons.sh -s 5
-   $WZDIR/Processing/Scripts/mWscript_doAllElectrons.sh -s 13
+   $WZDIR/Scripts/mWscript_doAllElectrons.sh -s 5
+   $WZDIR/Scripts/mWscript_doAllElectrons.sh -s 13
 
-   $WZDIR/Processing/Scripts/mWscript_doAllMuons.sh -s 5
-   $WZDIR/Processing/Scripts/mWscript_doAllMuons.sh -s 13
+   $WZDIR/Scripts/mWscript_doAllMuons.sh -s 5
+   $WZDIR/Scripts/mWscript_doAllMuons.sh -s 13
 
    TODO : add check_jobs bit
 ```
@@ -24,21 +24,21 @@ Results are in $HISTDIR/histograms/$OUTDIR, eg.
 
 ## Merging (few hours)
 ```
-   $WZDIR/Processing/Scripts/submit_jobmerger_CONDOR.sh --inputdir $HISTDIR/histograms/$OUTDIR
+   $WZDIR/Scripts/submit_jobmerger_CONDOR.sh --inputdir $HISTDIR/histograms/$OUTDIR
 ```   
 Results are in $HISTDIR/histograms/OUTDIR_merge
 
 ## Multijet background (<one hour)
 ```
    cd $WORKDIR
-   $WZDIR/../Scripts/MultijetScripts/runMJ.sh --inputdir $HISTDIR/histograms/${OUTDIR}_merge
+   $HMDIR/Scripts/MultijetScripts/runMJ.sh --inputdir $HISTDIR/histograms/${OUTDIR}_merge
 ```   
 Results are in $WORKDIR/MultijetResults
 
 ## Systematics validation
 ```
    cd $WORKDIR
-   $WZDIR/../Plotting/Validation/validation.sh -d ${OUTDIR}_merge -c CHANNEL -v VARIATION
+   $HMDIR/Plotting/Validation/validation.sh -d ${OUTDIR}_merge -c CHANNEL -v VARIATION
 ```
 where
 ```
