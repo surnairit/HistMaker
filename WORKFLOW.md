@@ -7,15 +7,23 @@
    mkdir -p $WORKDIR
    cd $WORKDIR
 ```
-## Jobs (few days)
+## Processing (few days)
+
+Nominal distributions (W, Z, MJ):
 ```
-   $WZDIR/Scripts/mWscript_doAllElectrons.sh -s 5
-   $WZDIR/Scripts/mWscript_doAllElectrons.sh -s 13
-
-   $WZDIR/Scripts/mWscript_doAllMuons.sh -s 5
-   $WZDIR/Scripts/mWscript_doAllMuons.sh -s 13
-
-   TODO : add check_jobs bit
+   $WZDIR/Scripts/mWScripts/mWscript_doAllNominal.sh -s 5
+   $WZDIR/Scripts/mWScripts/mWscript_doAllNominal.sh -s 13
+```
+All jobs, includding systematic variations:
+```
+   $WZDIR/Scripts/mWScripts/mWscript_doAllElectrons.sh -s 5
+   $WZDIR/Scripts/mWScripts/mWscript_doAllElectrons.sh -s 13
+   $WZDIR/Scripts/mWScripts/mWscript_doAllMuons.sh -s 5
+   $WZDIR/Scripts/mWScripts/mWscript_doAllMuons.sh -s 13
+```
+Check jobs during and after execution:
+```
+   TODO : add check_jobs example
 ```
 Results are in \$HISTDIR/histograms/\$OUTDIR, eg.
 ```
