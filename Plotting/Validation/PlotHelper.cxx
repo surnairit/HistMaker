@@ -109,7 +109,7 @@ void PlotHelper::compare(vector<TH1*> vh, string xtitle, string ytitle, double x
       vh[i]->Draw("hist same");
   }
 
-  if(quadsum) {
+  if(ratio and quadsum) {
     hquadp->Draw("hist same");
     hquadm->Draw("hist same");
   }
