@@ -60,42 +60,34 @@ len_iso=${#array_iso[@]}
 len_ch=${#array_ch[@]}
 len_dir=${#array_dir[@]}
 
-dir="Merge"
+dir="MultijetResults/Merge"
 subdir=./$dir
 mkdir -p $subdir
 sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s#SAMPLEPATH#$samplepath#; " $inipath/Temp/merge_new.sh > $subdir/merge.sh
 chmod a+x $subdir/merge.sh
 
-dir="MJfit"
+dir="MultijetResults/MJfit"
 subdir=./$dir
 mkdir -p $subdir
 sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s/ARRAYPTW/(${array_ptW[*]})/; s/ARRAYVARE/(${array_var_e[*]})/; s/ARRAYVARMU/(${array_var_mu[*]})/;" $inipath/Temp/fitMJ.sh > $subdir/fitMJ.sh
 chmod a+x $subdir/fitMJ.sh
 
-dir="MJplot"
+dir="MultijetResults/MJplot"
 subdir=./$dir
 mkdir -p $subdir
 sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s/ARRAYVARE/(${array_var_e[*]})/; s/ARRAYVARMU/(${array_var_mu[*]})/; s/ARRAYPTW/(${array_ptW[*]})/; " $inipath/Temp/plotMJ.sh > $subdir/plotMJ.sh
 chmod a+x $subdir/plotMJ.sh
 
-## RUN
+## Run
 
 echo Merging...
-cd Merge; ./merge.sh 2> merge.err | tee merge.log ; cd ..
+cd MultijetResults/Merge; ./merge.sh 2> merge.err | tee merge.log ; cd ..
 
 echo Fitting...
-cd MJfit; ./fitMJ.sh 2> fitmj.err | tee fitmj.log ; cd ..
+cd MultijetResults/MJfit; ./fitMJ.sh 2> fitmj.err | tee fitmj.log ; cd ..
 
 echo Plotting...
-cd MJplot; ./plotMJ.sh 2> plotmj.err | tee plotmj.log ; cd ..
-
-## Move outputs
-
-echo Moving...
-mkdir -p $samplepath/MultijetResults
-cp -R ./Merge $samplepath/MultijetResults
-cp -R ./MJfit $samplepath/MultijetResults
-cp -R ./MJplot $samplepath/MultijetResults
+cd MultijetResults/MJplot; ./plotMJ.sh 2> plotmj.err | tee plotmj.log ; cd ..
 
 ## Done
 
