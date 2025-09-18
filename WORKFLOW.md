@@ -45,7 +45,7 @@ where
    CHANNEL=WmassAnalysis_wplusenu_MC_13TeV, etc
    VARIATION=MuCalibVar, ElCalibVar, PDFVar, PDF, ...
 ```
-Results are in $WORKDIR/Validation_$VARIATION
+Results are in $WORKDIR/Validation_VARIATION
 
 ## Data/MC Control plots
 ```
