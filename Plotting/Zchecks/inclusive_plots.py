@@ -23,8 +23,8 @@ channel = args.channel
 
 cut = "_cut6" # _cut6 for nominal selection, _cut7 for additional uT<25GeV cut
 
-file_DATA = root.TFile.Open(str(sqrts) + "TeV_Z" + channel + "_Plots/data.root")
-file_MC = root.TFile.Open(str(sqrts) + "TeV_Z" + channel + "_Plots/MC.root")
+file_DATA = root.TFile.Open("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/data.root")
+file_MC = root.TFile.Open("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/MC.root")
 
 # =========================================================================================================================================================
 # Plotting of standard deviation
@@ -115,7 +115,7 @@ def sigma_plot (data, mc, xlabel, ylabel, sqrts, ymin, ymax, name, pt_bin=False)
     legend.AddEntry(mc_std, "MC", "L")
     legend.AddEntry(err_band, "MC #sigma_{stat}", "F")
 
-    fig.savefig(str(sqrts) + "TeV_Z" + channel + "_Plots/Recoil/" + name + "_std.pdf")
+    fig.savefig("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/Recoil/" + name + "_std.pdf")
 
 
 # =========================================================================================================================================================
@@ -228,7 +228,7 @@ def mean_plot (data, mc, xlabel, ylabel, sqrts, ymin, ymax, name, pt_bin=False):
     legend.AddEntry(mc_std, "MC", "L")
     legend.AddEntry(err_band, "MC #sigma_{stat}", "F")
 
-    fig.savefig(str(sqrts) + "TeV_Z" + channel + "_Plots/Recoil/" + name + "_mean.pdf")
+    fig.savefig("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/Recoil/" + name + "_mean.pdf")
 
 
 

@@ -149,7 +149,7 @@ def plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels, xlabel, ylabel, xm
     aplt.atlas_label(text="Work in Progress", loc="upper left")
     ax1.text(0.2, 0.8, "#sqrt{s} = "+ str(sqrts) + " TeV, " + "W" + " #rightarrow" + channel, size=22, align=13)
     
-    fig.savefig(name + ".pdf")
+    fig.savefig("Results/" + name + ".pdf")
 
 
 # =========================================================================================================================================================
@@ -159,12 +159,12 @@ def plot(data_hist, bkg_hist, sig_hist_list, sig_hist_labels, xlabel, ylabel, xm
 cut = "_cut7" # _cut7 for nominal selection, _cut8 for additional uT<25GeV cut
 
 ptym_list = [full_ptym_list[i] for i in ptym_indices] 
-file_DATA = root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/data.root")  
-file_bkg = root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/bkg.root")
+file_DATA = root.TFile.Open("Results/" + str(sqrts) + "TeV_W" + channel + "_Plots/data.root")  
+file_bkg = root.TFile.Open("Results/" + str(sqrts) + "TeV_W" + channel + "_Plots/bkg.root")
 
 file_MC_list = []
 for ptym in ptym_list:
-    file_MC_list.append(root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/" + ptym + ".root"))
+    file_MC_list.append(root.TFile.Open("Results/" + str(sqrts) + "TeV_W" + channel + "_Plots/" + ptym + ".root"))
 
 # uT
 data_hist = file_DATA.Get("W" + channel + "Selection/uT" + cut).Rebin(2)

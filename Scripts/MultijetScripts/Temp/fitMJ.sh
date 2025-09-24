@@ -10,6 +10,8 @@ len_ptW=${#array_ptW[@]}
 len_ch=${#array_ch[@]}
 len_sqrt=${#array_sqrt[@]}
 len_iso=${#array_iso[@]}
+tightcut=CUTTIGHT
+loosecut=CUTLOOSE
 i=0
 while [ $i -lt $len_ptW ]
 do
@@ -85,6 +87,8 @@ Data: $curpath/../Merge/MergeHist/${sqrt}TeV/$ch/data.root
 +MC_name: ChargeFlip
 +MC:  $curpath/../Merge/MergeHist/${sqrt}TeV/$ch/W.root
 +MC_name: Signal
+cuttight: $tightcut
+cutloose: $loosecut
 
 EOF
 runMJ --input tempfit  --fit 1

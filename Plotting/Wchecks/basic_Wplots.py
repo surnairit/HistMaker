@@ -25,9 +25,9 @@ hlist = args.hlist
 
 cut = "_cut7"  # _cut7 for nominal selection, _cut8 for additional uT<25GeV cut
 
-file_DATA = root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/data.root")
-file_MC = root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/signal.root")
-file_bkg = root.TFile.Open(str(sqrts) + "TeV_W" + channel + "_Plots/bkg.root")
+file_DATA = root.TFile.Open("Results/" + str(sqrts) + "TeV_W" + channel + "_Plots/data.root")
+file_MC = root.TFile.Open("Results/" + str(sqrts) + "TeV_W" + channel + "_Plots/signal.root")
+file_bkg = root.TFile.Open("Results/" + str(sqrts) + "TeV_W" + channel + "_Plots/bkg.root")
 
 #===================================================================================================================================================================================================================================================================================
 # Plot function
@@ -96,7 +96,7 @@ def plot(data_hist, sig_hist, bkg_hist, xlabel, ylabel, xmin, xmax, name, additi
     legend.AddEntry(bkg_hist, "Background", "F")
     legend.AddEntry(err_band, "MC Stat. Unc.", "F")
 
-    fig.savefig(str(sqrts) + "TeV_W" + channel + "_Plots/" + name + ".pdf")
+    fig.savefig("Results/" + str(sqrts) + "TeV_W" + channel + "_Plots/" + name + ".pdf")
 
 
 #===================================================================================================================================================================================================================================================================================
@@ -147,3 +147,14 @@ if "pTl" in hlist:
     bkg_hist = file_bkg.Get("W" + channel + "Selection/" + var + cut).Rebin(2)
     plot(data_hist, sig_hist, bkg_hist, r"p_{T}^{l}  [GeV]", "Number of Events", 25, 100, var + cut)
 
+
+#===================================================================================================================================================================================================================================================================================
+# lepton eta
+#===================================================================================================================================================================================================================================================================================
+
+if "Eta" in hlist:
+    var = "muEta" if "mu" in channel else "elEta"
+    data_hist = file_DATA.Get("W" + channel + "Selection/" + var + cut)
+    sig_hist = file_MC.Get("W" + channel + "Selection/" + var + cut)
+    bkg_hist = file_bkg.Get("W" + channel + "Selection/" + var + cut)
+    plot(data_hist, sig_hist, bkg_hist, r"#eta", "Number of Events", -2.47, 2.47, var + cut)

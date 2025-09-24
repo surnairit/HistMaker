@@ -8,6 +8,7 @@ array_ptW=ARRAYPTW
 len_ch=${#array_ch[@]}
 len_sqrt=${#array_sqrt[@]}
 len_ptW=${#array_ptW[@]}
+tightcut=CUTTIGHT
 path="$curpath/.."
 i=0
 while [ $i -lt $(( len_ch )) ]
@@ -55,7 +56,7 @@ for var in "${array_var[@]}"; do
   echo "+Vars:$var" >> ${ch}.config
 done
 
-
+echo "cuttight: $tightcut" >> ${ch}.config
 
 
 runMJ --input ./${ch}.config  --obtain 1
