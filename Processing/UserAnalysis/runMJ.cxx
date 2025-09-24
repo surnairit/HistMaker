@@ -31,6 +31,7 @@ using namespace std;
 
 vector<string> split(string str, string sep = " ");
 vector<double> dsplit(string str, string pattern = " ");
+void CutAndRebinHistogram(TH1D*& hist, double minXCut, int rebinFactor);
 void getFiles(string path, vector<string> &files);
 
 void dofit(string file);
@@ -116,10 +117,13 @@ void dofit(string file) {
 
     string tightDir = ch + "Selection_Tight";
     string looseDir = ch + "Selection_Loose";
-    string cuttight = "cut7";  // cut6 for original, cut7 for uT<25GeV
-                               // //default tight region(SR,CR2) cut
-    string cutloose =
-        "cut5";  // default loose region(FR,CR1) including the uT<25 cut
+    
+    string cuttight = m_set->GetValue("cuttight", "");
+    string cutloose = m_set->GetValue("cutloose", "");
+    // string cuttight = "cut6";  // cut6 for original, cut7 for uT<25GeV
+    //                            // //default tight region(SR,CR2) cut
+    // string cutloose =
+    //     "cut4";  // cut4 default loose region(FR,CR1), cut5 includes the uT<25 cut
     // TString utcut = ut_cut;
     // if(utcut.Contains("15")) cutloose = "cut7";
     // //needed if an additional cut on ptW is placed else
@@ -143,13 +147,18 @@ void dofit(string file) {
     //
     // double Nslices=4;
 
-    int rebin = 1;
+    int rebin = 1; //3;
+    int rebin_cutoff_CR = 0.; //25000;
+    int rebin_cutoff_SR = 0.; //25000;
+
     // if(Tvar.Contains("mT"))	 {range_down = 0.; range_up = 60.; svar=
     // "m^{T}[GeV]"; }
     if (Tvar.Contains("mT")) {
         range_down = 0.e3;
         range_up = 150.e3;
         svar = "m^{T}[MeV]";
+        rebin_cutoff_CR = 0;
+        rebin_cutoff_SR = 0 ; //50000;
     }  // extend the fit range to include the Jacobian peak
     // if(Tvar.Contains("met"))	 {range_down = 0.; range_up = 25.; svar =
     // "E_{T}#{miss}[GeV]";}
@@ -157,7 +166,18 @@ void dofit(string file) {
         range_down = 0.e3;
         range_up = 100.e3;
         svar = "E_{T}#{miss}[MeV]";
+        rebin_cutoff_CR = 0;
+        rebin_cutoff_SR = 0 ; //25000;
     }
+    if (Tvar.Contains("uT")) {
+        range_down = 0.e3;
+        range_up = 100.e3;
+        svar = "u_{T} [GeV]";
+        rebin_cutoff_CR = 0;
+        rebin_cutoff_SR = 0 ; //25000;
+    }
+
+
     // if(Tvar.Contains("Pt"))	 {range_down = 25.; range_up = 34.; if(isMu)
     // svar = "muon p_{T}[GeV]"; else svar = "elec p_{T}[GeV]"; }
     // if(Tvar.Contains("Pt"))	 {range_down = 25; range_up = 100.e3; if(isMu)
@@ -252,7 +272,8 @@ void dofit(string file) {
         // _temp2D->ProjectionX((tightDir+_temp2D->GetName()+"_"+iso_var+"topT_"+std::to_string(i)+"_Data_Tight").c_str(),
         // bin.at(i)+1,bin.at(i+1));
 
-        _temp1D->Rebin(rebin);
+        // _temp1D->Rebin(rebin);
+        CutAndRebinHistogram(_temp1D, rebin_cutoff_SR, rebin);
 
         if (i == 0)
             test->InputData_SR(_temp1D);
@@ -299,7 +320,9 @@ void dofit(string file) {
         // _temp1D	=
         // _temp2D->ProjectionX((tightDir+_temp2D->GetName()+"_"+iso_var+"topT_"+std::to_string(i)+"_Data_Loose").c_str(),
         // bin.at(i)+1,bin.at(i+1));
-        _temp1D->Rebin(rebin);
+        // _temp1D->Rebin(rebin);
+        CutAndRebinHistogram(_temp1D, rebin_cutoff_CR, rebin);
+
         if (i == 0)
             test->InputData_FR(_temp1D);
         else
@@ -340,7 +363,9 @@ void dofit(string file) {
             // _temp1D	=
             // _temp2D->ProjectionX((_str+_temp2D->GetName()+"_"+iso_var+"topT_"+std::to_string(i)+"_"+
             // vmc_name.at(j)+_str).c_str(), bin.at(i)+1,bin.at(i+1));
-            _temp1D->Rebin(rebin);
+            // _temp1D->Rebin(rebin);
+            CutAndRebinHistogram(_temp1D, rebin_cutoff_SR, rebin);
+
             _tempMC->push_back(_temp1D);
         }
         if (i == 0)
@@ -382,7 +407,8 @@ void dofit(string file) {
             //   _temp1D	=
             //   _temp2D->ProjectionX((_str+_temp2D->GetName()+"_"+iso_var+"topT_"+std::to_string(i)+"_"+
             //   vmc_name.at(j)+_str).c_str(), bin.at(i)+1,bin.at(i+1));
-            _temp1D->Rebin(rebin);
+            // _temp1D->Rebin(rebin);
+            CutAndRebinHistogram(_temp1D, rebin_cutoff_CR, rebin);
             _tempMC->push_back(_temp1D);
         }
         if (i == 0)
@@ -556,7 +582,11 @@ void doobtain(string file) {
     TFile *mc = TFile::Open(p_ew_antiiso.c_str());
 
     string tightDir = ch + "Selection_Tight";
-    string cuttight = "cut7";
+    string cuttight = m_set->GetValue("cuttight", "");
+
+    
+
+    int rebin = 1; //3;
 
     for (unsigned int i = 1; i < bin.size() - 1; i++) {
         for (unsigned int j = 0; j < vars.size(); j++) {
@@ -576,6 +606,7 @@ void doobtain(string file) {
                  std::to_string(i) + "_Data_Tight")
                     .c_str(),
                 bin.at(i) + 1, bin.at(i + 1));
+            CutAndRebinHistogram(_temp1D, 0, rebin);
             hist_data_antiiso[var].push_back(_temp1D);
             _temp2D = (TH2F *)mc->Get(
                 (tightDir + "/" + var + "_vs_" + iso_var + "topT_" + _cut)
@@ -588,6 +619,7 @@ void doobtain(string file) {
                  std::to_string(i) + "_EW_Tight")
                     .c_str(),
                 bin.at(i) + 1, bin.at(i + 1));
+            CutAndRebinHistogram(_temp1D, 0, rebin);
             hist_mc_antiiso[var].push_back(_temp1D);
         }
     }
@@ -658,4 +690,45 @@ vector<double> dsplit(string str, string pattern) {
         }
     }
     return result;
+}
+
+void CutAndRebinHistogram(TH1D*& hist, double minXCut, int rebinFactor) {
+    if (!hist) {
+        std::cerr << "Error: Input histogram is null." << std::endl;
+        return;
+    }
+
+    // Get original info
+    int nbins = hist->GetNbinsX();
+    double xmax = hist->GetXaxis()->GetXmax();
+
+    // Find the first bin with center >= minXCut
+    int startBin = hist->FindBin(minXCut);
+    double newXmin = hist->GetBinLowEdge(startBin);
+    int newNbins = nbins - startBin + 1;
+
+    if (newNbins <= 0) {
+        std::cerr << "Warning: No bins left after x >= " << minXCut << std::endl;
+        delete hist;
+        hist = nullptr;
+        return;
+    }
+
+    // Create a new histogram
+    TString name = TString(hist->GetName()) + "_cut_rebinned";
+    TH1D* newHist = new TH1D(name, hist->GetTitle(), newNbins, newXmin, xmax);
+
+    // Copy content from old to new
+    for (int i = startBin; i <= nbins; ++i) {
+        double content = hist->GetBinContent(i);
+        double error = hist->GetBinError(i);
+        int newBin = newHist->FindBin(hist->GetBinCenter(i));
+        newHist->SetBinContent(newBin, content);
+        newHist->SetBinError(newBin, error);
+    }
+
+    // Rebin and Replace
+    newHist->Rebin(rebinFactor);
+    delete hist;
+    hist = newHist;
 }

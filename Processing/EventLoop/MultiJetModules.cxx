@@ -740,10 +740,13 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
 
         if (Tvar.Contains("mT")) {
             stack->GetYaxis()->SetTitle("Events / 2 GeV");
-        } else if (Tvar.Contains("Pt")) {
-            stack->GetXaxis()->SetRangeUser(20.e3, 100.e3);
+        } else if (Tvar.Contains("Pt") || Tvar.Contains("pt")) {
+            stack->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             stack->GetYaxis()->SetTitle("Events / GeV");
         } else if (Tvar.Contains("met")) {
+            stack->GetXaxis()->SetRangeUser(25.e3, 100.e3);
+            stack->GetYaxis()->SetTitle("Events / GeV");
+        } else if (Tvar.Contains("uT")) {
             stack->GetYaxis()->SetTitle("Events / GeV");
         }
 
@@ -862,17 +865,22 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         if (Tvar.Contains("mT")) {
             hratio->GetXaxis()->SetTitle("m_{T} [GeV]");
         } else if (Tvar.Contains("elPt")) {
-            hratio->GetXaxis()->SetRangeUser(20.e3, 100.e3);
+            hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             hratio->GetXaxis()->SetTitle("Electron p_{T} [GeV]");
         } else if (Tvar.Contains("muPt")) {
-            hratio->GetXaxis()->SetRangeUser(20.e3, 100.e3);
+            hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             hratio->GetXaxis()->SetTitle("Muon p_{T} [GeV]");
         } else if (Tvar.Contains("met")) {
             hratio->GetXaxis()->SetTitle("E_{T}^{miss} [GeV]");
+        } else if (Tvar.Contains("pt")) {
+            hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
+            hratio->GetXaxis()->SetTitle("p_{T} [GeV]");
+        } else if (Tvar.Contains("uT")) {
+            hratio->GetXaxis()->SetTitle("u_{T} [GeV]");
         }
 
         if (Tvar.Contains("mT") || Tvar.Contains("Pt") ||
-            Tvar.Contains("met")) {
+            Tvar.Contains("met") || Tvar.Contains("pt") || Tvar.Contains("uT")) {
             hratio->GetXaxis()->Set(hratio->GetXaxis()->GetNbins(),
                                     hratio->GetXaxis()->GetXmin() / 1000.,
                                     hratio->GetXaxis()->GetXmax() / 1000.);
@@ -881,11 +889,16 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         float xmin = xaxis->GetXmin();
         float xmax = xaxis->GetXmax();
         if (Tvar.Contains("mT")) {
+            xmin = 0;
             xmax = 200;
-        } else if (Tvar.Contains("Pt")) {
-            xmin = 20;
+        } else if (Tvar.Contains("Pt") || Tvar.Contains("pt")) {
+            xmin = 25;
             xmax = 100;
         } else if (Tvar.Contains("met")) {
+            xmin = 0;
+            xmax = 100;
+        } else if (Tvar.Contains("uT")) {
+            xmin = 0;
             xmax = 100;
         }
 
@@ -1147,10 +1160,12 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
 
         if (Tvar.Contains("mT")) {
             stack->GetYaxis()->SetTitle("Events / 2 GeV");
-        } else if (Tvar.Contains("Pt")) {
-            stack->GetXaxis()->SetRangeUser(20.e3, 100.e3);
+        } else if (Tvar.Contains("Pt") || Tvar.Contains("pt") ) {
+            stack->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             stack->GetYaxis()->SetTitle("Events / GeV");
         } else if (Tvar.Contains("met")) {
+            stack->GetYaxis()->SetTitle("Events / GeV");
+        } else if (Tvar.Contains("uT")) {
             stack->GetYaxis()->SetTitle("Events / GeV");
         }
 
@@ -1267,17 +1282,22 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         if (Tvar.Contains("mT")) {
             hratio->GetXaxis()->SetTitle("m_{T} [GeV]");
         } else if (Tvar.Contains("elPt")) {
-            hratio->GetXaxis()->SetRangeUser(20.e3, 100.e3);
+            hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             hratio->GetXaxis()->SetTitle("Electron p_{T} [GeV]");
         } else if (Tvar.Contains("muPt")) {
-            hratio->GetXaxis()->SetRangeUser(20.e3, 100.e3);
+            hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             hratio->GetXaxis()->SetTitle("Muon p_{T} [GeV]");
         } else if (Tvar.Contains("met")) {
             hratio->GetXaxis()->SetTitle("E_{T}^{miss} [GeV]");
+        } else if (Tvar.Contains("pt")) {
+            hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
+            hratio->GetXaxis()->SetTitle("p_{T} [GeV]");
+        } else if (Tvar.Contains("uT")) {
+            hratio->GetXaxis()->SetTitle("u_{T} [GeV]");
         }
 
         if (Tvar.Contains("mT") || Tvar.Contains("Pt") ||
-            Tvar.Contains("met")) {
+            Tvar.Contains("met") || Tvar.Contains("pt") || Tvar.Contains("uT")) {
             hratio->GetXaxis()->Set(hratio->GetXaxis()->GetNbins(),
                                     hratio->GetXaxis()->GetXmin() / 1000.,
                                     hratio->GetXaxis()->GetXmax() / 1000.);
@@ -1286,11 +1306,16 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         float xmin = xaxis->GetXmin();
         float xmax = xaxis->GetXmax();
         if (Tvar.Contains("mT")) {
+            xmin=0;
             xmax = 200;
-        } else if (Tvar.Contains("Pt")) {
-            xmin = 20;
+        } else if (Tvar.Contains("Pt") || Tvar.Contains("pt")) {
+            xmin = 25;
             xmax = 100;
         } else if (Tvar.Contains("met")) {
+            xmin = 0;
+            xmax = 100;
+        } else if (Tvar.Contains("uT")) {
+            xmin = 0;
             xmax = 100;
         }
 
@@ -1426,11 +1451,14 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         if (Tvar.Contains("mT")) {
             stack->GetXaxis()->SetRangeUser(50.e3, 120.e3);
             stack->GetYaxis()->SetTitle("Events / 2 GeV");
-        } else if (Tvar.Contains("Pt")) {
+        } else if (Tvar.Contains("Pt") || Tvar.Contains("pt")) {
             stack->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             stack->GetYaxis()->SetTitle("Events / GeV");
         } else if (Tvar.Contains("met")) {
             stack->GetXaxis()->SetRangeUser(25.e3, 100.e3);
+            stack->GetYaxis()->SetTitle("Events / GeV");
+        } else if (Tvar.Contains("uT")) {
+            stack->GetXaxis()->SetRangeUser(0, 100.e3);
             stack->GetYaxis()->SetTitle("Events / GeV");
         }
         stack->GetYaxis()->SetLabelSize(0.04);
@@ -1461,12 +1489,15 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         if (Tvar.Contains("mT")) {
             xmin = 50.e3;
             xmax = 120.e3;
-        } else if (Tvar.Contains("Pt")) {
+        } else if (Tvar.Contains("Pt") || Tvar.Contains("pt")) {
             xmin = 25.e3;
             xmax = 100.e3;
         } else if (Tvar.Contains("met")) {
             xmin = 25.e3;
             xmax = 100.e3;
+        } else if (Tvar.Contains("uT")) {
+            xmin = 0.;
+            xmax = 100.;
         }
         TLine *line2 = new TLine(xmin, 1, xmax, 1);
         line2->SetLineColor(kBlue);
@@ -1481,10 +1512,12 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         hratio->SetAxisRange(0.9, 1.1, "Y");
         if (Tvar.Contains("mT")) {
             hratio->GetXaxis()->SetRangeUser(50.e3, 120.e3);
-        } else if (Tvar.Contains("Pt")) {
+        } else if (Tvar.Contains("Pt") || Tvar.Contains("pt")) {
             hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
         } else if (Tvar.Contains("met")) {
             hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
+        } else if (Tvar.Contains("uT")) {
+            hratio->GetXaxis()->SetRangeUser(0, 100.e3);
         }
         hratio->GetXaxis()->SetLabelSize(0.12);
         hratio->GetXaxis()->SetTitleOffset(4.);

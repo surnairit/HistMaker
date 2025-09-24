@@ -1,0 +1,118 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{pgffor}
+\usepackage{geometry}
+
+\newgeometry{left=1cm, right=1cm, top=3cm, bottom=3cm} 
+
+
+\begin{document}
+
+% Comment out everything that is not needed. If the script does not run there are too many plots to be processed.
+
+%====================================================================================================================================
+
+% Plots of mT, ptl, met
+
+\foreach \sqrts in {5, 13} {
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusenu/elPt/0.10_0.20/FR.pdf}
+    \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusenu/elPt/0.10_0.20/FR.pdf}
+    \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusmunu/muPt/0.10_0.20/FR.pdf}
+    \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusmunu/muPt/0.10_0.20/FR.pdf}
+    \caption{Plots of pTlepton at {\sqrts} TeV.}
+  \end{figure}
+}
+
+\foreach \var in {met, mT, uT} {
+    \foreach \sqrts in {5, 13} {
+    \begin{figure}[htbp]
+      \centering
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusenu/\var/0.10_0.20/FR.pdf}
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusenu/\var/0.10_0.20/FR.pdf}
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusmunu/\var/0.10_0.20/FR.pdf}
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusmunu/\var/0.10_0.20/FR.pdf}
+      \caption{Plots of $\var$ at {\sqrts} TeV}
+    \end{figure}
+  }
+}
+
+%====================================================================================================================================
+
+% Plots of mT in lEta-categories
+
+\foreach \var in {mT_lEta1, mT_lEta2, mT_lEta3, mT_lEta4} {
+    \foreach \sqrts in {5, 13} {
+    \begin{figure}[htbp]
+      \centering
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusenu/\var/0.10_0.20/FR.pdf}
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusenu/\var/0.10_0.20/FR.pdf}
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusmunu/\var/0.10_0.20/FR.pdf}
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusmunu/\var/0.10_0.20/FR.pdf}
+      \caption{Plots of $\var$ at {\sqrts} TeV}
+    \end{figure}
+  }
+}
+
+
+% Plots of ptl in lEta-categories
+
+\foreach \var in {ptl_lEta1, ptl_lEta2, ptl_lEta3, ptl_lEta4} {
+    \foreach \sqrts in {5, 13} {
+    \begin{figure}[htbp]
+      \centering
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusenu/\var/0.10_0.20/FR.pdf}
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusenu/\var/0.10_0.20/FR.pdf}
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusmunu/\var/0.10_0.20/FR.pdf}
+      \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusmunu/\var/0.10_0.20/FR.pdf}
+      \caption{Plots of $\var$ at {\sqrts} TeV}
+    \end{figure}
+  }
+}
+
+%====================================================================================================================================
+
+% Plots of mT in lEta-uT-categories
+
+% \foreach \var in {mT_uT1_lEta1, mT_uT1_lEta2, mT_uT1_lEta3, mT_uT1_lEta4, 
+% mT_uT2_lEta1, mT_uT2_lEta2, mT_uT2_lEta3, mT_uT2_lEta4, 
+% mT_uT3_lEta1, mT_uT3_lEta2, mT_uT3_lEta3, mT_uT3_lEta4, 
+% mT_uT4_lEta1, mT_uT4_lEta2, mT_uT4_lEta3, mT_uT4_lEta4, 
+% mT_uT5_lEta1, mT_uT5_lEta2, mT_uT5_lEta3, mT_uT5_lEta4} {
+%     \foreach \sqrts in {5, 13} {
+%     \begin{figure}[htbp]
+%       \centering
+%       \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusenu/\var/0.10_0.20/FR.pdf}
+%       \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusenu/\var/0.10_0.20/FR.pdf}
+%       \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusmunu/\var/0.10_0.20/FR.pdf}
+%       \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusmunu/\var/0.10_0.20/FR.pdf}
+%       \caption{Plots of $\var$ at {\sqrts} TeV}
+%     \end{figure}
+%   }
+% }
+
+
+% Plots of ptl in lEta-uT-categories
+
+% \foreach \var in {ptl_uT1_lEta1, ptl_uT1_lEta2, ptl_uT1_lEta3, ptl_uT1_lEta4, 
+% ptl_uT2_lEta1, ptl_uT2_lEta2, ptl_uT2_lEta3, ptl_uT2_lEta4, 
+% ptl_uT3_lEta1, ptl_uT3_lEta2, ptl_uT3_lEta3, ptl_uT3_lEta4, 
+% ptl_uT4_lEta1, ptl_uT4_lEta2, ptl_uT4_lEta3, ptl_uT4_lEta4, 
+% ptl_uT5_lEta1, ptl_uT5_lEta2, ptl_uT5_lEta3, ptl_uT5_lEta4} {
+%     \foreach \sqrts in {5, 13} {
+%     \begin{figure}[htbp]
+%       \centering
+%       % \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusenu/\var/0.10_0.20/FR.pdf}
+%       % \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusenu/\var/0.10_0.20/FR.pdf}
+%       \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wminusmunu/\var/0.10_0.20/FR.pdf}
+%       \includegraphics[width=0.49\textwidth]{{MJfit/PTW_1000./\sqrts}TeV/wplusmunu/\var/0.10_0.20/FR.pdf}
+%       \caption{Plots of $\var$ at {\sqrts} TeV}
+%     \end{figure}
+%   }
+% }
+
+%====================================================================================================================================
+
+
+\end{document}
