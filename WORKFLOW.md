@@ -41,7 +41,11 @@ Results are in \$HISTDIR/histograms/\${OUTDIR}_merge
    cd $WORKDIR
    $HMDIR/Scripts/MultijetScripts/run_MJ.sh --inputdir $HISTDIR/histograms/${OUTDIR}_merge
 ```   
-Use "--doPlotBook" to produce summary plot books of the Fit Region and the Signal Region. Results are in \$WORKDIR/MultijetResults
+
+Use "--doPlotBook" to produce summary plot books of the Fit Region and the Signal Region. 
+
+Results are in \$WORKDIR/MultijetResults
+
 
 ## Systematics validation
 ```

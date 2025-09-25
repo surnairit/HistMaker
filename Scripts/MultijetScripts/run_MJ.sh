@@ -140,11 +140,6 @@ if [ "$doPlotBook" = true ]; then
 fi
 
 
-# Move results to input direction
-
-echo Copying to ATLAS group eos...
-cd .. ; cp -r MultijetResults $samplepath/MultijetResults
-
 ## Done
 
 echo Done.
