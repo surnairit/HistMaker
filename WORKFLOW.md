@@ -70,9 +70,13 @@ Results are in $WORKDIR/ControlPlots
 
 ## Fit inputs
 ```
-   $HMDIR/Plotting/FitInputsGeneration/submit_CONDOR.sh --inputdir $OUTDIR <--outdir optional>
+   $HMDIR/Plotting/FitInputsGeneration/submit_CONDOR.sh --inputdir ${OUTDIR}_merge
 ```  
 Results are in $WORKDIR/FitInputs
+```
+$HMDIR/Plotting/FitInputsGeneration/submit_CONDOR.sh --inputdir ${OUTDIR}_merge --outdir FITDIR
+```
+Results are in FITDIR
 
 ## Fit
 ```

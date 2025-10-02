@@ -100,7 +100,7 @@ pathMJ=$HISTDIR/histograms/Official/v20250801/MultijetResults/MJplot #path to MJ
 
 # If outdir not provided, fallback to default
 if [[ -z "$output_dir" ]]; then
-  output_dir="$(pwd)/FitInputsFiles/"
+  output_dir="$(pwd)/FitInputs/"
 fi
 output_dir=$output_dir/${input_dir}_FitInputs_$USER
 Output=$output_dir

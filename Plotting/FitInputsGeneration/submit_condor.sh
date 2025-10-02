@@ -61,7 +61,7 @@ WORKDIR="$current_dir/condor_output_${input_dir}"
 
 # ========== OUTPUT DIR ==========
 if [[ -z "$output_dir" ]]; then
-  output_dir="$(pwd)/FitInputsFiles"
+  output_dir="$(pwd)/FitInputs"
 fi
 mkdir -p "$WORKDIR/logs"
 OUTDIR="$output_dir"
