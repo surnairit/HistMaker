@@ -70,7 +70,7 @@ Results are in $WORKDIR/ControlPlots
 
 ## Fit inputs
 ```
-   TODO
+   $HMDIR/Plotting/FitInputsGeneration/submit_CONDOR.sh --inputdir $OUTDIR <--outdir optional>
 ```  
 Results are in $WORKDIR/FitInputs
 
