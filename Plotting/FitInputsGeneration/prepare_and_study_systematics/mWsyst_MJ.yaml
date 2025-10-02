@@ -1,0 +1,21 @@
+# syst. type 7 MJ uncertainties
+# # path is indicated in the main config
+MJsyst: # the central value
+  NPtype: bkgSyst
+  array_correlation: [1,2,3,4,5,6,7,8]
+  array_filenames: [
+    5TeV/Wminusenu.root,
+    5TeV/Wplusenu.root,
+    5TeV/Wminusmunu.root,
+    5TeV/Wplusmunu.root,
+    13TeV/Wminusenu.root,
+    13TeV/Wplusenu.root,
+    13TeV/Wminusmunu.root,
+    13TeV/Wplusmunu.root
+  ]
+  TDirCentral: hist
+  arr_sources: [
+     StatErr_downhist, StatErr_uphist,
+     ExtrapErr_downhist, ExtrapErr_uphist,
+     shape_downhist, shape_uphist,
+  ]

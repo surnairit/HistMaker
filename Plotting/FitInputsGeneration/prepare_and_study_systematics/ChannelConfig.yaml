@@ -1,0 +1,82 @@
+#The indices of channels
+# (1) 5 TeV W-enu, (2) 5 TeV W+enu, (3) 5 TeV W-munu, (4) 5 TeV W+munu,
+# (5) 13 TeV W-enu, (6) 13 TeV W+enu, (7) 13 TeV W-munu, (8) 13 TeV W+munu,
+
+Observable:
+  channel: 1 # the default channel is 5 TeV W-enu
+  variable: mT #ptl or mT
+  path: /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250621/ #Histmaker main (nominal) production path
+  path_syst: /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250510/ #Histmaker systematic variations 
+  path_PDF: /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250510/ #PDF path
+  pathMJ: /eos/user/b/backes/MJplot_Andres/ # new lumi calibration
+  Output: /eos/home-a/anpintop/HM_v55/FitInputsGen/ # xml and root files 
+
+  histname_core_part_ptl_munu: [
+    ptl_uT1_lEta1_cut8, ptl_uT1_lEta2_cut8, ptl_uT1_lEta3_cut8, ptl_uT1_lEta4_cut8,
+    ptl_uT2_lEta1_cut8, ptl_uT2_lEta2_cut8, ptl_uT2_lEta3_cut8, ptl_uT2_lEta4_cut8,
+    ptl_uT3_lEta1_cut8, ptl_uT3_lEta2_cut8, ptl_uT3_lEta3_cut8, ptl_uT3_lEta4_cut8,
+    ptl_uT4_lEta1_cut8, ptl_uT4_lEta2_cut8, ptl_uT4_lEta3_cut8, ptl_uT4_lEta4_cut8,
+    ptl_uT5_lEta1_cut8, ptl_uT5_lEta2_cut8, ptl_uT5_lEta3_cut8, ptl_uT5_lEta4_cut8,
+    ptl_lEta1_cut8, ptl_lEta2_cut8, ptl_lEta3_cut8, ptl_lEta4_cut8,
+  ]
+
+  histname_core_part_ptl_enu: [
+    ptl_uT1_lEta1_cut8, ptl_uT1_lEta2_cut8, ptl_uT1_lEta3_cut8, ptl_uT1_lEta4_cut8,
+    ptl_uT2_lEta1_cut8, ptl_uT2_lEta2_cut8, ptl_uT2_lEta3_cut8, ptl_uT2_lEta4_cut8,
+    ptl_uT3_lEta1_cut8, ptl_uT3_lEta2_cut8, ptl_uT3_lEta3_cut8, ptl_uT3_lEta4_cut8,
+    ptl_uT4_lEta1_cut8, ptl_uT4_lEta2_cut8, ptl_uT4_lEta3_cut8, ptl_uT4_lEta4_cut8,
+    ptl_uT5_lEta1_cut8, ptl_uT5_lEta2_cut8, ptl_uT5_lEta3_cut8, ptl_uT5_lEta4_cut8,
+    ptl_lEta1_cut8, ptl_lEta2_cut8, ptl_lEta3_cut8, ptl_lEta4_cut8,
+  ]
+
+  histname_core_part_mT_munu: [
+    mT_uT1_lEta1_cut8, mT_uT1_lEta2_cut8, mT_uT1_lEta3_cut8, mT_uT1_lEta4_cut8,
+    mT_uT2_lEta1_cut8, mT_uT2_lEta2_cut8, mT_uT2_lEta3_cut8, mT_uT2_lEta4_cut8,
+    mT_uT3_lEta1_cut8, mT_uT3_lEta2_cut8, mT_uT3_lEta3_cut8, mT_uT3_lEta4_cut8,
+    mT_uT4_lEta1_cut8, mT_uT4_lEta2_cut8, mT_uT4_lEta3_cut8, mT_uT4_lEta4_cut8,
+    mT_uT5_lEta1_cut8, mT_uT5_lEta2_cut8, mT_uT5_lEta3_cut8, mT_uT5_lEta4_cut8,
+    mT_lEta1_cut8, mT_lEta2_cut8, mT_lEta3_cut8, mT_lEta4_cut8,
+  ]
+
+  histname_core_part_mT_enu: [
+    mT_uT1_lEta1_cut8, mT_uT1_lEta2_cut8, mT_uT1_lEta3_cut8, mT_uT1_lEta4_cut8,
+    mT_uT2_lEta1_cut8, mT_uT2_lEta2_cut8, mT_uT2_lEta3_cut8, mT_uT2_lEta4_cut8,
+    mT_uT3_lEta1_cut8, mT_uT3_lEta2_cut8, mT_uT3_lEta3_cut8, mT_uT3_lEta4_cut8,
+    mT_uT4_lEta1_cut8, mT_uT4_lEta2_cut8, mT_uT4_lEta3_cut8, mT_uT4_lEta4_cut8,
+    mT_uT5_lEta1_cut8, mT_uT5_lEta2_cut8, mT_uT5_lEta3_cut8, mT_uT5_lEta4_cut8,
+    mT_lEta1_cut8, mT_lEta2_cut8, mT_lEta3_cut8, mT_lEta4_cut8,
+  ]
+  
+  # Template suffix
+  suffix_TemplateUp: dM100_dG000 # +100 MeV template
+  suffix_TemplateDown: dM-100_dG000 # -100 MeV template
+  # Use float for fit range [GeV]
+  min_xRange: 30. #60.
+  max_xRange: 60.
+  #concatenate all the categories: 0; uT&lEta inclusive: -1
+  linkcode: 0
+
+  # normalization of systematic variations (do shape analysis for the signal part of the probability model)
+  ShapeSyst: false # If true, systematics = shape variations w.r.t the nominal signal, otherwise use absolute variations. W mass templates are always normalized regardless.
+
+PseudoData:
+  isPseudoData: false
+
+IncludeSyst:
+  includeHR: true
+  includeCalib: true
+  includeSF: true
+  includePDF: false
+  includeWpT: false
+  includeAi: false # not ready yet
+  #includeEW: false # not ready yet
+  
+  includeBKG: true
+  
+  includeMJ: true
+
+#luminosity uncertainties are considered for all simulated BKG
+Luminosity:
+  includeLumi: true
+  LumiErr_5TeV: 0.01
+  LumiErr_13TeV: 0.0092

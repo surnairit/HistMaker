@@ -1,0 +1,223 @@
+#The indices of channels
+#(1) 5 TeV W-enu, (2) 5 TeV W+enu, (3) 5 TeV W-munu, (4) 5 TeV W+munu, (5) 5 TeV W-enu, (6) 5 TeV W+enu, (7) 5 TeV W-munu, (8) 5 TeV W+munu,
+#correlation table: https://docs.google.com/document/d/1ZIEBoFU_iPnExF9urdq5z7Ga92Lz5FZ_50m_EYFUHXs/edit#
+
+#NPtype: exp "for experimental systematics", theo "for theoretical uncertainties", bkgXsec "for background cross-sections", bkgSyst "for background variations. e.g. multijet shape uncertainty"
+#syst. type 5: BKG X-sec variations
+BKG_Xsec_common5TeV:
+  dirname: Nominal
+  NPtype: bkgXsec
+  array_correlation: [1,2,3,4]
+  array_filenames: [
+    mc16_5TeV.603396.PhPy8EG_AZNLO_Wminustaunu_v2_r10243.root,
+    mc16_5TeV.603393.PhPy8EG_AZNLO_Wplustaunu_v2_r10243.root,
+    mc16_5TeV.603399.PhPy8EG_AZNLO_Ztautau_v2_r10243.root,
+    mc16_5TeV.604499.PhPy8EG_A14_ZZllll_DRonly_r10243.root,
+    mc16_5TeV.604493.PhPy8EG_A14_WWlvlv_r10243.root,
+    mc16_5TeV.604494.PhPy8EG_A14_WWlvqq_r10243.root,
+    mc16_5TeV.604495.PhPy8EG_A14_WZlvll_DRonly_ZW_r10243.root,
+    mc16_5TeV.604496.PhPy8EG_A14_WZlvqq_r10243.root,
+    mc16_5TeV.604497.PhPy8EG_A14_WZlvvv_r10243.root,
+    mc16_5TeV.604498.PhPy8EG_A14_WZqqll_r10243.root,
+    mc16_5TeV.604500.PhPy8EG_A14_ZZqqll_r10243.root,
+    mc16_5TeV.604501.PhPy8EG_A14_ZZvvll_r10243.root,
+    mc16_5TeV.410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad_r10243.root,
+    mc16_5TeV.410644.PowhegPythia8EvtGen_A14_singletop_schan_lept_top_r10243.root,
+    mc16_5TeV.410645.PowhegPythia8EvtGen_A14_singletop_schan_lept_antitop_r10243.root,
+    mc16_5TeV.410646.PowhegPythia8EvtGen_A14_Wt_DR_inclusive_top_r10243.root,
+    mc16_5TeV.410647.PowhegPythia8EvtGen_A14_Wt_DR_inclusive_antitop_r10243.root,
+    mc16_5TeV.410658.PhPy8EG_A14_tchan_BW50_lept_top_r10243.root,
+    mc16_5TeV.410659.PhPy8EG_A14_tchan_BW50_lept_antitop_r10243.root
+  ]
+  array_sources: [
+      Wminustaunu,
+      Wplustaunu,
+      Ztautau,
+      llll,
+      llvv,
+      WlvWqq,
+      WlvZll,
+      WlvZqq,
+      WlvZvv,
+      WqqZll,
+      ZqqZll,
+      ZvvZll,
+      ttbar,
+      singleTops,
+      singleAntitops,
+      WtDRinclusiveTop,
+      WtDRinclusiveAntitop,
+      leptTopt,
+      leptAntitopt
+  ]
+  array_uncertainties: [
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10
+  ]
+
+BKG_Xsec_common13TeV:
+  dirname: Nominal
+  NPtype: bkgXsec
+  array_correlation: [5,6,7,8]
+  array_filenames: [
+    
+    "mc16_13TeV.603396.PhPy8EG_AZNLO_Wminustaunu_v2_r10244_r11165.root",
+    "mc16_13TeV.603393.PhPy8EG_AZNLO_Wplustaunu_v2_r10244_r11165.root",
+
+    "mc16_13TeV.603399.PhPy8EG_AZNLO_Ztautau_v2_r10244_r11165.root",
+    "mc16_13TeV.604499.PhPy8EG_A14_ZZllll_DRonly_r10244_r11165.root",
+    "mc16_13TeV.604493.PhPy8EG_A14_WWlvlv_r10244_r11165.root",
+    "mc16_13TeV.604494.PhPy8EG_A14_WWlvqq_r10244_r11165.root",
+    "mc16_13TeV.604495.PhPy8EG_A14_WZlvll_DRonly_ZW_r10244_r11165.root",
+    "mc16_13TeV.604496.PhPy8EG_A14_WZlvqq_r10244_r11165.root",
+    "mc16_13TeV.604497.PhPy8EG_A14_WZlvvv_r10244_r11165.root",
+    "mc16_13TeV.604498.PhPy8EG_A14_WZqqll_r10244_r11165.root",
+    "mc16_13TeV.604500.PhPy8EG_A14_ZZqqll_r10244_r11165.root",
+    "mc16_13TeV.604501.PhPy8EG_A14_ZZvvll_r10244_r11165.root",
+
+    "mc16_13TeV.410470.PhPy8EG_A14_ttbar_hdamp258p75_nonallhad_r10244_r11165.root",
+    "mc16_13TeV.410644.PowhegPythia8EvtGen_A14_singletop_schan_lept_top_r10244_r11165.root",
+    "mc16_13TeV.410645.PowhegPythia8EvtGen_A14_singletop_schan_lept_antitop_r10244_r11165.root",
+    
+    "mc16_13TeV.601352.PhPy8EG_tW_dyn_DR_incl_antitop_r10244_r11165.root",
+    "mc16_13TeV.601355.PhPy8EG_tW_dyn_DR_incl_top_r10244_r11165.root",
+
+    "mc16_13TeV.410658.PhPy8EG_A14_tchan_BW50_lept_top_r10244_r11165.root",
+    "mc16_13TeV.410659.PhPy8EG_A14_tchan_BW50_lept_antitop_r10244_r11165.root"
+
+  ]
+  array_sources: [
+      Wminustaunu,
+      Wplustaunu,
+      Ztautau,
+      ZqqZll,
+      WqqZll,
+      WpqqWmlv,
+      WplvWmqq,
+      WlvZqq,
+      llll,
+      lllv,
+      llvv,
+      lvvv,
+      WtInclusiveTop,
+      WtInclusiveAntitop,
+      ttbar,
+      leptTopt,
+      leptAntitopt,
+      singleTops,
+      singleAntitops
+  ]
+  array_uncertainties: [
+      0.05,
+      0.05,
+      0.05,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.10,
+      0.07,
+      0.10,
+      0.10,
+      0.10,
+      0.10
+  ]
+
+BKG_Xsec_WZ5TeVel:
+# Z->e/mumu, 
+  dirname: Nominal
+  NPtype: bkgXsec
+  array_correlation: [1,2]
+  array_filenames: [
+      mc16_5TeV.603397.PhPy8EG_AZNLO_Zee_v2_r10243.root,
+      ChargeFlip.root
+  ]
+  array_sources: [
+      Zee,
+      ChargeFlip
+  ]
+  array_uncertainties: [
+      0.05,
+      0.05
+  ]
+
+BKG_Xsec_WZ5TeVmu:
+# Z->e/mumu, 
+  dirname: Nominal
+  NPtype: bkgXsec
+  array_correlation: [3,4]
+  array_filenames: [
+      mc16_5TeV.603398.PhPy8EG_AZNLO_Zmumu_v2_r10243.root,
+      ChargeFlip.root
+  ]
+  array_sources: [
+      Zmumu,
+      ChargeFlip
+  ]
+  array_uncertainties: [
+      0.05,
+      0.05
+  ]
+
+BKG_Xsec_WZ13TeVel:
+# Z->e/mumu, 
+  dirname: Nominal
+  NPtype: bkgXsec
+  array_correlation: [5,6]
+  array_filenames: [
+      "mc16_13TeV.603397.PhPy8EG_AZNLO_Zee_v2_r10244_r11165.root",
+      #"mc16_13TeV.603400.PhPy8EG_AZNLO_Zee_20M60_v2_r10244_r11165.root"
+      #mc16_13TeV.361106.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Zee.e3601_e5984_s3126_r10244+r11165_r10210_p3665.root,
+      ChargeFlip.root
+  ]
+  array_sources: [
+      Zee,
+      ChargeFlip
+  ]
+  array_uncertainties: [
+      0.05,
+      0.05
+  ]
+
+BKG_Xsec_WZ13TeVmu:
+# Z->e/mumu, 
+  dirname: Nominal
+  NPtype: bkgXsec
+  array_correlation: [7,8]
+  array_filenames: [
+      "mc16_13TeV.603398.PhPy8EG_AZNLO_Zmumu_v2_r10244_r11165.root",
+      #"mc16_13TeV.603401.PhPy8EG_AZNLO_Zmumu_20M60_v2_r10244_r11165.root",
+      #mc16_13TeV.361107.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Zmumu.e3601_e5984_s3126_r10244+r11165_r10210_p3665.root,
+      ChargeFlip.root
+  ]
+  array_sources: [
+      Zmumu,
+      ChargeFlip
+  ]
+  array_uncertainties: [
+      0.05,
+      0.05
+  ]
