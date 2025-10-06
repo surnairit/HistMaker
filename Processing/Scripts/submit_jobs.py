@@ -198,7 +198,6 @@ if newscript:
 
         NJOBS = NJOBS + len(allcmd)
 
-    # the submission script
     thescript_top = """#!/bin/bash
 # Script created on %s
 # with the following command: %s
@@ -207,6 +206,9 @@ if newscript:
 
 uname -a
 date
+
+# Export TMPDIR explicitly for the job
+export TMPDIR=%s
 
 # go to tmp directory
 echo "PWD="$PWD
@@ -248,8 +250,7 @@ echo "X509_USER_PROXY="$X509_USER_PROXY
 echo "pwd: " $PWD
 echo "ls pwd:"
 ls $PWD
-""" % (os.getcwd(), " ".join(sys.argv), NJOBS, os.getenv("X509_USER_PROXY"))
-
+""" % (os.getcwd(), " ".join(sys.argv), NJOBS, os.getenv('TMPDIR', '/tmp'), os.getenv("X509_USER_PROXY"))
     # remove confpath from user additional arguments
     userargs = args.hmopts
     if "--confpath" in userargs:
@@ -324,7 +325,7 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     mainconfig = args.analysis
     if not mainconfig[0] == "/":
         mainconfig = configpath + "/" + mainconfig
-
+    print(tmpdir)
     os.system("cp -r " + hmpath + "/setup.sh " + WZDIR + "/bin/HistMaker " + WZDIR + "/bin/libHistMaker_rdict.pcm " + hmpath +
               "/CalibCorr " + tmpdir)
     os.system("cp -r " + configpath + " " + tmpdir + "/Config")
