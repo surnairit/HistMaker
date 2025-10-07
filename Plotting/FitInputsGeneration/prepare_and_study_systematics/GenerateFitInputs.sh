@@ -123,27 +123,38 @@ do
   sed -i "s/^  LumiErr_13TeV:.*/  LumiErr_13TeV: ${LumiErr_13TeV}/" "${config_CH}"
   echo "YAML FILE FOR CHANNEL $index_CH: ${config_CH}"
 
-  echo python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$output_YAML"
   python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
-done
+  python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "False" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+  python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
 
-channel_list_str=$(IFS=, ; echo "${channels[*]}")
-python $rel_path/WriteInput.py 800 "$config_CH" "$channel_list_str" "${Output}/summary" "False" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
-python $rel_path/WriteInput.py 800 "$config_CH" "$channel_list_str" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+  new_eta_list="1 2 3 4"
+  
+  for new_eta in $new_eta_list; do
+
+    eta_Output="${Output}/Eta${new_eta}"
+
+    mkdir -p "${eta_Output}"
+    echo "$eta_Output created"
+
+    new_enu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}_cut8"
+    new_munu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}_cut8"
+
+    sed -i "s|^  Output:.*|  Output: ${eta_Output}/|" ${config_CH}
+    new_enu_list="[ ${new_enu_list} ]"
+    new_munu_list="[ ${new_munu_list} ]"
+    sed -i "s/^  histname_core_part_${observable}_enu:.*/  histname_core_part_${observable}_enu: ${new_enu_list}/" "${config_CH}"
+    sed -i "s/^  histname_core_part_${observable}_munu:.*/  histname_core_part_${observable}_munu: ${new_munu_list}/" "${config_CH}"
+
+    python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
+    python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "False" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+    python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+
+    sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}.xml
+  done
+
+
+done
 
 echo "Fit inputs are saved in: ${Output}"
 
-#rsync -ah --remove-source-files --progress summary*${observable}* "${Output}/summary"
-#rsync -ah --remove-source-files --progress Matrices*${observable}* "${Output}/summary"
-#rsync -ah --remove-source-files --progress ChannelConfig_ch*${observable}.yaml "${Output}/summary"
 
-# Move root files for each process
-# for proc in "${processes[@]}"; do
-#   rsync -ah --remove-source-files --progress summary_*_W${proc}_2Dcategorization_${observable}.root "${Output}/summary/"
-#   rsync -ah --remove-source-files --progress MatricesFile_*_W${proc}_${observable}.root "${Output}/summary/"
-# done
-
-# # Move YAML files for each channel
-# for index_CH in "${channels[@]}"; do
-#   rsync -ah --remove-source-files --progress "ChannelConfig_ch${index_CH}_${observable}.yaml" "${Output}/summary/"
-# done
