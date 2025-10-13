@@ -150,6 +150,7 @@ do
     python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
 
     sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}.xml
+    sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}_uTinclusive.xml
   done
 
 
