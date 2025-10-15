@@ -180,9 +180,15 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     m_DEBUG = abs(m_config->getIntParam("DEBUGMUON", 0));
 
     m_ignoreRecoil = m_config->getIntParam("IGNORE_RECOIL", 0);
+
+    // validation tuple
+    string validtuple_file = m_config->getStringParam("MUON_VALIDTUPLE", "");
+    if (validtuple_file.size()>0) m_validtuple.initialize(validtuple_file.c_str());
 }
 
 MuonSelector::~MuonSelector() {
+    m_validtuple.finalize();
+
     if (m_sagcorr)
         delete m_sagcorr;
     if (m_momcorr)
@@ -200,6 +206,9 @@ bool MuonSelector::fillSelected() {
     vector<selObject> selObjects;
     for (vector<unsigned int>::iterator it = m_indexPass.begin();
          it != m_indexPass.end(); ++it) {
+        // reset validation ntuple values
+        m_validtuple.clear();
+        m_validtuple.set_run_event(m_treeIn->RunNumber, m_treeIn->EvtNumber);
 
         double charge = (*m_treeIn->mu_charge)[*it];
         double offlineWeight =
@@ -234,6 +243,10 @@ bool MuonSelector::fillSelected() {
             pt = (*m_treeIn->mu_uncalib_idpt)[*it];
             eta = (*m_treeIn->mu_uncalib_ideta)[*it];
             phi = (*m_treeIn->mu_uncalib_idphi)[*it];
+        }
+        if (m_validtuple.isReady()) {
+            m_validtuple.set_uncor_mom(pt, eta, phi);
+            m_validtuple.set_reco_charge(charge);
         }
         if (m_muonPtSystCP.size() > 0)
             pt = (*m_treeIn->mu_syspt_vec)[*it][m_muonPtSystCP];
@@ -273,11 +286,13 @@ bool MuonSelector::fillSelected() {
                          << m_treeIn->EvtNumber << " after syst: " << pt
                          << endl;
             }
-            if (print_debug)
+            if (print_debug) {
                 cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
                      << m_treeIn->EvtNumber << " after sagitta: pt " << pt
                      << " eta " << eta << " phi " << phi
                      << " (charge: " << charge << ")" << endl;
+                if (m_validtuple.isReady()) m_validtuple.set_sagcor_mom(pt, eta, phi);
+            }
         }
 
         // weak mode
@@ -292,10 +307,12 @@ bool MuonSelector::fillSelected() {
             pt = mucor.Pt();
             eta = mucor.Eta();
             phi = mucor.Phi();
-            if (print_debug)
+            if (print_debug) {
                 cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
                      << m_treeIn->EvtNumber << " after weak mode: pt " << pt
                      << " eta " << eta << " phi " << phi << endl;
+                if (m_validtuple.isReady()) m_validtuple.set_wmcor_mom(pt, eta, phi);
+            }
         }
 
         if (m_userMuonCalib_scale_res) {
@@ -342,13 +359,21 @@ bool MuonSelector::fillSelected() {
                               << m_muonCalibSysVar << ", pt after: " << pt
                               << std::endl;
             }
-            if (print_debug)
+            if (print_debug) {
                 cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
                      << m_treeIn->EvtNumber
                      << " after scale and resolution: pt " << pt << " eta "
                      << eta << " phi " << phi << " (ptTrue = " << ptTrue << ")"
                      << endl;
+                if (m_validtuple.isReady()) {
+                    m_validtuple.set_final_mom(pt, eta, phi);
+                    m_validtuple.set_true_mom(ptTrue);
+                }
+            }
         }
+
+        // fill valid tuple
+        if (print_debug && m_validtuple.isReady()) m_validtuple.fill();
 
         bool passtopoetIso = passTopoEtConeIso(
             iso_topoetcone, iso_topoet_minval, iso_topoet_maxval,
