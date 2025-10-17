@@ -183,7 +183,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
     // validation tuple
     string validtuple_file = m_config->getStringParam("MUON_VALIDTUPLE", "");
-    if (validtuple_file.size()>0) m_validtuple.initialize(validtuple_file.c_str());
+    if (validtuple_file.size() > 0)
+        m_validtuple.initialize(validtuple_file.c_str());
 }
 
 MuonSelector::~MuonSelector() {
@@ -291,7 +292,8 @@ bool MuonSelector::fillSelected() {
                      << m_treeIn->EvtNumber << " after sagitta: pt " << pt
                      << " eta " << eta << " phi " << phi
                      << " (charge: " << charge << ")" << endl;
-                if (m_validtuple.isReady()) m_validtuple.set_sagcor_mom(pt, eta, phi);
+                if (m_validtuple.isReady())
+                    m_validtuple.set_sagcor_mom(pt, eta, phi);
             }
         }
 
@@ -311,7 +313,8 @@ bool MuonSelector::fillSelected() {
                 cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
                      << m_treeIn->EvtNumber << " after weak mode: pt " << pt
                      << " eta " << eta << " phi " << phi << endl;
-                if (m_validtuple.isReady()) m_validtuple.set_wmcor_mom(pt, eta, phi);
+                if (m_validtuple.isReady())
+                    m_validtuple.set_wmcor_mom(pt, eta, phi);
             }
         }
 
@@ -337,14 +340,16 @@ bool MuonSelector::fillSelected() {
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
                 if (print_debug)
                     cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
-                         << m_treeIn->EvtNumber << " pt after scale: " << pt << endl;
+                         << m_treeIn->EvtNumber << " pt after scale: " << pt
+                         << endl;
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
                 pt = m_momcorr->getResolutionCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed,
                     ptTrue);
                 if (print_debug)
                     cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
-                         << m_treeIn->EvtNumber << " pt after scale and res: " << pt << endl;
+                         << m_treeIn->EvtNumber
+                         << " pt after scale and res: " << pt << endl;
             } else {
                 if (print_debug)
                     cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
@@ -376,7 +381,8 @@ bool MuonSelector::fillSelected() {
         }
 
         // fill valid tuple
-        if (print_debug && m_validtuple.isReady()) m_validtuple.fill();
+        if (print_debug && m_validtuple.isReady())
+            m_validtuple.fill();
 
         bool passtopoetIso = passTopoEtConeIso(
             iso_topoetcone, iso_topoet_minval, iso_topoet_maxval,

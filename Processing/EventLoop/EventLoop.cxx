@@ -51,7 +51,8 @@ EventLoop::EventLoop(string inputfile) {
 EventLoop::~EventLoop() {
     for (unsigned int isel = 0; isel < m_selectors.size(); isel++) {
         auto p = m_selectors[isel];
-        if (p != NULL) delete p;
+        if (p != NULL)
+            delete p;
     }
 }
 
