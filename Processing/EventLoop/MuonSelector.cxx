@@ -335,13 +335,16 @@ bool MuonSelector::fillSelected() {
             if (m_muonCalibSysVar == MomentumCorrection::Nominal) {
                 pt = m_momcorr->getScaleCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb);
+                if (print_debug)
+                    cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
+                         << m_treeIn->EvtNumber << " pt after scale: " << pt << endl;
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
                 pt = m_momcorr->getResolutionCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed,
                     ptTrue);
                 if (print_debug)
                     cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
-                         << m_treeIn->EvtNumber << " pt after: " << pt << endl;
+                         << m_treeIn->EvtNumber << " pt after scale and res: " << pt << endl;
             } else {
                 if (print_debug)
                     cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
