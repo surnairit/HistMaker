@@ -28,19 +28,19 @@ void ValidTuple::initialize(const char* filename) {
     m_tree->Branch("RunNumber", &m_RunNumber, "RunNumber/i");
     m_tree->Branch("EvtNumber", &m_EvtNumber, "EvtNumber/l");
     m_tree->Branch("reco_charge", &m_reco_charge, "reco_charge/s");
-    m_tree->Branch("true_pt", &m_true_pt, "true_pt/F");
-    m_tree->Branch("uncor_pt", &m_uncor_pt, "uncor_pt/F");
-    m_tree->Branch("uncor_eta", &m_uncor_eta, "uncor_eta/F");
-    m_tree->Branch("uncor_phi", &m_uncor_phi, "uncor_phi/F");
-    m_tree->Branch("sagcor_pt", &m_sagcor_pt, "sagcor_pt/F");
-    m_tree->Branch("sagcor_eta", &m_sagcor_eta, "sagcor_eta/F");
-    m_tree->Branch("sagcor_phi", &m_sagcor_phi, "sagcor_phi/F");
-    m_tree->Branch("wmcor_pt", &m_wmcor_pt, "wmcor_pt/F");
-    m_tree->Branch("wmcor_eta", &m_wmcor_eta, "wmcor_eta/F");
-    m_tree->Branch("wmcor_phi", &m_wmcor_phi, "wmcor_phi/F");
-    m_tree->Branch("final_pt", &m_final_pt, "final_pt/F");
-    m_tree->Branch("final_eta", &m_final_eta, "final_eta/F");
-    m_tree->Branch("final_phi", &m_final_phi, "final_phi/F");
+    m_tree->Branch("true_pt", &m_true_pt, "true_pt/D");
+    m_tree->Branch("uncor_pt", &m_uncor_pt, "uncor_pt/D");
+    m_tree->Branch("uncor_eta", &m_uncor_eta, "uncor_eta/D");
+    m_tree->Branch("uncor_phi", &m_uncor_phi, "uncor_phi/D");
+    m_tree->Branch("sagcor_pt", &m_sagcor_pt, "sagcor_pt/D");
+    m_tree->Branch("sagcor_eta", &m_sagcor_eta, "sagcor_eta/D");
+    m_tree->Branch("sagcor_phi", &m_sagcor_phi, "sagcor_phi/D");
+    m_tree->Branch("wmcor_pt", &m_wmcor_pt, "wmcor_pt/D");
+    m_tree->Branch("wmcor_eta", &m_wmcor_eta, "wmcor_eta/D");
+    m_tree->Branch("wmcor_phi", &m_wmcor_phi, "wmcor_phi/D");
+    m_tree->Branch("final_pt", &m_final_pt, "final_pt/D");
+    m_tree->Branch("final_eta", &m_final_eta, "final_eta/D");
+    m_tree->Branch("final_phi", &m_final_phi, "final_phi/D");
 }
 
 void ValidTuple::clear() {
