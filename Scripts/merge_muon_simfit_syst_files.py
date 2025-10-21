@@ -1,6 +1,7 @@
 import ROOT
 from argparse import ArgumentParser
 
+
 def get_suffix(base_name, file_name):
     # Remove the common prefix and extension to get the suffix
     base_prefix = base_name.split('.')[0]
@@ -14,6 +15,7 @@ def get_suffix(base_name, file_name):
         return file_prefix[len(base_prefix):]
     else:
         return ""
+
 
 def merge_root_files(input_files, output_file):
     # Create a new TFile for writing
@@ -56,6 +58,7 @@ def merge_root_files(input_files, output_file):
 
     output.Close()
     print(f"Merged histograms written to {output_file}")
+
 
 parser = ArgumentParser()
 parser.add_argument('output', type=str, help='Output file with all variations for systematics')
