@@ -127,9 +127,9 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             string systsuffix =
                 m_config->getStringParam("MUONCALIB_SYST_SUFFIX", "");
             cout << endl << " - correction file : " << corrfile << endl;
-            cout << endl << " - syst. suffix for histos : " << corrfile << endl;
+            cout << endl << " - syst. suffix for histos : " << systsuffix << endl;
             m_momcorr->initialize(corrfile,
-                                  (m_CalibrationStyle == "ErrorScaling"
+                                  (m_CalibrationStyle == "ErrorScaling" && systsuffix == ""
                                        ? MomentumCorrection::DataRel
                                        : MomentumCorrection::MCRel),
                                   MomentumCorrection::Tracker, m_isMC,
