@@ -8,7 +8,7 @@ dryrun=
 force=
 
 # MCP or SimFit
-calibtype=MCP
+calibtype=SimFit
 
 lumi1516=36640
 lumi17=44630
