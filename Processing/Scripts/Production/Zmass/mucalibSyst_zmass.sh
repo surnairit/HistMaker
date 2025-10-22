@@ -65,13 +65,17 @@ syst_suff() {
       fi
    else
       if [[ $isyst == 1 ]]; then
-        echo "kineRW"
+        echo "_Smoothing"
       elif [[ $isyst == 2 ]]; then
-        echo "mllNarrow"
+        echo "_massDown"
       elif [[ $isyst == 3 ]]; then
-        echo "mllWide"
+        echo "_massUp"
       elif [[ $isyst == 4 ]]; then
-        echo "altBkg"
+        echo "_Bkg"
+      elif [[ $isyst == 5 ]]; then
+        echo "_ptScale"
+      elif [[ $isyst == 6 ]]; then
+        echo "_ptReso"
       fi
    fi
 }
@@ -102,9 +106,10 @@ reconf_opt() {
       echo $res
    else
       res="MUONCALIB_SAGCORR: muons/Sagitta_Pseudomass_Run2_r22/etasag_L2_20${yy}.root; "
-      res="${res}MUONCALIB_MOMCORR: muons/SimFitScaleReso_Run2_r22/SimFitCalib_250331_data${yy}.root; "
+      res="${res}MUONCALIB_SAGCORR_STYLE : PseudoMass; "
       res="${res}MUONCALIB_SAGCORR_HISTONAME_SAG: SAGBIAS; "
       res="${res}MUONCALIB_SAGCORR_HISTONAME_UNC: SAGBIAS "
+      res="${res}MUONCALIB_MOMCORR: muons/SimFitScaleReso_Run2_r22_2025-09-18/Calib_data${yy}_L3_Phi_Data_merged.root; "
 
       # syst
       res="${res}MUONCALIB_SYST_SUFFIX: $(syst_suff $isyst)"
@@ -114,7 +119,7 @@ reconf_opt() {
    fi
 }
 
-imax=4
+imax=6
 if [[ $calibtype == "MCP" ]]; then
    imax=2
 fi
