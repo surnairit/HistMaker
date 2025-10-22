@@ -321,13 +321,16 @@ bool MuonSelector::fillSelected() {
         if (m_userMuonCalib_scale_res) {
             double ptTrue = -1;  ///  value of -1 when using Error Scaling
                                  ///  will trigger fallback to gaussian smearing
+            double pTrue = -1.;
             if (m_isMC) {
                 auto p4_truth = TLVUtils::getMatchedTruthTLV(
                     m_treeIn->tlep_bare_pt, m_treeIn->tlep_bare_eta,
                     m_treeIn->tlep_bare_phi, m_treeIn->tlep_bare_pdgId, eta,
                     phi, charge * int(-13));
-                if (p4_truth.has_value())
+                if (p4_truth.has_value()) {
                     ptTrue = p4_truth.value().Pt();
+                    pTrue = p4_truth.value().P();
+                }
             }
             // ... momentum scale
             if (print_debug)
@@ -345,7 +348,7 @@ bool MuonSelector::fillSelected() {
                 int seed = -1;  // CAREFULL TO USE THE SAME SEED AS MCP, HAVE TO
                 pt = m_momcorr->getResolutionCorrection(
                     pt, eta, phi, m_muonCalibSysVar, m_muonCalibSysBinNb, seed,
-                    ptTrue);
+                    ptTrue, pTrue);
                 if (print_debug)
                     cout << "MU PT CHECK " << m_treeIn->RunNumber << " "
                          << m_treeIn->EvtNumber
