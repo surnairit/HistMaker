@@ -48,7 +48,13 @@ EventLoop::EventLoop(string inputfile) {
     m_reweighters.clear();
 }
 
-EventLoop::~EventLoop() {}
+EventLoop::~EventLoop() {
+    for (unsigned int isel = 0; isel < m_selectors.size(); isel++) {
+        auto p = m_selectors[isel];
+        if (p != NULL)
+            delete p;
+    }
+}
 
 void EventLoop::Initialise(string configfile, string reconf, string confpath,
                            bool isMC, double sqrts) {

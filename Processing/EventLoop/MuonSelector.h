@@ -10,6 +10,7 @@
 #include "Common/include/WeakModeCorrection.h"
 #include "Corrections/LocalSF.h"
 #include "Selector.h"
+#include "Utils/ValidTuple.h"
 
 class MuonSelector : public Selector {
 
@@ -65,6 +66,9 @@ class MuonSelector : public Selector {
 
     static int m_counter;
     int m_DEBUG;
+
+    // for validating the correction
+    ValidTuple m_validtuple;
 };
 
 #endif  // MUONSELECTOR_H
