@@ -75,9 +75,10 @@ reconf_opt() {
       echo $res
    else
       res="MUONCALIB_SAGCORR: muons/Sagitta_Pseudomass_Run2_r22/etasag_L2_20${yy}.root; "
-      res="${res}MUONCALIB_MOMCORR: muons/SimFitScaleReso_Run2_r22/SimFitCalib_250331_data${yy}.root; "
+      res="${res}MUONCALIB_SAGCORR_STYLE : PseudoMass; "
       res="${res}MUONCALIB_SAGCORR_HISTONAME_SAG: SAGBIAS; "
       res="${res}MUONCALIB_SAGCORR_HISTONAME_UNC: SAGBIAS "
+      res="${res}MUONCALIB_MOMCORR: muons/SimFitScaleReso_Run2_r22_2025-09-18/Calib_data${yy}_L3_Phi_Data_merged.root; "
       echo $res
    fi
 }
