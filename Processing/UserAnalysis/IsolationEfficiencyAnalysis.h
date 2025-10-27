@@ -54,20 +54,20 @@
         const double neg_value = leptons[index_lepNeg].value_expr; \
         \
         if (leptons[index_lepPos].isTag && leptons[index_lepNeg].isProbe) { \
-            m_hist_##var##_lep_total->Fill(neg_value, m_treeOut->eventWeight); \
-            m_hist_##var##_lepPos_total->Fill(neg_value, m_treeOut->eventWeight); \
+            m_hist_##var##_lep_total->Fill(neg_value, m_weight_event); \
+            m_hist_##var##_lepPos_total->Fill(neg_value, m_weight_event); \
             if (leptons[index_lepNeg].passSelection) { \
-                m_hist_##var##_lep_pass->Fill(neg_value, m_treeOut->eventWeight); \
-                m_hist_##var##_lepPos_pass->Fill(neg_value, m_treeOut->eventWeight); \
+                m_hist_##var##_lep_pass->Fill(neg_value, m_weight_event_pass); \
+                m_hist_##var##_lepPos_pass->Fill(neg_value, m_weight_event_pass); \
             } \
         } \
         \
         if (leptons[index_lepNeg].isTag && leptons[index_lepPos].isProbe) { \
-            m_hist_##var##_lep_total->Fill(pos_value, m_treeOut->eventWeight); \
-            m_hist_##var##_lepNeg_total->Fill(pos_value, m_treeOut->eventWeight); \
+            m_hist_##var##_lep_total->Fill(pos_value, m_weight_event); \
+            m_hist_##var##_lepNeg_total->Fill(pos_value, m_weight_event); \
             if (leptons[index_lepPos].passSelection) { \
-                m_hist_##var##_lep_pass->Fill(pos_value, m_treeOut->eventWeight); \
-                m_hist_##var##_lepNeg_pass->Fill(pos_value, m_treeOut->eventWeight); \
+                m_hist_##var##_lep_pass->Fill(pos_value, m_weight_event_pass); \
+                m_hist_##var##_lepNeg_pass->Fill(pos_value, m_weight_event_pass); \
             } \
         } \
     } while(0)
@@ -80,20 +80,20 @@
         const double neg_value2 = leptons[index_lepNeg].value_expr2; \
         \
         if (leptons[index_lepPos].isTag && leptons[index_lepNeg].isProbe) { \
-            m_hist_##var1##_##var2##_lep_total->Fill(neg_value1, neg_value2, m_treeOut->eventWeight); \
-            m_hist_##var1##_##var2##_lepPos_total->Fill(neg_value1, neg_value2, m_treeOut->eventWeight); \
+            m_hist_##var1##_##var2##_lep_total->Fill(neg_value1, neg_value2, m_weight_event); \
+            m_hist_##var1##_##var2##_lepPos_total->Fill(neg_value1, neg_value2, m_weight_event); \
             if (leptons[index_lepNeg].passSelection) { \
-                m_hist_##var1##_##var2##_lep_pass->Fill(neg_value1, neg_value2, m_treeOut->eventWeight); \
-                m_hist_##var1##_##var2##_lepPos_pass->Fill(neg_value1, neg_value2, m_treeOut->eventWeight); \
+                m_hist_##var1##_##var2##_lep_pass->Fill(neg_value1, neg_value2, m_weight_event_pass); \
+                m_hist_##var1##_##var2##_lepPos_pass->Fill(neg_value1, neg_value2, m_weight_event_pass); \
             } \
         } \
         \
         if (leptons[index_lepNeg].isTag && leptons[index_lepPos].isProbe) { \
-            m_hist_##var1##_##var2##_lep_total->Fill(pos_value1, pos_value2, m_treeOut->eventWeight); \
-            m_hist_##var1##_##var2##_lepNeg_total->Fill(pos_value1, pos_value2, m_treeOut->eventWeight); \
+            m_hist_##var1##_##var2##_lep_total->Fill(pos_value1, pos_value2, m_weight_event); \
+            m_hist_##var1##_##var2##_lepNeg_total->Fill(pos_value1, pos_value2, m_weight_event); \
             if (leptons[index_lepPos].passSelection) { \
-                m_hist_##var1##_##var2##_lep_pass->Fill(pos_value1, pos_value2, m_treeOut->eventWeight); \
-                m_hist_##var1##_##var2##_lepNeg_pass->Fill(pos_value1, pos_value2, m_treeOut->eventWeight); \
+                m_hist_##var1##_##var2##_lep_pass->Fill(pos_value1, pos_value2, m_weight_event_pass); \
+                m_hist_##var1##_##var2##_lepNeg_pass->Fill(pos_value1, pos_value2, m_weight_event_pass); \
             } \
         } \
     } while(0)
@@ -101,7 +101,10 @@
 #define SCALE_1D_EFFICIENCY_HISTS(var) \
     m_hist_##var##_lep_total->Scale(m_normFactor); \
     m_hist_##var##_lep_pass->Scale(m_normFactor); \
-    m_hist_##var##_lepPos_total->Scale(m_normFactor);
+    m_hist_##var##_lepPos_total->Scale(m_normFactor); \
+    m_hist_##var##_lepPos_pass->Scale(m_normFactor); \
+    m_hist_##var##_lepNeg_total->Scale(m_normFactor); \
+    m_hist_##var##_lepNeg_pass->Scale(m_normFactor); \
 
 #define SCALE_2D_EFFICIENCY_HISTS(var1, var2) \
     m_hist_##var1##_##var2##_lep_total->Scale(m_normFactor); \
@@ -147,6 +150,8 @@ struct LeptonInfo {
     double triggerMCEff;
     double triggerMatched;
 
+    double sf_iso;
+
     // Isolation variables
     double isIsolated;
     double isolation; // This is the quantity on which isolation is cut
@@ -181,11 +186,17 @@ class IsolationEfficiencyAnalysis : public UserBase {
         bool isTag(const LeptonInfo& lepton);
         bool isProbe(const LeptonInfo& lepton);
         bool passesSelection(const LeptonInfo& lepton);
-
+        
+        double getIsolationScaleFactor(const LeptonInfo& lepton);
         bool fill(std::vector<LeptonInfo>& leptons);
 
     private:
         double m_weight_event;
+        double m_weight_event_pass;
+
+        // Scale factor correction histograms
+        TH1D* m_hist_scaleFactor_elec_correction = nullptr;
+        TH1D* m_hist_scaleFactor_muon_correction = nullptr;
 
         // Define your histos here
 
@@ -254,6 +265,8 @@ class IsolationEfficiencyAnalysis : public UserBase {
         TH1D* m_hist_weight_pvlepWeight;
         TH1D* m_hist_weight_objectWeight;
         TH1D* m_hist_weight_vxp_z0Rew;
+
+        TH1D* m_hist_weight_sf_iso;
 
         // Crosscheck histograms
         TH1D* m_hist_crosscheck_invariantMass;

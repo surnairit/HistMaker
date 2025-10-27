@@ -16,6 +16,7 @@ bool IsolationEfficiencyAnalysis::ExecuteBeforeSelection() {
 
 bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
     m_weight_event = m_treeOut->eventWeight;
+    m_weight_event_pass = m_weight_event;
 
     m_hist_crosscheck_invariantMass->Fill(m_treeOut->recoZ_tlv.M()/1e3, m_weight_event);
 
@@ -92,6 +93,11 @@ bool IsolationEfficiencyAnalysis::ExecuteAfterSelection() {
     // Testing the selection criteria
     leptons[0].passSelection = passesSelection(leptons[0]);
     leptons[1].passSelection = passesSelection(leptons[1]);
+
+    leptons[0].sf_iso = getIsolationScaleFactor(leptons[0]);
+    leptons[1].sf_iso = getIsolationScaleFactor(leptons[1]);
+
+    m_weight_event *= leptons[0].sf_iso * leptons[1].sf_iso;
 
     // std::cout << "------- Filling" << std::endl;
     // Filling the histograms
@@ -326,9 +332,69 @@ bool IsolationEfficiencyAnalysis::Initialize() {
     m_hist_weight_objectWeight = new TH1D("weight_objectWeight", "weight_objectWeight", 100, -10, 10);
     m_hist_weight_vxp_z0Rew = new TH1D("weight_vxp_z0Rew", "weight_vxp_z0Rew", 100, -10, 10);
 
+    m_hist_weight_sf_iso = new TH1D("weight_sf_iso", "weight_sf_iso", 1000, 0.90, 1.10);
+
     m_hist_crosscheck_invariantMass = new TH1D("crosscheck_invariantMass", "crosscheck_invariantMass", 60, 60, 120);
 
+    // Load scale factor corrections
+    std::cout << "Loading scale factor corrections..." << std::endl;
+    TString m_calibPath = m_config->getStringParam("CALIBCORRPATH", "");
+
+    TString elecSFFile = m_config->getStringParam("ELECSF_USR_ISO_UPARBOSON_FILE", "");
+    if (elecSFFile != "") {
+        TFile * sffile = TFile::Open(m_calibPath + "CalibCorr/" + elecSFFile);
+        if (!sffile->IsOpen()) {
+            std::cerr << "Error: Could not open scale factor file: " << m_calibPath + "CalibCorr/" + elecSFFile << std::endl;
+            exit(10);
+        }
+
+        TString elecSFWP = m_config->getStringParam("ELECSF_USR_ISO_UPARBOSON_WP", "");
+        if (elecSFWP == "") {
+            std::cerr << "Error: No working point specified for electron isolation scale factors." << std::endl;
+            exit(11);
+        }
+
+        m_hist_scaleFactor_elec_correction = (TH1D *) sffile->Get(elecSFWP);
+    } else {
+        std::cout << "No electron scale factor file provided." << std::endl;
+    }
+
+    TString muonSFFile = m_config->getStringParam("MUONSF_USR_ISO_UPARBOSON_FILE", "");
+    if (muonSFFile != "") {
+        TFile * sffile = TFile::Open(m_calibPath + "CalibCorr/" + muonSFFile);
+        if (!sffile->IsOpen()) {
+            std::cerr << "Error: Could not open scale factor file: " << m_calibPath + "CalibCorr/" + elecSFFile << std::endl;
+            exit(10);
+        }
+
+        TString muonSFWP = m_config->getStringParam("MUONSF_USR_ISO_UPARBOSON_WP", "");
+        if (muonSFWP == "") {
+            std::cerr << "Error: No working point specified for muon isolation scale factors." << std::endl;
+            exit(11);
+        }
+
+        m_hist_scaleFactor_muon_correction = (TH1D *) sffile->Get(muonSFWP);
+    } else {
+        std::cout << "No muon scale factor file provided." << std::endl;
+    }
     return true;
+}
+
+double IsolationEfficiencyAnalysis::getIsolationScaleFactor(const LeptonInfo& lepton) {
+    double sf = 1.0;
+    if (lepton.pdgId == 11 && m_hist_scaleFactor_elec_correction != nullptr) {  // Electron
+        const int bin = m_hist_scaleFactor_elec_correction->FindBin(lepton.uParBoson / 1000.0);
+        if (!m_hist_scaleFactor_elec_correction->IsBinUnderflow(bin) && !m_hist_scaleFactor_elec_correction->IsBinOverflow(bin)) {
+            sf = m_hist_scaleFactor_elec_correction->GetBinContent(bin);
+        }
+    } else if (lepton.pdgId == 13 && m_hist_scaleFactor_muon_correction != nullptr) {  // Muon
+        const int bin = m_hist_scaleFactor_muon_correction->FindBin(lepton.uParBoson / 1000.0);
+        if (!m_hist_scaleFactor_muon_correction->IsBinUnderflow(bin) && !m_hist_scaleFactor_muon_correction->IsBinOverflow(bin)) {
+            sf = m_hist_scaleFactor_muon_correction->GetBinContent(bin);
+        }
+    }
+    // std::cout << "Isolation scale factor for lepton with PDG ID " << lepton.pdgId << " and uParBoson " << lepton.uParBoson / 1000.0  << ": " << sf << std::endl;
+    return sf;
 }
 
 bool IsolationEfficiencyAnalysis::fill(std::vector<LeptonInfo>& leptons) {
@@ -388,6 +454,9 @@ bool IsolationEfficiencyAnalysis::fill(std::vector<LeptonInfo>& leptons) {
     m_hist_weight_pvlepWeight->Fill(m_treeOut->pvlepWeight);
     m_hist_weight_objectWeight->Fill(m_treeOut->objectWeight);
     m_hist_weight_vxp_z0Rew->Fill(m_treeOut->vxp_z0Rew);
+
+    m_hist_weight_sf_iso->Fill(leptons[index_lepNeg].sf_iso);
+    m_hist_weight_sf_iso->Fill(leptons[index_lepPos].sf_iso);
 
     return true;
 }
@@ -518,6 +587,8 @@ bool IsolationEfficiencyAnalysis::Finalize() {
     m_hist_weight_pvlepWeight->Write();
     m_hist_weight_objectWeight->Write();
     m_hist_weight_vxp_z0Rew->Write();
+
+    m_hist_weight_sf_iso->Write();
 
     m_hist_crosscheck_invariantMass->Write();
 
