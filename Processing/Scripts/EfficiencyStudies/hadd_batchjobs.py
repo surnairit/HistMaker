@@ -41,11 +41,11 @@ def run_hadd(target, inputs, parallel_jobs=4, force=False):
     cmd.extend(inputs)
 
     colored_print(f"Running hadd with target {target}", Colors.GREEN + Colors.BOLD)
-    colored_print(f"Command: {' '.join(cmd)}")
+    # colored_print(f"Command: {' '.join(cmd)}")
 
     try:
         result = subprocess.run(cmd, check=True, capture_output=True, text=True)
-        colored_print(f"Successfully created {target}", Colors.GREEN)
+        # colored_print(f"Successfully created {target}", Colors.GREEN)
         return True
     except subprocess.CalledProcessError as e:
         colored_print(f"Error running hadd: {e}", Colors.RED)
@@ -218,7 +218,7 @@ def hadd_channel(workdir, lep, energy, categories, supergroups):
                 process_channel_directory(nominal_dir, categories, supergroups)
     else:
         # 13 TeV MC (separate Y17 and Y18)
-        for year in ['Y17', 'Y18']:
+        for year in ['Y17', 'Y18', '17', '18']:
             mc_pattern = f"*_{lep}_MC_{year}_{energy}TeV"
             mc_dirs = list(workdir.glob(mc_pattern))
             
@@ -231,9 +231,9 @@ def hadd_channel(workdir, lep, energy, categories, supergroups):
         mc_pattern = f"*_{lep}_MC_*_{energy}TeV"
         mc_dirs = list(workdir.glob(mc_pattern))
         # Take the first path in mc_dirs, remove the Y17 part and take it as the output directory name
-        output_dir = str(mc_dirs[0]).replace(f"_Y17_", "_").replace(f"_Y18_", "_")
+        output_dir = str(mc_dirs[0]).replace(f"_Y17_", "_").replace(f"_Y18_", "_").replace(f"_17_", "_").replace(f"_18_", "_")
         nominal_dirs = [mc_dir / "Nominal" for mc_dir in mc_dirs]
-        colored_print(f"Processing MC: {nominal_dir}", Colors.YELLOW)
+        colored_print(f"Processing MC: {nominal_dirs}", Colors.YELLOW)
         combine_years(output_dir, nominal_dirs)
 
 def main():
@@ -244,7 +244,7 @@ def main():
     parser.add_argument('-o', '--output-dir', required=True,
                        help='Output directory containing the batch job results')
     parser.add_argument('--decaychannels', nargs='+', default=['zee', 'zmumu'],
-                       choices=['zee', 'zmumu'],
+                       choices=['zee', 'zmumu', 'wminusenu', 'wplusenu', 'wminusmunu', 'wplusmunu'],
                        help='Lepton channels to process')
     parser.add_argument('--energies', nargs='+', type=int, default=[5, 13],
                        choices=[5, 13],
