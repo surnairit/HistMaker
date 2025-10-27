@@ -87,6 +87,15 @@ case $var in
 		echo $ddd $eee >> tmp_${aaa}_variations.txt
 	    done
 	done
+	for aaa in CT18NNLO_as_0118 CT18ANNLO_as_0118 MSHT20nnlo_as118 NNPDF40_nnlo_as_01180 NNPDF31_nnlo_as_0118; do
+	    bbb=`cat $WZDIR/Scripts/SystLists/qcd_nominals_SCETLIB_${aaa}_${sqrts}.txt`
+	    ccc=`find $HISTDIR/histograms/$dir/$chan/$var/*${bbb}.root | grep \/ || echo "Missing"`
+	    echo $bbb $ccc  >  tmp_${aaa}_variations.txt
+	    for ddd in `cat $WZDIR/Scripts/SystLists/qcd_sysnames_SCETLIB_${aaa}_${sqrts}.txt`; do
+		eee=`find $HISTDIR/histograms/$dir/$chan/$var/*${ddd}.root | grep \/ || echo "Missing"`
+		echo $ddd $eee >> tmp_${aaa}_variations.txt
+	    done
+	done
 	for aaa in MSHT20nnlo; do
 	    bbb=`cat $WZDIR/Scripts/SystLists/qcd_nominals_DYTURBO_${aaa}_${sqrts}.txt`
 	    ccc=`find $HISTDIR/histograms/$dir/$chan/$var/*${bbb}.root | grep \/ || echo "Missing"`

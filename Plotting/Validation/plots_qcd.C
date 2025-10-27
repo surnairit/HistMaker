@@ -48,19 +48,172 @@ void plots_qcd(string path) {
   legends2.push_back("Powheg");
   legends2.push_back("Powheg, old rew.");
 
-  // reference files
+  vector<string> legends3;
+  legends3.push_back("Nominal");
+  legends3.push_back("#Gamma_{cusp} UP");
+  legends3.push_back("#Gamma_{#mu}^{q} UP");
+  legends3.push_back("#Gamma_{#nu} UP");
+  legends3.push_back("b_{qg} UP");
+  legends3.push_back("b_{qqV} UP");
+  legends3.push_back("b_{qqV}^{h} UP");
+  legends3.push_back("s UP");
 
+  vector<string> legends4;
+  legends4.push_back("Nominal");
+  legends4.push_back("b_{0}/b_{max}^{#nu} UP");
+  legends4.push_back("#lambda_{2}^{#nu} UP");
+  legends4.push_back("#lambda_{4}^{#nu} UP");
+  legends4.push_back("#lambda_{#infty}^{#nu} UP");
+  legends4.push_back("#lambda_{2} UP");
+  legends4.push_back("#lambda_{4} UP");
+  legends4.push_back("#lambda_{#infty} UP");
+
+  // reference files
+  vector<string> vars;
   string dummy, filenom, fileold, file;
   ifstream fnom("tmp_nominal.txt");
   fnom >> dummy >> filenom;
   ifstream fold("tmp_oldqcd.txt");
   fold >> dummy >> fileold;
 
+
+  // CT18NNLO_as_0118
+  vector<string> varstnp;
+  vector<string> varsnonpert;
+  ifstream fct18as("tmp_CT18NNLO_as_0118_variations.txt");
+  while (fct18as >> dummy >> file) {
+      if (dummy.find("UP") != std::string::npos) {
+        if (dummy.find("lambda") != std::string::npos ||
+            dummy.find("b0_over_bmax") != std::string::npos) {
+            varsnonpert.push_back(file);
+        }
+
+        if (dummy.find("gamma") != std::string::npos ||
+          dummy.find("b_qg") != std::string::npos ||
+          dummy.find("b_qqV") != std::string::npos ||
+          dummy.find("h_qqV") != std::string::npos ||
+          dummy.find("s_UP") != std::string::npos) {
+          varstnp.push_back(file);
+      }
+    }
+    if (dummy.find("NOMINAL") != std::string::npos) {
+        varsnonpert.push_back(file);
+        varstnp.push_back(file);
+    }
+  }
+  std::cout << "varsnonpert size: " << varsnonpert.size() << std::endl;
+  std::cout << "varstnp size: " << varstnp.size() <<
+    std::endl;
+  std::cout << "legends4 size: " << legends4.size() << std::endl;
+  std::cout << "legends3 size: " << legends3.size() << std::endl;
+  plots(varsnonpert, legends4, plotvars, "CT18NNLOas0118nonpert");
+  plots(varstnp, legends3, plotvars, "CT18NNLOas0118");
+
+  // CT18ANNLO_as_0118
+  varstnp.clear();
+  varsnonpert.clear();
+  ifstream fct18aas("tmp_CT18ANNLO_as_0118_variations.txt");
+  while (fct18aas >> dummy >> file) {
+      if (dummy.find("UP") != std::string::npos) {
+        if (dummy.find("lambda") != std::string::npos ||
+            dummy.find("b0_over_bmax") != std::string::npos ||
+            dummy.find("NOMINAL") != std::string::npos) {
+            varsnonpert.push_back(file);
+        }
+
+        if (dummy.find("gamma") != std::string::npos ||
+          dummy.find("b_qg") != std::string::npos ||
+          dummy.find("b_qqV") != std::string::npos ||
+          dummy.find("h_qqV") != std::string::npos ||
+          dummy.find("s_UP") != std::string::npos ||
+          dummy.find("NOMINAL") != std::string::npos) {
+          varstnp.push_back(file);
+      }
+    }
+  }
+  plots(varsnonpert, legends4, plotvars, "CT18ANNLOas0118nonpert");
+  plots(varstnp, legends3, plotvars, "CT18ANNLOas0118");
+
+  // MSHT20nnlo_as118
+  varstnp.clear();
+  varsnonpert.clear();
+  ifstream ifmshtas("tmp_MSHT20nnlo_as118_variations.txt");
+  while (ifmshtas >> dummy >> file) {
+      if (dummy.find("UP") != std::string::npos) {
+        if (dummy.find("lambda") != std::string::npos ||
+            dummy.find("b0_over_bmax") != std::string::npos ||
+            dummy.find("NOMINAL") != std::string::npos) {
+            varsnonpert.push_back(file);
+        }
+
+        if (dummy.find("gamma") != std::string::npos ||
+          dummy.find("b_qg") != std::string::npos ||
+          dummy.find("b_qqV") != std::string::npos ||
+          dummy.find("h_qqV") != std::string::npos ||
+          dummy.find("s_UP") != std::string::npos ||
+          dummy.find("NOMINAL") != std::string::npos) {
+          varstnp.push_back(file);
+      }
+    }
+  }
+  plots(varsnonpert, legends4, plotvars, "MSHT20nnloas118nonpert");
+  plots(varstnp, legends3, plotvars, "MSHT20nnloas118");
+
+  // NNPDF40_nnlo_as_01180
+  varstnp.clear();
+  varsnonpert.clear();
+  ifstream fnn40as("tmp_NNPDF40_nnlo_as_01180_variations.txt");
+  while (fnn40as >> dummy >> file) {
+      if (dummy.find("UP") != std::string::npos) {
+        if (dummy.find("lambda") != std::string::npos ||
+            dummy.find("b0_over_bmax") != std::string::npos ||
+            dummy.find("NOMINAL") != std::string::npos) {
+            varsnonpert.push_back(file);
+        }
+
+        if (dummy.find("gamma") != std::string::npos ||
+          dummy.find("b_qg") != std::string::npos ||
+          dummy.find("b_qqV") != std::string::npos ||
+          dummy.find("h_qqV") != std::string::npos ||
+          dummy.find("s_UP") != std::string::npos ||
+          dummy.find("NOMINAL") != std::string::npos) {
+          varstnp.push_back(file);
+      }
+    }
+  }
+  plots(varsnonpert, legends4, plotvars, "NNPDF40nnloas01180nonpert");
+  plots(varstnp, legends3, plotvars, "NNPDF40nnloas01180");
+
+  // NNPDF31_nnlo_as_0118
+  varstnp.clear();
+  varsnonpert.clear();
+  ifstream fnn31as("tmp_NNPDF31_nnlo_as_0118_variations.txt");
+  while (fnn31as >> dummy >> file) {
+      if (dummy.find("UP") != std::string::npos) {
+        if (dummy.find("lambda") != std::string::npos ||
+            dummy.find("b0_over_bmax") != std::string::npos ||
+            dummy.find("NOMINAL") != std::string::npos) {
+            varsnonpert.push_back(file);
+        }
+
+        if (dummy.find("gamma") != std::string::npos ||
+          dummy.find("b_qg") != std::string::npos ||
+          dummy.find("b_qqV") != std::string::npos ||
+          dummy.find("h_qqV") != std::string::npos ||
+          dummy.find("s_UP") != std::string::npos ||
+          dummy.find("NOMINAL") != std::string::npos) {
+          varstnp.push_back(file);
+      }
+    }
+  }
+  plots(varsnonpert, legends4, plotvars, "NNPDF31nnloas0118nonpert");
+  plots(varstnp, legends3, plotvars, "NNPDF31nnloas0118");
+
   // MSHT20
 
   // ... alphaS, g1
   
-  vector<string> vars;
+
   ifstream ifmsht1("tmp_MSHT20nnlo_ag_variations.txt");
   while(ifmsht1 >> dummy >> file) {
     vars.push_back(file);
