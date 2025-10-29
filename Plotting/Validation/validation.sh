@@ -1,8 +1,8 @@
 #!/bin/bash
 
-dir=v20240620_maarten_prod_WmassAnalysis
-chan=WmassAnalysis_wplusmunu_MC_13TeV
-var=MuCalibVar
+dir=v20251027_tmarsaul_prod_WmassAnalysis_hadd
+chan=WmassAnalysis_wminusmunu_MC_13TeV
+var=PDFVar
 
 usage() {
     echo
@@ -16,6 +16,7 @@ usage() {
     exit 0
 }
 
+echo "Starting validation plots for variation: $var in channel: $chan from directory: $dir"
 while getopts "hd:c:v:" option; do
     case "$option" in
         h) usage;;
@@ -78,6 +79,8 @@ case $var in
     PDFVar)
 	echo Nominal `find $HISTDIR/histograms/$dir/$chan/$var/*_var_NoQCD.root | grep \/ || echo "Not Found"` > tmp_nominal.txt
 	echo OldQCD `find $HISTDIR/histograms/$dir/$chan/$var/*_var_OldQCD.root | grep \/ || echo "Not Found"` > tmp_oldqcd.txt
+
+	# DYTURBO
 	for aaa in CT18ANNLO CT18NNLO NNPDF31 NNPDF40 HERAPDF20; do
 	    bbb=`cat $WZDIR/Scripts/SystLists/qcd_nominals_DYTURBO_${aaa}_${sqrts}.txt`
 	    ccc=`find $HISTDIR/histograms/$dir/$chan/$var/*${bbb}.root | grep \/ || echo "Missing"`
@@ -87,15 +90,8 @@ case $var in
 		echo $ddd $eee >> tmp_${aaa}_variations.txt
 	    done
 	done
-	for aaa in CT18NNLO_as_0118 CT18ANNLO_as_0118 MSHT20nnlo_as118 NNPDF40_nnlo_as_01180 NNPDF31_nnlo_as_0118; do
-	    bbb=`cat $WZDIR/Scripts/SystLists/qcd_nominals_SCETLIB_${aaa}_${sqrts}.txt`
-	    ccc=`find $HISTDIR/histograms/$dir/$chan/$var/*${bbb}.root | grep \/ || echo "Missing"`
-	    echo $bbb $ccc  >  tmp_${aaa}_variations.txt
-	    for ddd in `cat $WZDIR/Scripts/SystLists/qcd_sysnames_SCETLIB_${aaa}_${sqrts}.txt`; do
-		eee=`find $HISTDIR/histograms/$dir/$chan/$var/*${ddd}.root | grep \/ || echo "Missing"`
-		echo $ddd $eee >> tmp_${aaa}_variations.txt
-	    done
-	done
+
+	# DYTURBO MSHT20 special treatment: separate alphaS and mass variations
 	for aaa in MSHT20nnlo; do
 	    bbb=`cat $WZDIR/Scripts/SystLists/qcd_nominals_DYTURBO_${aaa}_${sqrts}.txt`
 	    ccc=`find $HISTDIR/histograms/$dir/$chan/$var/*${bbb}.root | grep \/ || echo "Missing"`
@@ -110,6 +106,18 @@ case $var in
 		echo $ddd $eee >> tmp_${aaa}_mq_variations.txt
 	    done
 	done
+
+	# SCETLib
+	for aaa in CT18NNLO_as_0118 CT18ANNLO_as_0118 MSHT20nnlo_as_smallrange NNPDF40_nnlo_as_01180 NNPDF31_nnlo_as_0118; do
+	    bbb=`cat $WZDIR/Scripts/SystLists/qcd_nominals_SCETLIB_${aaa}_${sqrts}.txt`
+	    ccc=`find $HISTDIR/histograms/$dir/$chan/$var/*${bbb}.root | grep \/ || echo "Missing"`
+	    echo $bbb $ccc  >  tmp_${aaa}_variations.txt
+	    for ddd in `cat $WZDIR/Scripts/SystLists/qcd_sysnames_SCETLIB_${aaa}_${sqrts}.txt`; do
+		eee=`find $HISTDIR/histograms/$dir/$chan/$var/*${ddd}.root | grep \/ || echo "Missing"`
+		echo $ddd $eee >> tmp_${aaa}_variations.txt
+	    done
+	done
+
 	root -b -l -q '$WZDIR/../Plotting/Validation/plots_qcd.C("'${path}'")'
 	ls */*.pdf > plotlist.txt
 	root -b -l -q '$WZDIR/../Plotting/Validation/autoSlides.C("plots_QCD.tex", "QCD variations", "plotlist.txt")'
