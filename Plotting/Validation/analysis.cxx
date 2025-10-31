@@ -5,10 +5,41 @@
 #include "AnalysisHelpers.h"
 #include "FitResult.h"
 
+// Helper for Scetlib
+void fill_coll_Scetlib(ifstream &filein, vector<string> &varstnp, vector<string> &varsnonpert, vector<string> &varsalphas) {
+  string dummy, file;
+  while (filein >> dummy >> file) {
+      if (dummy.find("UP") != std::string::npos) {
+        if (dummy.find("lambda") != std::string::npos ||
+            dummy.find("b0_over_bmax") != std::string::npos) {
+            varsnonpert.push_back(file);
+        }
+
+        if (dummy.find("gamma") != std::string::npos ||
+          dummy.find("b_qg") != std::string::npos ||
+          dummy.find("b_qqV") != std::string::npos ||
+          dummy.find("h_qqV") != std::string::npos ||
+          dummy.find("s_UP") != std::string::npos ) {
+          varstnp.push_back(file);
+        }
+        
+    }
+    if (dummy.find("as_116") != std::string::npos ||
+            dummy.find("as_120") != std::string::npos) {
+            varsalphas.push_back(file);
+    }
+    if (dummy.find("NOMINAL") != std::string::npos) {
+        varsnonpert.push_back(file);
+        varstnp.push_back(file);
+        varsalphas.push_back(file);
+    }
+  }
+}
+
 
 // when there is one distribution to compare in each file
 
-void plots(vector<string> vfiles, vector<string> titles, vector<PlotVar> plotvars, string outdir) {
+void plots(vector<string> vfiles, vector<string> titles, vector<PlotVar> plotvars, string outdir, bool ispdfvar=false) {
 
   PlotHelper ph;
   LHAPDFHelper lh;
@@ -18,6 +49,17 @@ void plots(vector<string> vfiles, vector<string> titles, vector<PlotVar> plotvar
   ph.legendXmin=0.75;
   ph.legendYmin=0.65;
  
+  double scale = 1.;
+  bool symmhess = false;
+  bool symmhessas = false;
+  if(ispdfvar) {
+    scale = lh.getErrorScale(outdir);
+    if(lh.getErrorType(outdir)=="symmhessian")
+      symmhess = true;
+    if(lh.getErrorType(outdir)=="symmhessian+as")
+      symmhessas = true;
+  }
+
   //  string dirname = outdir + "/PDFset_" + to_string(pdfset) + "_" + lh.getName(pdfset);
   
   for(unsigned i=0; i<plotvars.size(); i++) {
@@ -31,11 +73,23 @@ void plots(vector<string> vfiles, vector<string> titles, vector<PlotVar> plotvar
       vhist[j]->Rebin(plotvars[i].m_rebin);
     }
 
-    ph.norm=false;
-    ph.ratio=false;
-    ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax,               -999,               -999, outdir);
+    // ph.norm=false;
+    // ph.ratio=false;
+    // ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax,               -999,               -999, outdir);
 
-    ph.norm=false;
+    // ph.norm=false;
+    // ph.ratio=true;
+    // ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax, plotvars[i].m_ymin, plotvars[i].m_ymax, outdir);
+
+    // ph.norm=true;
+    // ph.ratio=true;
+    // ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax, plotvars[i].m_ymin, plotvars[i].m_ymax, outdir);
+
+    ph.norm=true;
+    ph.ratio=false;
+    ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax, -999, -999, outdir);
+
+    ph.norm=true;
     ph.ratio=true;
     ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax, plotvars[i].m_ymin, plotvars[i].m_ymax, outdir);
 
@@ -46,13 +100,28 @@ void plots(vector<string> vfiles, vector<string> titles, vector<PlotVar> plotvar
 
 // when one file contains several reweighted distributions
 
-void plots(string file, string wildcard, vector<PlotVar> plotvars, string outdir) {
+void plots(string file, string wildcard, vector<PlotVar> plotvars, string outdir, bool ispdfvar=false) {
 
   PlotHelper ph;
   LHAPDFHelper lh;
   ph.noLegend=true;
   ph.noLabel=false;
   ph.allBlack=true;
+
+  double scale = 1.;
+  bool symmhess = false;
+  bool symmhessas = false;
+  if(ispdfvar) {
+    scale = 1./lh.getErrorScale(outdir);
+    if(scale==-999.) {
+      cout << "plots: outdir = " << outdir << " is not a valid PDF name" << endl;
+      return;
+    }
+    if(lh.getErrorType(outdir)=="symmhessian")
+      symmhess = true;
+    if(lh.getErrorType(outdir)=="symmhessian+as")
+      symmhessas = true;
+  }
 
   TFile f(file.c_str());
     
@@ -62,10 +131,17 @@ void plots(string file, string wildcard, vector<PlotVar> plotvars, string outdir
     string hbase = basename(hpath.c_str());
     hpath.erase(hpath.find(hbase)-1,hbase.length()+1); // -1 to remove the "/"
 
-    vector<TH1*> vhist = getHistVariations(&f, hpath, hbase, wildcard);
+    vector<TH1*> vhist = getHistVariations(&f, hpath, hbase, wildcard, scale);
     if(vhist.size()==0) {
       cout << "Variations " << wildcard << "* not found in " << file << endl;
       return;
+    }
+
+    if(symmhessas) {
+      cout << "plots: symmhessian+as PDF; Removing last two eigensets" << endl;
+      cout << "plots: vhist size = " << vhist.size();
+      vhist.pop_back(); vhist.pop_back();
+      cout << " -> " << vhist.size() << endl;
     }
     
     for(unsigned i=0; i<vhist.size(); i++)
@@ -75,12 +151,12 @@ void plots(string file, string wildcard, vector<PlotVar> plotvars, string outdir
       vhist[j]->Rebin(plotvars[i].m_rebin);
     }
 
-    ph.norm=true;
+    ph.norm=false;
     ph.ratio=false;
-    ph.quadsum=false;
+    ph.quadsum=true;
     ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax,               -999,               -999, outdir);
 
-    ph.norm=true;
+    ph.norm=false;
     ph.ratio=true;
     ph.quadsum=true;
     ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax, plotvars[i].m_ymin, plotvars[i].m_ymax, outdir);

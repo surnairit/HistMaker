@@ -46,12 +46,14 @@ else # default to CERN
     export HISTDIR=/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/
 fi
 
+export HMDIR=`pwd`
 export WZDIR=`pwd`/Processing
+export WZCONF=`pwd`/Config
+
 export LDADD=${WZDIR}/lib:${WZDIR}/Corrections/onnx/lib
 export LD_LIBRARY_PATH=${LDADD}:${LD_LIBRARY_PATH}
 export PATHADD=${WZDIR}/Inputs:${WZDIR}/Scripts:${WZDIR}/Scripts/${HMSITE}:${WZDIR}/Scripts/Production:${WZDIR}/bin
 export PATH=${PATHADD}:${PATH}
-export WZCONF=`pwd`/Config
 
 # Fetch the commit hash, but ignore if WZDIR is not a git
 # This is relevant in batch jobs where the versioning info is not present

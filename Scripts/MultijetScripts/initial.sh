@@ -1,9 +1,29 @@
 #!/bin/bash
 
-inipath=`readlink -f .`
-samplepath="/eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250510"
-array_ch=(wplusmunu) # wminusenu wplusmunu wminusmunu) 
-array_sqrt=(5) # 13)
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --inputdir)
+      samplepath="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown option: $1"
+      echo "Usage: source initial.sh --inputdir <dir>"
+      return 1 2>/dev/null || exit 1
+      ;;
+  esac
+done
+
+if [[ -z "$samplepath" ]]; then
+  echo "Error: --inputdir is required"
+  echo "Usage: source initial.sh --inputdir <dir>"
+  return 1 2>/dev/null || exit 1
+fi
+
+
+inipath=$WZDIR/../Scripts/MultijetScripts/
+array_ch=(wplusenu wminusenu wplusmunu wminusmunu) 
+array_sqrt=(5 13)
 
 
 # array_var_e=(met mT Pt) 
@@ -40,17 +60,20 @@ len_ch=${#array_ch[@]}
 len_dir=${#array_dir[@]}
 
 dir="Merge"
-subdir=$inipath/$dir
+subdir=./$dir
 mkdir -p $subdir
 sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s#SAMPLEPATH#$samplepath#; " $inipath/Temp/merge_new.sh > $subdir/merge.sh
+chmod a+x $subdir/merge.sh
 
 dir="MJfit"
-subdir=$inipath/$dir
+subdir=./$dir
 mkdir -p $subdir
 sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s/ARRAYPTW/(${array_ptW[*]})/; s/ARRAYVARE/(${array_var_e[*]})/; s/ARRAYVARMU/(${array_var_mu[*]})/;" $inipath/Temp/fitMJ.sh > $subdir/fitMJ.sh
+chmod a+x $subdir/fitMJ.sh
 
 dir="MJplot"
-subdir=$inipath/$dir
+subdir=./$dir
 mkdir -p $subdir
 sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s/ARRAYVARE/(${array_var_e[*]})/; s/ARRAYVARMU/(${array_var_mu[*]})/; s/ARRAYPTW/(${array_ptW[*]})/; " $inipath/Temp/plotMJ.sh > $subdir/plotMJ.sh
+chmod a+x $subdir/plotMJ.sh
 

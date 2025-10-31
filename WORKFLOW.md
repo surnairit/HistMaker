@@ -1,0 +1,81 @@
+
+## setup, from the main HistMaker directory
+```
+   source setup.sh
+   cd Processing; source ./compile.sh
+   export WORKDIR=/your/working/directory
+   mkdir -p $WORKDIR
+   cd $WORKDIR
+```
+## Processing (few days)
+
+Nominal distributions (W, Z, MJ):
+```
+   $WZDIR/Scripts/mWScripts/mWscript_doAllNominal.sh -s 5
+   $WZDIR/Scripts/mWScripts/mWscript_doAllNominal.sh -s 13
+```
+All jobs, includding systematic variations:
+```
+   $WZDIR/Scripts/mWScripts/mWscript_doAllElectrons.sh -s 5
+   $WZDIR/Scripts/mWScripts/mWscript_doAllElectrons.sh -s 13
+   $WZDIR/Scripts/mWScripts/mWscript_doAllMuons.sh -s 5
+   $WZDIR/Scripts/mWScripts/mWscript_doAllMuons.sh -s 13
+```
+Check jobs during and after execution:
+```
+   TODO : add check_jobs example
+```
+Results are in \$HISTDIR/histograms/\$OUTDIR, eg.
+```
+   OUTDIR=v20250822_boonekam_prod_WmassAnalysis
+```
+
+## Merging (few hours)
+```
+   $WZDIR/Scripts/submit_jobmerger_CONDOR.sh --inputdir $HISTDIR/histograms/$OUTDIR
+```   
+Results are in \$HISTDIR/histograms/\${OUTDIR}_merge
+
+## Multijet background (<one hour)
+```
+   cd $WORKDIR
+   $HMDIR/Scripts/MultijetScripts/runMJ.sh --inputdir $HISTDIR/histograms/${OUTDIR}_merge
+```   
+Results are in \$WORKDIR/MultijetResults
+
+## Systematics validation
+```
+   cd $WORKDIR
+   $HMDIR/Plotting/Validation/validation.sh -d ${OUTDIR}_merge -c CHANNEL -v VARIATION
+```
+where
+```
+   CHANNEL=WmassAnalysis_wplusenu_MC_13TeV, etc
+   VARIATION=MuCalibVar, ElCalibVar, PDFVar, PDF # to be completed : Recoil, SFs
+```
+Use "-h" for examples and options.
+
+Results are in $WORKDIR/Validation_VARIATION
+
+
+## Data/MC Control plots
+```
+   TODO
+```
+Results are in $WORKDIR/ControlPlots
+
+## Fit inputs
+```
+   TODO
+```  
+Results are in $WORKDIR/FitInputs
+
+## Fit
+```
+   TODO
+```
+Results are in $WORKDIR/FitResults
+
+## Move to Official area (careful!!)
+
+TODO

@@ -107,7 +107,7 @@ enum ValueType {kValue, kErr};
 
 // histogram manipulations
 
-vector<TH1*> getHistVariations(TFile* f, string hdir, string hname, string pattern);
+vector<TH1*> getHistVariations(TFile* f, string hdir, string hname, string pattern, double scale=1.);
 
 vector<TH1*> getPDFVariations(vector<TH1*> vhist, int centralset);
 vector<TH1*> getMWVariations(vector<TH1*> vhist, vector<double>& v);

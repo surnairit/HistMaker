@@ -6,20 +6,23 @@
 #include "../AtlasStyle.C"
 
 
+
+
+
 void plots_qcd(string path) {
 
   // distributions
 
-  cout << "PATH " << path << endl;
+ cout << "PATH " << path << endl;
   
   vector<PlotVar> plotvars;
-  plotvars.push_back( PlotVar( "TruthSelection/truthpT_cut1",   0,  100, 1, 0.8, 1.4) );
-  plotvars.push_back( PlotVar( "TruthSelection/truthy_cut1",    0,   5, 1, 0.8, 1.2) );
-  plotvars.push_back( PlotVar( "TruthSelection/truthptl_cut1", 20,  60, 1, 0.8, 1.2) );
-  plotvars.push_back( PlotVar( "TruthSelection/truthmT_cut1",  40, 120, 1, 0.8, 1.2) );
-  plotvars.push_back( PlotVar( path+"Selection/muPt_cut6",  25,  60, 1, 0.8, 1.2) );
-  plotvars.push_back( PlotVar( path+"Selection/mT_cut6",    50, 120, 1, 0.8, 1.2) );
-  plotvars.push_back( PlotVar( path+"Selection/uT_cut6",     0,  50, 1, 0.8, 1.2) );
+  plotvars.push_back( PlotVar( "TruthSelection/truthpT_cut1",   0, 100, 1, 0.95, 1.05) );
+  plotvars.push_back( PlotVar( "TruthSelection/truthy_cut1",    0,   5, 1, 0.95, 1.05) );
+  plotvars.push_back( PlotVar( "TruthSelection/truthptl_cut1", 20,  60, 1, 0.95, 1.05) );
+  plotvars.push_back( PlotVar( "TruthSelection/truthmT_cut1",  40, 120, 1, 0.95, 1.05) );
+  plotvars.push_back( PlotVar( path+"Selection/muPt_cut6",     25,  60, 1, 0.95, 1.05) );
+  plotvars.push_back( PlotVar( path+"Selection/mT_cut6",       50, 120, 1, 0.95, 1.05) );
+  plotvars.push_back( PlotVar( path+"Selection/uT_cut6",        0,  50, 1, 0.95, 1.05) );
 
   vector<PlotVar> plotvars2;
   plotvars2.push_back( PlotVar( path+"Selection/uT_cut8",    0,  25, 1, 0.95, 1.05) );
@@ -29,167 +32,190 @@ void plots_qcd(string path) {
   SetAtlasStyle();
 
   // legends
-  
+  // DYTURBO NPert
   vector<string> legends1;
-  legends1.push_back("Powheg");
-  legends1.push_back("Powheg, old rew.");
   legends1.push_back("Nominal");
   legends1.push_back("#alpha_{S} = 0.116");
   legends1.push_back("#alpha_{S} = 0.120");
   legends1.push_back("g_{1} = 0.3");
   legends1.push_back("g_{1} = 0.7");
-
+  legends1.push_back("Powheg");
+  legends1.push_back("Powheg, old rew.");
+  // DYTURBO Mass
   vector<string> legends2;
-  legends2.push_back("Powheg");
-  legends2.push_back("Powheg, old rew.");
   legends2.push_back("Nominal");
   legends2.push_back("m_{b} = 4 GeV");
   legends2.push_back("m_{b} = 5.5 GeV");
   legends2.push_back("m_{c} = 1.2 GeV");
   legends2.push_back("m_{c} = 1.6 GeV");
+  legends2.push_back("Powheg");
+  legends2.push_back("Powheg, old rew.");
+
+  // SCETLib TNPs UP variation
+  vector<string> legends3;
+  legends3.push_back("Nominal");
+  legends3.push_back("#Gamma_{cusp} UP");
+  legends3.push_back("#Gamma_{#mu}^{q} UP");
+  legends3.push_back("#Gamma_{#nu} UP");
+  legends3.push_back("b_{qg} UP");
+  legends3.push_back("b_{qqV} UP");
+  legends3.push_back("b_{qqV}^{h} UP");
+  legends3.push_back("s UP");
+
+  // SCETLib Non-Pert UP variation
+  vector<string> legends4;
+  legends4.push_back("Nominal");
+  legends4.push_back("b_{0}/b_{max}^{#nu} UP");
+  legends4.push_back("#lambda_{2}^{#nu} UP");
+  legends4.push_back("#lambda_{4}^{#nu} UP");
+  legends4.push_back("#lambda_{#infty}^{#nu} UP");
+  legends4.push_back("#lambda_{2} UP");
+  legends4.push_back("#lambda_{4} UP");
+  legends4.push_back("#lambda_{#infty} UP");
+
+  // SCETLib alphaS variation
+  vector<string> legends5;
+  legends5.push_back("Nominal");
+  legends5.push_back("#alpha_{S} = 0.116");
+  legends5.push_back("#alpha_{S} = 0.120");
 
   // reference files
-
+  vector<string> vars;
   string dummy, filenom, fileold, file;
   ifstream fnom("tmp_nominal.txt");
   fnom >> dummy >> filenom;
   ifstream fold("tmp_oldqcd.txt");
   fold >> dummy >> fileold;
 
+
+  // CT18NNLO_as_0118
+  vector<string> varstnp;
+  vector<string> varsnonpert;
+  vector<string> varsalphas;
+  ifstream fct18as("tmp_CT18NNLO_as_0118_variations.txt");
+  fill_coll_Scetlib(fct18as, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "CT18NNLOas0118nonpert");
+  plots(varstnp, legends3, plotvars, "CT18NNLOas0118");
+  plots(varsalphas, legends5, plotvars, "CT18NNLOas0118alphas");
+
+  // CT18ANNLO_as_0118
+  varstnp.clear();
+  varsnonpert.clear();
+  varsalphas.clear();
+  ifstream fct18aas("tmp_CT18ANNLO_as_0118_variations.txt");
+  fill_coll_Scetlib(fct18aas, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "CT18ANNLOas0118nonpert");
+  plots(varstnp, legends3, plotvars, "CT18ANNLOas0118");
+  plots(varsalphas, legends5, plotvars, "CT18ANNLOas0118alphas");
+
+  // MSHT20nnlo_as118
+  varstnp.clear();
+  varsnonpert.clear();
+  varsalphas.clear();
+  ifstream ifmshtas("tmp_MSHT20nnlo_as_smallrange_variations.txt");
+  fill_coll_Scetlib(ifmshtas, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "MSHT20nnloassmallrange_nonpert");
+  plots(varstnp, legends3, plotvars, "MSHT20nnloassmallrange");
+  plots(varsalphas, legends5, plotvars, "MSHT20nnloassmallrange_alphas");
+
+  // NNPDF40_nnlo_as_01180
+  varstnp.clear();
+  varsnonpert.clear();
+  varsalphas.clear();
+  ifstream fnn40as("tmp_NNPDF40_nnlo_as_01180_variations.txt");
+  fill_coll_Scetlib(fnn40as, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "NNPDF40nnloas01180nonpert");
+  plots(varstnp, legends3, plotvars, "NNPDF40nnloas01180");
+  plots(varsalphas, legends5, plotvars, "NNPDF40nnloas01180alphas");
+
+  // NNPDF31_nnlo_as_0118
+  varstnp.clear();
+  varsnonpert.clear();
+  varsalphas.clear();
+  ifstream fnn31as("tmp_NNPDF31_nnlo_as_0118_variations.txt");
+  fill_coll_Scetlib(fnn31as, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "NNPDF31nnloas0118nonpert");
+  plots(varstnp, legends3, plotvars, "NNPDF31nnloas0118");
+  plots(varsalphas, legends5, plotvars, "NNPDF31nnloas0118alphas");
+
   // MSHT20
 
   // ... alphaS, g1
   
-  vector<string> vars;
-  vars.push_back(filenom);
-  vars.push_back(fileold);
+
   ifstream ifmsht1("tmp_MSHT20nnlo_ag_variations.txt");
   while(ifmsht1 >> dummy >> file) {
     vars.push_back(file);
   }  
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem9.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem12.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.3_as_as118.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.7_as_as118.root");
-
-  cout << "0" << endl;
-  
+  vars.push_back(filenom);
+  vars.push_back(fileold);
   plots(vars, legends1, plotvars, "MSHT20nnlo1");
 
-  cout << "1" << endl;
-  
-  plots(vars[0], "_PDF274", plotvars2, "MSHT20nnlo1");
-
-
-  cout << "2" << endl;
-  
   // ... mb, mc
   
   vars.clear();
-  vars.push_back(filenom);
-  vars.push_back(fileold);
   ifstream ifmsht2("tmp_MSHT20nnlo_mq_variations.txt");
   while(ifmsht2 >> dummy >> file) {
     vars.push_back(file);
   }  
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118_mb_mem1.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118_mb_mem6.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118_mc_mem1.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118_mc_mem8.root");
-  
-
-  cout << "3" << endl;
-  
+  vars.push_back(filenom);
+  vars.push_back(fileold);
   plots(vars, legends2, plotvars, "MSHT20nnlo2");
-  
-
-  cout << "4" << endl;
   
   // HERAPDF20
 
   vars.clear();
-  vars.push_back(filenom);
-  vars.push_back(fileold);
   ifstream fhera("tmp_HERAPDF20_variations.txt");
   while(fhera >> dummy >> file) {
     vars.push_back(file);
   }  
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_HERAPDF20_13TeV_g1_0.5_as_118.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_HERAPDF20_13TeV_g1_0.5_as_116.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_HERAPDF20_13TeV_g1_0.5_as_120.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_HERAPDF20_13TeV_g1_0.3_as_118.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_HERAPDF20_13TeV_g1_0.7_as_118.root");
-  
+  vars.push_back(filenom);
+  vars.push_back(fileold);
   plots(vars, legends1, plotvars, "HERAPDF20");
-  plots(vars[0], "_PDF612", plotvars2, "HERAPDF20");
   
   // CT18ANNLO
 
   vars.clear();
-  vars.push_back(filenom);
-  vars.push_back(fileold);
   ifstream fct18a("tmp_CT18ANNLO_variations.txt");
   while(fct18a >> dummy >> file) {
     vars.push_back(file);
   }  
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_CT18ANNLO_13TeV_g1_0.5_as_0118.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_CT18ANNLO_13TeV_g1_0.5_as_0116.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_CT18ANNLO_13TeV_g1_0.5_as_0120.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_CT18ANNLO_13TeV_g1_0.3_as_0118.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_CT18ANNLO_13TeV_g1_0.7_as_0118.root");
-  
+  vars.push_back(filenom);
+  vars.push_back(fileold);
   plots(vars, legends1, plotvars, "CT18ANNLO");
-  plots(vars[0], "_PDF142", plotvars2, "CT18ANNLO");
   
   // CT18NNLO
 
   vars.clear();
-  vars.push_back(filenom);
-  vars.push_back(fileold);
   ifstream fct18("tmp_CT18NNLO_variations.txt");
   while(fct18 >> dummy >> file) {
     vars.push_back(file);
   }  
+  vars.push_back(filenom);
+  vars.push_back(fileold);
   plots(vars, legends1, plotvars, "CT18NNLO");
-  plots(vars[0], "_PDF140", plotvars2, "CT18NNLO");
   
   // NNPDF31
 
   vars.clear();
-  vars.push_back(filenom);
-  vars.push_back(fileold);
   ifstream fnn31("tmp_NNPDF31_variations.txt");
   while(fnn31 >> dummy >> file) {
     vars.push_back(file);
   }  
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0118.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0116.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0120.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF31_13TeV_g1_0.3_as_0118.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF31_13TeV_g1_0.7_as_0118.root");
-  
+  vars.push_back(filenom);
+  vars.push_back(fileold);
   plots(vars, legends1, plotvars, "NNPDF31");
-  plots(vars[0], "_PDF3044", plotvars2, "NNPDF31");
   
   // NNPDF40
 
   vars.clear();
-  vars.push_back(filenom);
-  vars.push_back(fileold);
   ifstream fnn40("tmp_NNPDF40_variations.txt");
   while(fnn40 >> dummy >> file) {
     vars.push_back(file);
   }  
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF40_13TeV_g1_0.5_as_01180.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF40_13TeV_g1_0.5_as_01160.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF40_13TeV_g1_0.5_as_01200.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF40_13TeV_g1_0.3_as_01180.root");
-  // vars.push_back("../PDFVar/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_var_DYTURBO_NNLL_NNPDF40_13TeV_g1_0.7_as_01180.root");
-  
+  vars.push_back(filenom);
+  vars.push_back(fileold);
   plots(vars, legends1, plotvars, "NNPDF40");
-  plots(vars[0], "_PDF3316", plotvars2, "NNPDF40");
   
   // references
 
@@ -204,21 +230,24 @@ void plots_qcd(string path) {
   // ... MSHT20
 
   TFile fmsht1("MSHT20nnlo1/truthpT_cut1_norm_overlay.root");
-  for(int i=2; i<7; i++)
+  for(int i=0; i<5; i++)
     vh.push_back( (TH1*)fmsht1.Get(("truthpT_cut1_"+to_string(i)).c_str()) );
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem9/ptwplus") );  vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem12/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.3_as_as118/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.7_as_as118/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem9/ptwplus") );  vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem12/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.3_as_as118/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.7_as_as118/ptwplus") ); vh.back()->SetMarkerStyle(25);
   for(int i=9; i>=0; i--) {
     cout << i << " " << vh[i] << endl;
+    vh[i]->GetXaxis()->SetRangeUser(0,50);
     vh[i]->Scale(1./vh[i]->Integral());
     vh[i]->SetMarkerColor(icol[i]);
     vh[i]->SetLineColor(icol[i]);
+  }
+  for(int i=9; i>=0; i--) {  
     vh[i]->Divide(vh[0]);
     if(i==9) {
-      vh[i]->GetYaxis()->SetRangeUser(.9,1.1);
+      vh[i]->GetYaxis()->SetRangeUser(.95,1.05);
       vh[i]->Draw();
     } else if(i>4)
       vh[i]->Draw("same");
@@ -229,21 +258,24 @@ void plots_qcd(string path) {
 
   vh.clear();
   TFile fmsht2("MSHT20nnlo1/truthy_cut1_norm_overlay.root");
-  for(int i=2; i<7; i++)
+  for(int i=0; i<5; i++)
     vh.push_back( (TH1*)fmsht2.Get(("truthy_cut1_"+to_string(i)).c_str()) );
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem9/ywplus") );  vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem12/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.3_as_as118/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.7_as_as118/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_as118/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem9/ywplus") );  vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.5_as_mem12/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.3_as_as118/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_MSHT20nnlo_13TeV_g1_0.7_as_as118/ywplus") ); vh.back()->SetMarkerStyle(25);
   for(int i=9; i>=0; i--) {
     cout << i << " " << vh[i] << endl;
+    vh[i]->GetXaxis()->SetRangeUser(0,5);
     vh[i]->Scale(1./vh[i]->Integral());
     vh[i]->SetMarkerColor(icol[i]);
     vh[i]->SetLineColor(icol[i]);
+  }
+  for(int i=9; i>=0; i--) {
     vh[i]->Divide(vh[0]);
     if(i==9) {
-      vh[i]->GetYaxis()->SetRangeUser(.9,1.1);
+      vh[i]->GetYaxis()->SetRangeUser(.975,1.025);
       vh[i]->Draw();
     } else if(i>4)
       vh[i]->Draw("same");
@@ -256,21 +288,24 @@ void plots_qcd(string path) {
 
   vh.clear();
   TFile fct181("CT18NNLO/truthpT_cut1_norm_overlay.root");
-  for(int i=2; i<7; i++)
+  for(int i=0; i<5; i++)
     vh.push_back( (TH1*)fct181.Get(("truthpT_cut1_"+to_string(i)).c_str()) );
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0116/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0120/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.3_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.7_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0116/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0120/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.3_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.7_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25);
   for(int i=9; i>=0; i--) {
     cout << i << " " << vh[i] << endl;
+    vh[i]->GetXaxis()->SetRangeUser(0,50);
     vh[i]->Scale(1./vh[i]->Integral());
     vh[i]->SetMarkerColor(icol[i]);
     vh[i]->SetLineColor(icol[i]);
+  }
+  for(int i=9; i>=0; i--) {
     vh[i]->Divide(vh[0]);
     if(i==9) {
-      vh[i]->GetYaxis()->SetRangeUser(.9,1.1);
+      vh[i]->GetYaxis()->SetRangeUser(.95,1.05);
       vh[i]->Draw();
     } else if(i>4)
       vh[i]->Draw("same");
@@ -281,21 +316,24 @@ void plots_qcd(string path) {
 
   vh.clear();
   TFile fct182("CT18NNLO/truthy_cut1_norm_overlay.root");
-  for(int i=2; i<7; i++)
+  for(int i=0; i<5; i++)
     vh.push_back( (TH1*)fct182.Get(("truthy_cut1_"+to_string(i)).c_str()) );
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0116/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0120/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.3_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.7_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0116/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.5_as_0120/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.3_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_CT18NNLO_13TeV_g1_0.7_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25);
   for(int i=9; i>=0; i--) {
     cout << i << " " << vh[i] << endl;
+    vh[i]->GetXaxis()->SetRangeUser(0,5);
     vh[i]->Scale(1./vh[i]->Integral());
     vh[i]->SetMarkerColor(icol[i]);
     vh[i]->SetLineColor(icol[i]);
+  }
+  for(int i=9; i>=0; i--) {
     vh[i]->Divide(vh[0]);
     if(i==9) {
-      vh[i]->GetYaxis()->SetRangeUser(.9,1.1);
+      vh[i]->GetYaxis()->SetRangeUser(.975,1.025);
       vh[i]->Draw();
     } else if(i>4)
       vh[i]->Draw("same");
@@ -308,21 +346,24 @@ void plots_qcd(string path) {
 
   vh.clear();
   TFile fnn311("NNPDF31/truthpT_cut1_norm_overlay.root");
-  for(int i=2; i<7; i++)
+  for(int i=0; i<5; i++)
     vh.push_back( (TH1*)fnn311.Get(("truthpT_cut1_"+to_string(i)).c_str()) );
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0116/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0120/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.3_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.7_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,50); 
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0116/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0120/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.3_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.7_as_0118/ptwplus") ); vh.back()->SetMarkerStyle(25);
   for(int i=9; i>=0; i--) {
     cout << i << " " << vh[i] << endl;
+    vh[i]->GetXaxis()->SetRangeUser(0,50);
     vh[i]->Scale(1./vh[i]->Integral());
     vh[i]->SetMarkerColor(icol[i]);
     vh[i]->SetLineColor(icol[i]);
+  }
+  for(int i=9; i>=0; i--) {
     vh[i]->Divide(vh[0]);
     if(i==9) {
-      vh[i]->GetYaxis()->SetRangeUser(.9,1.1);
+      vh[i]->GetYaxis()->SetRangeUser(.95,1.05);
       vh[i]->Draw();
     } else if(i>4)
       vh[i]->Draw("same");
@@ -333,21 +374,24 @@ void plots_qcd(string path) {
 
   vh.clear();
   TFile fnn312("NNPDF31/truthy_cut1_norm_overlay.root");
-  for(int i=2; i<7; i++)
+  for(int i=0; i<5; i++)
     vh.push_back( (TH1*)fnn312.Get(("truthy_cut1_"+to_string(i)).c_str()) );
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0116/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0120/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.3_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
-  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.7_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25); vh.back()->GetXaxis()->SetRangeUser(0,5); 
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0116/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.5_as_0120/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.3_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25);
+  vh.push_back( (TH1*)fref.Get("DYTURBO_NNLL_NNPDF31_13TeV_g1_0.7_as_0118/ywplus") ); vh.back()->SetMarkerStyle(25);
   for(int i=9; i>=0; i--) {
     cout << i << " " << vh[i] << endl;
+    vh[i]->GetXaxis()->SetRangeUser(0,5);
     vh[i]->Scale(1./vh[i]->Integral());
     vh[i]->SetMarkerColor(icol[i]);
     vh[i]->SetLineColor(icol[i]);
+  }
+  for(int i=9; i>=0; i--) {
     vh[i]->Divide(vh[0]);
     if(i==9) {
-      vh[i]->GetYaxis()->SetRangeUser(.9,1.1);
+      vh[i]->GetYaxis()->SetRangeUser(.975,1.025);
       vh[i]->Draw();
     } else if(i>4)
       vh[i]->Draw("same");

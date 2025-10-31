@@ -7,8 +7,7 @@ using namespace std;
 
 LHAPDFHelper lh;
 
-vector<TH1*> getHistVariations(TFile* f, string hdir, string hname, string pattern) {
-
+vector<TH1*> getHistVariations(TFile* f, string hdir, string hname, string pattern, double scale) {
   
   TH1* hnom = (TH1*) f->Get((hdir+"/"+hname).c_str());
 
@@ -32,6 +31,7 @@ vector<TH1*> getHistVariations(TFile* f, string hdir, string hname, string patte
       continue;
 
     TH1* hvar =  (TH1*) f->Get((hdir+"_WeightVariations/"+histoname).c_str());
+    hvar->Scale(scale);
     hvar->Add(hnom);
     vTemp.push_back(hvar);
 
@@ -152,7 +152,7 @@ double getPosError(double value, vector<double> v, VariationType vtype, double s
     case kOffset : 
       if(v[i]>value) 
 	Verr += (v[i]-value)*(v[i]-value)/scale/scale; 
-      cout << " getPosError " << Verr << endl;
+      //      cout << " getPosError " << Verr << endl;
     case kToys: 
       Verr += 0; 
     }
