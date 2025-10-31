@@ -92,7 +92,7 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_histo_name_sagitta =
             m_config->getStringParam("MUONCALIB_SAG_HIST", saghist_default);
         m_histo_name_uncoffset = m_config->getStringParam(
-            "MUONCALIB_SAGCORR_HISTONAME_UNC", "uncOffset");
+            "MUONCALIB_SAGCORR_HISTONAME_UNC", saghist_err_default);
         m_CalibrationStyle_sagcorr = m_config->getStringParam(
             "MUONCALIB_SAGCORR_STYLE", sagcorr_style_default);
         if (correctionFile_sagitta != "") {
