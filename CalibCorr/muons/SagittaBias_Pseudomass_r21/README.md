@@ -12,47 +12,15 @@ the correction is applied using the same formula as the one from MCP, derived us
 of the sagitta bias (using p instead of pt), and uses a two-step correction (2D in eta-phi, then 1D in eta).
 
 ## How to use these corrections
-Add the following lines (in a config file, or passed as a command-line argument to `HistMaker` using `--reconf`):
-
-```
-MUONCALIB_SAG_ONDATA	: 	1
-MUONCALIB_SAGCORR_STYLE :   MCP
-MUONCALIB_SAG_DIR	: 	# empty = default = $WZDIR/CalibCorr
-MUONCALIB_SAG_FILE	: 	muons/SagittaBias_PseudoMass_r21/withDelta0/Data17_vs_mc16d.root
-MUONCALIB_SAG_HIST	: 	deltaSagitta_perEta_CB
-MUONCALIB_SAGCORR_HISTONAME_UNC	: 	errorInDeltaSagitta_perEta_CB
-```
-
-**IMPORTANT**: the file and histogram names are NOT automatically derived from the year and track type. The automatic ones
-are for the (for now) default, i.e. MCP's varmin method.
-
-
-
-UPDATE, JULY 31, 2025
-
-delta_s previously calculated in the range 60<psm<120 GeV, which appeared to narrow.
-Exercise now repeated with 40-180 (default), 55-140, 65-115.
+Corrections are available for several pseudomass fitting ranges: 40-180 (default), 55-140, 65-115.
 Files now contain both withD0 and withoutD0 histograms, and are stored under withD0. withD0 histograms should be used.
 
-Updated config for CB:
-
+Example config for 2017 and CB:
 ```
 MUONCALIB_SAG_ONDATA	: 	1
 MUONCALIB_SAGCORR_STYLE :       MCP
 MUONCALIB_SAG_DIR	: 	# empty = default = $WZDIR/CalibCorr
-MUONCALIB_SAG_FILE	: 	muons/SagittaBias_PseudoMass_r21/withDelta0/Data17_vs_mc16d_minimalVars_m40-180.root
-MUONCALIB_SAG_HIST	: 	deltaSagitta_perEta_withD0_m40-180_CB
-MUONCALIB_SAGCORR_HISTONAME_UNC	: 	errorInDeltaSagitta_perEta_withD0_m40-180_CB
+MUONCALIB_SAG_FILE	: 	muons/SagittaBias_PseudoMass_r21/Data17_vs_mc16d_minimalVars.root
+MUONCALIB_SAG_HIST	: 	dSagitta_withD0_CB_m40_180
+MUONCALIB_SAGCORR_HISTONAME_UNC	: 	dSagittaErr_withD0_CB_m40_180
 ```
-
-Updated config for ID:
-
-```
-MUONCALIB_SAG_ONDATA	: 	1
-MUONCALIB_SAGCORR_STYLE :       MCP
-MUONCALIB_SAG_DIR	: 	# empty = default = $WZDIR/CalibCorr
-MUONCALIB_SAG_FILE	: 	muons/SagittaBias_PseudoMass_r21/withDelta0/Data17_vs_mc16d_minimalVars_m40-180.root
-MUONCALIB_SAG_HIST	: 	deltaSagitta_perEta_withD0_m40-180_ID
-MUONCALIB_SAGCORR_HISTONAME_UNC	: 	errorInDeltaSagitta_perEta_withD0_m40-180_ID
-```
-
