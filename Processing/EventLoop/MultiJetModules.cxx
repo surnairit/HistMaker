@@ -880,7 +880,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         }
 
         if (Tvar.Contains("mT") || Tvar.Contains("Pt") ||
-            Tvar.Contains("met") || Tvar.Contains("pt") ){
+            Tvar.Contains("met") || Tvar.Contains("pt") || Tvar.Contains("uT") ){
             hratio->GetXaxis()->Set(hratio->GetXaxis()->GetNbins(),
                                     hratio->GetXaxis()->GetXmin() / 1000.,
                                     hratio->GetXaxis()->GetXmax() / 1000.);
@@ -1297,7 +1297,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         }
 
         if (Tvar.Contains("mT") || Tvar.Contains("Pt") ||
-            Tvar.Contains("met") || Tvar.Contains("pt") ){
+            Tvar.Contains("met") || Tvar.Contains("pt") || Tvar.Contains("uT") ){
             hratio->GetXaxis()->Set(hratio->GetXaxis()->GetNbins(),
                                     hratio->GetXaxis()->GetXmin() / 1000.,
                                     hratio->GetXaxis()->GetXmax() / 1000.);
@@ -1458,7 +1458,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
             stack->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             stack->GetYaxis()->SetTitle("Events / GeV");
         } else if (Tvar.Contains("uT")) {
-            stack->GetXaxis()->SetRangeUser(0, 100.);
+            stack->GetXaxis()->SetRangeUser(0, 100.e3);
             stack->GetYaxis()->SetTitle("Events / GeV");
         }
         stack->GetYaxis()->SetLabelSize(0.04);
@@ -1497,7 +1497,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
             xmax = 100.e3;
         } else if (Tvar.Contains("uT")) {
             xmin = 0.;
-            xmax = 100.;
+            xmax = 100.e3;
         }
         TLine *line2 = new TLine(xmin, 1, xmax, 1);
         line2->SetLineColor(kBlue);
@@ -1517,7 +1517,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         } else if (Tvar.Contains("met")) {
             hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
         } else if (Tvar.Contains("uT")) {
-            hratio->GetXaxis()->SetRangeUser(0, 100.);
+            hratio->GetXaxis()->SetRangeUser(0, 100.e3);
         }
         hratio->GetXaxis()->SetLabelSize(0.12);
         hratio->GetXaxis()->SetTitleOffset(4.);
