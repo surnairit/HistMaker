@@ -252,19 +252,18 @@ for i_cat in range(num_cats):
   cats_hist_nominal_cut.append( ResetHistRangeX(cats_hist_nominal[i_cat], min_xRange, max_xRange, 0, 0) )
   cats_hist_data_cut.append( ResetHistRangeX(cats_hist_data[i_cat], min_xRange, max_xRange, 0, 1) )
   cats_arr_hist_MassTemplates_cut.append( arrResetHistRangeX(cats_arr_hist_MassTemplates[i_cat], min_xRange, max_xRange, 0) )
-
-hist_nominal_plot=LinkCats(cats_hist_nominal, linkcode)
-hist_data_plot=LinkCats(cats_hist_data, linkcode)
-arr_hist_MassTemplates_plot=ArrLinkCats(cats_arr_hist_MassTemplates, linkcode)
+hist_nominal_plot=LinkCats(cats_hist_nominal, linkcode, variable=="uT")
+hist_data_plot=LinkCats(cats_hist_data, linkcode, variable=="uT")
+arr_hist_MassTemplates_plot=ArrLinkCats(cats_arr_hist_MassTemplates, linkcode, variable=="uT")
 
 print("Preparing 2D categories joint histograms")
-hist_nominal_processed=LinkCats(cats_hist_nominal_cut, linkcode)
-hist_data_processed=LinkCats(cats_hist_data_cut, linkcode)
+hist_nominal_processed=LinkCats(cats_hist_nominal_cut, linkcode, variable=="uT")
+hist_data_processed=LinkCats(cats_hist_data_cut, linkcode, variable=="uT")
 print("Preparing uT inclusive joint histograms")
 hist_nominal_processed_uTinclusive=LinkCats(cats_hist_nominal_cut, linkcode, True)
 hist_data_processed_uTinclusive=LinkCats(cats_hist_data_cut, linkcode, True)
 print("Done")
-arr_hist_MassTemplates_processed=ArrLinkCats(cats_arr_hist_MassTemplates_cut, linkcode)
+arr_hist_MassTemplates_processed=ArrLinkCats(cats_arr_hist_MassTemplates_cut, linkcode, variable=="uT")
 arr_hist_MassTemplates_processed_uTinclusive=ArrLinkCats(cats_arr_hist_MassTemplates_cut, linkcode, True)
 
 if includePDF==False: # no PDF reweighting
@@ -296,10 +295,10 @@ if includePDF==True:
     cats_arr_hist_PDF14200_cut.append(arr_hist_PDF14200_cut)
     cats_PDFcentral_cut.append( ResetHistRangeX(cats_PDFcentral[i_cat], min_xRange, max_xRange, 0, 0) )
 
-  hist_PDFcentral_processed=LinkCats(cats_PDFcentral_cut, linkcode)
+  hist_PDFcentral_processed=LinkCats(cats_PDFcentral_cut, linkcode, variable=="uT")
   hist_PDFcentral_processed_uTinclusive=LinkCats(cats_PDFcentral_cut, linkcode, True)
-  arr_hist_PDF14200_plot=ArrLinkCats(cats_arr_hist_PDF14200, linkcode) # original histograms for plotting purpose
-  arr_hist_PDF14200_processed=ArrLinkCats(cats_arr_hist_PDF14200_cut, linkcode) # fully processed histograms for the fit
+  arr_hist_PDF14200_plot=ArrLinkCats(cats_arr_hist_PDF14200, linkcode, variable=="uT") # original histograms for plotting purpose
+  arr_hist_PDF14200_processed=ArrLinkCats(cats_arr_hist_PDF14200_cut, linkcode, variable=="uT") # fully processed histograms for the fit
   
   arr_hist_PDF14200_processed_uTinclusive=ArrLinkCats(cats_arr_hist_PDF14200_cut, linkcode, True) # fully processed histograms for the fit
   
@@ -390,12 +389,12 @@ if includeBKG==True:
     cats_arr_hist_BKGWZ.append(arr_hist_BKGWZ)
     cats_arr_hist_BKGcommon_cut.append(arr_hist_BKGcommon_cut)
     cats_arr_hist_BKGWZ_cut.append(arr_hist_BKGWZ_cut)
-  arr_hist_BKGcommon_plot=ArrLinkCats(cats_arr_hist_BKGcommon, linkcode) # original histograms for plotting purpose
-  arr_hist_BKGWZ_plot=ArrLinkCats(cats_arr_hist_BKGWZ, linkcode) # original histograms for plotting purpose
+  arr_hist_BKGcommon_plot=ArrLinkCats(cats_arr_hist_BKGcommon, linkcode, variable=="uT") # original histograms for plotting purpose
+  arr_hist_BKGWZ_plot=ArrLinkCats(cats_arr_hist_BKGWZ, linkcode, variable=="uT") # original histograms for plotting purpose
 
   arr_arr_hist_MCBKG=[]
-  arr_hist_BKGcommon_processed=ArrLinkCats(cats_arr_hist_BKGcommon_cut, linkcode) # fully processed histograms for the fit
-  arr_hist_BKGWZ_processed=ArrLinkCats(cats_arr_hist_BKGWZ_cut, linkcode) # fully processed histograms for the fit
+  arr_hist_BKGcommon_processed=ArrLinkCats(cats_arr_hist_BKGcommon_cut, linkcode, variable=="uT") # fully processed histograms for the fit
+  arr_hist_BKGWZ_processed=ArrLinkCats(cats_arr_hist_BKGWZ_cut, linkcode, variable=="uT") # fully processed histograms for the fit
   arrRemoveNegBin(arr_hist_BKGcommon_processed)
   arrRemoveNegBin(arr_hist_BKGWZ_processed)
 
@@ -458,10 +457,10 @@ if includeMJ==True:
   for i_cat in range(num_cats):
     listMJhist_cats_central[i_cat]=ResetHistRangeX(listMJhist_cats_central[i_cat], min_xRange, max_xRange, 0, 0)
     listMJhist_cats_arr_vars[i_cat]=arrResetHistRangeX(listMJhist_cats_arr_vars[i_cat], min_xRange, max_xRange, 0)
-  hist_MJcentral_processed=LinkCats(listMJhist_cats_central, linkcode)
+  hist_MJcentral_processed=LinkCats(listMJhist_cats_central, linkcode, variable=="uT")
   hist_MJcentral_processed_uTinclusive=LinkCats(listMJhist_cats_central, linkcode, True)
   
-  arr_hist_MJsyst_processed=ArrLinkCats(listMJhist_cats_arr_vars, linkcode)
+  arr_hist_MJsyst_processed=ArrLinkCats(listMJhist_cats_arr_vars, linkcode, variable=="uT")
   arr_hist_MJsyst_processed_uTinclusive=ArrLinkCats(listMJhist_cats_arr_vars, linkcode, True)
   
   summary_MJ_vars=arr_hist_MJsyst_processed
@@ -520,8 +519,8 @@ if includeHR==True:
     arr_hist_HRstat_cut=arrResetHistRangeX(arr_hist_HRstat, min_xRange, max_xRange, 0)
     cats_arr_hist_HRstat.append(arr_hist_HRstat)
     cats_arr_hist_HRstat_cut.append(arr_hist_HRstat_cut)
-  arr_hist_HRstat_plot=ArrLinkCats(cats_arr_hist_HRstat, linkcode) # original histograms for plotting purpose
-  arr_hist_HRstat_processed=ArrLinkCats(cats_arr_hist_HRstat_cut, linkcode) # fully processed histograms for the fit
+  arr_hist_HRstat_plot=ArrLinkCats(cats_arr_hist_HRstat, linkcode, variable=="uT") # original histograms for plotting purpose
+  arr_hist_HRstat_processed=ArrLinkCats(cats_arr_hist_HRstat_cut, linkcode, variable=="uT") # fully processed histograms for the fit
   arr_hist_HRstat_processed_uTinclusive=ArrLinkCats(cats_arr_hist_HRstat_cut, linkcode, True) # fully processed histograms for the fit
   
   # PDF reweighting
@@ -575,8 +574,8 @@ if includeHR==True:
     #  print(i_hist.GetName(),i_hist.GetBinContent(1))
     cats_arr_hist_HRsyst.append(arr_hist_HRsyst)
     cats_arr_hist_HRsyst_cut.append(arr_hist_HRsyst_cut)
-  arr_hist_HRsyst_plot=ArrLinkCats(cats_arr_hist_HRsyst, linkcode) # original histograms for plotting purpose
-  arr_hist_HRsyst_processed=ArrLinkCats(cats_arr_hist_HRsyst_cut, linkcode) # fully processed histograms for the fit
+  arr_hist_HRsyst_plot=ArrLinkCats(cats_arr_hist_HRsyst, linkcode, variable=="uT") # original histograms for plotting purpose
+  arr_hist_HRsyst_processed=ArrLinkCats(cats_arr_hist_HRsyst_cut, linkcode, variable=="uT") # fully processed histograms for the fit
   arr_hist_HRsyst_processed_uTinclusive=ArrLinkCats(cats_arr_hist_HRsyst_cut, linkcode, True) # fully processed histograms for the fit
 
   # PDF reweighting
@@ -621,8 +620,8 @@ if includeCalib==True:
     cats_arr_hist_Calib.append(arr_hist_Calib)
     cats_arr_hist_Calib_cut.append(arr_hist_Calib_cut)
   
-  arr_hist_Calib_plot=ArrLinkCats(cats_arr_hist_Calib, linkcode) # original histograms for plotting purpose
-  arr_hist_Calib_processed=ArrLinkCats(cats_arr_hist_Calib_cut, linkcode) # fully processed histograms for the fit
+  arr_hist_Calib_plot=ArrLinkCats(cats_arr_hist_Calib, linkcode, variable=="uT") # original histograms for plotting purpose
+  arr_hist_Calib_processed=ArrLinkCats(cats_arr_hist_Calib_cut, linkcode, variable=="uT") # fully processed histograms for the fit
   arr_hist_Calib_processed_uTinclusive=ArrLinkCats(cats_arr_hist_Calib_cut, linkcode, True) # fully processed histograms for the fit
 
   # PDF reweighting
@@ -689,8 +688,8 @@ if includeSF==True:
       arr_hist_SF_cut=arrResetHistRangeX(cats_arr_hist_SF[i_cat], min_xRange, max_xRange, 0) # set the fit range in each category
       #print("category"+str(i_cat+1), "number of SF variations: ", len(arr_hist_SF_cut))
       cats_arr_hist_SF_cut.append(arr_hist_SF_cut)
-    type_arr_hist_SF_plot.append( ArrLinkCats( cats_arr_hist_SF, linkcode ))
-    this_arr_hist_SF_processed=ArrLinkCats( cats_arr_hist_SF_cut, linkcode )
+    type_arr_hist_SF_plot.append( ArrLinkCats( cats_arr_hist_SF, linkcode , variable=="uT"))
+    this_arr_hist_SF_processed=ArrLinkCats( cats_arr_hist_SF_cut, linkcode , variable=="uT")
     this_arr_hist_SF_processed_uTinclusive=ArrLinkCats( cats_arr_hist_SF_cut, linkcode, True)
     
      # PDF reweighting
@@ -774,9 +773,9 @@ if includePDF==True:
     cats_arr_hist_PDF14200_cut.append(arr_hist_PDF14200_cut)
     cats_PDFcentral_cut.append( ResetHistRangeX(cats_PDFcentral[i_cat], min_xRange, max_xRange, 0, 0) )
 
-  hist_PDFcentral_processed=LinkCats(cats_PDFcentral_cut, linkcode)
-  arr_hist_PDF14200_plot=ArrLinkCats(cats_arr_hist_PDF14200, linkcode) # original histograms for plotting purpose
-  arr_hist_PDF14200_processed=ArrLinkCats(cats_arr_hist_PDF14200_cut, linkcode) # fully processed histograms for the fit
+  hist_PDFcentral_processed=LinkCats(cats_PDFcentral_cut, linkcode, variable=="uT")
+  arr_hist_PDF14200_plot=ArrLinkCats(cats_arr_hist_PDF14200, linkcode, variable=="uT") # original histograms for plotting purpose
+  arr_hist_PDF14200_processed=ArrLinkCats(cats_arr_hist_PDF14200_cut, linkcode, variable=="uT") # fully processed histograms for the fit
   #arrSymmetrization(hist_nominal_processed, arr_hist_PDF14200_processed) # symmetrization of the systematic variations
   #arrSymmetrization(hist_PDFcentral_processed, arr_hist_PDF14200_processed) # symmetrization of the systematic variations
   print("asymmetric PDF variations!!!")
@@ -807,8 +806,8 @@ if includeWpT==True:
     arr_hist_WpTVar_cut=arrResetHistRangeX(arr_hist_WpTVar, min_xRange, max_xRange, 0)
     cats_arr_hist_WpTVar.append(arr_hist_WpTVar)
     cats_arr_hist_WpTVar_cut.append(arr_hist_WpTVar_cut)
-  arr_hist_WpTVar_plot=ArrLinkCats(cats_arr_hist_WpTVar, linkcode) # original histograms for plotting purpose
-  arr_hist_WpTVar_processed=ArrLinkCats(cats_arr_hist_WpTVar_cut, linkcode) # fully processed histograms for the fit
+  arr_hist_WpTVar_plot=ArrLinkCats(cats_arr_hist_WpTVar, linkcode, variable=="uT") # original histograms for plotting purpose
+  arr_hist_WpTVar_processed=ArrLinkCats(cats_arr_hist_WpTVar_cut, linkcode, variable=="uT") # fully processed histograms for the fit
   arr_hist_WpTVar_processed_uTinclusive=ArrLinkCats(cats_arr_hist_WpTVar_cut, linkcode, True) # fully processed histograms for the fit
 
   # PDF reweighting

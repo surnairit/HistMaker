@@ -124,34 +124,38 @@ do
   echo "YAML FILE FOR CHANNEL $index_CH: ${config_CH}"
 
   python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
-  python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "False" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+  if [[ "$observable" != "uT" ]]; then
+    python "$rel_path/WriteInput.py" 800 "$config_CH" "$index_CH" "${Output}/summary" "False" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+  fi
   python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
 
-  new_eta_list="1 2 3 4"
-  
-  for new_eta in $new_eta_list; do
+  if [[ "$observable" != "uT" ]]; then
+    new_eta_list="1 2 3 4"
+    
+    for new_eta in $new_eta_list; do
 
-    eta_Output="${Output}/Eta${new_eta}"
+      eta_Output="${Output}/Eta${new_eta}"
 
-    mkdir -p "${eta_Output}"
-    echo "$eta_Output created"
+      mkdir -p "${eta_Output}"
+      echo "$eta_Output created"
 
-    new_enu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}_cut8"
-    new_munu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}_cut8"
+      new_enu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}_cut8"
+      new_munu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}_cut8"
 
-    sed -i "s|^  Output:.*|  Output: ${eta_Output}/|" ${config_CH}
-    new_enu_list="[ ${new_enu_list} ]"
-    new_munu_list="[ ${new_munu_list} ]"
-    sed -i "s/^  histname_core_part_${observable}_enu:.*/  histname_core_part_${observable}_enu: ${new_enu_list}/" "${config_CH}"
-    sed -i "s/^  histname_core_part_${observable}_munu:.*/  histname_core_part_${observable}_munu: ${new_munu_list}/" "${config_CH}"
+      sed -i "s|^  Output:.*|  Output: ${eta_Output}/|" ${config_CH}
+      new_enu_list="[ ${new_enu_list} ]"
+      new_munu_list="[ ${new_munu_list} ]"
+      sed -i "s/^  histname_core_part_${observable}_enu:.*/  histname_core_part_${observable}_enu: ${new_enu_list}/" "${config_CH}"
+      sed -i "s/^  histname_core_part_${observable}_munu:.*/  histname_core_part_${observable}_munu: ${new_munu_list}/" "${config_CH}"
 
-    python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
-    python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "False" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
-    python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+      python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
+      python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "False" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+      python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
 
-    sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}.xml
-    sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}_uTinclusive.xml
-  done
+      sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}.xml
+      sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}_uTinclusive.xml
+    done
+  fi
 
 
 done

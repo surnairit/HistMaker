@@ -118,9 +118,9 @@ def LinkCats(cats_input_hist, linkcode, uTinclusive = False):
     #print("uT inclusive?", uTinclusive)
     for h in cats_input_hist:
         name = h.GetName()
-        if re.search(r"uT\d+_lEta\d+", name):
+        if re.search(r"_uT\d+_lEta\d+", name):
             count_uT_lEta += 1
-        elif re.search(r"_lEta\d+", name) and not re.search(r"uT\d+", name):
+        elif re.search(r"_lEta\d+", name) and not re.search(r"_uT\d+", name):
             count_lEta_only += 1
     #print("2D categories (eta, uT) histograms: ", count_uT_lEta)
     #print("1D categories (eta) histograms uT inclusive: ", count_lEta_only)
@@ -139,7 +139,7 @@ def LinkCats(cats_input_hist, linkcode, uTinclusive = False):
       for i_cat in range(count_uT_lEta):
         name = cats_input_hist[i_cat].GetName()
         # Check if the name contains uT<number>_lEta<number>
-        if re.search(r"uT\d+_lEta\d+", name):
+        if re.search(r"_uT\d+_lEta\d+", name):
 
           for i_bin in range(Nbins1Cat):
             hist_out.SetBinContent(i_cat*Nbins1Cat+i_bin+1, cats_input_hist[i_cat].GetBinContent(i_bin+1))
@@ -150,7 +150,7 @@ def LinkCats(cats_input_hist, linkcode, uTinclusive = False):
 
       for i_cat in range(count_lEta_only):
         name = cats_input_hist[i_cat + count_uT_lEta].GetName()
-        if re.search(r"_lEta\d+", name) and not re.search(r"uT\d+", name):
+        if re.search(r"_lEta\d+", name) and not re.search(r"_uT\d+", name):
           
           for i_bin in range(Nbins1Cat):
             hist_out.SetBinContent(i_cat*Nbins1Cat+i_bin+1, cats_input_hist[i_cat + count_uT_lEta].GetBinContent(i_bin+1))
@@ -192,9 +192,9 @@ def ArrLinkCats(cats_arr_input_hist, linkcode, uTinclusive = False):
     cats_input_hist = [row[0] for row in cats_arr_input_hist]
     for h in cats_input_hist:
         name = h.GetName()
-        if re.search(r"uT\d+_lEta\d+", name):
+        if re.search(r"_uT\d+_lEta\d+", name):
             count_uT_lEta += 1
-        elif re.search(r"_lEta\d+", name) and not re.search(r"uT\d+", name):
+        elif re.search(r"_lEta\d+", name) and not re.search(r"_uT\d+", name):
             count_lEta_only += 1
     #print("2D categories (eta, uT) histograms: ", count_uT_lEta)
     #print("1D categories (eta) histograms uT inclusive: ", count_lEta_only)

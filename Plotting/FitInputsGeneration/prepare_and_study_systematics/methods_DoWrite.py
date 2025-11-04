@@ -64,10 +64,10 @@ def GetAllHistograms(fname, groups, tdir1, tdir2, uTinclusive):
     
     this_hist=f_input.Get(tdir1+"/"+i_hist.GetName())
     this_hist.SetDirectory(0)
-    if re.search(r"uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
+    if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
       #print(tdir1+"/"+i_hist.GetName())
       list_tdir1.append(this_hist)
-    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"uT\d+", this_hist.GetName()) and uTinclusive:
+    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
       #print(tdir1+"/"+i_hist.GetName())
       list_tdir1.append(this_hist)
   output_list.append(list_tdir1)
@@ -80,10 +80,10 @@ def GetAllHistograms(fname, groups, tdir1, tdir2, uTinclusive):
     
     this_hist=f_input.Get(tdir2+"/"+i_hist.GetName())
     this_hist.SetDirectory(0)
-    if re.search(r"uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
+    if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
       #print(tdir2+"/"+i_hist.GetName())
       output_list.append(this_hist)
-    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"uT\d+", this_hist.GetName()) and uTinclusive:
+    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
       #print(tdir2+"/"+i_hist.GetName())
       output_list.append(this_hist)
   # element 2 is a list of systematic variations in groups
@@ -99,10 +99,10 @@ def GetAllHistograms(fname, groups, tdir1, tdir2, uTinclusive):
       this_hist=f_input.Get(i_group+"/"+i_hist.GetName())
       this_hist.SetDirectory(0)
       this_hist.SetName(i_hist.GetName())
-      if re.search(r"uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
+      if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
         #print(i_group+"/"+this_hist.GetName())
         arr_hist.append(this_hist)
-      if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"uT\d+", this_hist.GetName()) and uTinclusive:
+      if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
         #print(i_group+"/"+this_hist.GetName())
         arr_hist.append(this_hist)
     arr_groups_hist.append(arr_hist)
@@ -127,10 +127,13 @@ def GetAllHistograms_BKG(fname, groups, tdir1, uTinclusive):
       if np.isnan(this_hist.GetBinError(ibin+1)):
         this_hist.SetBinError(ibin+1, 0)
 
-    if re.search(r"uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
+    if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
       output_list.append(this_hist)
-    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"uT\d+", this_hist.GetName()) and uTinclusive:
-      output_list.append(this_hist)
+    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+      if output_list==[]:
+        output_list.append(this_hist)
+      if not this_hist.GetName() == output_list[-1].GetName():
+        output_list.append(this_hist)
 
   # element 1 is a list of systematic variations in groups
   arr_groups_hist=[]
@@ -142,9 +145,9 @@ def GetAllHistograms_BKG(fname, groups, tdir1, uTinclusive):
     for i_hist in histnames_list:
       this_hist=f_input.Get(i_group+"/"+i_hist.GetName())
       this_hist.SetDirectory(0)
-      if re.search(r"uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
+      if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
         arr_hist.append(this_hist)
-      if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"uT\d+", this_hist.GetName()) and uTinclusive:
+      if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
         arr_hist.append(this_hist)
     arr_groups_hist.append(arr_hist)
   output_list.append(arr_groups_hist)

@@ -880,7 +880,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         }
 
         if (Tvar.Contains("mT") || Tvar.Contains("Pt") ||
-            Tvar.Contains("met") || Tvar.Contains("pt") || Tvar.Contains("uT")) {
+            Tvar.Contains("met") || Tvar.Contains("pt") ){
             hratio->GetXaxis()->Set(hratio->GetXaxis()->GetNbins(),
                                     hratio->GetXaxis()->GetXmin() / 1000.,
                                     hratio->GetXaxis()->GetXmax() / 1000.);
@@ -1297,7 +1297,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         }
 
         if (Tvar.Contains("mT") || Tvar.Contains("Pt") ||
-            Tvar.Contains("met") || Tvar.Contains("pt") || Tvar.Contains("uT")) {
+            Tvar.Contains("met") || Tvar.Contains("pt") ){
             hratio->GetXaxis()->Set(hratio->GetXaxis()->GetNbins(),
                                     hratio->GetXaxis()->GetXmin() / 1000.,
                                     hratio->GetXaxis()->GetXmax() / 1000.);
@@ -1458,7 +1458,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
             stack->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             stack->GetYaxis()->SetTitle("Events / GeV");
         } else if (Tvar.Contains("uT")) {
-            stack->GetXaxis()->SetRangeUser(0, 100.e3);
+            stack->GetXaxis()->SetRangeUser(0, 100.);
             stack->GetYaxis()->SetTitle("Events / GeV");
         }
         stack->GetYaxis()->SetLabelSize(0.04);
@@ -1517,7 +1517,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         } else if (Tvar.Contains("met")) {
             hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
         } else if (Tvar.Contains("uT")) {
-            hratio->GetXaxis()->SetRangeUser(0, 100.e3);
+            hratio->GetXaxis()->SetRangeUser(0, 100.);
         }
         hratio->GetXaxis()->SetLabelSize(0.12);
         hratio->GetXaxis()->SetTitleOffset(4.);
@@ -2534,34 +2534,48 @@ void MJmodules::ObtainMJ_Wmass(
 
         dir0->cd();
         CleanNegative(MJ_nom);
-        ConvertHistogramMeVtoGeV(MJ_nom);
+        if (var_temp != "uT" && var_temp.find("uT_") == std::string::npos) {            
+            ConvertHistogramMeVtoGeV(MJ_nom);
+        }
         MJ_nom->Write((var_temp + "_cut8").c_str());
 
         dir1->cd();
         CleanNegative(MJ_YieldUp1);
-        ConvertHistogramMeVtoGeV(MJ_YieldUp1);
+        if (var_temp != "uT" && var_temp.find("uT_") == std::string::npos) {            
+            ConvertHistogramMeVtoGeV(MJ_YieldUp1);
+        }
         MJ_YieldUp1->Write((var_temp + "_cut8").c_str());
         dir2->cd();
         CleanNegative(MJ_YieldDown1);
-        ConvertHistogramMeVtoGeV(MJ_YieldDown1);
+        if (var_temp != "uT" && var_temp.find("uT_") == std::string::npos) {            
+            ConvertHistogramMeVtoGeV(MJ_YieldDown1);
+        }
         MJ_YieldDown1->Write((var_temp + "_cut8").c_str());
 
         dir3->cd();
         CleanNegative(MJ_YieldUp2);
-        ConvertHistogramMeVtoGeV(MJ_YieldUp2);
+        if (var_temp != "uT" && var_temp.find("uT_") == std::string::npos) {            
+            ConvertHistogramMeVtoGeV(MJ_YieldUp2);
+        }
         MJ_YieldUp2->Write((var_temp + "_cut8").c_str());
         dir4->cd();
         CleanNegative(MJ_YieldDown2);
-        ConvertHistogramMeVtoGeV(MJ_YieldDown2);
+        if (var_temp != "uT" && var_temp.find("uT_") == std::string::npos) {            
+            ConvertHistogramMeVtoGeV(MJ_YieldDown2);
+        }
         MJ_YieldDown2->Write((var_temp + "_cut8").c_str());
 
         dir5->cd();
         CleanNegative(MJ_ShapeUp);
-        ConvertHistogramMeVtoGeV(MJ_ShapeUp);
+        if (var_temp != "uT" && var_temp.find("uT_") == std::string::npos) {            
+            ConvertHistogramMeVtoGeV(MJ_ShapeUp);
+        }
         MJ_ShapeUp->Write((var_temp + "_cut8").c_str());
         dir6->cd();
         CleanNegative(MJ_ShapeDown);
-        ConvertHistogramMeVtoGeV(MJ_ShapeDown);
+        if (var_temp != "uT" && var_temp.find("uT_") == std::string::npos) {            
+            ConvertHistogramMeVtoGeV(MJ_ShapeDown);
+        }
         MJ_ShapeDown->Write((var_temp + "_cut8").c_str());
     }
 
