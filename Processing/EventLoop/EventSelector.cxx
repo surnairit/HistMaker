@@ -72,7 +72,7 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
 
     // ... pT,y,M reweighting
 
-    m_ptymReweight = m_config->getIntParam("PTYM_REWEIGHT", 0);
+/*    m_ptymReweight = m_config->getIntParam("PTYM_REWEIGHT", 0);
     correctionFile = m_calibPath + m_calibTag +
                      m_config->getStringParam("PTYM_CORRFILE", "");
     source = m_config->getStringParam("PTYM_SOURCE", "");
@@ -87,7 +87,21 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
         bool useabsy = m_config->getIntParam("PTYM_USEABSY", 0);
         m_ptymReweightingTool->setUseAbsY(useabsy);
         m_ptymReweight_useReco = m_config->getIntParam("PTYM_USERECO", 0);
-    }
+    }*/
+
+    // ... pT,y,M reweighting - EVENT-specific
+    m_event_ptymReweight = m_config->getIntParam("EVENT_PTYM_REWEIGHT", 0);
+    correctionFile = m_calibPath + m_calibTag + m_config->getStringParam("EVENT_PTYM_CORRFILE", "");
+    source = m_config->getStringParam("EVENT_PTYM_SOURCE", "");
+    target = m_config->getStringParam("EVENT_PTYM_TARGET", "");
+    PtYMReweightingTool::RwtMode rwtmode = PtYMReweightingTool::toEnum(m_config->getStringParam("EVENT_PTYM_RWTMODE"));
+    if (m_event_ptymReweight && m_isMC) {
+    cout << endl << "EventSelector : Initializing EVENT-specific (pT,y,m) reweighting" << endl;
+    m_event_ptymReweightingTool = new PtYMReweightingTool(source, target, correctionFile, rwtmode);
+    bool useabsy = m_config->getIntParam("EVENT_PTYM_USEABSY", 0);
+    m_event_ptymReweightingTool->setUseAbsY(useabsy);
+    m_event_ptymReweight_useReco = m_config->getIntParam("EVENT_PTYM_USERECO", 0);
+}
 
     // ... Ai reweighting
 
@@ -257,10 +271,9 @@ bool EventSelector::fillAll() {
                     new genericweight(m_genWeightFile, m_genWeightHist);
 
             if (m_proctype.find("Wminus") != std::string::npos) {
-
-                m_isMCWm = true;
-                if (m_ptymReweightingTool)
-                    m_ptymReweightingTool->initialize("W-", m_sqrts);
+  		    m_isMCWm = true;
+		    if (m_event_ptymReweightingTool)  // NEW
+   		       m_event_ptymReweightingTool->initialize("W-", m_sqrts);  // NEW
                 if (m_userRecoilCalib_onnx) {
                     m_OnnxWrapperTool_setue = new ONNXWrapper(
                         m_calibPath + m_calibTag +
@@ -293,11 +306,12 @@ bool EventSelector::fillAll() {
                 m_lst = new LineShapeTool(constants::Mw(), constants::Gw(),
                                           false, print_debug);
 
-            } else if (m_proctype.find("Wplus") != std::string::npos) {
+            } 
 
-                m_isMCWp = true;
-                if (m_ptymReweightingTool)
-                    m_ptymReweightingTool->initialize("W+", m_sqrts);
+           else if (m_proctype.find("Wplus") != std::string::npos) {
+  		  m_isMCWp = true;
+    		if (m_event_ptymReweightingTool)  // NEW
+     		   m_event_ptymReweightingTool->initialize("W+", m_sqrts);  // NEW
                 if (m_userRecoilCalib_onnx) {
                     m_OnnxWrapperTool_setue = new ONNXWrapper(
                         m_calibPath + m_calibTag +
@@ -332,13 +346,11 @@ bool EventSelector::fillAll() {
 
                 // } else if (m_proctype == "Zee" || m_proctype == "Zmumu" ||
                 //            m_proctype == "Ztautau") {
-            } else if (m_proctype == "Zee" ||
-                       m_proctype ==
-                           "Zmumu") {  // no special treatment for Ztautau
-
-                m_isMCZ = true;
-                if (m_ptymReweightingTool)
-                    m_ptymReweightingTool->initialize("Z", m_sqrts);
+            } 
+             else if (m_proctype == "Zee" || m_proctype == "Zmumu") {
+    m_isMCZ = true;
+    if (m_event_ptymReweightingTool)  // NEW
+        m_event_ptymReweightingTool->initialize("Z", m_sqrts);  // NEW
                 if (m_userRecoilCalib_onnx) {
                     m_OnnxWrapperTool_setue = new ONNXWrapper(
                         m_calibPath + m_calibTag +
@@ -1042,23 +1054,23 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     double weight_truth = 1.;
 
     if ((m_isMCZ || m_isMCWp || m_isMCWm) && m_treeOut->truthFilled) {
-
-        if (m_ptymReweightingTool) {
-            if (m_ptymReweight_useReco) {
-                if (m_isMCZ)
-                    weight_truth *= m_ptymReweightingTool->GetWeight(
-                        m_treeOut->recoZ_tlv.M(), m_treeOut->recoZ_tlv.Pt(),
-                        m_treeOut->recoZ_tlv.Rapidity());
-                else
-                    weight_truth *= m_ptymReweightingTool->GetWeight(
-                        m_treeOut->recoW_tlv.M(), m_treeOut->recoW_tlv.Pt(),
-                        m_treeOut->recoW_tlv.Rapidity());
-            } else {
-                weight_truth *= m_ptymReweightingTool->GetWeight(
-                    m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
-                    m_treeOut->genBoson_tlv.Rapidity());
-            }
-        }
+        if (m_event_ptymReweightingTool) {  
+             if (m_event_ptymReweight_useReco) {  
+        if (m_isMCZ)
+            weight_truth *= m_event_ptymReweightingTool->GetWeight(  // NEW
+                m_treeOut->recoZ_tlv.M(), m_treeOut->recoZ_tlv.Pt(),
+                m_treeOut->recoZ_tlv.Rapidity());
+        else
+            weight_truth *= m_event_ptymReweightingTool->GetWeight(  // NEW
+                m_treeOut->recoW_tlv.M(), m_treeOut->recoW_tlv.Pt(),
+                m_treeOut->recoW_tlv.Rapidity());
+    } else {
+        weight_truth *= m_event_ptymReweightingTool->GetWeight(  // NEW
+            m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
+            m_treeOut->genBoson_tlv.Rapidity());
+    }
+  }
+ 
 
         if (m_aiReweightingTool) {
 
