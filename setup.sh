@@ -66,6 +66,16 @@ else
 fi
 `
 
+# Fetch the commit hash, but ignore if WZDIR is not a git
+# This is relevant in batch jobs where the versioning info is not present
+GIT_REPO_COMMIT=`
+if git -C ${WZDIR} rev-parse --git-dir > /dev/null 2>&1; then
+    git -C ${WZDIR} rev-parse --abbrev-ref HEAD
+else
+    echo "Code location is not a git repository"
+fi
+`
+
 echo "CALIBCORRPATH : `pwd`/" > ${WZDIR}/Config/Correction_PathTag.config
 echo "CALIBCORRTAG : CalibCorr/" >> ${WZDIR}/Config/Correction_PathTag.config
 
@@ -100,5 +110,5 @@ if [ $USER != 'root' ]; then
       echo "Remaining time for X509 proxy ($X509_USER_PROXY): $proxy_timeleft"
    fi
 fi
-echo "Current git branch :    " `git rev-parse --abbrev-ref HEAD`
+echo "Current git branch :    " $GIT_REPO_COMMIT
 echo
