@@ -598,8 +598,8 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   echo "WpT5TeVminus:"
   echo "  dirname: PDFVar"
   echo "  NPtype: theo"
-  #echo "  array_correlation: [1,3] "
-  echo "  array_correlation: [1,2,3,4,5,6,7,8] "
+  echo "  array_correlation: [1,3] "
+  #echo "  array_correlation: [1,2,3,4,5,6,7,8] "
   echo "  array_sources: ["
 
   line_length=0
@@ -620,8 +620,8 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   echo "WpT5TeVplus:"
   echo "  dirname: PDFVar"
   echo "  NPtype: theo"
-  #echo "  array_correlation: [2,4] "
-  echo "  array_correlation: [1,2,3,4,5,6,7,8] "
+  echo "  array_correlation: [2,4] "
+  #echo "  array_correlation: [1,2,3,4,5,6,7,8] "
   echo "  array_sources: ["
 
   line_length=0
@@ -642,8 +642,8 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   echo "WpT13TeVminus:"
   echo "  dirname: PDFVar "
   echo "  NPtype: theo"
-  #echo "  array_correlation: [5,7] "
-  echo "  array_correlation: [1,2,3,4,5,6,7,8] "
+  echo "  array_correlation: [5,7] "
+  #echo "  array_correlation: [1,2,3,4,5,6,7,8] "
   echo "  array_sources: ["
 
   line_length=0
@@ -664,8 +664,8 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   echo "WpT13TeVplus:"
   echo "  dirname: PDFVar"
   echo "  NPtype: theo"
-  #echo "  array_correlation: [6,8] "
-  echo "  array_correlation: [1,2,3,4,5,6,7,8] "
+  echo "  array_correlation: [6,8] "
+  #echo "  array_correlation: [1,2,3,4,5,6,7,8] "
   echo "  array_sources: ["
 
   line_length=0
