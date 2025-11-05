@@ -640,8 +640,8 @@ if includeCalib==True:
       cats_arr_hist_CalibElec.append(arr_hist_CalibElec)
       cats_arr_hist_Calib_cutElec.append(arr_hist_Calib_cutElec)
     
-    arr_hist_Calib_plotElec=ArrLinkCats(cats_arr_hist_CalibElec, linkcode) # original histograms for plotting purpose
-    arr_hist_Calib_processedElec=ArrLinkCats(cats_arr_hist_Calib_cutElec, linkcode) # fully processed histograms for the fit
+    arr_hist_Calib_plotElec=ArrLinkCats(cats_arr_hist_CalibElec, linkcode, variable=="uT") # original histograms for plotting purpose
+    arr_hist_Calib_processedElec=ArrLinkCats(cats_arr_hist_Calib_cutElec, linkcode, variable=="uT") # fully processed histograms for the fit
     arr_hist_Calib_processed_uTinclusiveElec=ArrLinkCats(cats_arr_hist_Calib_cutElec, linkcode, True) # fully processed histograms for the fit
 
     # PDF reweighting

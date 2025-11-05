@@ -153,14 +153,14 @@ do
     sed -i "s/^  histname_core_part_${observable}_enu:.*/  histname_core_part_${observable}_enu: ${new_enu_list}/" "${config_CH}"
     sed -i "s/^  histname_core_part_${observable}_munu:.*/  histname_core_part_${observable}_munu: ${new_munu_list}/" "${config_CH}"
 
-    # python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
-    # if [[ "$observable" != "uT" ]]; then
-    #   python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "False" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
-    # fi
-    # python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+    python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
+    if [[ "$observable" != "uT" ]]; then
+      python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "False" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+    fi
+    python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
 
-    # sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}.xml
-    # sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}_uTinclusive.xml
+    sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}.xml
+    sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}_uTinclusive.xml
   done
   
 
