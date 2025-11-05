@@ -170,7 +170,7 @@ void dofit(string file) {
         rebin_cutoff_SR = 0 ; //25000;
     }
     if (Tvar.Contains("uT")) {
-        range_down = 0.e3;
+        range_down = 0.;
         range_up = 100.e3;
         svar = "u_{T} [GeV]";
         rebin_cutoff_CR = 0;

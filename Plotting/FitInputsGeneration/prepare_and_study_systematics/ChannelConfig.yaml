@@ -11,41 +11,12 @@ Observable:
   pathMJ: /eos/user/b/backes/MJplot_Andres/ # new lumi calibration
   Output: /eos/home-a/anpintop/HM_v55/FitInputsGen/ # xml and root files 
 
-  histname_core_part_ptl_munu: [
-    ptl_uT1_lEta1_cut8, ptl_uT1_lEta2_cut8, ptl_uT1_lEta3_cut8, ptl_uT1_lEta4_cut8,
-    ptl_uT2_lEta1_cut8, ptl_uT2_lEta2_cut8, ptl_uT2_lEta3_cut8, ptl_uT2_lEta4_cut8,
-    ptl_uT3_lEta1_cut8, ptl_uT3_lEta2_cut8, ptl_uT3_lEta3_cut8, ptl_uT3_lEta4_cut8,
-    ptl_uT4_lEta1_cut8, ptl_uT4_lEta2_cut8, ptl_uT4_lEta3_cut8, ptl_uT4_lEta4_cut8,
-    ptl_uT5_lEta1_cut8, ptl_uT5_lEta2_cut8, ptl_uT5_lEta3_cut8, ptl_uT5_lEta4_cut8,
-    ptl_lEta1_cut8, ptl_lEta2_cut8, ptl_lEta3_cut8, ptl_lEta4_cut8,
-  ]
-
-  histname_core_part_ptl_enu: [
-    ptl_uT1_lEta1_cut8, ptl_uT1_lEta2_cut8, ptl_uT1_lEta3_cut8, ptl_uT1_lEta4_cut8,
-    ptl_uT2_lEta1_cut8, ptl_uT2_lEta2_cut8, ptl_uT2_lEta3_cut8, ptl_uT2_lEta4_cut8,
-    ptl_uT3_lEta1_cut8, ptl_uT3_lEta2_cut8, ptl_uT3_lEta3_cut8, ptl_uT3_lEta4_cut8,
-    ptl_uT4_lEta1_cut8, ptl_uT4_lEta2_cut8, ptl_uT4_lEta3_cut8, ptl_uT4_lEta4_cut8,
-    ptl_uT5_lEta1_cut8, ptl_uT5_lEta2_cut8, ptl_uT5_lEta3_cut8, ptl_uT5_lEta4_cut8,
-    ptl_lEta1_cut8, ptl_lEta2_cut8, ptl_lEta3_cut8, ptl_lEta4_cut8,
-  ]
-
-  histname_core_part_mT_munu: [
-    mT_uT1_lEta1_cut8, mT_uT1_lEta2_cut8, mT_uT1_lEta3_cut8, mT_uT1_lEta4_cut8,
-    mT_uT2_lEta1_cut8, mT_uT2_lEta2_cut8, mT_uT2_lEta3_cut8, mT_uT2_lEta4_cut8,
-    mT_uT3_lEta1_cut8, mT_uT3_lEta2_cut8, mT_uT3_lEta3_cut8, mT_uT3_lEta4_cut8,
-    mT_uT4_lEta1_cut8, mT_uT4_lEta2_cut8, mT_uT4_lEta3_cut8, mT_uT4_lEta4_cut8,
-    mT_uT5_lEta1_cut8, mT_uT5_lEta2_cut8, mT_uT5_lEta3_cut8, mT_uT5_lEta4_cut8,
-    mT_lEta1_cut8, mT_lEta2_cut8, mT_lEta3_cut8, mT_lEta4_cut8,
-  ]
-
-  histname_core_part_mT_enu: [
-    mT_uT1_lEta1_cut8, mT_uT1_lEta2_cut8, mT_uT1_lEta3_cut8, mT_uT1_lEta4_cut8,
-    mT_uT2_lEta1_cut8, mT_uT2_lEta2_cut8, mT_uT2_lEta3_cut8, mT_uT2_lEta4_cut8,
-    mT_uT3_lEta1_cut8, mT_uT3_lEta2_cut8, mT_uT3_lEta3_cut8, mT_uT3_lEta4_cut8,
-    mT_uT4_lEta1_cut8, mT_uT4_lEta2_cut8, mT_uT4_lEta3_cut8, mT_uT4_lEta4_cut8,
-    mT_uT5_lEta1_cut8, mT_uT5_lEta2_cut8, mT_uT5_lEta3_cut8, mT_uT5_lEta4_cut8,
-    mT_lEta1_cut8, mT_lEta2_cut8, mT_lEta3_cut8, mT_lEta4_cut8,
-  ]
+  histname_core_part_ptl_munu: [ptl_uT1_lEta1_cut8, ptl_uT1_lEta2_cut8, ptl_uT1_lEta3_cut8, ptl_uT1_lEta4_cut8, ptl_uT2_lEta1_cut8, ptl_uT2_lEta2_cut8, ptl_uT2_lEta3_cut8, ptl_uT2_lEta4_cut8, ptl_uT3_lEta1_cut8, ptl_uT3_lEta2_cut8, ptl_uT3_lEta3_cut8, ptl_uT3_lEta4_cut8, ptl_uT4_lEta1_cut8, ptl_uT4_lEta2_cut8, ptl_uT4_lEta3_cut8, ptl_uT4_lEta4_cut8, ptl_uT5_lEta1_cut8, ptl_uT5_lEta2_cut8, ptl_uT5_lEta3_cut8, ptl_uT5_lEta4_cut8, ptl_lEta1_cut8, ptl_lEta2_cut8, ptl_lEta3_cut8, ptl_lEta4_cut8,]
+  histname_core_part_ptl_enu: [ptl_uT1_lEta1_cut8, ptl_uT1_lEta2_cut8, ptl_uT1_lEta3_cut8, ptl_uT1_lEta4_cut8, ptl_uT2_lEta1_cut8, ptl_uT2_lEta2_cut8, ptl_uT2_lEta3_cut8, ptl_uT2_lEta4_cut8, ptl_uT3_lEta1_cut8, ptl_uT3_lEta2_cut8, ptl_uT3_lEta3_cut8, ptl_uT3_lEta4_cut8, ptl_uT4_lEta1_cut8, ptl_uT4_lEta2_cut8, ptl_uT4_lEta3_cut8, ptl_uT4_lEta4_cut8, ptl_uT5_lEta1_cut8, ptl_uT5_lEta2_cut8, ptl_uT5_lEta3_cut8, ptl_uT5_lEta4_cut8, ptl_lEta1_cut8, ptl_lEta2_cut8, ptl_lEta3_cut8, ptl_lEta4_cut8,]
+  histname_core_part_mT_munu: [mT_uT1_lEta1_cut8, mT_uT1_lEta2_cut8, mT_uT1_lEta3_cut8, mT_uT1_lEta4_cut8, mT_uT2_lEta1_cut8, mT_uT2_lEta2_cut8, mT_uT2_lEta3_cut8, mT_uT2_lEta4_cut8, mT_uT3_lEta1_cut8, mT_uT3_lEta2_cut8, mT_uT3_lEta3_cut8, mT_uT3_lEta4_cut8, mT_uT4_lEta1_cut8, mT_uT4_lEta2_cut8, mT_uT4_lEta3_cut8, mT_uT4_lEta4_cut8, mT_uT5_lEta1_cut8, mT_uT5_lEta2_cut8, mT_uT5_lEta3_cut8, mT_uT5_lEta4_cut8, mT_lEta1_cut8, mT_lEta2_cut8, mT_lEta3_cut8, mT_lEta4_cut8,]
+  histname_core_part_mT_enu: [mT_uT1_lEta1_cut8, mT_uT1_lEta2_cut8, mT_uT1_lEta3_cut8, mT_uT1_lEta4_cut8, mT_uT2_lEta1_cut8, mT_uT2_lEta2_cut8, mT_uT2_lEta3_cut8, mT_uT2_lEta4_cut8, mT_uT3_lEta1_cut8, mT_uT3_lEta2_cut8, mT_uT3_lEta3_cut8, mT_uT3_lEta4_cut8, mT_uT4_lEta1_cut8, mT_uT4_lEta2_cut8, mT_uT4_lEta3_cut8, mT_uT4_lEta4_cut8, mT_uT5_lEta1_cut8, mT_uT5_lEta2_cut8, mT_uT5_lEta3_cut8, mT_uT5_lEta4_cut8, mT_lEta1_cut8, mT_lEta2_cut8, mT_lEta3_cut8, mT_lEta4_cut8,]
+  histname_core_part_uT_munu: [uT_lEta1_cut8, uT_lEta2_cut8, uT_lEta3_cut8, uT_lEta4_cut8,]
+  histname_core_part_uT_enu: [uT_lEta1_cut8, uT_lEta2_cut8, uT_lEta3_cut8, uT_lEta4_cut8,]
   
   # Template suffix
   suffix_TemplateUp: dM100_dG000 # +100 MeV template
