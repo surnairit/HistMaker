@@ -155,6 +155,7 @@ summary_HRstat13TeV = []
 
 summary_ElCalibsyst5TeV = []
 summary_ElCalibsyst13TeV = []
+summary_ElCalibsyst = []
 summary_MuCalibsyst = []
 
 summary_ElecSF_reco = []
@@ -610,6 +611,7 @@ if includeCalib==True:
       lcalib_flavor="ElCalibsyst13TeV"
   else:
     lcalib_flavor="MuCalibsyst"
+  
   dir_Calib = prod_path_syst + 'WmassAnalysis_w'+process+'_MC_'+str(cme)+'TeV/'+cfg_SYST[lcalib_flavor]["dirname"] + '/'
   Calib_corr, Calib_sources = ReadSources( index_CH, cfg_SYST[lcalib_flavor]["array_correlation"], cfg_SYST[lcalib_flavor]["array_sources"])
   arr_files_Calib = GetArrFilesSystVars(Calib_sources, dir_Calib, fname_nominal)
@@ -624,6 +626,42 @@ if includeCalib==True:
   arr_hist_Calib_plot=ArrLinkCats(cats_arr_hist_Calib, linkcode) # original histograms for plotting purpose
   arr_hist_Calib_processed=ArrLinkCats(cats_arr_hist_Calib_cut, linkcode) # fully processed histograms for the fit
   arr_hist_Calib_processed_uTinclusive=ArrLinkCats(cats_arr_hist_Calib_cut, linkcode, True) # fully processed histograms for the fit
+
+  ######## ELECTRON CALIB FOR 5 ¡ 13 TeV
+  if index_CH in (1, 2, 5, 6):
+    print("ELEC SYST CALBRATION FOR 5 AND 13 TeV")
+    dir_CalibElec = prod_path_syst + 'WmassAnalysis_w'+process+'_MC_'+str(cme)+'TeV/'+cfg_SYST["ElCalibsyst"]["dirname"] + '/'
+    Calib_corrElec, Calib_sourcesElec = ReadSources( index_CH, cfg_SYST["ElCalibsyst"]["array_correlation"], cfg_SYST["ElCalibsyst"]["array_sources"])
+    arr_files_CalibElec = GetArrFilesSystVars(Calib_sourcesElec, dir_CalibElec, fname_nominal)
+    cats_arr_hist_CalibElec=[]
+    cats_arr_hist_Calib_cutElec=[]
+    for i_cat in range(num_cats):
+      arr_hist_CalibElec = GetArrHistSystVars(arr_files_CalibElec, Calib_sourcesElec, tdir_central, histname_core_part[i_cat])
+      arr_hist_Calib_cutElec=arrResetHistRangeX(arr_hist_CalibElec, min_xRange, max_xRange, 0)
+      cats_arr_hist_CalibElec.append(arr_hist_CalibElec)
+      cats_arr_hist_Calib_cutElec.append(arr_hist_Calib_cutElec)
+    
+    arr_hist_Calib_plotElec=ArrLinkCats(cats_arr_hist_CalibElec, linkcode) # original histograms for plotting purpose
+    arr_hist_Calib_processedElec=ArrLinkCats(cats_arr_hist_Calib_cutElec, linkcode) # fully processed histograms for the fit
+    arr_hist_Calib_processed_uTinclusiveElec=ArrLinkCats(cats_arr_hist_Calib_cutElec, linkcode, True) # fully processed histograms for the fit
+
+    # PDF reweighting
+    if includePDF==True:
+      for ihist in arr_hist_Calib_processedElec:
+        MultiplyPDFratio(hist_PDFreweighting, ihist)
+      for ihist in arr_hist_Calib_processed_uTinclusiveElec:
+        MultiplyPDFratio(hist_PDFreweighting_uTinclusive, ihist)
+
+    if doShapeAna==True:
+      arrDoNormalization(SignalIntegral, arr_hist_Calib_processedElec)
+      arrDoNormalization(SignalIntegral_uTinclusive, arr_hist_Calib_processed_uTinclusiveElec)
+    
+    arrSymmetrization(hist_nominal_processed, arr_hist_Calib_processedElec) # symmetrization of the systematic variations
+    arrSymmetrization(hist_nominal_processed_uTinclusive, arr_hist_Calib_processed_uTinclusiveElec) # symmetrization of the systematic variations
+    
+    #save summary
+    summary_ElCalibsyst=arr_hist_Calib_processedElec
+    summary_ElCalibsyst+=arr_hist_Calib_processed_uTinclusiveElec   
 
   # PDF reweighting
   if includePDF==True:
@@ -888,6 +926,7 @@ write_syst_vars(summary_signal_out, "HRsyst", summary_HRsyst, doLumiMulti, LumiM
 
 write_syst_vars(summary_signal_out, "ElCalibsyst5TeV", summary_ElCalibsyst5TeV, doLumiMulti, LumiMulti)
 write_syst_vars(summary_signal_out, "ElCalibsyst13TeV", summary_ElCalibsyst13TeV, doLumiMulti, LumiMulti)
+write_syst_vars(summary_signal_out, "ElCalibsyst", summary_ElCalibsyst, doLumiMulti, LumiMulti)
 write_syst_vars(summary_signal_out, "MuCalibsyst", summary_MuCalibsyst, doLumiMulti, LumiMulti)
 
 write_syst_vars(summary_signal_out, "ElecSF_reco", summary_ElecSF_reco, doLumiMulti, LumiMulti)

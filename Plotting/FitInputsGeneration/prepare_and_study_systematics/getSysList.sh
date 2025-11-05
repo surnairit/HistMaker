@@ -37,10 +37,10 @@ echo "  EIGEN VECTORS       : $PDF_NEIG"
 output_YAML="mWsyst_signal_${observable}_${PDF_set}_${resummation}.yaml"
 
 # --- skip if YAML already exists ---------------------------------------------------
-if [ -f "$Output/summary/$output_YAML" ]; then
-    echo "File $output_YAML already exists at $Output/summary. Skipping generation."
-    return 0 2>/dev/null || exit 0
-fi
+# if [ -f "$Output/summary/$output_YAML" ]; then
+#     echo "File $output_YAML already exists at $Output/summary. Skipping generation."
+#     return 0 2>/dev/null || exit 0
+# fi
 
 # ==================================================================================================================
 
@@ -147,12 +147,25 @@ done < "$HR_input_file"
 
 Ecal_input_file="$input_path/ecalib_sysnames.txt"
 
+# Ecal5_files=()
+# Ecal13_files=()
+
+# while read -r line; do
+#   Ecal5_files+=("var_$line")
+#   Ecal13_files+=("var_$line")
+# done < "$Ecal_input_file"
+
 Ecal5_files=()
 Ecal13_files=()
+Ecal513_files=()
 
 while read -r line; do
-  Ecal5_files+=("var_$line")
-  Ecal13_files+=("var_$line")
+  if [[ "$line" == *"ZEESTAT"* ]]; then
+    Ecal5_files+=("var_$line")
+    Ecal13_files+=("var_$line")
+  else
+    Ecal513_files+=("var_$line")
+  fi
 done < "$Ecal_input_file"
 
 # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -307,6 +320,31 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   # ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
   # Electron + Muon Calibrations
+
+  echo 
+  echo "# LEPTON CALIBRATION COMMON"
+  echo
+  echo "ElCalibsyst: #4"
+  echo "  dirname: ElCalibVar"
+  echo "  NPtype: exp"
+  echo "  array_correlation: [1,2,5,6]"
+  echo "  array_sources: ["
+
+  line_length=0
+  printf "%s" "$indent"
+  for file in "${Ecal513_files[@]}"; do
+    printf "%s, " "$file"
+    line_length=$((line_length + ${#file} + 2))
+    if (( line_length > 75 )); then
+      echo
+      printf "%s" "$indent"
+      line_length=0
+    fi
+  done
+
+  echo
+  echo "  ]"
+  echo
 
   echo 
   echo "# LEPTON CALIBRATION"
@@ -560,7 +598,8 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   echo "WpT5TeVminus:"
   echo "  dirname: PDFVar"
   echo "  NPtype: theo"
-  echo "  array_correlation: [1,3] "
+  #echo "  array_correlation: [1,3] "
+  echo "  array_correlation: [1,2,3,4,5,6,7,8] "
   echo "  array_sources: ["
 
   line_length=0
@@ -581,7 +620,8 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   echo "WpT5TeVplus:"
   echo "  dirname: PDFVar"
   echo "  NPtype: theo"
-  echo "  array_correlation: [2,4] "
+  #echo "  array_correlation: [2,4] "
+  echo "  array_correlation: [1,2,3,4,5,6,7,8] "
   echo "  array_sources: ["
 
   line_length=0
@@ -602,7 +642,8 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   echo "WpT13TeVminus:"
   echo "  dirname: PDFVar "
   echo "  NPtype: theo"
-  echo "  array_correlation: [5,7] "
+  #echo "  array_correlation: [5,7] "
+  echo "  array_correlation: [1,2,3,4,5,6,7,8] "
   echo "  array_sources: ["
 
   line_length=0
@@ -623,7 +664,8 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   echo "WpT13TeVplus:"
   echo "  dirname: PDFVar"
   echo "  NPtype: theo"
-  echo "  array_correlation: [6,8] "
+  #echo "  array_correlation: [6,8] "
+  echo "  array_correlation: [1,2,3,4,5,6,7,8] "
   echo "  array_sources: ["
 
   line_length=0
