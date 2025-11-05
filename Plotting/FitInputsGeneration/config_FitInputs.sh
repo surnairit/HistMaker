@@ -56,10 +56,10 @@ while [[ $# -gt 0 ]]; do
     --observable)
       observable="$2"
       case $observable in
-        mT|ptl|uT) ;;
+        mT|ptl|uT|ptn) ;;
         *)
           echo "Invalid observable: $observable"
-          echo "Allowed values: mT, ptl, uT"
+          echo "Allowed values: mT, ptl, uT, ptn"
           return 1 2>/dev/null || exit 1
           ;;
       esac
@@ -79,7 +79,7 @@ while [[ $# -gt 0 ]]; do
       ;;
     *)
       echo "Unknown option: $1"
-      echo "Usage: $0 --inputdir <dir> [--outdir <dir>] [--resummation <DYTURBO|SCETLIB>] [--observable <mT|ptl|uT>] [--PDFset <CT18NNLO|CT18ANNLO|MSHT20nnlo|NNPDF31|NNPDF40>] [--processes p1,p2,...]"
+      echo "Usage: $0 --inputdir <dir> [--outdir <dir>] [--resummation <DYTURBO|SCETLIB>] [--observable <mT|ptl|uT|ptn>] [--PDFset <CT18NNLO|CT18ANNLO|MSHT20nnlo|NNPDF31|NNPDF40>] [--processes p1,p2,...]"
       return 1 2>/dev/null || exit 1
       ;;
   esac

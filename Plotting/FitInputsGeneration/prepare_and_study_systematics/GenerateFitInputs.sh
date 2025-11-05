@@ -72,8 +72,8 @@ elif [[ "$observable" == "mT" ]]; then
   fitting_range=(60. 100.)
 elif [[ "$observable" == "uT" ]]; then
   fitting_range=(0. 25.)
-# elif [[ "$observable" == "met" ]]; then     # not ready yet, needs to be implemented in full production chain
-#   fitting_range=(30. 50.)
+ elif [[ "$observable" == "ptn" ]]; then     # not ready yet, needs to be implemented in full production chain
+   fitting_range=(30. 50.)
 else
   echo "ERROR: Unknown observable '$observable'. Use 'ptl', 'mT', 'met' or 'uT'."
   return 1 2>/dev/null || exit 1
