@@ -108,7 +108,7 @@ case $var in
 	done
 
 	# SCETLib
-	for aaa in CT18NNLO_as_0118 CT18ANNLO_as_0118 MSHT20nnlo_as_smallrange NNPDF40_nnlo_as_01180 NNPDF31_nnlo_as_0118; do
+	for aaa in CT18NNLO CT18ANNLO MSHT20nnlo NNPDF40 NNPDF31; do
 	    bbb=`cat $WZDIR/Scripts/SystLists/qcd_nominals_SCETLIB_${aaa}_${sqrts}.txt`
 	    ccc=`find $HISTDIR/histograms/$dir/$chan/$var/*${bbb}.root | grep \/ || echo "Missing"`
 	    echo $bbb $ccc  >  tmp_${aaa}_variations.txt
