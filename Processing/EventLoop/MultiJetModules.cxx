@@ -2532,6 +2532,10 @@ void MJmodules::ObtainMJ_Wmass(
         MJ_ShapeDown->Scale(2.);
         MJ_ShapeDown->Add(mjdelta[var_temp], -1.);
 
+        if (var_temp.rfind("met", 0) == 0) { // rfind("met", 0) checks if it starts with "met"
+            var_temp.replace(0, 3, "ptn");   // replace first 3 chars
+        }
+        
         dir0->cd();
         CleanNegative(MJ_nom);
         if (var_temp != "uT" && var_temp.find("uT_") == std::string::npos) {            
