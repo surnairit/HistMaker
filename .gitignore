@@ -25,4 +25,4 @@ __pycache__/
 *.pyc
 *.sub
 *.tgz
-!Processing/Inputs/Samples_CItests/mw_plot.pdf
+!Processing/Inputs/Samples_CItests/mw_plot.pdfProcessing/build/

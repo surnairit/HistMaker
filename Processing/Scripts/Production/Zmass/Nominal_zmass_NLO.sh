@@ -166,7 +166,7 @@ $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}_NLOtobNLO.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
    -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}"
 '''
-$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}_NLOtobNLO.config \
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}_LOtoNLO.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
    -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}"
 
