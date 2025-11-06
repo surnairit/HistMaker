@@ -73,7 +73,8 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
     // ... pT,y,M reweighting
 
     m_ptymReweight = m_config->getIntParam("PTYM_REWEIGHT", 0);
-    correctionFile = m_calibPath + m_calibTag + m_config->getStringParam("PTYM_CORRFILE", "");
+    correctionFile = m_calibPath + m_calibTag +
+                     m_config->getStringParam("PTYM_CORRFILE", "");
     source = m_config->getStringParam("PTYM_SOURCE", "");
     target = m_config->getStringParam("PTYM_TARGET", "");
     PtYMReweightingTool::RwtMode rwtmode =
@@ -87,22 +88,26 @@ EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
         m_ptymReweightingTool->setUseAbsY(useabsy);
         m_ptymReweight_useReco = m_config->getIntParam("PTYM_USERECO", 0);
     }
-     
 
-// NEW: PTYM2 reweighter initialization
-      m_ptymReweight2 = m_config->getIntParam("PTYM2_REWEIGHT", 0);
-      correctionFile = m_calibPath + m_calibTag + m_config->getStringParam("PTYM2_CORRFILE", "");
-      source = m_config->getStringParam("PTYM2_SOURCE", "");
-      target = m_config->getStringParam("PTYM2_TARGET", "");
-      PtYMReweightingTool::RwtMode rwtmode2 = PtYMReweightingTool::toEnum(m_config->getStringParam("PTYM2_RWTMODE"));
-    
-   if (m_ptymReweight2 && m_isMC) {
-    cout << "EventSelector : Initializing SECOND (pT,y,m) reweighting (PTYM2)" << endl;  
-    m_ptymReweightingTool2 = new PtYMReweightingTool(source, target, correctionFile, rwtmode2);
-    bool useabsy = m_config->getIntParam("PTYM2_USEABSY", 0);
-    m_ptymReweightingTool2->setUseAbsY(useabsy);
-    m_ptymReweight_useReco2 = m_config->getIntParam("PTYM2_USERECO", 0);
-}
+    // NEW: PTYM2 reweighter initialization
+    m_ptymReweight2 = m_config->getIntParam("PTYM2_REWEIGHT", 0);
+    correctionFile = m_calibPath + m_calibTag +
+                     m_config->getStringParam("PTYM2_CORRFILE", "");
+    source = m_config->getStringParam("PTYM2_SOURCE", "");
+    target = m_config->getStringParam("PTYM2_TARGET", "");
+    PtYMReweightingTool::RwtMode rwtmode2 =
+        PtYMReweightingTool::toEnum(m_config->getStringParam("PTYM2_RWTMODE"));
+
+    if (m_ptymReweight2 && m_isMC) {
+        cout << "EventSelector : Initializing SECOND (pT,y,m) reweighting "
+                "(PTYM2)"
+             << endl;
+        m_ptymReweightingTool2 =
+            new PtYMReweightingTool(source, target, correctionFile, rwtmode2);
+        bool useabsy = m_config->getIntParam("PTYM2_USEABSY", 0);
+        m_ptymReweightingTool2->setUseAbsY(useabsy);
+        m_ptymReweight_useReco2 = m_config->getIntParam("PTYM2_USERECO", 0);
+    }
 
     // ... Ai reweighting
 
@@ -272,12 +277,12 @@ bool EventSelector::fillAll() {
                     new genericweight(m_genWeightFile, m_genWeightHist);
 
             if (m_proctype.find("Wminus") != std::string::npos) {
-  		    m_isMCWm = true;
-                    if (m_ptymReweightingTool)
-   			     m_ptymReweightingTool->initialize("W-", m_sqrts);
-    
-		    if (m_ptymReweightingTool2)  // second reweighter
-		        m_ptymReweightingTool2->initialize("W-", m_sqrts); 
+                m_isMCWm = true;
+                if (m_ptymReweightingTool)
+                    m_ptymReweightingTool->initialize("W-", m_sqrts);
+
+                if (m_ptymReweightingTool2)  // second reweighter
+                    m_ptymReweightingTool2->initialize("W-", m_sqrts);
 
                 if (m_userRecoilCalib_onnx) {
                     m_OnnxWrapperTool_setue = new ONNXWrapper(
@@ -311,18 +316,18 @@ bool EventSelector::fillAll() {
                 m_lst = new LineShapeTool(constants::Mw(), constants::Gw(),
                                           false, print_debug);
 
-            } 
+            }
 
-           else if (m_proctype.find("Wplus") != std::string::npos) {
-  		  m_isMCWp = true;
+            else if (m_proctype.find("Wplus") != std::string::npos) {
+                m_isMCWp = true;
 
-                 if (m_ptymReweightingTool)
-		        m_ptymReweightingTool->initialize("W+", m_sqrts);
-    
-	        if (m_ptymReweightingTool2)  //  second reweighter
-       			 m_ptymReweightingTool2->initialize("W+", m_sqrts);
+                if (m_ptymReweightingTool)
+                    m_ptymReweightingTool->initialize("W+", m_sqrts);
 
-              if (m_userRecoilCalib_onnx) {
+                if (m_ptymReweightingTool2)  //  second reweighter
+                    m_ptymReweightingTool2->initialize("W+", m_sqrts);
+
+                if (m_userRecoilCalib_onnx) {
                     m_OnnxWrapperTool_setue = new ONNXWrapper(
                         m_calibPath + m_calibTag +
                         "/recoil/onnx/cvx_potential_gradient_a.onnx");
@@ -356,14 +361,13 @@ bool EventSelector::fillAll() {
 
                 // } else if (m_proctype == "Zee" || m_proctype == "Zmumu" ||
                 //            m_proctype == "Ztautau") {
-            } 
-             else if (m_proctype == "Zee" || m_proctype == "Zmumu") {
-    		m_isMCZ = true;
-	        if (m_ptymReweightingTool)
-   		     m_ptymReweightingTool->initialize("Z", m_sqrts);
-    
- 	        if (m_ptymReweightingTool2)  // second reweighter
-   		     m_ptymReweightingTool2->initialize("Z", m_sqrts);	
+            } else if (m_proctype == "Zee" || m_proctype == "Zmumu") {
+                m_isMCZ = true;
+                if (m_ptymReweightingTool)
+                    m_ptymReweightingTool->initialize("Z", m_sqrts);
+
+                if (m_ptymReweightingTool2)  // second reweighter
+                    m_ptymReweightingTool2->initialize("Z", m_sqrts);
 
                 if (m_userRecoilCalib_onnx) {
                     m_OnnxWrapperTool_setue = new ONNXWrapper(
@@ -1068,43 +1072,41 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     double weight_truth = 1.;
 
     if ((m_isMCZ || m_isMCWp || m_isMCWm) && m_treeOut->truthFilled) {
-    
-    if (m_ptymReweightingTool && m_ptymReweight) {
-        if (m_ptymReweight_useReco) {
-            if (m_isMCZ)
-                weight_truth *= m_ptymReweightingTool->GetWeight(
-                    m_treeOut->recoZ_tlv.M(), m_treeOut->recoZ_tlv.Pt(),
-                    m_treeOut->recoZ_tlv.Rapidity());
-            else
-                weight_truth *= m_ptymReweightingTool->GetWeight(
-                    m_treeOut->recoW_tlv.M(), m_treeOut->recoW_tlv.Pt(),
-                    m_treeOut->recoW_tlv.Rapidity());
-        } else {
-            weight_truth *= m_ptymReweightingTool->GetWeight(
-                m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
-                m_treeOut->genBoson_tlv.Rapidity());
-        }
-    }
-    
- 
-    if (m_ptymReweightingTool2 && m_ptymReweight2) {
-        if (m_ptymReweight_useReco2) {
-            if (m_isMCZ)
-                weight_truth *= m_ptymReweightingTool2->GetWeight(
-                    m_treeOut->recoZ_tlv.M(), m_treeOut->recoZ_tlv.Pt(),
-                    m_treeOut->recoZ_tlv.Rapidity());
-            else
-                weight_truth *= m_ptymReweightingTool2->GetWeight(
-                    m_treeOut->recoW_tlv.M(), m_treeOut->recoW_tlv.Pt(),
-                    m_treeOut->recoW_tlv.Rapidity());
-        } else {
-            weight_truth *= m_ptymReweightingTool2->GetWeight(
-                m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
-                m_treeOut->genBoson_tlv.Rapidity());
-        }
-    }
 
-  
+        if (m_ptymReweightingTool && m_ptymReweight) {
+            if (m_ptymReweight_useReco) {
+                if (m_isMCZ)
+                    weight_truth *= m_ptymReweightingTool->GetWeight(
+                        m_treeOut->recoZ_tlv.M(), m_treeOut->recoZ_tlv.Pt(),
+                        m_treeOut->recoZ_tlv.Rapidity());
+                else
+                    weight_truth *= m_ptymReweightingTool->GetWeight(
+                        m_treeOut->recoW_tlv.M(), m_treeOut->recoW_tlv.Pt(),
+                        m_treeOut->recoW_tlv.Rapidity());
+            } else {
+                weight_truth *= m_ptymReweightingTool->GetWeight(
+                    m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
+                    m_treeOut->genBoson_tlv.Rapidity());
+            }
+        }
+
+        if (m_ptymReweightingTool2 && m_ptymReweight2) {
+            if (m_ptymReweight_useReco2) {
+                if (m_isMCZ)
+                    weight_truth *= m_ptymReweightingTool2->GetWeight(
+                        m_treeOut->recoZ_tlv.M(), m_treeOut->recoZ_tlv.Pt(),
+                        m_treeOut->recoZ_tlv.Rapidity());
+                else
+                    weight_truth *= m_ptymReweightingTool2->GetWeight(
+                        m_treeOut->recoW_tlv.M(), m_treeOut->recoW_tlv.Pt(),
+                        m_treeOut->recoW_tlv.Rapidity());
+            } else {
+                weight_truth *= m_ptymReweightingTool2->GetWeight(
+                    m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
+                    m_treeOut->genBoson_tlv.Rapidity());
+            }
+        }
+
         if (m_aiReweightingTool) {
 
             TString aiListZ = m_config->getStringParam("AI_REWLIST_Z", "");
