@@ -7,3 +7,6 @@
 [submodule "Plotting_Z"]
 	path = Plotting_Z
 	url = ssh://git@gitlab.cern.ch:7999/atlas-zmass/plotting_z.git
+[submodule "Plotting/atlasrootstyle"]
+	path = Plotting/atlasrootstyle
+	url = ssh://git@gitlab.cern.ch:7999/atlas-publications-committee/atlasrootstyle.git

@@ -98,17 +98,17 @@ reconf_opt() {
       if [[ $yy == 17 ]]; then
          yy2=18
       fi
-      res=${res}"MUONCALIB_MOMCORR:  muons/MCP_Jpsi/rec_mcp_20${yy2}.root"
+      res=${res}"MUONCALIB_MOMCORR:  muons/MCP_Jpsi/rec_mcp_20${yy2}.root; "
 
       # syst
-      res=${res}"; MUONCALIB_SYST_SUFFIX: $(syst_suff $isyst)"
+      res=${res}"MUONCALIB_SYST_SUFFIX: $(syst_suff $isyst)"
 
       echo $res
    else
       res="MUONCALIB_SAGCORR: muons/Sagitta_Pseudomass_Run2_r22/etasag_L2_20${yy}.root; "
       res="${res}MUONCALIB_SAGCORR_STYLE : PseudoMass; "
       res="${res}MUONCALIB_SAGCORR_HISTONAME_SAG: SAGBIAS; "
-      res="${res}MUONCALIB_SAGCORR_HISTONAME_UNC: SAGBIAS "
+      res="${res}MUONCALIB_SAGCORR_HISTONAME_UNC: SAGBIAS; "
       res="${res}MUONCALIB_MOMCORR: muons/SimFitScaleReso_Run2_r22_2025-09-18/Calib_data${yy}_L3_Phi_Data_merged.root; "
 
       # syst

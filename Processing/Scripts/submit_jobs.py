@@ -1,11 +1,15 @@
 #!/bin/env python3
 
-import argparse, os, subprocess
+import argparse, os, subprocess, secrets
 
 date = subprocess.check_output(['date', r'+%Y%m%d']).decode('utf-8').strip()
 user = subprocess.check_output('whoami').decode('utf-8').strip()
 output_default = os.getenv('HISTDIR') + '/histograms/v' + date + '_' + user
 defaulttime = '0-08:00'
+# current date and time
+thedate = subprocess.run(["date", "+%Y%m%d_%H%M%S"], stdout=subprocess.PIPE).stdout.decode('utf-8')[:-1]
+# unique string
+thestring = secrets.token_hex(5)
 
 # the default system depends on where we are
 batch_default = "HTCondor"
@@ -32,11 +36,18 @@ args_genconfig.add_argument("-t", "--vartag", type=str, default="Nominal", help=
 args_genconfig.add_argument("-o", "--output", type=str, default=output_default, help="place where to write files")
 args_genconfig.add_argument("-v", "--versiontag", type=str, default="", help="Version tag")
 args_genconfig.add_argument("-n", "--nEvtPerJob", type=int, default=2500000, help="Number of events processed per job")
+args_genconfig.add_argument("-l", "--eventfraction", type=float, default=1.0, help="Fraction of total events to be processed")
 args_genconfig.add_argument("-f", "--outsuff", type=str, default="", help="Suffix to be added to output files")
 args_genconfig.add_argument("-m", "--hmopts", type=str, default="", help="Additional arguments for HistMaker")
-args_genconfig.add_argument("-c", type=str, help="Ignored (compatbility with the \"command list\" from the old genConfig.sh script)")
+args_genconfig.add_argument("-c",
+                            "--commandfile",
+                            "--jobdb",
+                            dest="jobdb",
+                            type=str,
+                            help="CSV used for job management",
+                            default="job_db_" + thedate + "_" + thestring + ".csv")
 args_launchconfig = parser.add_argument_group("Job submission", "Arguments related to job submission")
-args_launchconfig.add_argument("-q", "--queue", type=str, default="longlunch", help="HTCondor queue")
+args_launchconfig.add_argument("-q", "--queue", type=str, default="testmatch", help="HTCondor queue")
 args_launchconfig.add_argument("--flavour", type=str, default="", help='job flavour (if "huge", request 10 GB memory)')
 args_launchconfig.add_argument("--jobtime", type=str, default=defaulttime, help="Requested job time")
 args_launchconfig.add_argument("--memory", type=str, default="4GB", help="Requested memory")
@@ -50,11 +61,10 @@ args_launchconfig.add_argument(
     default="latest",
     help="Re-use existing archive and all submission scripts therein. Special cases: \"latest\" to re-use the latest archive.")
 args_launchconfig.add_argument("--script", type=str, default="", help="Use this script instead of trying to create a new one")
-args_launchconfig.add_argument("--force", default=False, action='store_true', help="Submit jobs even in the case of inconsistent git info.")
 args = parser.parse_args()
 print(args)
 
-import sys
+import sys, re
 
 
 def tmpdirname():
@@ -63,6 +73,39 @@ def tmpdirname():
         tmpdir = '/tmp'
     tmpdir += '/tmp_' + thedate
     return tmpdir
+
+
+def submit_job(cmd, batch_system):
+    # Run the sbatch command
+    cmdargs = cmd.split(' ')
+    result = subprocess.run(cmdargs, capture_output=True, text=True)
+
+    # Check if the command was successful
+    if result.returncode != 0:
+        print("Error submitting job:", result.stderr)
+        return None
+
+    # Extract the job ID from the output
+    output = result.stdout.strip()
+    if batch_system == 'SLURM':
+        match = re.search(r'Submitted batch job (\d+)', output)
+        if match:
+            job_id = match.group(1)
+            return job_id
+        else:
+            print("Job ID not found in output:", output)
+            return None
+    elif batch_system == 'HTCondor':
+        match = re.search(r'submitted to cluster (\d+).', output)
+        if match:
+            job_id = match.group(1)
+            return job_id
+        else:
+            print("Job ID not found in output:", output)
+            return None
+    else:
+        print("ERROR unknown batch system: " + batch_system)
+        return None
 
 
 WZDIR = os.getenv('WZDIR')
@@ -90,16 +133,22 @@ OUTDIR = out + '/' + anadir + '/' + args.vartag
 print("Output directory: " + OUTDIR)
 os.makedirs(OUTDIR, exist_ok=True)
 
+# commands file
+jobdbfile_exists = os.path.isfile(args.jobdb)
+jobdbfile = open(args.jobdb, 'a')
+if not jobdbfile_exists:  # write CSV header
+    jobdbfile.write('jobID,Njobs,outfile,script,archive,submit_args,status\n')
+
 ###################################
 ## S U B M I S S I O N   F I L E ##
 ###################################
 
 NJOBS = 0
 
-# current date and time
-thedate = subprocess.run(["date", "+%Y%m%d_%H%M%S"], stdout=subprocess.PIPE).stdout.decode('utf-8')[:-1]
 # build submission script name from there
-scriptname = "submission_script_" + thedate + ".sh"
+scriptdir = os.getcwd() + "/scripts"
+os.makedirs(scriptdir, exist_ok=True)
+scriptname = scriptdir + "/submission_script_" + args.vartag + "_" + thedate + "_" + thestring + ".sh"
 newscript = True
 if len(args.script) > 0:
     scriptname = args.script
@@ -116,9 +165,9 @@ elif args.archive == "latest":  # look for the latest archive in the output dire
     ps = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     tarfilename = ps.communicate()[0].decode('utf-8').strip()
 
+allcmd = []
 if newscript:
     # list files
-    allcmd = []
     for f in args.samples:
         lines = []
         with open(f) as file:
@@ -129,7 +178,7 @@ if newscript:
             output = input.split('/')[-1].replace('.txt', '')
 
             # slice jobs
-            nevt = int(line[1])
+            nevt = int(int(line[1]) * args.eventfraction)
             first = 0
             idx = 0
             while first < nevt:
@@ -159,21 +208,53 @@ if newscript:
 uname -a
 date
 
+# Make sure TMPDIR is sane
+# Check for TMPDIR first
+if [ -n "$TMPDIR" ]; then
+    echo "Using TMPDIR: $TMPDIR"
+elif [ -n "$_CONDOR_SCRATCH_DIR" ]; then
+    TMPDIR="$_CONDOR_SCRATCH_DIR"
+    echo "Using _CONDOR_SCRATCH_DIR: $TMPDIR"
+elif [ -n "$TMP" ]; then
+    TMPDIR="$TMP"
+    echo "Using TMP: $TMP"
+else
+    TMPDIR="/tmp"
+    echo "Falling back to /tmp"
+fi
+
+# Now TMPDIR is set according to the specified preferences
+echo "TMPDIR is set to: $TMPDIR"
+
 # go to tmp directory
 echo "PWD="$PWD
-echo "TMPDIR="$TMPDIR
 cd $TMPDIR
+echo "PWD="$PWD
+
+# Check the number of arguments
+if [ "$#" -eq 1 ]; then
+    # this is the case of SLURM (e.g. Lyon)
+    echo "One argument was passed: $1"
+    archive=$1
+    job_index=$SLURM_ARRAY_TASK_ID
+    echo "This is job $job_index (from $SLURM_ARRAY_TASK_MIN .. $SLURM_ARRAY_TASK_MAX)"
+elif [ "$#" -eq 2 ]; then
+    # this is the case of HTCondor (e.g. CERN)
+    echo "Two arguments were passed: $1 and $2"
+    archive=$2
+    job_index=$1
+else
+    echo "The script requires one or two arguments..."
+    return
+fi
 
 # extract archive
-tar -xf $2
+tar -xf $archive
 
 # prepare working directory
 ln -s $PWD Processing
 
 source setup.sh
-
-rundir=$PWD
-cd $rundir
 
 # X509 stuff
 export X509_USER_PROXY=%s
@@ -183,7 +264,6 @@ echo "pwd: " $PWD
 echo "ls pwd:"
 ls $PWD
 """ % (os.getcwd(), " ".join(sys.argv), NJOBS, os.getenv("X509_USER_PROXY"))
-
     # remove confpath from user additional arguments
     userargs = args.hmopts
     if "--confpath" in userargs:
@@ -227,6 +307,15 @@ echo "DONE!"
 echo "pwd: " $PWD
 echo "ls pwd:"
 ls $PWD
+
+echo "TMPDIR: " $TMPDIR
+cd $TMPDIR
+if [ $PWD == $TMPDIR ]; then
+    echo "Cleaning up TMPDIR now..."
+    echo "pwd (should be $TMPDIR): " $PWD
+    rm -rf *
+    echo "Done!"
+fi
    """ % (cmd, cpcmd)
     thescript_bottom += "\nexit 0"
 
@@ -237,7 +326,7 @@ ls $PWD
             cmd = ""
             for v, x in d.items():
                 cmd = cmd + v + "=" + str(x) + "; "
-            f.write("if [ $1 -eq %d ]; then %s fi\n" % (i, cmd))
+            f.write("if [ $job_index -eq %d ]; then %s fi\n" % (i, cmd))
         f.write(thescript_bottom)
 
 # create archive
@@ -258,7 +347,6 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     mainconfig = args.analysis
     if not mainconfig[0] == "/":
         mainconfig = configpath + "/" + mainconfig
-
     os.system("cp -r " + hmpath + "/setup.sh " + WZDIR + "/bin/HistMaker " + WZDIR + "/bin/libHistMaker_rdict.pcm " + hmpath +
               "/CalibCorr " + tmpdir)
     os.system("cp -r " + configpath + " " + tmpdir + "/Config")
@@ -278,6 +366,9 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
 
     print("Created " + tarfilename)
 
+    # clean up after ourself...
+    os.removedirs(tmpdir)
+
 ###########################
 ## S U B M I T   J O B S ##
 ###########################
@@ -286,7 +377,9 @@ if not tarfilename[0] == '/':
     tarfilename = cwd + '/' + tarfilename
 
 # copy script to output for reference
-os.system("cp " + scriptname + " " + out)
+scriptdir_out = out + "/scripts"
+os.makedirs(scriptdir_out, exist_ok=True)
+os.system("cp " + scriptname + " " + scriptdir_out)
 
 # git info
 git_branch = subprocess.check_output(['git', '-C', WZDIR, 'rev-parse', '--abbrev-ref', 'HEAD']).decode('utf-8').strip()
@@ -307,11 +400,8 @@ if os.path.exists(out + '/git_info.txt'):
         print("\nInfo found in " + out + '/git_info.txt:')
         for l in lines:
             print(l)
-        if not args.force:
-            print("\nAborting.")
-            sys.exit(1)
-        else:
-            print("You provided \"--force\", so we will proceed, at your own risks.")
+        print("\nAborting.")
+        sys.exit(1)
 else:
     # write git info
     with open(out + '/git_info.txt', 'w') as f:
@@ -323,6 +413,7 @@ else:
 if args.batch == "HTCondor":
     # the submission file
     jobdict = {
+        "JobBatchName": args.versiontag + "_" + mainconfig_nopath,
         "executable": scriptname,
         "arguments": "$(ProcId) %s" % tarfilename,
         "output": "condor/$(ClusterId).$(ProcId).out",
@@ -333,13 +424,14 @@ if args.batch == "HTCondor":
     }
     if args.maxretries > 0:
         jobdict["max_retries"] = args.maxretries
+        jobdict["num_retries"] = args.maxretries
     # if request manual transfer, forbid HTCondor from transmitting anything
 
     # check how many jobs should be submitted
     NJOBS = int(subprocess.check_output(["grep", "NJOBS", scriptname]).decode('utf-8').strip().split("=")[-1])
 
     # write submission file
-    condorsubfile = 'condorConfig.sub'
+    condorsubfile = os.getcwd() + "/condorConfig_" + args.vartag + "_" + thedate + "_" + thestring + ".sub"
     with open(condorsubfile, 'w') as f:
         for key, val in jobdict.items():
             f.write(key + ' = ' + str(val) + '\n')
@@ -347,13 +439,19 @@ if args.batch == "HTCondor":
         f.write('queue ' + str(NJOBS) + '\n')
 
     # submit
+    job_id = ""
     if not args.dryrun:
         print("Going to submit the jobs...")
-        subprocess.run(['condor_submit', condorsubfile])
+        # subprocess.run(['condor_submit', condorsubfile])
+        submit_cmd = 'condor_submit ' + condorsubfile
+        job_id = submit_job(submit_cmd, args.batch)
         print("Submitted " + str(NJOBS) + " jobs.")
     else:
         print("If this was not a dry run, we would have submitted %d jobs with the following options:" % NJOBS)
         print(jobdict)
+    for i in range(NJOBS):
+        OUTFILE = allcmd[i]["OUTFILE"]
+        jobdbfile.write(f"{job_id}.{i},{NJOBS},{OUTDIR}/{OUTFILE},{scriptname},{tarfilename},{condorsubfile},?\n")
 
 else:  # LYON
     jobtime = defaulttime
@@ -376,17 +474,33 @@ else:  # LYON
 
     if args.flavour == "huge":
         args.memory = "10G"
-    joboptions = "-c " + str(args.nCPU) + " --mem=" + args.memory + " -t " + jobtime
-
-    cmd = "sbatch " + joboptions + " " + scriptname
 
     # check how many jobs should be submitted
     NJOBS = int(subprocess.check_output(["grep", "NJOBS", scriptname]).decode('utf-8').strip().split("=")[-1])
 
+    joboptions = "-c " + str(args.nCPU) + " --mem=" + args.memory + " -t " + jobtime + " --array=0-" + str(NJOBS)
+    # put output into dedicated directory
+    logdir = os.getcwd() + "/slurm"
+    os.makedirs(logdir, exist_ok=True)
+    joboptions += " --output=" + logdir + "/slurm-%A_%a.out"
+
+    cmd = "sbatch " + joboptions + " " + scriptname
+
+    print(defaulttime, jobtime, args.queue)
+
+    job_id = ""
     if not args.dryrun:
         print("Going to submit the jobs...")
-        for i in range(NJOBS):
-            os.system(cmd + " " + str(i) + " " + tarfilename)
+        submit_cmd = cmd + " " + tarfilename
+        job_id = submit_job(submit_cmd, args.batch)
+        print("Submitted " + str(NJOBS) + " jobs.")
     else:
         print("If this was not a dry run, we would have submitted %d jobs with the following command:" % NJOBS)
-        print(cmd + " $i " + tarfilename)
+        print(cmd + tarfilename)
+    for i in range(NJOBS):
+        OUTFILE = allcmd[i]["OUTFILE"]
+        jobdbfile.write(f"{job_id}.{i},{NJOBS},{OUTDIR}/{OUTFILE},{scriptname},{tarfilename},{joboptions},?\n")
+
+if jobdbfile is not None:
+    jobdbfile.close()
+    print("Wrote job database to " + jobdbfile.name)
