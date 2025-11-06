@@ -70,7 +70,7 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
 
     // ... pT,y,M reweighting
 
-/*    m_ptymReweight = m_config->getIntParam("PTYM_REWEIGHT", 0);
+    m_ptymReweight = m_config->getIntParam("PTYM_REWEIGHT", 0);
     correctionFile = m_calibPath + m_calibTag +
                      m_config->getStringParam("PTYM_CORRFILE", "");
     source = m_config->getStringParam("PTYM_SOURCE", "");
@@ -87,24 +87,26 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
         bool useabsy = m_config->getIntParam("PTYM_USEABSY", 1);
         m_ptymReweightingTool->setUseAbsY(useabsy);
     }
-*/
 
-    // In TruthSelector constructor - read TRUTH-specific parameters
-    m_truth_ptymReweight = m_config->getIntParam("TRUTH_PTYM_REWEIGHT", 0);
-    correctionFile = m_calibPath + m_calibTag + 
-                 m_config->getStringParam("TRUTH_PTYM_CORRFILE", "");
-     source = m_config->getStringParam("TRUTH_PTYM_SOURCE", "");
-    target = m_config->getStringParam("TRUTH_PTYM_TARGET", "");
-    PtYMReweightingTool::RwtMode rwtmode = 
-    PtYMReweightingTool::toEnum(m_config->getStringParam("TRUTH_PTYM_RWTMODE"));
+    m_ptymReweight2 = m_config->getIntParam("PTYM2_REWEIGHT", 0);
+    correctionFile = m_calibPath + m_calibTag +
+                     m_config->getStringParam("PTYM2_CORRFILE", "");
+    source = m_config->getStringParam("PTYM2_SOURCE", "");
+    target = m_config->getStringParam("PTYM2_TARGET", "");
+    PtYMReweightingTool::RwtMode rwtmode2 =
+        PtYMReweightingTool::toEnum(m_config->getStringParam("PTYM2_RWTMODE"));
+    if (m_ptymReweight2 && m_isMC) {
+        cout
+            << endl
+            << "TruthSelector::TruthSelector: Initializing (pT,y,m) Second reweighting"
+            << endl;
+        m_ptymReweightingTool2 =
+            new PtYMReweightingTool(source, target, correctionFile, rwtmode2);
+        bool useabsy = m_config->getIntParam("PTYM2_USEABSY", 1);
+        m_ptymReweightingTool2->setUseAbsY(useabsy);
+    }
+ 
 
-if (m_truth_ptymReweight && m_isMC) {
-    cout << "TruthSelector: Initializing TRUTH-specific (pT,y,m) reweighting" << endl;
-    m_truth_ptymReweightingTool = 
-        new PtYMReweightingTool(source, target, correctionFile, rwtmode);
-    bool useabsy = m_config->getIntParam("TRUTH_PTYM_USEABSY", 1);
-    m_truth_ptymReweightingTool->setUseAbsY(useabsy);
-}
     // ... Ai reweighting
 
     m_aiReweight = m_config->getIntParam("AI_REWEIGHT", 0);
@@ -144,39 +146,45 @@ bool TruthSelector::fillAll() {
     // initialize pT Y reweighting
 
     if (m_firstevt) {
-        if (m_isMC) {
-            m_proctype =
-                m_mcpar->getProcessTypeByMCID(m_treeIn->mcChannelNumber);
-            if (m_proctype == "NotFound")
-                m_proctype = m_config->getStringParam("PTYM_PROCTYPE", "");
-      
-            if (m_proctype.find("Wminus") != std::string::npos) {
-    m_isMCWm = true;
-    if (m_truth_ptymReweightingTool)  
-        m_truth_ptymReweightingTool->initialize("W-", m_sqrts); 
-                m_lst =
-                    new LineShapeTool(m_massNominal / 1000.,
+    if (m_isMC) {
+        m_proctype =
+            m_mcpar->getProcessTypeByMCID(m_treeIn->mcChannelNumber);
+        if (m_proctype == "NotFound")
+            m_proctype = m_config->getStringParam("PTYM_PROCTYPE", "");
+
+        if (m_proctype.find("Wminus") != std::string::npos) {
+            m_isMCWm = true;
+            if (m_ptymReweightingTool)
+                m_ptymReweightingTool->initialize("W-", m_sqrts);
+            if (m_ptymReweightingTool2)  
+                m_ptymReweightingTool2->initialize("W-", m_sqrts);  
+            m_lst =
+                new LineShapeTool(m_massNominal / 1000.,
+                                  m_widthNominal / 1000., false, m_DEBUG);
+
+        } else if (m_proctype.find("Wplus") != std::string::npos) {
+            m_isMCWp = true;  
+            if (m_ptymReweightingTool)
+                m_ptymReweightingTool->initialize("W+", m_sqrts);
+            if (m_ptymReweightingTool2)  
+                m_ptymReweightingTool2->initialize("W+", m_sqrts);  
+            m_lst = new LineShapeTool(m_massNominal / 1000.,
                                       m_widthNominal / 1000., false, m_DEBUG);
-           
-
-     	    } else if (m_proctype.find("Wplus") != std::string::npos) {
-                m_isMCWm = true;
-                if (m_truth_ptymReweightingTool)  // ← CHANGED
-                    m_truth_ptymReweightingTool->initialize("W+", m_sqrts);  // ← CHANGED
-                m_lst = new LineShapeTool(m_massNominal / 1000.,
-                                          m_widthNominal / 1000., false, m_DEBUG);
-            } else if (m_proctype == "Zee" || m_proctype == "Zmumu") {
-                m_isMCZ = true;
-                if (m_truth_ptymReweightingTool)  // ← CHANGED
-                    m_truth_ptymReweightingTool->initialize("Z", m_sqrts);  // ← CHANGED
-                m_lst = new LineShapeTool(constants::Mz(), constants::Gz(),
-                                          true, m_DEBUG);
-            }
-
+        } else if (m_proctype == "Zee" || m_proctype == "Zmumu") {
+            m_isMCZ = true;
+            if (m_ptymReweightingTool)
+                m_ptymReweightingTool->initialize("Z", m_sqrts);
+            if (m_ptymReweightingTool2)  
+                m_ptymReweightingTool2->initialize("Z", m_sqrts);  
+            m_lst = new LineShapeTool(constants::Mz(), constants::Gz(),
+                                      true, m_DEBUG);
         }
 
-        m_firstevt = false;
     }
+
+    m_firstevt = false;
+}
+
 
     // charged leptons
 
@@ -513,20 +521,23 @@ double TruthSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     // further truth weights (pT, y, Ai)
     double weight_truth = 1.;
 
-    // PtY weight
-    /*if ((m_isMCZ || m_isMCWp || m_isMCWm) && m_ptymReweightingTool &&
-        m_treeOut->truthFilled) {
-        weight_truth = m_ptymReweightingTool->GetWeight(
+    // PtY weight 
+    if ((m_isMCZ || m_isMCWp || m_isMCWm) && m_treeOut->truthFilled) {
+    // first PTYM reweighter
+      if (m_ptymReweightingTool && m_ptymReweight) {
+         weight_truth *= m_ptymReweightingTool->GetWeight(
             m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
             m_treeOut->genBoson_tlv.Rapidity());
-    }*/
-
-    if ((m_isMCZ || m_isMCWp || m_isMCWm) && m_truth_ptymReweightingTool &&
-    m_treeOut->truthFilled) {
-    weight_truth = m_truth_ptymReweightingTool->GetWeight(
-        m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
-        m_treeOut->genBoson_tlv.Rapidity());
+    }
+    
+   // second PTYM reweighter 
+    if (m_ptymReweightingTool2 && m_ptymReweight2) {
+        weight_truth *= m_ptymReweightingTool2->GetWeight(
+            m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
+            m_treeOut->genBoson_tlv.Rapidity());
+    }
 }
+
 
     // Ai weight
     if (m_aiReweightingTool && m_treeOut->truthFilled) {

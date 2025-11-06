@@ -81,13 +81,24 @@ class EventSelector : public Selector {
     double m_massOffset = 0., m_widthOffset = 0.;
     LineShapeTool* m_lst = 0;
 
-    bool m_ptymReweight;
+  /*  bool m_ptymReweight;
     PtYMReweightingTool* m_ptymReweightingTool = 0;
     bool m_ptymReweight_useReco;
 
     bool m_event_ptymReweight;
     PtYMReweightingTool* m_event_ptymReweightingTool = 0;  // Event-specific
     bool m_event_ptymReweight_useReco;
+   */
+     
+    // what was asked :
+    bool m_ptymReweight;
+    PtYMReweightingTool* m_ptymReweightingTool = 0;
+    bool m_ptymReweight_useReco;
+   
+    bool m_ptymReweight2;
+    PtYMReweightingTool* m_ptymReweightingTool2 = 0;
+    bool m_ptymReweight_useReco2;
+  
 
 
     bool m_aiReweight;
