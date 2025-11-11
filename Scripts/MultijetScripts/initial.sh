@@ -58,19 +58,19 @@ len_ch=${#array_ch[@]}
 len_dir=${#array_dir[@]}
 
 dir="Merge"
-subdir=$inipath/$dir
+subdir=./$dir
 mkdir -p $subdir
 sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s#SAMPLEPATH#$samplepath#; " $inipath/Temp/merge_fitInput.sh > $subdir/merge.sh
 chmod a+x $subdir/merge.sh
 
 dir="MJfit"
-subdir=$inipath/$dir
+subdir=./$dir
 mkdir -p $subdir
 sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s/ARRAYPTW/(${array_ptW[*]})/; s/ARRAYVARE/(${array_var_e[*]})/; s/ARRAYVARMU/(${array_var_mu[*]})/; s/CUTTIGHT/($cut_tight)/; s/CUTLOOSE/($cut_loose)/; " $inipath/Temp/fitMJ.sh > $subdir/fitMJ.sh
 chmod a+x $subdir/fitMJ.sh
 
 dir="MJplot"
-subdir=$inipath/$dir
+subdir=./$dir
 mkdir -p $subdir
 sed -e "s/ARRAYCH/(${array_ch[*]})/; s/ARRAYSQRT/(${array_sqrt[*]})/; s/ARRAYVARE/(${array_var_e[*]})/; s/ARRAYVARMU/(${array_var_mu[*]})/; s/ARRAYPTW/(${array_ptW[*]})/; s/CUTTIGHT/($cut_tight)/;" $inipath/Temp/plotMJ.sh > $subdir/plotMJ.sh
 chmod a+x $subdir/plotMJ.sh

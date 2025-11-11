@@ -5,6 +5,37 @@
 #include "AnalysisHelpers.h"
 #include "FitResult.h"
 
+// Helper for Scetlib
+void fill_coll_Scetlib(ifstream &filein, vector<string> &varstnp, vector<string> &varsnonpert, vector<string> &varsalphas) {
+  string dummy, file;
+  while (filein >> dummy >> file) {
+      if (dummy.find("UP") != std::string::npos) {
+        if (dummy.find("lambda") != std::string::npos ||
+            dummy.find("b0_over_bmax") != std::string::npos) {
+            varsnonpert.push_back(file);
+        }
+
+        if (dummy.find("gamma") != std::string::npos ||
+          dummy.find("b_qg") != std::string::npos ||
+          dummy.find("b_qqV") != std::string::npos ||
+          dummy.find("h_qqV") != std::string::npos ||
+          dummy.find("s_UP") != std::string::npos ) {
+          varstnp.push_back(file);
+        }
+        
+    }
+    if (dummy.find("as_116") != std::string::npos ||
+            dummy.find("as_120") != std::string::npos) {
+            varsalphas.push_back(file);
+    }
+    if (dummy.find("NOMINAL") != std::string::npos) {
+        varsnonpert.push_back(file);
+        varstnp.push_back(file);
+        varsalphas.push_back(file);
+    }
+  }
+}
+
 
 // when there is one distribution to compare in each file
 

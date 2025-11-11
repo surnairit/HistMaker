@@ -198,7 +198,6 @@ if newscript:
 
         NJOBS = NJOBS + len(allcmd)
 
-    # the submission script
     thescript_top = """#!/bin/bash
 # Script created on %s
 # with the following command: %s
@@ -208,10 +207,28 @@ if newscript:
 uname -a
 date
 
+# Make sure TMPDIR is sane
+# Check for TMPDIR first
+if [ -n "$TMPDIR" ]; then
+    echo "Using TMPDIR: $TMPDIR"
+elif [ -n "$_CONDOR_SCRATCH_DIR" ]; then
+    TMPDIR="$_CONDOR_SCRATCH_DIR"
+    echo "Using _CONDOR_SCRATCH_DIR: $TMPDIR"
+elif [ -n "$TMP" ]; then
+    TMPDIR="$TMP"
+    echo "Using TMP: $TMP"
+else
+    TMPDIR="/tmp"
+    echo "Falling back to /tmp"
+fi
+
+# Now TMPDIR is set according to the specified preferences
+echo "TMPDIR is set to: $TMPDIR"
+
 # go to tmp directory
 echo "PWD="$PWD
-echo "TMPDIR="$TMPDIR
 cd $TMPDIR
+echo "PWD="$PWD
 
 # Check the number of arguments
 if [ "$#" -eq 1 ]; then
@@ -238,9 +255,6 @@ ln -s $PWD Processing
 
 source setup.sh
 
-rundir=$PWD
-cd $rundir
-
 # X509 stuff
 export X509_USER_PROXY=%s
 echo "X509_USER_PROXY="$X509_USER_PROXY
@@ -249,7 +263,6 @@ echo "pwd: " $PWD
 echo "ls pwd:"
 ls $PWD
 """ % (os.getcwd(), " ".join(sys.argv), NJOBS, os.getenv("X509_USER_PROXY"))
-
     # remove confpath from user additional arguments
     userargs = args.hmopts
     if "--confpath" in userargs:
@@ -293,6 +306,15 @@ echo "DONE!"
 echo "pwd: " $PWD
 echo "ls pwd:"
 ls $PWD
+
+echo "TMPDIR: " $TMPDIR
+cd $TMPDIR
+if [ $PWD == $TMPDIR ]; then
+    echo "Cleaning up TMPDIR now..."
+    echo "pwd (should be $TMPDIR): " $PWD
+    rm -rf *
+    echo "Done!"
+fi
    """ % (cmd, cpcmd)
     thescript_bottom += "\nexit 0"
 
@@ -324,7 +346,6 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     mainconfig = args.analysis
     if not mainconfig[0] == "/":
         mainconfig = configpath + "/" + mainconfig
-
     os.system("cp -r " + hmpath + "/setup.sh " + WZDIR + "/bin/HistMaker " + WZDIR + "/bin/libHistMaker_rdict.pcm " + hmpath +
               "/CalibCorr " + tmpdir)
     os.system("cp -r " + configpath + " " + tmpdir + "/Config")
@@ -343,6 +364,9 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     os.system("ln -s " + out + "/" + tarfilename + " " + cwd)
 
     print("Created " + tarfilename)
+
+    # clean up after ourself...
+    os.removedirs(tmpdir)
 
 ###########################
 ## S U B M I T   J O B S ##

@@ -56,13 +56,11 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
         // define defaults
         int yr = m_year - 2000;
-        string sagdir_default =
-            "/cvmfs/atlas.cern.ch/repo/sw/database/GroupData/"
-            "MuonMomentumCorrections/"
-            "sagittaBiasDataAll_SingleHistMethod_B_17_06_2021_v2/";
-        string sagfile_default = "varmin_Data" + to_string(yr) + ".root";
-        string saghist_default =
-            "deltas_GeV_varmin_Data" + to_string(yr) + "_" + trktype;
+        string sagdir_default = ""; // empty = default = $WZDIR/CalibCorr
+        string mc16de = (yr==17) ? "mc16d" : "mc16e";
+        string sagfile_default = "muons/SagittaBias_Pseudomass_r21/Data" + to_string(yr) + "_vs_" + mc16de + "_minimalVars.root";
+        string saghist_default = "dSagitta_withD0_" + trktype + "_m40_180";
+        string saghist_err_default = "dSagittaErr_withD0_" + trktype + "_m40_180";
         string wkmfile_default = "muons/WeakModes_Run2_r21/Maps_BRs/" +
                                  trktype + "_" + to_string(yr) + "_Map.root";
         string momfile_default =
@@ -94,7 +92,7 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
         m_histo_name_sagitta =
             m_config->getStringParam("MUONCALIB_SAG_HIST", saghist_default);
         m_histo_name_uncoffset = m_config->getStringParam(
-            "MUONCALIB_SAGCORR_HISTONAME_UNC", "uncOffset");
+            "MUONCALIB_SAGCORR_HISTONAME_UNC", saghist_err_default);
         m_CalibrationStyle_sagcorr = m_config->getStringParam(
             "MUONCALIB_SAGCORR_STYLE", sagcorr_style_default);
         if (correctionFile_sagitta != "") {

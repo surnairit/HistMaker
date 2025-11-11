@@ -6,6 +6,9 @@
 #include "../AtlasStyle.C"
 
 
+
+
+
 void plots_qcd(string path) {
 
   // distributions
@@ -29,7 +32,7 @@ void plots_qcd(string path) {
   SetAtlasStyle();
 
   // legends
-  
+  // DYTURBO NPert
   vector<string> legends1;
   legends1.push_back("Nominal");
   legends1.push_back("#alpha_{S} = 0.116");
@@ -38,7 +41,11 @@ void plots_qcd(string path) {
   legends1.push_back("g_{1} = 0.7");
   legends1.push_back("Powheg");
   legends1.push_back("Powheg, old rew.");
+<<<<<<< HEAD
 
+=======
+  // DYTURBO Mass
+>>>>>>> 2cffbbc910d9c4a60ce3caa051e9ac0bb835edf5
   vector<string> legends2;
   legends2.push_back("Nominal");
   legends2.push_back("m_{b} = 4 GeV");
@@ -48,19 +55,97 @@ void plots_qcd(string path) {
   legends2.push_back("Powheg");
   legends2.push_back("Powheg, old rew.");
 
-  // reference files
+  // SCETLib TNPs UP variation
+  vector<string> legends3;
+  legends3.push_back("Nominal");
+  legends3.push_back("#Gamma_{cusp} UP");
+  legends3.push_back("#Gamma_{#mu}^{q} UP");
+  legends3.push_back("#Gamma_{#nu} UP");
+  legends3.push_back("b_{qg} UP");
+  legends3.push_back("b_{qqV} UP");
+  legends3.push_back("b_{qqV}^{h} UP");
+  legends3.push_back("s UP");
 
+  // SCETLib Non-Pert UP variation
+  vector<string> legends4;
+  legends4.push_back("Nominal");
+  legends4.push_back("b_{0}/b_{max}^{#nu} UP");
+  legends4.push_back("#lambda_{2}^{#nu} UP");
+  legends4.push_back("#lambda_{4}^{#nu} UP");
+  legends4.push_back("#lambda_{#infty}^{#nu} UP");
+  legends4.push_back("#lambda_{2} UP");
+  legends4.push_back("#lambda_{4} UP");
+  legends4.push_back("#lambda_{#infty} UP");
+
+  // SCETLib alphaS variation
+  vector<string> legends5;
+  legends5.push_back("Nominal");
+  legends5.push_back("#alpha_{S} = 0.116");
+  legends5.push_back("#alpha_{S} = 0.120");
+
+  // reference files
+  vector<string> vars;
   string dummy, filenom, fileold, file;
   ifstream fnom("tmp_nominal.txt");
   fnom >> dummy >> filenom;
   ifstream fold("tmp_oldqcd.txt");
   fold >> dummy >> fileold;
 
+
+  // CT18NNLO_as_0118
+  vector<string> varstnp;
+  vector<string> varsnonpert;
+  vector<string> varsalphas;
+  ifstream fct18as("tmp_CT18NNLO_as_0118_variations.txt");
+  fill_coll_Scetlib(fct18as, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "CT18NNLOas0118nonpert");
+  plots(varstnp, legends3, plotvars, "CT18NNLOas0118");
+  plots(varsalphas, legends5, plotvars, "CT18NNLOas0118alphas");
+
+  // CT18ANNLO_as_0118
+  varstnp.clear();
+  varsnonpert.clear();
+  varsalphas.clear();
+  ifstream fct18aas("tmp_CT18ANNLO_as_0118_variations.txt");
+  fill_coll_Scetlib(fct18aas, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "CT18ANNLOas0118nonpert");
+  plots(varstnp, legends3, plotvars, "CT18ANNLOas0118");
+  plots(varsalphas, legends5, plotvars, "CT18ANNLOas0118alphas");
+
+  // MSHT20nnlo_as118
+  varstnp.clear();
+  varsnonpert.clear();
+  varsalphas.clear();
+  ifstream ifmshtas("tmp_MSHT20nnlo_as_smallrange_variations.txt");
+  fill_coll_Scetlib(ifmshtas, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "MSHT20nnloassmallrange_nonpert");
+  plots(varstnp, legends3, plotvars, "MSHT20nnloassmallrange");
+  plots(varsalphas, legends5, plotvars, "MSHT20nnloassmallrange_alphas");
+
+  // NNPDF40_nnlo_as_01180
+  varstnp.clear();
+  varsnonpert.clear();
+  varsalphas.clear();
+  ifstream fnn40as("tmp_NNPDF40_nnlo_as_01180_variations.txt");
+  fill_coll_Scetlib(fnn40as, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "NNPDF40nnloas01180nonpert");
+  plots(varstnp, legends3, plotvars, "NNPDF40nnloas01180");
+  plots(varsalphas, legends5, plotvars, "NNPDF40nnloas01180alphas");
+
+  // NNPDF31_nnlo_as_0118
+  varstnp.clear();
+  varsnonpert.clear();
+  varsalphas.clear();
+  ifstream fnn31as("tmp_NNPDF31_nnlo_as_0118_variations.txt");
+  fill_coll_Scetlib(fnn31as, varstnp, varsnonpert, varsalphas);
+  plots(varsnonpert, legends4, plotvars, "NNPDF31nnloas0118nonpert");
+  plots(varstnp, legends3, plotvars, "NNPDF31nnloas0118");
+  plots(varsalphas, legends5, plotvars, "NNPDF31nnloas0118alphas");
+
   // MSHT20
 
   // ... alphaS, g1
   
-  vector<string> vars;
   ifstream ifmsht1("tmp_MSHT20nnlo_ag_variations.txt");
   while(ifmsht1 >> dummy >> file) {
     vars.push_back(file);
