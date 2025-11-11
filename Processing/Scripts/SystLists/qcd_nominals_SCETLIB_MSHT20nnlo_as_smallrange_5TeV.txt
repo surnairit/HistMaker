@@ -1,1 +1,0 @@
-SCETLIB_N3LL1_MSHT20nnlo_as_smallrange_5TeV_NOMINAL

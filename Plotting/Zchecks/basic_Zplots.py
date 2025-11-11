@@ -25,9 +25,9 @@ hlist = args.hlist
 
 cut = "_cut6"  # _cut6 for nominal selection, _cut7 for additional uT<25GeV cut
 
-file_DATA = root.TFile.Open(str(sqrts) + "TeV_Z" + channel + "_Plots/data.root")
-file_MC = root.TFile.Open(str(sqrts) + "TeV_Z" + channel + "_Plots/signal.root")
-file_bkg = root.TFile.Open(str(sqrts) + "TeV_Z" + channel + "_Plots/bkg.root")
+file_DATA = root.TFile.Open("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/data.root")
+file_MC = root.TFile.Open("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/signal.root")
+file_bkg = root.TFile.Open("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/bkg.root")
 
 #===================================================================================================================================================================================================================================================================================
 # Plot function
@@ -41,6 +41,11 @@ def plot(data_hist, sig_hist, bkg_hist, xlabel, ylabel, xmin, xmax, name, additi
     sig_hist.SetLineWidth(0)
     bkg_hist.SetFillColor(root.kRed + 1)
     bkg_hist.SetLineWidth(0)
+    
+    # Normalisation to the data
+    mc_integral = bkg_hist.Integral()+sig_hist.Integral()
+    bkg_hist.Scale(data_hist.Integral()/mc_integral)
+    sig_hist.Scale(data_hist.Integral()/mc_integral)
 
     bkg_and_sig = root.THStack("bkg_and_sig", "")
     bkg_and_sig.Add(bkg_hist)
@@ -96,7 +101,7 @@ def plot(data_hist, sig_hist, bkg_hist, xlabel, ylabel, xmin, xmax, name, additi
     legend.AddEntry(bkg_hist, "Background", "F")
     legend.AddEntry(err_band, "MC Stat. Unc.", "F")
 
-    fig.savefig(str(sqrts) + "TeV_Z" + channel + "_Plots/" + name + ".pdf")
+    fig.savefig("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/" + name + ".pdf")
 
 
 #===================================================================================================================================================================================================================================================================================
@@ -145,7 +150,7 @@ if "SSmll" in hlist:
     sig_hist = (file_MC.Get("Z" + channel + "SSSelection/mllGeV" + cut)).Rebin(5)
     bkg_hist = (file_bkg.Get("Z" + channel + "SSSelection/mllGeV" + cut)).Rebin(5)
 
-    plot(data_hist, sig_hist, bkg_hist, r"m_{ll}^{Z} [GeV]", "Number of Events", 70, 110, "SSm_ll" + cut)
+    plot(data_hist, sig_hist, bkg_hist, r"SS m_{ll}^{Z} [GeV]", "Number of Events", 70, 110, "SSm_ll" + cut)
 
 #===================================================================================================================================================================================================================================================================================
 # Uperp

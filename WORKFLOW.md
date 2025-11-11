@@ -39,9 +39,13 @@ Results are in \$HISTDIR/histograms/\${OUTDIR}_merge
 ## Multijet background (<one hour)
 ```
    cd $WORKDIR
-   $HMDIR/Scripts/MultijetScripts/runMJ.sh --inputdir $HISTDIR/histograms/${OUTDIR}_merge
+   $HMDIR/Scripts/MultijetScripts/run_MJ.sh --inputdir $HISTDIR/histograms/${OUTDIR}_merge
 ```   
+
+Use "--doPlotBook" to produce summary plot books of the Fit Region and the Signal Region. 
+
 Results are in \$WORKDIR/MultijetResults
+
 
 ## Systematics validation
 ```
@@ -58,17 +62,21 @@ Use "-h" for examples and options.
 Results are in $WORKDIR/Validation_VARIATION
 
 
-## Data/MC Control plots
+## Data/MC Control plots (<one hour)
 ```
-   TODO
+   $HMDIR/Plotting/runControlPlots.sh --inputdir $HISTDIR/histograms/${OUTDIR}_merge
 ```
 Results are in $WORKDIR/ControlPlots
 
 ## Fit inputs
 ```
-   TODO
+   $HMDIR/Plotting/FitInputsGeneration/submit_CONDOR.sh --inputdir ${OUTDIR}_merge
 ```  
 Results are in $WORKDIR/FitInputs
+```
+$HMDIR/Plotting/FitInputsGeneration/submit_CONDOR.sh --inputdir ${OUTDIR}_merge --outdir FITDIR
+```
+Results are in FITDIR
 
 ## Fit
 ```

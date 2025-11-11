@@ -41,7 +41,11 @@ void plots_qcd(string path) {
   legends1.push_back("g_{1} = 0.7");
   legends1.push_back("Powheg");
   legends1.push_back("Powheg, old rew.");
+<<<<<<< HEAD
+
+=======
   // DYTURBO Mass
+>>>>>>> 2cffbbc910d9c4a60ce3caa051e9ac0bb835edf5
   vector<string> legends2;
   legends2.push_back("Nominal");
   legends2.push_back("m_{b} = 4 GeV");
@@ -142,7 +146,6 @@ void plots_qcd(string path) {
 
   // ... alphaS, g1
   
-
   ifstream ifmsht1("tmp_MSHT20nnlo_ag_variations.txt");
   while(ifmsht1 >> dummy >> file) {
     vars.push_back(file);

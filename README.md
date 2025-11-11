@@ -87,7 +87,7 @@ Added pTnu and 2D (pTl,mT), (pTl,pTn), (mT,pTn) histograms.
 
 ### Fit inputs
 
-... Fit input README ...
+[HistMaker/Plotting/Scripts/README.md](https://gitlab.cern.ch/atlas-physics/sm/wz/mw-lowmu/HistMaker/-/blob/master/Plotting/FitInputsGeneration/README.md?ref_type=heads)
 
 see #46
 
