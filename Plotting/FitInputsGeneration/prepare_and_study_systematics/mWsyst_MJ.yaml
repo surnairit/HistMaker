@@ -19,3 +19,9 @@ MJsyst: # the central value
      ExtrapErr_downhist, ExtrapErr_uphist,
      shape_downhist, shape_uphist,
   ]
+
+  # If only one yield uncertainty
+  # arr_sources: [
+  #    TotYieldErr_downhist, TotYieldErr_uphist,
+  #    shape_downhist, shape_uphist,
+  # ]
