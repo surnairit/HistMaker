@@ -104,7 +104,7 @@ do
 cat >> $workpath/PTW_$ptw/${sqrt}TeV/$ch/tempfit_$var << EOF
 +Iso_up: ${array_iso[$(( b+1 ))]}
 +Iso_down: ${array_iso[$b]}
-+Result: $workpath/PTW_$ptw/${sqrt}TeV/$ch/$var/${array_iso[$b]}_${array_iso[$(( b+1 ))]}/MJoutput.txt
++Result: $workpath/PTW_$ptw/${sqrt}TeV/$ch/$var/${array_iso[$b]}_${array_iso[$(( b+1 ))]}_MJoutput.txt
 EOF
 
 b=$(( b+1 ))

@@ -25,14 +25,14 @@ array_var_mu=(met mT Pt uT
         mT_uT2_lEta1 mT_uT2_lEta2 mT_uT2_lEta3 mT_uT2_lEta4 
         mT_uT3_lEta1 mT_uT3_lEta2 mT_uT3_lEta3 mT_uT3_lEta4 
         mT_uT4_lEta1 mT_uT4_lEta2 mT_uT4_lEta3 mT_uT4_lEta4 
-        mT_uT5_lEta1 mT_uT5_lEta2 mT_uT5_lEta3 mT_uT5_lEta4)
-        # met_lEta1 met_lEta2 met_lEta3 met_lEta4
-        # met_uT1_lEta1 met_uT1_lEta2 met_uT1_lEta3 met_uT1_lEta4 
-        # met_uT2_lEta1 met_uT2_lEta2 met_uT2_lEta3 met_uT2_lEta4 
-        # met_uT3_lEta1 met_uT3_lEta2 met_uT3_lEta3 met_uT3_lEta4 
-        # met_uT4_lEta1 met_uT4_lEta2 met_uT4_lEta3 met_uT4_lEta4 
-        # met_uT5_lEta1 met_uT5_lEta2 met_uT5_lEta3 met_uT5_lEta4
-        # uT_lEta1 uT_lEta2 uT_lEta3 uT_lEta4)
+        mT_uT5_lEta1 mT_uT5_lEta2 mT_uT5_lEta3 mT_uT5_lEta4
+        met_lEta1 met_lEta2 met_lEta3 met_lEta4
+        met_uT1_lEta1 met_uT1_lEta2 met_uT1_lEta3 met_uT1_lEta4 
+        met_uT2_lEta1 met_uT2_lEta2 met_uT2_lEta3 met_uT2_lEta4 
+        met_uT3_lEta1 met_uT3_lEta2 met_uT3_lEta3 met_uT3_lEta4 
+        met_uT4_lEta1 met_uT4_lEta2 met_uT4_lEta3 met_uT4_lEta4 
+        met_uT5_lEta1 met_uT5_lEta2 met_uT5_lEta3 met_uT5_lEta4
+        uT_lEta1 uT_lEta2 uT_lEta3 uT_lEta4)
 
 # Electron Observables
 array_var_e=(met mT Pt uT
@@ -47,14 +47,14 @@ array_var_e=(met mT Pt uT
         mT_uT2_lEta1 mT_uT2_lEta2 mT_uT2_lEta3 mT_uT2_lEta4 
         mT_uT3_lEta1 mT_uT3_lEta2 mT_uT3_lEta3 mT_uT3_lEta4 
         mT_uT4_lEta1 mT_uT4_lEta2 mT_uT4_lEta3 mT_uT4_lEta4 
-        mT_uT5_lEta1 mT_uT5_lEta2 mT_uT5_lEta3 mT_uT5_lEta4)
-        # met_lEta1 met_lEta2 met_lEta3 met_lEta4
-        # met_uT1_lEta1 met_uT1_lEta2 met_uT1_lEta3 met_uT1_lEta4 
-        # met_uT2_lEta1 met_uT2_lEta2 met_uT2_lEta3 met_uT2_lEta4 
-        # met_uT3_lEta1 met_uT3_lEta2 met_uT3_lEta3 met_uT3_lEta4 
-        # met_uT4_lEta1 met_uT4_lEta2 met_uT4_lEta3 met_uT4_lEta4 
-        # met_uT5_lEta1 met_uT5_lEta2 met_uT5_lEta3 met_uT5_lEta4
-        # uT_lEta1 uT_lEta2 uT_lEta3 uT_lEta4) 
+        mT_uT5_lEta1 mT_uT5_lEta2 mT_uT5_lEta3 mT_uT5_lEta4
+        met_lEta1 met_lEta2 met_lEta3 met_lEta4
+        met_uT1_lEta1 met_uT1_lEta2 met_uT1_lEta3 met_uT1_lEta4 
+        met_uT2_lEta1 met_uT2_lEta2 met_uT2_lEta3 met_uT2_lEta4 
+        met_uT3_lEta1 met_uT3_lEta2 met_uT3_lEta3 met_uT3_lEta4 
+        met_uT4_lEta1 met_uT4_lEta2 met_uT4_lEta3 met_uT4_lEta4 
+        met_uT5_lEta1 met_uT5_lEta2 met_uT5_lEta3 met_uT5_lEta4
+        uT_lEta1 uT_lEta2 uT_lEta3 uT_lEta4) 
 
 
 #========================================================================================================================================

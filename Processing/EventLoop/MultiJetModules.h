@@ -52,7 +52,6 @@ class MJmodules {
     virtual void initialize();
     virtual void execute();
     virtual void finalize();
-    //	void InputScanVar(TString var, int bin1, int bin2);
 
     void InputData_FR(TH1D *hist);
     void InputMC_FR(std::vector<TH1D *> hist_vec,
@@ -72,7 +71,6 @@ class MJmodules {
     void InputIsolationVec_CR(std::vector<float> iso_vec,
                               std::vector<float> center_vec);
 
-    void InputFitBinRange(int fitbin_down, int fitbin_up);
     void InputFitValueRange(float fitval_down, float fitval_up);
 
     void SetRooFit();
@@ -88,29 +86,27 @@ class MJmodules {
                   std::string outpath,
                   std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso,
                   std::map<std::string, std::vector<TH1D *>>
-                      hist_data_antiiso);  //, bool doSmooth);
+                      hist_data_antiiso);  
     void ObtainMJ_Wmass(
         std::map<std::string, float> Nmj, std::vector<float> err_Extrap,
-        std::vector<float> err_Stat, std::string outpath,
+        std::vector<float> err_Stat, std::vector<float> err_Tot, std::string outpath,
         std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso,
-        std::map<std::string, std::vector<TH1D *>>
-            hist_data_antiiso);  //, bool doSmooth);
-    // void SmoothHist(TH1D * hist);
-    TH1D *SmoothHist(TH1D *hist, std::vector<TH1D *> hist_ParVar,
-                     double input_yield);
+        std::map<std::string, std::vector<TH1D *>>hist_data_antiiso,
+        std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso_moved,
+        std::map<std::string, std::vector<TH1D *>>hist_data_antiiso_moved);  
     void CleanNegative(TH1D *hist);
     void ConvertHistogramMeVtoGeV(TH1D *&h_mev);
 
     void fitLinear(std::string pt, int nbin, std::vector<std::string> var,
                    std::vector<Double_t *> *x, std::vector<Double_t *> *y,
                    std::vector<Double_t *> *e);
-    void fitLinearND(std::string pt, int n,
-                     std::map<std::string, std::vector<Double_t *>> *x,
-                     std::map<std::string, std::vector<Double_t *>> *y,
-                     std::map<std::string, std::vector<Double_t *>> *e);
-    void fitLinearNew(std::string pt, int nbin, std::vector<std::string> var,
-                      std::vector<Double_t *> *x, std::vector<Double_t *> *y,
-                      std::vector<Double_t *> *e);
+    // void fitLinearND(std::string pt, int n,
+    //                  std::map<std::string, std::vector<Double_t *>> *x,
+    //                  std::map<std::string, std::vector<Double_t *>> *y,
+    //                  std::map<std::string, std::vector<Double_t *>> *e);
+    // void fitLinearNew(std::string pt, int nbin, std::vector<std::string> var,
+    //                   std::vector<Double_t *> *x, std::vector<Double_t *> *y,
+    //                   std::vector<Double_t *> *e);
 
     std::map<std::string, float> *doRooFit(TH1D *hdata, TH1D *hew, TH1D *hmj,
                                            float fitval_down, float fitval_up);
@@ -131,16 +127,6 @@ class MJmodules {
     void SetMCEffError(float e = 0.);
     void SetMCXsError(float e = 0.);
     void SetStatOff();
-    /*
-    void scan
-    void plot
-    void output
-    float Stat
-    float Syst
-    float Lumi
-    float total	//not equal stat(+)Syst
-
-    */
     std::vector<TFile *> sffiles;
 
     TString Var_name = "var";
@@ -166,10 +152,6 @@ class MJmodules {
         vec_loose_IsoCenter;  // get the center of isolation in CR1+FR
     std::vector<double>
         vec_tight_IsoCenter;  // get the center of isolation in CR2+SR
-    std::vector<double> vec_dataloose_finebin;
-    std::vector<double> vec_datatight_finebin;
-    std::vector<double> vec_MCloose_finebin;
-    std::vector<double> vec_MCtight_finebin;  // 10 bins
 
     std::map<std::string, float> val_FR, val_Scan;
     std::vector<std::map<std::string, float> *> val_fit_vec;
@@ -179,8 +161,6 @@ class MJmodules {
         hist_mj_CR_tight_vec;
     std::vector<TH1D *> hist_mj_normalized_vec;
     std::vector<std::map<std::string, float> *> val_CR_vec;
-    std::vector<std::map<std::string, TH1D *> *> hist_mcmap_CR_tight_vec,
-        hist_mcmap_CR_loose_vec;
 
     std::string iso_up_str = "iso_up", iso_down_str = "iso_down",
                 iso_mid_str = "iso_mean", fitbin_down_str = "fitbin_down",
