@@ -102,7 +102,10 @@ pathMJ=$HISTDIR/histograms/Official/v20250801/MultijetResults/MJplot #path to MJ
 if [[ -z "$output_dir" ]]; then
   output_dir="$(pwd)/FitInputs/"
 fi
-output_dir=$output_dir/${input_dir}_FitInputs_$USER
+
+input_dir="${input_dir##*/}"
+
+output_dir=$output_dir/${input_dir}_FitInputs_${resummation}_${qcdPDF_set}_$USER
 Output=$output_dir
 
 # --- Source downstream script ---

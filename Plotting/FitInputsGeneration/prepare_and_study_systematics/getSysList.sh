@@ -12,6 +12,7 @@ elif [ "$PDF_set" = "NNPDF40" ]; then
     var_ext="NNPDF40_nnlo_hessian_pdfas"
 elif [ "$PDF_set" = "MSHT20nnlo" ]; then
     var_ext="MSHT20nnlo_as118"
+    PDF_set="MSHT20nnlo_ag"
 else
     var_ext=$PDF_set
 fi
@@ -22,7 +23,7 @@ PDF_END=$((PDF_INDEX + PDF_NEIG - 1))
 
 
 if [ "$PDF_set" = "NNPDF40" ]; then
-    PDF_NEIG=52
+    PDF_NEIG=51 #neglect the last 2 alpha_s (331600 has 52 + 1 in total)
 fi
 
 echo "  Resummation         : ${resummation}"
@@ -530,7 +531,7 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   fi
   if [[ "$PDF_EXTRA" == "hessian" ]]; then
     echo "  isHessian: True"
-  elif [[ "$PDF_EXTRA" == "symmhessian" ]]; then
+  elif [[ "$PDF_EXTRA" == "symmhessian" || "$PDF_EXTRA" == "symmhessian+as" ]]; then
     echo "  isHessian: False" 
   else
     echo "  isHessian: True # "
@@ -563,7 +564,7 @@ echo "    --> 13TeV: ${PM13_files[@]}"
       fi
     done
 
-  elif [[ "$PDF_EXTRA" == "symmhessian" ]]; then
+  elif [[ "$PDF_EXTRA" == "symmhessian" || "$PDF_EXTRA" == "symmhessian+as" ]]; then
     # Symmetric Hessian: nominal paired with each variation
     # Example (NNPDF-style): start..start+N-1, where 'start' is nominal
     #   (start, start+1), (start, start+2), ..., (start, start+N-1)
