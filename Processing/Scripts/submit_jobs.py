@@ -481,8 +481,7 @@ else:  # LYON
     # put output into dedicated directory
     logdir = os.getcwd() + "/slurm"
     os.makedirs(logdir, exist_ok=True)
-    log_str = joboptions + " --output=" + logdir  #use this in the loop l.480
-    joboptions = log_str + "/slurm-%A_%a.out"  # careful this is not parsed in the csv
+    joboptions += " --output=" + logdir + "/slurm-%A_%a.out"
 
     cmd = "sbatch " + joboptions + " " + scriptname
 
@@ -499,9 +498,7 @@ else:  # LYON
         print(cmd + tarfilename)
     for i in range(NJOBS):
         OUTFILE = allcmd[i]["OUTFILE"]
-        # Need to modify job options to take into account job_id
-        db_job_options = log_str + "/slurm-" + str(job_id) + "_" + str(i) + ".out"
-        jobdbfile.write(f"{job_id}.{i},{NJOBS},{OUTDIR}/{OUTFILE},{scriptname},{tarfilename},{db_job_options},?\n")
+        jobdbfile.write(f"{job_id}.{i},{NJOBS},{OUTDIR}/{OUTFILE},{scriptname},{tarfilename},{joboptions},?\n")
 
 if jobdbfile is not None:
     jobdbfile.close()
