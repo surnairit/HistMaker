@@ -61,7 +61,7 @@ class TruthSelector : public Selector {
     PtYMReweightingTool* m_ptymReweightingTool = 0;
 
     bool m_ptymReweight2;
-   PtYMReweightingTool* m_ptymReweightingTool2 = 0;
+    PtYMReweightingTool* m_ptymReweightingTool2 = 0;
 
     // Ai reweighting
     bool m_aiReweight;

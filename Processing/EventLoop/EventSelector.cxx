@@ -281,8 +281,8 @@ bool EventSelector::fillAll() {
                 if (m_ptymReweightingTool)
                     m_ptymReweightingTool->initialize("W-", m_sqrts);
 
-                   if (m_ptymReweightingTool2)  // second reweighter
-                        m_ptymReweightingTool2->initialize("W-", m_sqrts);
+                if (m_ptymReweightingTool2)  // second reweighter
+                    m_ptymReweightingTool2->initialize("W-", m_sqrts);
 
                 if (m_userRecoilCalib_onnx) {
                     m_OnnxWrapperTool_setue = new ONNXWrapper(
@@ -325,7 +325,7 @@ bool EventSelector::fillAll() {
                     m_ptymReweightingTool->initialize("W+", m_sqrts);
 
                 if (m_ptymReweightingTool2)  //  second reweighter
-                   m_ptymReweightingTool2->initialize("W+", m_sqrts);
+                    m_ptymReweightingTool2->initialize("W+", m_sqrts);
 
                 if (m_userRecoilCalib_onnx) {
                     m_OnnxWrapperTool_setue = new ONNXWrapper(
@@ -1089,10 +1089,9 @@ double EventSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
                     m_treeOut->genBoson_tlv.Rapidity());
             }
 
-           //cout<<"reco weight is  " << weight_truth<<endl;
-        } 
+            // cout<<"reco weight is  " << weight_truth<<endl;
+        }
 
-       
         if (m_ptymReweightingTool2 && m_ptymReweight2) {
             if (m_ptymReweight_useReco2) {
                 if (m_isMCZ)
