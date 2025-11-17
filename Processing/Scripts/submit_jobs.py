@@ -481,8 +481,8 @@ else:  # LYON
     # put output into dedicated directory
     logdir = os.getcwd() + "/slurm"
     os.makedirs(logdir, exist_ok=True)
-    log_str = joboptions + " --output=" + logdir #use this in the loop l.480
-    joboptions = log_str + "/slurm-%A_%a.out" # careful this is not parsed in the csv
+    log_str = joboptions + " --output=" + logdir  #use this in the loop l.480
+    joboptions = log_str + "/slurm-%A_%a.out"  # careful this is not parsed in the csv
 
     cmd = "sbatch " + joboptions + " " + scriptname
 
