@@ -173,7 +173,7 @@ bool TruthSelector::fillAll() {
                 m_isMCZ = true;
                 if (m_ptymReweightingTool)
                     m_ptymReweightingTool->initialize("Z", m_sqrts);
-               if (m_ptymReweightingTool2)
+                if (m_ptymReweightingTool2)
                     m_ptymReweightingTool2->initialize("Z", m_sqrts);
                 m_lst = new LineShapeTool(constants::Mz(), constants::Gz(),
                                           true, m_DEBUG);
@@ -524,9 +524,10 @@ double TruthSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
             weight_truth *= m_ptymReweightingTool->GetWeight(
                 m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
                 m_treeOut->genBoson_tlv.Rapidity());
-       
-           //cout<<"!!!!!!!!!!!!!! the truth weight is  !!!!!!!!!!!! "<< weight_truth<<endl;
-           }
+
+            // cout<<"!!!!!!!!!!!!!! the truth weight is  !!!!!!!!!!!! "<<
+            // weight_truth<<endl;
+        }
 
         // second PTYM reweighter
         if (m_ptymReweightingTool2 && m_ptymReweight2) {
