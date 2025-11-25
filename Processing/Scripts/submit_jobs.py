@@ -65,14 +65,8 @@ args = parser.parse_args()
 print(args)
 
 import sys, re
-
-
-def tmpdirname():
-    tmpdir = os.getenv('TMPDIR')
-    if len(tmpdir) == 0:
-        tmpdir = '/tmp'
-    tmpdir += '/tmp_' + thedate
-    return tmpdir
+from tempfile import mkdtemp
+from shutil import rmtree
 
 
 def submit_job(cmd, batch_system):
@@ -332,8 +326,8 @@ fi
 cwd = os.getcwd()
 if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     print("Creating archive...")
-    tmpdir = tmpdirname()
-    os.makedirs(tmpdir)
+    tmpdir = mkdtemp()
+    print("We will work in this temporary directory: " + tmpdir)
     os.system('cd ' + tmpdir)
 
     # config path: $WZDIR/Config by default but check if the user requested something else
@@ -357,7 +351,6 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     os.system("cp ${WZDIR}/Utils/list_data.txt " + tmpdir + "/Utils")
     tarfilename = "archive_" + thedate + ".tgz"
     os.system("cd " + tmpdir + "; tar -czf " + tarfilename + " ./*; cp " + tarfilename + " " + out + "; cd -")
-    os.system("rm -rf " + tmpdir)
     os.system("cd " + cwd)
 
     # link the archive to the local directory
@@ -366,7 +359,13 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     print("Created " + tarfilename)
 
     # clean up after ourself...
-    os.removedirs(tmpdir)
+    try:
+        rmtree(tmpdir)
+        print("Removed temporary directory " + tmpdir)
+    except Exception as e:
+        print("Could not remove temporary directory " + tmpdir)
+        print("Reason:")
+        print(e)
 
 ###########################
 ## S U B M I T   J O B S ##
