@@ -8,7 +8,7 @@ usage() {
     echo "Usage $0: [-h] [-v version]"
     echo
     echo  Default values:
-    echo "version   December2024"
+    echo "version   September2025"
     echo
     exit 0
 }

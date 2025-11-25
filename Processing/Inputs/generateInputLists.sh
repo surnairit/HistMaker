@@ -10,9 +10,9 @@ usage() {
     echo "Usage $0: [-h] [-c container] [-s rse] [-v version]"
     echo
     echo  Default values:
-    echo "container user.fballi:user.fballi.test.ds_December2024_b" 
+    echo "container user.fballi.lowmuW_September2025_prod" 
     echo "rse       IN2P3-CC_LOCALGROUPDISK"
-    echo "version   December2024"
+    echo "version   September2025"
     echo
     exit 0
 }
