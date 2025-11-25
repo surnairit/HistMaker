@@ -3,17 +3,21 @@
 # builds anlaysis input lists from a grid container + RSE where is located
 # ensure rucio is set up, and a valid proxy is present
 
+# December 2024
+VERSION=December2024
+
+# September 2025 (with truth for non-W/Z samples). Move to this
+#VERSION=September2025
+
 usage() {
     echo
     echo "Usage $0: [-h] [-v version]"
     echo
     echo  Default values:
-    echo "version   September2025"
+    echo "version   $VERSION"
     echo
     exit 0
 }
-
-VERSION=September2025
 
 while getopts "hc:s:v:" OPTION; do
     case "$OPTION" in

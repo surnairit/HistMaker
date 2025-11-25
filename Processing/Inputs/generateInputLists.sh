@@ -5,22 +5,29 @@
 
 # best is to run this from a clean directory, and move the ouputs to $WZDIR/Inputs if they look ok.
 
+# December 2024
+CONTAINER=user.fballi:user.fballi.test.ds_December2024_b
+RSE=IN2P3-CC_LOCALGROUPDISK
+VERSION=December2024 
+
+# September 2025 (move to this)
+#CONTAINER=user.fballi.lowmuW_September2025_prod
+#RSE=IN2P3-CC_LOCALGROUPDISK
+#VERSION=September2025
+
 usage() {
     echo
     echo "Usage $0: [-h] [-c container] [-s rse] [-v version]"
     echo
     echo  Default values:
-    echo "container user.fballi.lowmuW_September2025_prod" 
-    echo "rse       IN2P3-CC_LOCALGROUPDISK"
-    echo "version   September2025"
+    echo "container $CONTAINER" 
+    echo "rse       $RSE"
+    echo "version   $VERSION"
     echo
     exit 0
 }
 
 WORKDIR=`pwd`
-CONTAINER=user.fballi.lowmuW_September2025_prod
-RSE=IN2P3-CC_LOCALGROUPDISK
-VERSION=September2025
 
 while getopts "hc:s:v:" OPTION; do
     case "$OPTION" in
