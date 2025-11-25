@@ -13,7 +13,7 @@ usage() {
     exit 0
 }
 
-VERSION=December2024
+VERSION=September2025
 
 while getopts "hc:s:v:" OPTION; do
     case "$OPTION" in
