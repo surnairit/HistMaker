@@ -357,14 +357,14 @@ int Selector::getCutSize() {
 
 bool Selector::passPtVarConeIso(string conetype, float minval, float maxval,
                                 std::map<std::string, float> isomap, float pt,
-                                bool dontdividebypt = false,
+                                float pt_cap_value, bool dividebypt = false,
                                 bool applyptcap = false) {
     if (conetype == "")
         return true;
-    if (dontdividebypt)
+    if (!dividebypt)
         pt = 1.;
     if (applyptcap)
-        pt = pt > 50000. ? 50000. : pt;
+        pt = pt > pt_cap_value ? pt_cap_value : pt;
     if (conetype != "ptvarcone20" && conetype != "ptvarcone30" &&
         conetype != "ptvarcone40" && conetype != "ptcone20") {
         WHEREAMI();
@@ -378,10 +378,10 @@ bool Selector::passPtVarConeIso(string conetype, float minval, float maxval,
 
 bool Selector::passTopoEtConeIso(string conetype, float minval, float maxval,
                                  std::map<std::string, float> isomap, float pt,
-                                 bool dontdividebypt = false) {
+                                 bool dividebypt = false) {
     if (conetype == "")
         return true;
-    if (dontdividebypt)
+    if (!dividebypt)
         pt = 1.;
     if (conetype != "topoetcone20" && conetype != "topoetcone30" &&
         conetype != "topoetcone40" && conetype != "topoetcone20ptCorrection" &&

@@ -135,15 +135,16 @@ class Selector {
 
     // iso config
 
-    string iso_topoetcone;
+    string iso_topoetcone_type;
     float iso_topoet_minval;
     float iso_topoet_maxval;
-    bool iso_topoet_dontdividebypt;
-    string iso_ptvarcone;
-    float iso_ptvar_minval;
-    float iso_ptvar_maxval;
-    bool iso_ptvar_dontdividebypt;
-    bool iso_ptvar_applyptcap;
+    bool iso_topoet_dividebypt;
+    string iso_ptcone_type;
+    float iso_pt_minval;
+    float iso_pt_maxval;
+    bool iso_pt_dividebypt;
+    bool iso_pt_applyptcap;
+    float iso_pt_cap_value;
 
     // ... general debugging
 
@@ -191,11 +192,10 @@ class Selector {
     virtual bool selectionLoop();
     bool passPtVarConeIso(string conetype, float minval, float maxval,
                           std::map<std::string, float> isomap, float pt,
-                          bool dontdividebypt,
-                          bool applyptcap);
+                          float pt_cap_value, bool dividebypt, bool applyptcap);
     bool passTopoEtConeIso(string conetype, float minval, float maxval,
                            std::map<std::string, float> isomap, float pt,
-                           bool dontdividebypt);
+                           bool dividebypt);
 
     int getCutSize();
     virtual TH1D* getCutFlow(float scale = 1.);

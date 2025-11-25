@@ -187,23 +187,25 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
     m_weightsSet = false;
 
     // iso settings
-    iso_topoetcone = m_config->getStringParam("MUONISO_TOPOETCONE", "");
+    iso_topoetcone_type = m_config->getStringParam("MUONISO_TOPOETCONE_TYPE", "");
     iso_topoet_minval =
         m_config->getFloatParam("MUONISO_TOPOETCONE_MINVAL", -99999999.);
     iso_topoet_maxval =
         m_config->getFloatParam("MUONISO_TOPOETCONE_MAXVAL", 99999999.);
-    iso_topoet_dontdividebypt =
-        m_config->getBoolParam("MUONISO_TOPOETCONE_DONTDIVIDEBYPT", false);
+    iso_topoet_dividebypt =
+        m_config->getBoolParam("MUONISO_TOPOETCONE_DIVIDEBYPT", true);
 
-    iso_ptvarcone = m_config->getStringParam("MUONISO_PTVARCONE", "");
-    iso_ptvar_minval =
-        m_config->getFloatParam("MUONISO_PTVARCONE_MINVAL", -99999999.);
-    iso_ptvar_maxval =
-        m_config->getFloatParam("MUONISO_PTVARCONE_MAXVAL", 99999999.);
-    iso_ptvar_dontdividebypt =
-        m_config->getBoolParam("MUONISO_PTVARCONE_DONTDIVIDEBYPT", false);
-    iso_ptvar_applyptcap =
-        m_config->getBoolParam("MUONISO_PTVARCONE_APPLY_PT_CAP", false);
+    iso_ptcone_type = m_config->getStringParam("MUONISO_PTCONE_TYPE", "");
+    iso_pt_minval =
+        m_config->getFloatParam("MUONISO_PTCONE_MINVAL", -99999999.);
+    iso_pt_maxval =
+        m_config->getFloatParam("MUONISO_PTCONE_MAXVAL", 99999999.);
+    iso_pt_dividebypt =
+        m_config->getBoolParam("MUONISO_PTCONE_DIVIDEBYPT", true);
+    iso_pt_applyptcap =
+        m_config->getBoolParam("MUONISO_PTCONE_APPLY_PT_CAP", false);
+    iso_pt_cap_value =
+        m_config->getFloatParam("MUONISO_PTCONE_PT_CAP_VALUE", 50000.);
 
     // ... spam
 
@@ -398,12 +400,12 @@ bool MuonSelector::fillSelected() {
         }
 
         bool passtopoetIso = passTopoEtConeIso(
-            iso_topoetcone, iso_topoet_minval, iso_topoet_maxval,
-            (*m_treeIn->mu_isolation)[*it], pt, iso_topoet_dontdividebypt);
+            iso_topoetcone_type, iso_topoet_minval, iso_topoet_maxval,
+            (*m_treeIn->mu_isolation)[*it], pt, iso_topoet_dividebypt);
         bool passptvarIso = passPtVarConeIso(
-            iso_ptvarcone, iso_ptvar_minval, iso_ptvar_maxval,
-            (*m_treeIn->mu_isolation)[*it], pt, iso_ptvar_dontdividebypt,
-            iso_ptvar_applyptcap);
+            iso_ptcone_type, iso_pt_minval, iso_pt_maxval,
+            (*m_treeIn->mu_isolation)[*it], pt, iso_pt_cap_value,
+            iso_pt_dividebypt, iso_pt_applyptcap);
         bool isIsolated = passtopoetIso && passptvarIso;
 
         // isolation for MJ estimation 1/3
