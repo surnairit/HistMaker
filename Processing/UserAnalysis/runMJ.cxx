@@ -145,13 +145,32 @@ void dofit(string file) {
         range_up = 100.e3;
         svar = "u_{T} [GeV]";
     }
-    if ((Tvar.Contains("Pt") || Tvar.Contains("pt")) && !(Tvar.Contains("ptn"))) {
+    if ((Tvar.Contains("Pt") || Tvar.Contains("ptl")) && !(Tvar.Contains("ptn"))) {
         range_down = 25.e3;
         range_up = 100.e3;
         rebin_cutoff_SR = 0.;
         if (isMu)   svar = "muon p_{T}[MeV]";
         else        svar = "elec p_{T}[MeV]";
     }
+    if (Tvar.Contains("SET")) {
+        range_down = 0.e3;
+        range_up = 1000.e3;
+        svar = "E^{T}[MeV]";
+        rebin_cutoff_SR = 0 ;
+    }
+    if ( Tvar.Contains("Eta_") || Tvar.Contains("EtaSF") || Tvar.Contains("Phi")) {
+        range_down = -4;
+        range_up = 4;
+        rebin_cutoff_SR = -4 ;
+        rebin_cutoff_CR = -4 ;
+    }
+    if (Tvar.Contains("uPar") || Tvar.Contains("uPerp")) {
+        range_down = -100.e3;
+        range_up = 100.e3;
+        rebin_cutoff_SR = -100.e3 ;
+        rebin_cutoff_CR = -100.e3 ;
+    }
+
     test->InputVarName(svar);
 
     //---------------------------------------------------------------------------------------------------

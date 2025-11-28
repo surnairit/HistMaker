@@ -13,7 +13,7 @@ cut_tight="cut7" # cut6 for original, cut7 for uT<25GeV
 cut_loose="cut4" # cut4 default loose region(FR,CR1), cut5 includes the uT<25 cut
 
 # Muon Observables
-array_var_mu=(met mT Pt uT
+array_var_mu=(ptn mT Pt uT
         ptl_lEta1 ptl_lEta2 ptl_lEta3 ptl_lEta4
         ptl_uT1_lEta1 ptl_uT1_lEta2 ptl_uT1_lEta3 ptl_uT1_lEta4 
         ptl_uT2_lEta1 ptl_uT2_lEta2 ptl_uT2_lEta3 ptl_uT2_lEta4 
@@ -26,16 +26,17 @@ array_var_mu=(met mT Pt uT
         mT_uT3_lEta1 mT_uT3_lEta2 mT_uT3_lEta3 mT_uT3_lEta4 
         mT_uT4_lEta1 mT_uT4_lEta2 mT_uT4_lEta3 mT_uT4_lEta4 
         mT_uT5_lEta1 mT_uT5_lEta2 mT_uT5_lEta3 mT_uT5_lEta4
-        met_lEta1 met_lEta2 met_lEta3 met_lEta4
-        met_uT1_lEta1 met_uT1_lEta2 met_uT1_lEta3 met_uT1_lEta4 
-        met_uT2_lEta1 met_uT2_lEta2 met_uT2_lEta3 met_uT2_lEta4 
-        met_uT3_lEta1 met_uT3_lEta2 met_uT3_lEta3 met_uT3_lEta4 
-        met_uT4_lEta1 met_uT4_lEta2 met_uT4_lEta3 met_uT4_lEta4 
-        met_uT5_lEta1 met_uT5_lEta2 met_uT5_lEta3 met_uT5_lEta4
-        uT_lEta1 uT_lEta2 uT_lEta3 uT_lEta4)
+        ptn_lEta1 ptn_lEta2 ptn_lEta3 ptn_lEta4
+        ptn_uT1_lEta1 ptn_uT1_lEta2 ptn_uT1_lEta3 ptn_uT1_lEta4 
+        ptn_uT2_lEta1 ptn_uT2_lEta2 ptn_uT2_lEta3 ptn_uT2_lEta4 
+        ptn_uT3_lEta1 ptn_uT3_lEta2 ptn_uT3_lEta3 ptn_uT3_lEta4 
+        ptn_uT4_lEta1 ptn_uT4_lEta2 ptn_uT4_lEta3 ptn_uT4_lEta4 
+        ptn_uT5_lEta1 ptn_uT5_lEta2 ptn_uT5_lEta3 ptn_uT5_lEta4
+        uT_lEta1 uT_lEta2 uT_lEta3 uT_lEta4
+        uParLepton uPerpLepton WpT_Reco muPhi muEta muEtaSF SET SETUE)
 
 # Electron Observables
-array_var_e=(met mT Pt uT
+array_var_e=(ptn mT Pt uT
         ptl_lEta1 ptl_lEta2 ptl_lEta3 ptl_lEta4
         ptl_uT1_lEta1 ptl_uT1_lEta2 ptl_uT1_lEta3 ptl_uT1_lEta4 
         ptl_uT2_lEta1 ptl_uT2_lEta2 ptl_uT2_lEta3 ptl_uT2_lEta4 
@@ -48,13 +49,15 @@ array_var_e=(met mT Pt uT
         mT_uT3_lEta1 mT_uT3_lEta2 mT_uT3_lEta3 mT_uT3_lEta4 
         mT_uT4_lEta1 mT_uT4_lEta2 mT_uT4_lEta3 mT_uT4_lEta4 
         mT_uT5_lEta1 mT_uT5_lEta2 mT_uT5_lEta3 mT_uT5_lEta4
-        met_lEta1 met_lEta2 met_lEta3 met_lEta4
-        met_uT1_lEta1 met_uT1_lEta2 met_uT1_lEta3 met_uT1_lEta4 
-        met_uT2_lEta1 met_uT2_lEta2 met_uT2_lEta3 met_uT2_lEta4 
-        met_uT3_lEta1 met_uT3_lEta2 met_uT3_lEta3 met_uT3_lEta4 
-        met_uT4_lEta1 met_uT4_lEta2 met_uT4_lEta3 met_uT4_lEta4 
-        met_uT5_lEta1 met_uT5_lEta2 met_uT5_lEta3 met_uT5_lEta4
-        uT_lEta1 uT_lEta2 uT_lEta3 uT_lEta4) 
+        ptn_lEta1 ptn_lEta2 ptn_lEta3 ptn_lEta4
+        ptn_uT1_lEta1 ptn_uT1_lEta2 ptn_uT1_lEta3 ptn_uT1_lEta4 
+        ptn_uT2_lEta1 ptn_uT2_lEta2 ptn_uT2_lEta3 ptn_uT2_lEta4 
+        ptn_uT3_lEta1 ptn_uT3_lEta2 ptn_uT3_lEta3 ptn_uT3_lEta4 
+        ptn_uT4_lEta1 ptn_uT4_lEta2 ptn_uT4_lEta3 ptn_uT4_lEta4 
+        ptn_uT5_lEta1 ptn_uT5_lEta2 ptn_uT5_lEta3 ptn_uT5_lEta4
+        uT_lEta1 uT_lEta2 uT_lEta3 uT_lEta4
+        uParLepton uPerpLepton WpT_Reco elPhi elEta elEtaSF SET SETUE)
+
 
 
 #========================================================================================================================================

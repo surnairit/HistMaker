@@ -1,8 +1,7 @@
 #!/bin/bash
-#Type of analysis: MultijetEval or WmassAnalysis
-analysis="MJ_Wmass" #"MJ_Wmass"
-array_cme=("13")
-array_process=("minusenu") # "plusenu" "minusmunu" "plusmunu")
+analysis="MJ_Wmass"
+array_cme=("5" "13")
+array_process=("minusenu" "plusenu" "minusmunu" "plusmunu")
 for i_cme in ${array_cme[*]}
 do
   for i_process in ${array_process[*]}
@@ -14,10 +13,10 @@ do
         ${WZDIR}/Scripts/haddall.sh $1"/"${analysis}"_w"${i_process}"_MC_17_"${i_cme}"TeV/"
         ${WZDIR}/Scripts/haddall.sh $1"/"${analysis}"_w"${i_process}"_MC_18_"${i_cme}"TeV/"
       fi
-
     else
-      echo "Path doesn't exist!!! $i_process"
+      echo "Path doesn't exist!!!"
     fi
+    
     if [ -d $1"/"${analysis}"_w"${i_process}"_DATA_"${i_cme}"TeV/Nominal/" ]; then
       cd $1"/"${analysis}"_w"${i_process}"_DATA_"${i_cme}"TeV/Nominal/"
     if [ "$i_cme" == "5" ]; then

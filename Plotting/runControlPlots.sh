@@ -35,13 +35,13 @@ sed -i "s|^path=.*|path=${samplepath}|" "$HMDIR/Plotting/PDFComparisons/doPlots.
 mkdir -p $WORK_DIR/ControlPlots
 
 cd $HMDIR/Plotting/Zchecks ; ./doPlots.sh ; 
-cp Z_book.tex Results/. ; cd Results ; pdflatex Z_book.tex ; cd ..
+cd Results ; pdflatex ../Z_book.tex ; cd ..
 mv Results $WORK_DIR/ControlPlots/Z_Results ;
 
 $HMDIR/Plotting/Wchecks ; ./doPlots.sh ; 
-cp W_book.tex Results/. ; cd Results ; pdflatex W_book.tex ; cd ..
+cd Results ; pdflatex ../W_book.tex ; cd ..
 mv Results $WORK_DIR/ControlPlots/W_Results ;
 
 $HMDIR/Plotting/PDFComparisons ; ./doPlots.sh ; 
-cp PDF_book.tex Results/. ; cd Results ; pdflatex PDF_book.tex ; cd ..
+cd Results ; pdflatex ../PDF_book.tex ; cd ..
 mv Results $WORK_DIR/ControlPlots/PDF_Results ;

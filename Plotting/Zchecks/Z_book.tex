@@ -8,12 +8,23 @@
 
 \begin{document}
 
-\foreach \var in {ET_UE, Z_pt_ll, m_ll} {
+\foreach \var in {ET_UE, Z_pt_ll, m_ll, upar, uperp, bias} {
   \foreach \sqrts in {5, 13} {
     \begin{figure}[htbp]
       \centering
-      \includegraphics[width=0.49\textwidth]{{\sqrts}TeV_Zee_Plots/\var_cut6.pdf}
-      \includegraphics[width=0.49\linewidth]{{\sqrts}TeV_Zmumu_Plots/\var_cut6.pdf}
+      \includegraphics[width=0.49\textwidth]{\sqrts TeV_Zee_Plots/\var_cut6.pdf}
+      \includegraphics[width=0.49\linewidth]{\sqrts TeV_Zmumu_Plots/\var_cut6.pdf}
+      \caption{Plots of $\var$ at {\sqrts} TeV}
+    \end{figure}
+  }
+  \clearpage
+}
+
+\foreach \var in {SSm_ll} {
+  \foreach \sqrts in {5, 13} {
+    \begin{figure}[htbp]
+      \centering
+      \includegraphics[width=0.49\textwidth]{\sqrts TeV_Zee_Plots/\var_cut6.pdf}
       \caption{Plots of $\var$ at {\sqrts} TeV}
     \end{figure}
   }
