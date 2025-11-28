@@ -114,7 +114,7 @@ class MJmodules {
                                                  TH1D *hmj, float fitval_down,
                                                  float fitval_up);
 
-    void MJ_extraction_CR_tight();
+    void MJ_extraction_CR_tight(TString Tvar);
     void MJ_extraction_CR_loose();
 
     float DivideUnc_Calculator(float ctr1, float err1, float ctr2, float err2);

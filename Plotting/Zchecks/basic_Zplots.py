@@ -145,7 +145,7 @@ if "mll" in hlist:
 # m_ll SS 
 #===================================================================================================================================================================================================================================================================================
 
-if "SSmll" in hlist:
+if "SSmll" in hlist and channel=="ee":
     data_hist = (file_DATA.Get("Z" + channel + "SSSelection/mllGeV" + cut)).Rebin(5)
     sig_hist = (file_MC.Get("Z" + channel + "SSSelection/mllGeV" + cut)).Rebin(5)
     bkg_hist = (file_bkg.Get("Z" + channel + "SSSelection/mllGeV" + cut)).Rebin(5)

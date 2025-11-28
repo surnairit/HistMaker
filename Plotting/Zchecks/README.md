@@ -7,4 +7,4 @@
 - Adapt the path, channel and CME in the shell script with ```vim doPlots.sh```
 - You can specify the histograms that you want to plot, for a more extensive check of the hadronic recoil you can also set ```extensive_recoil_plots="true"```.
 - Execute the plotting routine with  ```source doPlots.sh```
-- (Optional) If you have results for all channels and pdflatex installed you can use ```pdflatex Z_book.tex``` to generate a book of plots.
+- (Optional) If you have results for all channels and pdflatex installed you can use ```pdflatex ../Z_book.tex``` and ```pdflatex ../RCC_book.tex``` inside your folder ```Results``` to generate a book of plots.

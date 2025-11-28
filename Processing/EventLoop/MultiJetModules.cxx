@@ -207,7 +207,7 @@ void MJmodules::Process(TString Tvar, TString TSqrtS, TString Tch) {
     //	SetTFractionFit();
     // Get MJ in CRs from MJ fit (data - EW)
     //
-    MJ_extraction_CR_tight();
+    MJ_extraction_CR_tight(Tvar);
     MJ_extraction_CR_loose();
 
     goFit();  // do the fit in all CRs and store result in val_fit_vec
@@ -703,7 +703,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
 
         if (Tvar.Contains("mT")) {
             stack->GetYaxis()->SetTitle("Events / 2 GeV");
-        } else if (Tvar.Contains("Pt") || Tvar.Contains("pt")) {
+        } else if (Tvar.Contains("Pt") || Tvar.Contains("ptl")) {
             stack->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             stack->GetYaxis()->SetTitle("Events / GeV");
         } else if (Tvar.Contains("ptn")) {
@@ -711,6 +711,8 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
             stack->GetYaxis()->SetTitle("Events / GeV");
         } else if (Tvar.Contains("uT")) {
             stack->GetYaxis()->SetTitle("Events / GeV");
+        } else {
+            stack->GetYaxis()->SetTitle("Events");
         }
 
         stack_minimum = vec_TH1D[index_diboson]->GetMinimum();
@@ -835,15 +837,30 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
             hratio->GetXaxis()->SetTitle("Muon p_{T} [GeV]");
         } else if (Tvar.Contains("ptn")) {
             hratio->GetXaxis()->SetTitle("E_{T}^{miss} [GeV]");
-        } else if (Tvar.Contains("pt") && !(Tvar.Contains("ptn")) ) {
+        } else if (Tvar.Contains("ptl") && !(Tvar.Contains("ptn")) ) {
             hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             hratio->GetXaxis()->SetTitle("p_{T} [GeV]");
         } else if (Tvar.Contains("uT")) {
             hratio->GetXaxis()->SetTitle("u_{T} [GeV]");
+        } else if ( Tvar.Contains("Eta_") || Tvar.Contains("EtaSF")) {
+            hratio->GetXaxis()->SetTitle("#eta");
+        } else if (Tvar.Contains("Phi")) {
+            hratio->GetXaxis()->SetTitle("#phi");
+        }  else if (Tvar.Contains("SETUE")) {
+            hratio->GetXaxis()->SetTitle("#Sigma E_{T}-u_{T} [GeV]");
+        } else if (Tvar.Contains("SET")) {
+            hratio->GetXaxis()->SetTitle("#Sigma E_{T} [GeV]");
+        } else if (Tvar.Contains("WpT")){
+            hratio->GetXaxis()->SetTitle("W p_{T} [GeV]");
+        } else if (Tvar.Contains("uPar")){
+            hratio->GetXaxis()->SetTitle("u_{#parallel}[GeV]");
+        } else if (Tvar.Contains("uPerp")){
+            hratio->GetXaxis()->SetTitle("u_{#perp} [GeV]");
         }
 
         if (Tvar.Contains("mT") || Tvar.Contains("Pt") ||
-            Tvar.Contains("ptn") || Tvar.Contains("pt") || Tvar.Contains("uT") ){
+            Tvar.Contains("ptn") || Tvar.Contains("ptl") || Tvar.Contains("uT") ||
+            Tvar.Contains("SET") || Tvar.Contains("uPar") || Tvar.Contains("uPerp")){
             hratio->GetXaxis()->Set(hratio->GetXaxis()->GetNbins(),
                                     hratio->GetXaxis()->GetXmin() / 1000.,
                                     hratio->GetXaxis()->GetXmax() / 1000.);
@@ -854,7 +871,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         if (Tvar.Contains("mT")) {
             xmin = 0;
             xmax = 200;
-        } else if ((Tvar.Contains("Pt") || Tvar.Contains("pt")) && !(Tvar.Contains("ptn"))) {
+        } else if ((Tvar.Contains("Pt") || Tvar.Contains("ptl")) && !(Tvar.Contains("ptn"))) {
             xmin = 25;
             xmax = 100;
         } else if (Tvar.Contains("ptn")) {
@@ -862,6 +879,12 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
             xmax = 100;
         } else if (Tvar.Contains("uT")) {
             xmin = 0;
+            xmax = 100;
+        } else if (Tvar.Contains("SET")) {
+            xmin = 0;
+            xmax = 1000;
+        } else if (Tvar.Contains("uPerp") || Tvar.Contains("uPar")) {
+            xmin = -100;
             xmax = 100;
         }
 
@@ -1117,13 +1140,15 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
 
         if (Tvar.Contains("mT")) {
             stack->GetYaxis()->SetTitle("Events / 2 GeV");
-        } else if ((Tvar.Contains("Pt") || Tvar.Contains("pt") ) && !(Tvar.Contains("ptn"))) {
+        } else if ((Tvar.Contains("Pt") || Tvar.Contains("ptl") ) && !(Tvar.Contains("ptn"))) {
             stack->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             stack->GetYaxis()->SetTitle("Events / GeV");
         } else if (Tvar.Contains("ptn")) {
             stack->GetYaxis()->SetTitle("Events / GeV");
         } else if (Tvar.Contains("uT")) {
             stack->GetYaxis()->SetTitle("Events / GeV");
+        } else {
+            stack->GetYaxis()->SetTitle("Events");
         }
 
         stack_minimum = vec_TH1D[index_diboson]->GetMinimum();
@@ -1186,8 +1211,8 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
                          (*(val_CR_vec.at(i)))[iso_down_str],
                          (*(val_CR_vec.at(i)))[iso_up_str]));
         l.DrawLatex(0.6, 0.24,
-                    Form("FitRange: [%2.0f, %2.0f]", val_SR[fitval_down_str],
-                         val_SR[fitval_up_str]));
+                    Form("FitRange: [%2.0f, %2.0f]", val_FR[fitval_down_str],
+                         val_FR[fitval_up_str]));
     #endif
 
         // l.DrawLatex(0.63,0.48, Form("#scale[0.8]{#chi^{2} / ndf = %d/%d}",
@@ -1246,15 +1271,30 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
             hratio->GetXaxis()->SetTitle("Muon p_{T} [GeV]");
         } else if (Tvar.Contains("ptn")) {
             hratio->GetXaxis()->SetTitle("E_{T}^{miss} [GeV]");
-        } else if (Tvar.Contains("pt") && !(Tvar.Contains("ptn"))) {
+        } else if (Tvar.Contains("ptl") && !(Tvar.Contains("ptn"))) {
             hratio->GetXaxis()->SetRangeUser(25.e3, 100.e3);
             hratio->GetXaxis()->SetTitle("p_{T} [GeV]");
         } else if (Tvar.Contains("uT")) {
             hratio->GetXaxis()->SetTitle("u_{T} [GeV]");
+        } else if ( Tvar.Contains("Eta_") || Tvar.Contains("EtaSF")) {
+            hratio->GetXaxis()->SetTitle("#eta");
+        } else if (Tvar.Contains("Phi")) {
+            hratio->GetXaxis()->SetTitle("#phi");
+        } else if (Tvar.Contains("SETUE")) {
+            hratio->GetXaxis()->SetTitle("#Sigma E_{T}-u_{T} [GeV]");
+        } else if (Tvar.Contains("SET")) {
+            hratio->GetXaxis()->SetTitle("#Sigma E_{T} [GeV]");
+        } else if (Tvar.Contains("WpT")){
+            hratio->GetXaxis()->SetTitle("W p_{T} [GeV]");
+        } else if (Tvar.Contains("uPar")){
+            hratio->GetXaxis()->SetTitle("u_{#parallel}[GeV]");
+        } else if (Tvar.Contains("uPerp")){
+            hratio->GetXaxis()->SetTitle("u_{#perp} [GeV]");
         }
 
         if (Tvar.Contains("mT") || Tvar.Contains("Pt") ||
-            Tvar.Contains("ptn") || Tvar.Contains("pt") || Tvar.Contains("uT") ){
+            Tvar.Contains("ptn") || Tvar.Contains("ptl") || Tvar.Contains("uT") ||
+            Tvar.Contains("SET") || Tvar.Contains("uPar") || Tvar.Contains("uPerp")){
             hratio->GetXaxis()->Set(hratio->GetXaxis()->GetNbins(),
                                     hratio->GetXaxis()->GetXmin() / 1000.,
                                     hratio->GetXaxis()->GetXmax() / 1000.);
@@ -1265,7 +1305,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         if (Tvar.Contains("mT")) {
             xmin=0;
             xmax = 200;
-        } else if ((Tvar.Contains("Pt") || Tvar.Contains("pt")) && !(Tvar.Contains("ptn"))) {
+        } else if ((Tvar.Contains("Pt") || Tvar.Contains("ptl")) && !(Tvar.Contains("ptn"))) {
             xmin = 25;
             xmax = 100;
         } else if (Tvar.Contains("ptn")) {
@@ -1273,6 +1313,12 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
             xmax = 100;
         } else if (Tvar.Contains("uT")) {
             xmin = 0;
+            xmax = 100;
+        } else if (Tvar.Contains("SET")) {
+            xmin = 0;
+            xmax = 1000;
+        } else if (Tvar.Contains("uPerp") || Tvar.Contains("uPar")) {
+            xmin = -100;
             xmax = 100;
         }
 
@@ -1657,7 +1703,7 @@ vector<TH1D *> doShapeCorrection(vector<TH1D *>vec_input) {
 //---------------------------------------------------------------------------------------------------
 // Obtain MJ distributions
 
-void MJmodules::MJ_extraction_CR_tight() {
+void MJmodules::MJ_extraction_CR_tight(TString Tvar) {
     //	MJ = data-MC in CRs
     if (!(hist_data_CR_tight_vec.size() != 0 &&
           hist_data_CR_tight_vec.size() == hist_ew_CR_tight_vec.size())) {
@@ -1671,7 +1717,9 @@ void MJmodules::MJ_extraction_CR_tight() {
         hist_mj_CR_tight_vec.push_back(_tempmj);
     }
 #if ShapeCorrection == 1
-    hist_mj_CR_tight_vec = doShapeCorrection(hist_mj_CR_tight_vec); 
+    if (!(Tvar.Contains("_uT"))){
+        hist_mj_CR_tight_vec = doShapeCorrection(hist_mj_CR_tight_vec);
+    }
 #endif
     return;
 }
