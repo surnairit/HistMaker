@@ -63,7 +63,7 @@ void plots_qcd(string path) {
   legends3.push_back("#Gamma_{#nu} UP");
   legends3.push_back("b_{qg} UP");
   legends3.push_back("b_{qqV} UP");
-  legends3.push_back("b_{qqV}^{h} UP");
+  legends3.push_back("h UP");
   legends3.push_back("s UP");
 
   // SCETLib Non-Pert UP variation
@@ -96,7 +96,7 @@ void plots_qcd(string path) {
   vector<string> varstnp;
   vector<string> varsnonpert;
   vector<string> varsalphas;
-  ifstream fct18as("tmp_CT18NNLO_as_0118_variations.txt");
+  ifstream fct18as("tmp_CT18NNLO_variations.txt");
   fill_coll_Scetlib(fct18as, varstnp, varsnonpert, varsalphas);
   plots(varsnonpert, legends4, plotvars, "CT18NNLOas0118nonpert");
   plots(varstnp, legends3, plotvars, "CT18NNLOas0118");
@@ -106,7 +106,7 @@ void plots_qcd(string path) {
   varstnp.clear();
   varsnonpert.clear();
   varsalphas.clear();
-  ifstream fct18aas("tmp_CT18ANNLO_as_0118_variations.txt");
+  ifstream fct18aas("tmp_CT18ANNLO_variations.txt");
   fill_coll_Scetlib(fct18aas, varstnp, varsnonpert, varsalphas);
   plots(varsnonpert, legends4, plotvars, "CT18ANNLOas0118nonpert");
   plots(varstnp, legends3, plotvars, "CT18ANNLOas0118");
@@ -116,7 +116,7 @@ void plots_qcd(string path) {
   varstnp.clear();
   varsnonpert.clear();
   varsalphas.clear();
-  ifstream ifmshtas("tmp_MSHT20nnlo_as_smallrange_variations.txt");
+  ifstream ifmshtas("tmp_MSHT20nnlo_variations.txt");
   fill_coll_Scetlib(ifmshtas, varstnp, varsnonpert, varsalphas);
   plots(varsnonpert, legends4, plotvars, "MSHT20nnloassmallrange_nonpert");
   plots(varstnp, legends3, plotvars, "MSHT20nnloassmallrange");
@@ -126,7 +126,7 @@ void plots_qcd(string path) {
   varstnp.clear();
   varsnonpert.clear();
   varsalphas.clear();
-  ifstream fnn40as("tmp_NNPDF40_nnlo_as_01180_variations.txt");
+  ifstream fnn40as("tmp_NNPDF40_variations.txt");
   fill_coll_Scetlib(fnn40as, varstnp, varsnonpert, varsalphas);
   plots(varsnonpert, legends4, plotvars, "NNPDF40nnloas01180nonpert");
   plots(varstnp, legends3, plotvars, "NNPDF40nnloas01180");
@@ -136,7 +136,7 @@ void plots_qcd(string path) {
   varstnp.clear();
   varsnonpert.clear();
   varsalphas.clear();
-  ifstream fnn31as("tmp_NNPDF31_nnlo_as_0118_variations.txt");
+  ifstream fnn31as("tmp_NNPDF31_variations.txt");
   fill_coll_Scetlib(fnn31as, varstnp, varsnonpert, varsalphas);
   plots(varsnonpert, legends4, plotvars, "NNPDF31nnloas0118nonpert");
   plots(varstnp, legends3, plotvars, "NNPDF31nnloas0118");
