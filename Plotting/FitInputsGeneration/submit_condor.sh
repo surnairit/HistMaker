@@ -12,7 +12,7 @@ pdfset="CT18ANNLO"
 current_dir="$(pwd)"
 FitInputsCodePATH=$current_dir
 system="AlmaLinux9"
-queue="longlunch"
+queue="tomorrow"
 
 ########################
 # queue options on lxplus condor:
@@ -57,7 +57,10 @@ if [[ -z "$input_dir" ]]; then
   echo "Error: --inputdir is required"
   return 1 2>/dev/null || exit 1
 fi
-WORKDIR="$current_dir/condor_output_${input_dir}"
+
+condor_name="${input_dir##*/}"
+
+WORKDIR="$current_dir/condor_output_${condor_name}_${resummation}_${pdfset}"
 
 # ========== OUTPUT DIR ==========
 if [[ -z "$output_dir" ]]; then

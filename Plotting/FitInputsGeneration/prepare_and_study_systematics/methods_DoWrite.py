@@ -67,7 +67,8 @@ def GetAllHistograms(fname, groups, tdir1, tdir2, uTinclusive):
     if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
       #print(tdir1+"/"+i_hist.GetName())
       list_tdir1.append(this_hist)
-    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+    #if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and uTinclusive:
       #print(tdir1+"/"+i_hist.GetName())
       list_tdir1.append(this_hist)
   output_list.append(list_tdir1)
@@ -83,7 +84,8 @@ def GetAllHistograms(fname, groups, tdir1, tdir2, uTinclusive):
     if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
       #print(tdir2+"/"+i_hist.GetName())
       output_list.append(this_hist)
-    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+    #if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and uTinclusive:
       #print(tdir2+"/"+i_hist.GetName())
       output_list.append(this_hist)
   # element 2 is a list of systematic variations in groups
@@ -95,14 +97,14 @@ def GetAllHistograms(fname, groups, tdir1, tdir2, uTinclusive):
     histnames_list=ROOT.gDirectory.GetListOfKeys()
     f_input.cd()
     for i_hist in histnames_list:
-
       this_hist=f_input.Get(i_group+"/"+i_hist.GetName())
       this_hist.SetDirectory(0)
       this_hist.SetName(i_hist.GetName())
       if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
         #print(i_group+"/"+this_hist.GetName())
         arr_hist.append(this_hist)
-      if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+      #if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+      if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and uTinclusive:
         #print(i_group+"/"+this_hist.GetName())
         arr_hist.append(this_hist)
     arr_groups_hist.append(arr_hist)
@@ -129,7 +131,8 @@ def GetAllHistograms_BKG(fname, groups, tdir1, uTinclusive):
 
     if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
       output_list.append(this_hist)
-    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+    #if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+    if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and uTinclusive:
       if output_list==[]:
         output_list.append(this_hist)
       if not this_hist.GetName() == output_list[-1].GetName():
@@ -147,7 +150,8 @@ def GetAllHistograms_BKG(fname, groups, tdir1, uTinclusive):
       this_hist.SetDirectory(0)
       if re.search(r"_uT\d+_lEta\d+", this_hist.GetName()) and uTinclusive == False:
         arr_hist.append(this_hist)
-      if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+      #if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and not re.search(r"_0", this_hist.GetName()) and uTinclusive:
+      if re.search(r"_lEta\d+", this_hist.GetName()) and not re.search(r"_uT\d+", this_hist.GetName()) and uTinclusive:
         arr_hist.append(this_hist)
     arr_groups_hist.append(arr_hist)
   output_list.append(arr_groups_hist)
@@ -502,7 +506,7 @@ def RemoveEmptySystVars(list_index_CH, AllNominalHist, AllSystHist, isHessian):
       #print("before to start", len(AllSystHist[i_ch][i_group]), " : ", i_group, group_len)
 
       if len(AllSystHist[i_ch][i_group])!=0 and re.search(r"MUR\d+_MUF\d+", AllSystHist[i_ch][i_group][0].GetName()) and isHessian==False:
-        group_len = int(group_len/2)
+        group_len = int(group_len)#int(group_len/2)
         #print("     --->", AllSystHist[i_ch][i_group][0].GetName(), "chaning len", group_len)
       
       for i_var in range(0, group_len, 2):

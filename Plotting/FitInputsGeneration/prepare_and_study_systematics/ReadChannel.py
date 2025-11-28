@@ -279,6 +279,7 @@ cats_PDFcentral=[]
 cats_PDFcentral_cut=[]
 DoCLConv=cfg_SYST[pdf_index]["CLConv"]
 if includePDF==True:
+  isHessian = cfg_SYST[pdf_index]["isHessian"]
   print("Processing PDF baseline and variations...")
   dir_PDF=prod_path_PDF + 'WmassAnalysis_w'+process+'_MC_'+str(cme)+'TeV/'+cfg_SYST[pdf_index]["dirname"] + '/'
   fname_PDF14200=cfg_SYST[pdf_index]["array_filenames"][index_CH-1]
@@ -292,6 +293,15 @@ if includePDF==True:
     if cfg_SYST[pdf_index]["singleVar"] == True: # 14257 is a single variation
       #Fix_SingleVar(cats_arr_hist_PDF14200[i_cat], cats_hist_nominal[i_cat], histname_core_part[i_cat], cfg_SYST[pdf_index]["varname_to_fix"], cfg_SYST[pdf_index]["varname_fixed_down"], cfg_SYST[pdf_index]["varname_fixed_up"]) 
       Fix_SingleVar(cats_arr_hist_PDF14200[i_cat], cats_PDFcentral[i_cat], histname_core_part[i_cat], cfg_SYST[pdf_index]["varname_to_fix"], cfg_SYST[pdf_index]["varname_fixed_down"], cfg_SYST[pdf_index]["varname_fixed_up"]) 
+    #print("READING SOURCES : ", len(cats_arr_hist_PDF14200[i_cat]), " == CATEGORY : ", i_cat)
+
+    Nvariations=len(cats_arr_hist_PDF14200[i_cat])
+    if isHessian == False:
+      for i in range(0, Nvariations, 2):
+        upName = cats_arr_hist_PDF14200[i_cat][i + 1].GetName()
+        cats_arr_hist_PDF14200[i_cat][i].SetName( upName + "_DOWN")
+        #print(f" -----> {i}-NAMES", cats_arr_hist_PDF14200[i_cat][i].GetName(), cats_arr_hist_PDF14200[i_cat][i+1].GetName(), "\n")
+
     arr_hist_PDF14200_cut=arrResetHistRangeX(cats_arr_hist_PDF14200[i_cat], min_xRange, max_xRange, 0) # set the fit range in each category
     cats_arr_hist_PDF14200_cut.append(arr_hist_PDF14200_cut)
     cats_PDFcentral_cut.append( ResetHistRangeX(cats_PDFcentral[i_cat], min_xRange, max_xRange, 0, 0) )

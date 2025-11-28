@@ -307,7 +307,7 @@ def arrDoNormalization(DataIntegral, arr_hist_input):
 def arrSymmetrization(hist_nominal, arr_hist_syst_vars, isHessian=True):
   Nvariations=len(arr_hist_syst_vars)
   if isHessian == False:
-    Nvariations = int(Nvariations/2)
+    #Nvariations = int(Nvariations/2)
     factor = 1
   else:
     factor = 2
@@ -689,7 +689,8 @@ def write_syst_vars(rootfile, name_tdir, arr_hist_syst_vars, doLumiMulti, LumiMu
   elif isPDF and isHessian == False:
     rootfile.mkdir(name_tdir)
     rootfile.cd(name_tdir)
-    N = int(len(arr_hist_syst_vars)/2)
+    #N = int(len(arr_hist_syst_vars)/2)
+    N = len(arr_hist_syst_vars)
     for idx in range(0, N, 2):
       if doLumiMulti:
         arr_hist_syst_vars[idx].Scale(LumiMulti)
@@ -697,7 +698,7 @@ def write_syst_vars(rootfile, name_tdir, arr_hist_syst_vars, doLumiMulti, LumiMu
       
       #print("SAVING BF", arr_hist_syst_vars[idx].GetName(), " : ", arr_hist_syst_vars[idx + 1].GetName())
       
-      arr_hist_syst_vars[idx].Write(arr_hist_syst_vars[idx + 1].GetName() + "_DOWN")
+      arr_hist_syst_vars[idx].Write()#arr_hist_syst_vars[idx + 1].GetName() + "_DOWN")
       arr_hist_syst_vars[idx + 1].Write()
       
       #print("SAVING AF", arr_hist_syst_vars[idx].GetName(), " : ", arr_hist_syst_vars[idx + 1].GetName(), "\n")
