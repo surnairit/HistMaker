@@ -420,6 +420,16 @@ if args.batch == "HTCondor":
         "MY.SendCredential": True,
         "+JobFlavour": '"%s"' % args.queue,
     }
+
+    # Add BONN-specific options
+    if os.getenv('HMSITE') == "BONN":
+        jobdict["+ContainerOS"] = "\"Rocky9\""
+        jobdict["+CephFS_IO"] = "\"high\""
+        jobdict["+MaxRuntimeHours"] = "24"
+        # Remove the MY.SendCredential key if it exists
+        if "MY.SendCredential" in jobdict:
+            del jobdict["MY.SendCredential"]
+
     if args.maxretries > 0:
         jobdict["max_retries"] = args.maxretries
         jobdict["num_retries"] = args.maxretries
