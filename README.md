@@ -111,6 +111,10 @@ git config --global user.email "your.name@cern.ch"
 git config --global push.default simple
 git config --global http.postBuffer 1048576000
 git config --global http.emptyAuth true # Required on CC7
+
+# be nice with git LFS
+git config --global lfs.concurrenttransfers 3
+git config --global lfs.transfer.maxretries 3
 ```
 
 ## Create ssh key (if not done already):

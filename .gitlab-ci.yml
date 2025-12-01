@@ -24,7 +24,8 @@ format_code:
  image: gitlab-registry.cern.ch/xampp/atlas-code-format
  variables: {
      yapf_dirs: 'Plotting_Z Processing Scripts',  # yapf-format python files
-     GIT_SUBMODULE_STRATEGY: none                 # do no try to format code in submodules
+     GIT_SUBMODULE_STRATEGY: none,                # do no try to format code in submodules
+     GIT_LFS_SKIP_SMUDGE: "1"
  }
  before_script:
    - git config --global user.name "$CERN_USER" && git config --global user.email "${CERN_USER}@CERN.CH"
@@ -62,6 +63,8 @@ format_code:
 compile:
   image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: build
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
   tags:
     - cvmfs
   script:
@@ -82,6 +85,9 @@ run_data_wmunu:
     - cvmfs
   dependencies:
     - compile
+  before_script:
+    - git config --global lfs.concurrenttransfers 3 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -98,6 +104,9 @@ run_data_wenu:
     - cvmfs
   dependencies:
     - compile
+  before_script:
+    - git config --global lfs.concurrenttransfers 3 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -114,6 +123,9 @@ run_mc_wmunu:
     - cvmfs
   dependencies:
     - compile
+  before_script:
+    - git config --global lfs.concurrenttransfers 3 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -130,6 +142,9 @@ run_mc_wenu:
     - cvmfs
   dependencies:
     - compile
+  before_script:
+    - git config --global lfs.concurrenttransfers 3 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -146,6 +161,9 @@ test_data_wmunu:
     - cvmfs
   needs:
     - run_data_wmunu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -163,6 +181,9 @@ test_data_wenu:
     - cvmfs
   needs:
     - run_data_wenu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -180,6 +201,9 @@ test_mc_wmunu:
     - cvmfs
   needs:
     - run_mc_wmunu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -197,6 +221,9 @@ test_mc_wenu:
     - cvmfs
   needs:
     - run_mc_wenu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -214,6 +241,9 @@ test_mc_sys_wmunu:
     - cvmfs
   needs:
     - run_mc_wmunu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -231,6 +261,9 @@ test_mc_sys_wenu:
     - cvmfs
   needs:
     - run_mc_wenu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -244,6 +277,8 @@ test_mc_sys_wenu:
 prepare_inputs:
   image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
   stage: stat_analysis_prep
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
   tags:
     - cvmfs
   dependencies:
@@ -266,6 +301,8 @@ prepare_inputs:
 trf_mt_el:
   image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
   stage: stat_analysis
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
   tags:
     - cvmfs
   dependencies:
@@ -290,6 +327,8 @@ trf_mt_el:
 trf_mt_mu:
   image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
   stage: stat_analysis
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
   tags:
     - cvmfs
   dependencies:
@@ -314,6 +353,8 @@ trf_mt_mu:
 trf_mt_comb:
   image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
   stage: stat_analysis
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
   tags:
     - cvmfs
   dependencies:
@@ -338,6 +379,8 @@ trf_mt_comb:
 metrics_history:
   image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
   stage: mw_history
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
   dependencies:
     - trf_mt_el
     - trf_mt_mu
