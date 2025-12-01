@@ -44,7 +44,7 @@ elif [[ ! -z "`uname -a | grep 'Linux runner'`" ]]; then
 elif [[ ! -z "`uname -a | grep ph.liv.ac.uk`" ]]; then
     export HMSITE=LIVERPOOL
     export HISTDIR=`pwd`/Processing/run/farmjobs/
-elif [[ ! -z "`uname -a | grep .baf.physik.uni-bonn.de`" ]]; then
+elif [[ ! -z "`uname -a | grep .baf.physik.uni-bonn.de`" ]] || [[ ! -z "`uname -a | grep exp`" ]] || [[ ! -z "`uname -a | grep theo`" ]]; then
     export HMSITE=BONN
     export HISTDIR=/cephfs/user/obut/proj/LowMuW
 else # default to CERN
