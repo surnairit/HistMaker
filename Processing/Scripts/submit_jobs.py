@@ -372,7 +372,7 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
 ###########################
 
 if not tarfile_basename[0] == '/':
-    tarfilename = cwd + '/' + tarfilename
+    tarfilename = cwd + '/' + tarfile_basename
 
 # copy script to output for reference
 scriptdir_out = out + "/scripts"
