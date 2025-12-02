@@ -349,14 +349,14 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
     os.system("cp -r ${WZDIR}/Corrections/onnx/lib " + tmpdir + "/Corrections/onnx/lib")
     os.makedirs(tmpdir + '/Utils')
     os.system("cp ${WZDIR}/Utils/list_data.txt " + tmpdir + "/Utils")
-    tarfilename = "archive_" + thedate + ".tgz"
-    os.system("cd " + tmpdir + "; tar -czf " + tarfilename + " ./*; cp " + tarfilename + " " + out + "; cd -")
+    tarfile_basename = "archive_" + thedate + ".tgz"
+    os.system("cd " + tmpdir + "; tar -czf " + tarfile_basename + " ./*; cp " + tarfile_basename + " " + out + "; cd -")
     os.system("cd " + cwd)
 
     # link the archive to the local directory
-    os.system("ln -s " + out + "/" + tarfilename + " " + cwd)
+    os.system("ln -s " + out + "/" + tarfile_basename + " " + cwd)
 
-    print("Created " + tarfilename)
+    print("Created " + tarfile_basename)
 
     # clean up after ourself...
     try:
@@ -371,7 +371,7 @@ if not (len(tarfilename) > 0 and os.path.exists(tarfilename)):
 ## S U B M I T   J O B S ##
 ###########################
 
-if not tarfilename[0] == '/':
+if not tarfile_basename[0] == '/':
     tarfilename = cwd + '/' + tarfilename
 
 # copy script to output for reference
@@ -426,6 +426,7 @@ if args.batch == "HTCondor":
         jobdict["+ContainerOS"] = "\"Rocky9\""
         jobdict["+CephFS_IO"] = "\"high\""
         jobdict["+MaxRuntimeHours"] = "24"
+        jobdict["+arguments"] = '"$(ProcId) %s"' % (out + '/' + tarfile_basename)
         # Remove the MY.SendCredential key if it exists
         if "MY.SendCredential" in jobdict:
             del jobdict["MY.SendCredential"]
