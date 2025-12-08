@@ -32,9 +32,11 @@ Results are in \$HISTDIR/histograms/\$OUTDIR, eg.
 
 ## Merging (few hours)
 ```
-   $WZDIR/Scripts/submit_jobmerger_CONDOR.sh --inputdir $HISTDIR/histograms/$OUTDIR
+   $WZDIR/Scripts/submit_jobmerger_CONDOR.sh --inputdir $OUTDIR
 ```   
-Results are in \$HISTDIR/histograms/\${OUTDIR}_merge
+The histograms from `$HISTDIR/histograms/$OUTDIR` will be merged. 
+Make sure that `$OUTDIR` is the path to histograms, relative to `$HISTDIR/historams`, with no trailing `/`.
+Results will be in `$HISTDIR/histograms/${OUTDIR}_merge`.
 
 ## Multijet background (<one hour)
 ```
