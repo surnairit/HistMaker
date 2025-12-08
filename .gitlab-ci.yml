@@ -18,14 +18,15 @@ workflow:
       when: never
     - if: $CI_COMMIT_TAG
     - if: $CI_COMMIT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   
 format_code:
  stage: format_code
  image: gitlab-registry.cern.ch/xampp/atlas-code-format
  variables: {
      yapf_dirs: 'Plotting_Z Processing Scripts',  # yapf-format python files
-     clang_dirs: 'Processing',                    # clang-format headers and source files
-     GIT_SUBMODULE_STRATEGY: none                 # do no try to format code in submodules
+     GIT_SUBMODULE_STRATEGY: none,                # do no try to format code in submodules
+     GIT_LFS_SKIP_SMUDGE: "1"
  }
  before_script:
    - git config --global user.name "$CERN_USER" && git config --global user.email "${CERN_USER}@CERN.CH"
@@ -37,6 +38,23 @@ format_code:
    - for file in `git status | grep modified | awk -F ':' '{print $2}'`; do git checkout --force $file; done # clean the weird checkout mess with LFS files
    - git status
  script:
+    - env
+    - if [ -z $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME ]; then exit 0; fi 
+    - if [ -z $CI_MERGE_REQUEST_TARGET_BRANCH_NAME ]; then exit 0; fi
+    - git fetch origin $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+    - git fetch origin $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+    - export clang_files=`git diff --name-only origin/$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME`
+    - |
+      filtered_strings=()
+      for str in $clang_files; do
+        # only try to clang-format C/C++ files
+        if [[ `file $str | grep -E 'C source|C\+\+ source'` ]]; then
+          filtered_strings+=("$str")
+        fi
+      done
+      result="${filtered_strings[*]}"
+      export clang_files="$result"
+    - echo $clang_files
     - /scripts/format_code
  rules:
    - if: $CI_COMMIT_AUTHOR == "$CERN_USER" # do not try to format_code if CI just pushed a commit
@@ -46,6 +64,8 @@ format_code:
 compile:
   image: gitlab-registry.cern.ch/atlas-sit/docker/alma9-atlasos:1.3.3-gcc13
   stage: build
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
   tags:
     - cvmfs
   script:
@@ -66,6 +86,9 @@ run_data_wmunu:
     - cvmfs
   dependencies:
     - compile
+  before_script:
+    - git config --global lfs.concurrenttransfers 3 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -82,6 +105,9 @@ run_data_wenu:
     - cvmfs
   dependencies:
     - compile
+  before_script:
+    - git config --global lfs.concurrenttransfers 3 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -98,6 +124,9 @@ run_mc_wmunu:
     - cvmfs
   dependencies:
     - compile
+  before_script:
+    - git config --global lfs.concurrenttransfers 3 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -114,6 +143,9 @@ run_mc_wenu:
     - cvmfs
   dependencies:
     - compile
+  before_script:
+    - git config --global lfs.concurrenttransfers 3 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -130,6 +162,9 @@ test_data_wmunu:
     - cvmfs
   needs:
     - run_data_wmunu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -147,6 +182,9 @@ test_data_wenu:
     - cvmfs
   needs:
     - run_data_wenu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -164,6 +202,9 @@ test_mc_wmunu:
     - cvmfs
   needs:
     - run_mc_wmunu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -181,6 +222,9 @@ test_mc_wenu:
     - cvmfs
   needs:
     - run_mc_wenu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -198,6 +242,9 @@ test_mc_sys_wmunu:
     - cvmfs
   needs:
     - run_mc_wmunu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -215,6 +262,9 @@ test_mc_sys_wenu:
     - cvmfs
   needs:
     - run_mc_wenu
+  before_script:
+    - git config --global lfs.concurrenttransfers 2 # number of concurrent uploads/downloads. Default is 8.
+    - git config --global lfs.transfer.maxretries 3 # how many retries LFS will attempt per OID before marking the transfer as failed. Default is 8.
   script:
     - source setup.sh
     - echo "$SERVICE_PASS" | kinit $CERN_USER
@@ -224,128 +274,3 @@ test_mc_sys_wenu:
       - wenu_mc_sys.pdf
     expire_in: 1 week
     when: always
-  
-prepare_inputs:
-  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
-  stage: stat_analysis_prep
-  tags:
-    - cvmfs
-  dependencies:
-    - run_data_wenu
-    - run_data_wmunu
-    - run_mc_wenu
-    - run_mc_wmunu
-  script:
-    - source /release_setup.sh
-    - python3 Processing/Inputs/Samples_CItests/prepare_trf_inputs.py
-  artifacts:
-    paths:
-      - wenu_data_trf.root
-      - wmunu_data_trf.root
-      - wenu_mc_trf.root
-      - wmunu_mc_trf.root
-    expire_in: 1 week
-    when: always
-
-trf_mt_el:
-  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
-  stage: stat_analysis
-  tags:
-    - cvmfs
-  dependencies:
-    - prepare_inputs
-  script:
-    - source /release_setup.sh
-    - trex-fitter h Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
-    - trex-fitter t Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config # templates
-    - trex-fitter w Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
-    - trex-fitter d Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
-    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
-    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config StatOnlyFit=TRUE
-    - trex-fitter p Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config
-    - trex-fitter r Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config # rankings
-    - trex-fitter i Processing/Inputs/Samples_CItests/mwFit_CI_mt_el.config # impacts
-  artifacts:
-    paths:
-      - Wmass_mt_el
-    expire_in: 1 week
-    when: always
-
-trf_mt_mu:
-  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
-  stage: stat_analysis
-  tags:
-    - cvmfs
-  dependencies:
-    - prepare_inputs
-  script:
-    - source /release_setup.sh
-    - trex-fitter h Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
-    - trex-fitter t Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config # templates
-    - trex-fitter w Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
-    - trex-fitter d Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
-    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
-    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config StatOnlyFit=TRUE
-    - trex-fitter p Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config
-    - trex-fitter r Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config # rankings
-    - trex-fitter i Processing/Inputs/Samples_CItests/mwFit_CI_mt_mu.config # impacts
-  artifacts:
-    paths:
-      - Wmass_mt_mu
-    expire_in: 1 week
-    when: always
-
-trf_mt_comb:
-  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
-  stage: stat_analysis
-  tags:
-    - cvmfs
-  dependencies:
-    - prepare_inputs
-  script:
-    - source /release_setup.sh
-    - trex-fitter h Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
-    - trex-fitter t Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config # templates
-    - trex-fitter w Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
-    - trex-fitter d Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
-    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
-    - trex-fitter f Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config StatOnlyFit=TRUE
-    - trex-fitter p Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config
-    - trex-fitter r Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config # rankings
-    - trex-fitter i Processing/Inputs/Samples_CItests/mwFit_CI_mt_comb.config # impacts
-  artifacts:
-    paths:
-      - Wmass_mt_comb
-    expire_in: 1 week
-    when: always
-
-metrics_history:
-  image: gitlab-registry.cern.ch/atlas/statanalysis:0-4-0
-  stage: mw_history
-  dependencies:
-    - trf_mt_el
-    - trf_mt_mu
-    - trf_mt_comb
-  before_script:
-   - git config --global user.name "$CERN_USER" && git config --global user.email "${CERN_USER}@CERN.CH"
-   - git config --global --add safe.directory /builds/atlas-physics/sm/wz/mw-lowmu/HistMaker
-   - rm .git/hooks/post-checkout # disable git LFS, we don't need it
-   - rm .git/hooks/post-commit # also need to remove this one for git LFS
-   - rm .git/hooks/pre-push # also need to remove this one for git LFS
-   - for file in `git status | grep modified | awk -F ':' '{print $2}'`; do git checkout --force $file; done # clean the weird checkout mess with LFS files
-   - git status
-  script:
-    - source /release_setup.sh
-    - source Processing/Inputs/Samples_CItests/extract_mw.sh > metrics.csv
-    - cp Processing/Inputs/Samples_CItests/plot_mw.py .
-    - source Processing/Inputs/Samples_CItests/git_commit_history.sh
-    - python3 plot_mw.py Processing/Inputs/Samples_CItests/mw_history.csv
-  artifacts:
-    paths:
-      - mw_plot.pdf
-    expire_in: 1 week
-    when: always
-  rules:
-    - if: $CI_COMMIT_BRANCH == "master" # history only for master
-      when: on_success
-    - when: never
