@@ -476,7 +476,7 @@ else:  # LYON
     # check how many jobs should be submitted
     NJOBS = int(subprocess.check_output(["grep", "NJOBS", scriptname]).decode('utf-8').strip().split("=")[-1])
 
-    joboptions = "-c " + str(args.nCPU) + " --mem=" + args.memory + " -t " + jobtime + " --array=0-" + str(NJOBS)
+    joboptions = "-c " + str(args.nCPU) + " --mem=" + args.memory + " -t " + jobtime + " --array=0-" + str(NJOBS - 1)
     # put output into dedicated directory
     logdir = os.getcwd() + "/slurm"
     os.makedirs(logdir, exist_ok=True)
