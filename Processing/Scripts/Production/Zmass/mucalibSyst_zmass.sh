@@ -76,6 +76,18 @@ syst_suff() {
         echo "_ptScale"
       elif [[ $isyst == 6 ]]; then
         echo "_ptReso"
+      elif [[ $isyst == 7 ]]; then
+        echo "_sagbias_Iso_up"
+      elif [[ $isyst == 8 ]]; then
+        echo "_sagbias_Iso_down"
+      elif [[ $isyst == 9 ]]; then
+        echo "_sagbias_largeMassRange_up"
+      elif [[ $isyst == 10 ]]; then
+        echo "_sagbias_largeMassRange_down"
+      elif [[ $isyst == 11 ]]; then
+        echo "_sagbias_narrowMassRange_up"
+      elif [[ $isyst == 12 ]]; then
+        echo "_sagbias_narrowMassRange_down"
       fi
    fi
 }
@@ -108,18 +120,42 @@ reconf_opt() {
       res="MUONCALIB_SAGCORR: muons/Sagitta_Pseudomass_Run2_r22/etasag_L2_20${yy}.root; "
       res="${res}MUONCALIB_SAGCORR_STYLE : PseudoMass; "
       res="${res}MUONCALIB_SAGCORR_HISTONAME_SAG: SAGBIAS; "
-      res="${res}MUONCALIB_SAGCORR_HISTONAME_UNC: SAGBIAS; "
       res="${res}MUONCALIB_MOMCORR: muons/SimFitScaleReso_Run2_r22_2025-09-18/Calib_data${yy}_L3_Phi_Data_merged.root; "
 
-      # syst
-      res="${res}MUONCALIB_SYST_SUFFIX: $(syst_suff $isyst)"
+      # if isyst is smaller or equal than 6
+      if [[ $isyst -le 6 ]]; then
+         # scale and resolution syst
+         res="${res}MUONCALIB_SYST_SUFFIX: $(syst_suff $isyst)"
+      else
+         # sagitta bias syst
+         if [[ $isyst == 7 ]]; then
+            systsuffix="Syst_Iso"
+            sysvar="OffsetUp"
+         elif [[ $isyst == 8 ]]; then
+            systsuffix="Syst_Iso"
+            sysvar="OffsetDown"
+         elif [[ $isyst == 9 ]]; then
+            systsuffix="Syst_largeMassRange"
+            sysvar="OffsetUp"
+         elif [[ $isyst == 10 ]]; then
+            systsuffix="Syst_largeMassRange"
+            sysvar="OffsetDown"
+         elif [[ $isyst == 11 ]]; then
+            systsuffix="Syst_narrowMassRange"
+            sysvar="OffsetUp"
+         elif [[ $isyst == 12 ]]; then
+            systsuffix="Syst_narrowMassRange"
+            sysvar="OffsetDown"
+         fi
+         res="${res}MUONCALIB_SAGCORR_HISTONAME_UNC: SAGBIAS_${systsuffix}; MUONCALIB_SAGCORR_SYSVAR: ${sysvar}"
+      fi
       # TODO statistical variations. With eigen vectors?
 
       echo $res
    fi
 }
 
-imax=6
+imax=12 # 6 systs for scale and resolution, 3*2 (up and down) for sagitta bias
 if [[ $calibtype == "MCP" ]]; then
    imax=2
 fi
