@@ -1,0 +1,8 @@
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/8e/8f/mc16_13TeV.603391.PhPy8EG_AZNLO_Wplusenu_v2.e8552_s3126_r10244_p3665_September2025_00.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/1c/20/mc16_13TeV.603391.PhPy8EG_AZNLO_Wplusenu_v2.e8552_s3126_r10244_p3665_September2025_01.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/93/b3/mc16_13TeV.603391.PhPy8EG_AZNLO_Wplusenu_v2.e8552_s3126_r10244_p3665_September2025_02.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/e1/f1/mc16_13TeV.603391.PhPy8EG_AZNLO_Wplusenu_v2.e8552_s3126_r10244_p3665_September2025_03.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/36/57/mc16_13TeV.603391.PhPy8EG_AZNLO_Wplusenu_v2.e8552_s3126_r10244_p3665_September2025_04.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/68/b2/mc16_13TeV.603391.PhPy8EG_AZNLO_Wplusenu_v2.e8552_s3126_r10244_p3665_September2025_05.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/65/fe/mc16_13TeV.603391.PhPy8EG_AZNLO_Wplusenu_v2.e8552_s3126_r10244_p3665_September2025_06.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/c6/86/mc16_13TeV.603391.PhPy8EG_AZNLO_Wplusenu_v2.e8552_s3126_r10244_p3665_September2025_07.root
