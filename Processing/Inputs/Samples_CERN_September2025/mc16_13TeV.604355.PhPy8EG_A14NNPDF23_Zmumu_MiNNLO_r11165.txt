@@ -1,0 +1,1 @@
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/39/b0/mc16_13TeV.604355.PhPy8EG_A14NNPDF23_Zmumu_MiNNLO.e8552_s3126_r11165_p3665_September2025.root

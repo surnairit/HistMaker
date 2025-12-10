@@ -1,0 +1,13 @@
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/3a/a5/data17_5TeV.00340644.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/38/c8/data17_5TeV.00340683.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/ae/14/data17_5TeV.00340697.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/48/51/data17_5TeV.00340718.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/b9/2d/data17_5TeV.00340814.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/2d/af/data17_5TeV.00340849.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/fc/4f/data17_5TeV.00340850.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/e5/a7/data17_5TeV.00340910.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/11/fd/data17_5TeV.00340925.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/2e/e6/data17_5TeV.00340973.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/c1/5e/data17_5TeV.00341027.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/bf/35/data17_5TeV.00341123.physics_Main.r10803_p3630_p3653_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/e8/ce/data17_5TeV.00341184.physics_Main.r10803_p3630_p3653_September2025.root

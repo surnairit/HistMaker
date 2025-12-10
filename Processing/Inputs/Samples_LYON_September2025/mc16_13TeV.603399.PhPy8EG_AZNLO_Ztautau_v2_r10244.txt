@@ -1,0 +1,1 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/c2/80/mc16_13TeV.603399.PhPy8EG_AZNLO_Ztautau_v2.e8552_s3126_r10244_p3665_September2025.root

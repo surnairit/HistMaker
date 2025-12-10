@@ -1,0 +1,5 @@
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/c1/39/data18_13TeV.00354396.physics_Main.f947_m1993_p3583_lowpt_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/d7/ae/data18_13TeV.00355331.physics_Main.f948_m1993_p3583_lowpt_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/11/c2/data18_13TeV.00355389.physics_Main.f948_m1993_p3583_lowpt_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/e1/59/data18_13TeV.00355416.physics_Main.f948_m1993_p3583_lowpt_September2025.root
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/20/4c/data18_13TeV.00355468.physics_Main.f948_m1993_p3583_lowpt_September2025.root

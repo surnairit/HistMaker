@@ -1,0 +1,1 @@
+root://eosatlas.cern.ch:1094//eos/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/a3/7b/mc16_5TeV.410647.PowhegPythia8EvtGen_A14_Wt_DR_inclusive_antitop.e8012_s3238_r10243_p3663_September2025.root
