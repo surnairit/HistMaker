@@ -172,3 +172,21 @@ for isyst in `seq 1 $imax`; do
     -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
     -r "$(reconf_opt 18 $isyst); DATAINTLUMI : ${lumi18}" -f "mucalib_syst_$(syst_suff $isyst)"
 done
+
+# stat variations (SimFIt only)
+istatmax=29
+for istat in `seq 0 $istatmax`; do
+  # MC signal (by year)
+  $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+    -r "MUONCALIB_MOMCORR: muons/SimFitScaleReso_Run2_r22_2025-09-18/stat/Calib_data1516_L3_Phi_Data.root; MUONCALIB_SYST_SUFFIX: ${istat}; DATAINTLUMI : ${lumi1516}" \
+    -f "mucalib_stat_${istat}"
+  $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+    -r "MUONCALIB_MOMCORR: muons/SimFitScaleReso_Run2_r22_2025-09-18/stat/Calib_data17_L3_Phi_Data.root; MUONCALIB_SYST_SUFFIX: ${istat}; DATAINTLUMI : ${lumi17}" \
+    -f "mucalib_stat_${istat}"
+  $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+    -r "MUONCALIB_MOMCORR: muons/SimFitScaleReso_Run2_r22_2025-09-18/stat/Calib_data18_L3_Phi_Data.root; MUONCALIB_SYST_SUFFIX: ${istat}; DATAINTLUMI : ${lumi18}" \
+    -f "mucalib_stat_${istat}"
+done
