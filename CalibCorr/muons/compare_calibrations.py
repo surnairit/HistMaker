@@ -356,6 +356,8 @@ if __name__ == "__main__":
     parser.add_argument("matrix", type=str, help="Path to Matrix file")
     parser.add_argument("simfit_L3", type=str, help="Path to ErrorScaling L3 file")
     parser.add_argument("simfit_L4", type=str, help="Path to ErrorScaling L4 file")
+    parser.add_argument("simfit_L3_stat", type=str, help="Path to ErrorScaling L3 file (stat)")
+    parser.add_argument("simfit_L4_stat", type=str, help="Path to ErrorScaling L4 file (stat)")
     args = parser.parse_args()
 
     compare_calibrations(args.MCP, args.weakmode, args.matrix, args.simfit_L3, args.simfit_L4)
