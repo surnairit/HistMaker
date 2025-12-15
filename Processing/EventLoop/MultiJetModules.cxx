@@ -1750,7 +1750,7 @@ void MJmodules::MJ_extraction_CR_loose() {
 
 void MJmodules::ObtainMJ_Wmass(
     map<string, float> Nmj, std::vector<float> err_Extrap,
-    std::vector<float> err_Stat, std::vector<float> err_Tot, string outpath,
+    std::vector<float> err_Fit, std::vector<float> err_Qua, std::vector<float> err_Tot, string outpath,
     map<string, vector<TH1D *>> hist_mc_antiiso,
     map<string, vector<TH1D *>> hist_data_antiiso,
     map<string, vector<TH1D *>> hist_mc_antiiso_moved,
@@ -1819,14 +1819,16 @@ void MJmodules::ObtainMJ_Wmass(
 
     // Save for the Fit Inputs
     TDirectory *dir0 = fout->mkdir("hist");
-    TDirectory *dir1 = fout->mkdir("StatErr_uphist");
-    TDirectory *dir2 = fout->mkdir("StatErr_downhist");
+    TDirectory *dir1 = fout->mkdir("FitErr_uphist");
+    TDirectory *dir2 = fout->mkdir("FitErr_downhist");
     TDirectory *dir3 = fout->mkdir("ExtrapErr_uphist");
     TDirectory *dir4 = fout->mkdir("ExtrapErr_downhist");
-    TDirectory *dir5 = fout->mkdir("shape_uphist");
-    TDirectory *dir6 = fout->mkdir("shape_downhist");
-    TDirectory *dir7 = fout->mkdir("TotYieldErr_uphist");
-    TDirectory *dir8 = fout->mkdir("TotYieldErr_downhist");
+    TDirectory *dir5 = fout->mkdir("QuadErr_uphist");
+    TDirectory *dir6 = fout->mkdir("QuadErr_downhist");
+    TDirectory *dir7 = fout->mkdir("shape_uphist");
+    TDirectory *dir8 = fout->mkdir("shape_downhist");
+    TDirectory *dir9 = fout->mkdir("TotYieldErr_uphist");
+    TDirectory *dir10 = fout->mkdir("TotYieldErr_downhist");
 
     for (int i = 0; i < int(fitvar.size()); i++) {
         string var_temp = fitvar[i];
@@ -1837,9 +1839,9 @@ void MJmodules::ObtainMJ_Wmass(
         
         // Norm uncertainty 1
         TH1D *MJ_YieldUp1 = (TH1D *)MJ_nom->Clone(Form("YieldUp1_obs%d", i));
-        MJ_YieldUp1->Scale((Nmj[var_temp] + fabs(err_Stat[i])) / Nmj[var_temp]);
+        MJ_YieldUp1->Scale((Nmj[var_temp] + fabs(err_Fit[i])) / Nmj[var_temp]);
         TH1D *MJ_YieldDown1 = (TH1D *)MJ_nom->Clone(Form("YieldDown1_obs%d", i));
-        MJ_YieldDown1->Scale((Nmj[var_temp] - fabs(err_Stat[i])) / Nmj[var_temp]);
+        MJ_YieldDown1->Scale((Nmj[var_temp] - fabs(err_Fit[i])) / Nmj[var_temp]);
 
         // Norm uncertainty 2
         TH1D *MJ_YieldUp2 = (TH1D *)MJ_nom->Clone(Form("YieldUp2_obs%d", i));
@@ -1847,11 +1849,17 @@ void MJmodules::ObtainMJ_Wmass(
         TH1D *MJ_YieldDown2 = (TH1D *)MJ_nom->Clone(Form("YieldDown2_obs%d", i));
         MJ_YieldDown2->Scale((Nmj[var_temp] - fabs(err_Extrap[i])) / Nmj[var_temp]);
 
+        // Norm uncertainty 3
+        TH1D *MJ_YieldUp3 = (TH1D *)MJ_nom->Clone(Form("YieldUp3_obs%d", i));
+        MJ_YieldUp3->Scale((Nmj[var_temp] + fabs(err_Qua[i])) / Nmj[var_temp]);
+        TH1D *MJ_YieldDown3 = (TH1D *)MJ_nom->Clone(Form("YieldDown3_obs%d", i));
+        MJ_YieldDown3->Scale((Nmj[var_temp] - fabs(err_Qua[i])) / Nmj[var_temp]);
+
         // Total norm uncertainty
-        TH1D *MJ_YieldUp3 = (TH1D *)MJ_nom->Clone(Form("YieldUpTot_obs%d", i));
-        MJ_YieldUp3->Scale((Nmj[var_temp] + fabs(err_Tot[i])) / Nmj[var_temp]);
-        TH1D *MJ_YieldDown3 = (TH1D *)MJ_nom->Clone(Form("YieldDownTot_obs%d", i));
-        MJ_YieldDown3->Scale((Nmj[var_temp] - fabs(err_Tot[i])) / Nmj[var_temp]);
+        TH1D *MJ_YieldUpTot = (TH1D *)MJ_nom->Clone(Form("YieldUpTot_obs%d", i));
+        MJ_YieldUpTot->Scale((Nmj[var_temp] + fabs(err_Tot[i])) / Nmj[var_temp]);
+        TH1D *MJ_YieldDownTot = (TH1D *)MJ_nom->Clone(Form("YieldDownTot_obs%d", i));
+        MJ_YieldDownTot->Scale((Nmj[var_temp] - fabs(err_Tot[i])) / Nmj[var_temp]);
 
         // Shape uncertainty
         TH1D *MJ_ShapeUp =(TH1D *)mjdelta[var_temp]->Clone(Form("ShapeUp_obs%d", i));
@@ -1886,24 +1894,34 @@ void MJmodules::ObtainMJ_Wmass(
         MJ_YieldDown2->Write((var_temp + "_cut8").c_str());
 
         dir5->cd();
-        CleanNegative(MJ_ShapeUp);
-        ConvertHistogramMeVtoGeV(MJ_ShapeUp);
-        MJ_ShapeUp->Write((var_temp + "_cut8").c_str());
-
-        dir6->cd();
-        CleanNegative(MJ_ShapeDown);
-        ConvertHistogramMeVtoGeV(MJ_ShapeDown);
-        MJ_ShapeDown->Write((var_temp + "_cut8").c_str());
-
-        dir7->cd();
         CleanNegative(MJ_YieldUp3);
         ConvertHistogramMeVtoGeV(MJ_YieldUp3);
         MJ_YieldUp3->Write((var_temp + "_cut8").c_str());
         
-        dir8->cd();
+        dir6->cd();
         CleanNegative(MJ_YieldDown3);
         ConvertHistogramMeVtoGeV(MJ_YieldDown3);
         MJ_YieldDown3->Write((var_temp + "_cut8").c_str());
+
+        dir7->cd();
+        CleanNegative(MJ_ShapeUp);
+        ConvertHistogramMeVtoGeV(MJ_ShapeUp);
+        MJ_ShapeUp->Write((var_temp + "_cut8").c_str());
+
+        dir8->cd();
+        CleanNegative(MJ_ShapeDown);
+        ConvertHistogramMeVtoGeV(MJ_ShapeDown);
+        MJ_ShapeDown->Write((var_temp + "_cut8").c_str());
+
+        dir9->cd();
+        CleanNegative(MJ_YieldUpTot);
+        ConvertHistogramMeVtoGeV(MJ_YieldUpTot);
+        MJ_YieldUpTot->Write((var_temp + "_cut8").c_str());
+        
+        dir10->cd();
+        CleanNegative(MJ_YieldDownTot);
+        ConvertHistogramMeVtoGeV(MJ_YieldDownTot);
+        MJ_YieldDownTot->Write((var_temp + "_cut8").c_str());
     }
 
     std::cout << "Close root file" << std::endl;
@@ -1945,191 +1963,143 @@ void MJmodules::ConvertHistogramMeVtoGeV(TH1D *&h_mev) {
 
 
 // #####################################################################################################################################
-// Do Linear fit acrossing variables
+// Do linear fit across variables
 // #####################################################################################################################################
 
 
-void MJmodules::fitLinear(string pt, int nbin, vector<string> var,
-                          vector<Double_t *> *x, vector<Double_t *> *y,
-                          vector<Double_t *> *e) {
+void MJmodules::fitLinear(string pt, int nbin, vector<string> var, vector<Double_t *> *x, vector<Double_t *> *y, vector<Double_t *> *e , Double_t TSqrtS, bool testScan) {
 
     ofstream oftxt, oftxt2;
     oftxt.open((pt + "ScanFit.txt").c_str(), ofstream::trunc);
     int Color[] = {kBlue, kGreen, kBlack, 5, 6};
-    TCanvas *myc =
-        new TCanvas("myc", "Fitting 3 TGraphErrors with linear functions");
-    myc->SetGrid();
+    
     TMultiGraph *mg = new TMultiGraph();
+    TMultiGraph *mg_lEta = new TMultiGraph();
+    TMultiGraph *mg_lEta_uT = new TMultiGraph();
+    
     vector<TGraphErrors *> *p = new vector<TGraphErrors *>();
     vector<TF1 *> *fl = new vector<TF1 *>();
     vector<TF1 *> *fl2 = new vector<TF1 *>();
-    vector<double> vec_CentralValue;  // the yield at 0.025
-    vector<double> vec_InterceptErr;  // the difference of yield between 0 and 0.025
-    vector<double> vec_StatErr;  // the stat uncertainty 
-    
-    int count_color = 0;
-    double mean_chisquared = 0.;
-    double mean_chisquared2 = 0.;
-    // end hard code
+
+    int count_color = 0, count_color_lEta = 0, count_color_lEta_uT = 0;
+    double mean_chisquared_std = 0., mean_chisquared2_std = 0.,
+            mean_chisquared_lEta = 0., mean_chisquared2_lEta = 0.,
+            mean_chisquared_lEta_uT = 0., mean_chisquared2_lEta_uT = 0.;
+
+    std::set<std::string> list_variables = {"ptn", "muPt", "elPt", "mT"};
+    std::set<std::string> list_variables_lEta = {"ptl_lEta1", "mT_lEta1", "ptn_lEta1"};
+    std::set<std::string> list_variables_lEta_uT = {"ptl_uT1_lEta1", "mT_uT1_lEta1", "ptn_uT1_lEta1"};
+
+
     for (int i = 0; i < int(var.size()); i++) {
 
-        TGraphErrors *_p =
-            new TGraphErrors(nbin, x->at(i), y->at(i), 0, e->at(i));
+        TGraphErrors *_p = new TGraphErrors(nbin, x->at(i), y->at(i), 0, e->at(i));
         TF1 *_fl = new TF1(var[i].c_str(), "x ++ 1", 0, 100.);
         TFitResultPtr result =_p->Fit(_fl, "S");  // "S" means fit with the statistics returned
-        double chi_squ = result->Chi2();
 
         TGraphErrors *_q = (TGraphErrors *)_p->Clone();
         TF1 *_fl2 = new TF1(var[i].c_str(), "[0]*x + [1] + [2]*x^2", 0, 100.);
         TFitResultPtr result2 = _q->Fit(_fl2, "S");
-        double chi_squ2 = result2->Chi2();
 
-        if (var[i] == "ptn" || var[i] == "muPt" || var[i] == "elPt" || var[i] == "mT") {
-            mean_chisquared += chi_squ / 3.;
-            mean_chisquared2 += chi_squ2 / 3.;
-        }
-
-        //_p->SetMarkerStyle(4);
+        _p->SetMarkerStyle(8);
+        _p->SetLineWidth(2);
         _p->SetMinimum(0);
         _p->GetXaxis()->SetRangeUser(0, 1.5);  
-        if (var[i] == "ptn" || var[i] == "muPt" || var[i] == "elPt" || var[i] == "mT") {
-            _p->SetMarkerColor(Color[count_color]); _p->SetLineColor(Color[count_color]);
-        }
         _fl = _p->GetFunction(var[i].c_str());
-        if (var[i] == "ptn" || var[i] == "muPt" || var[i] == "elPt" || var[i] == "mT") {
-            _fl->SetLineColor(Color[count_color]); count_color++;
-        }
         _fl->SetLineWidth(2.5);
         _fl->SetRange(0., 1.5);
 
         _fl2 = _q->GetFunction(var[i].c_str());
         _fl2->SetLineColor(kPink + 9);
-        _fl2->SetLineWidth(1.5);
+        _fl2->SetLineWidth(2);
         _fl2->SetRange(0., 1.5); 
 
         p->push_back(_p);
         fl->push_back(_fl);
         fl2->push_back(_fl2);
-        if (var[i] == "ptn" || var[i] == "muPt" || var[i] == "elPt" || var[i] == "mT") {
+
+        if (list_variables.count(var[i]) || testScan) {
+            mean_chisquared_std += result->Chi2() / 3.;
+            mean_chisquared2_std += result2->Chi2() / 3.;
+            _p->SetMarkerColor(Color[count_color]); _p->SetLineColor(Color[count_color]);
+            _fl->SetLineColor(Color[count_color]); count_color++;
             mg->Add(_p);
-            // mg->Add(_q);
+            mg->Add(_q);
         }
+        if (list_variables_lEta.count(var[i]) || testScan) {
+            mean_chisquared_lEta += result->Chi2() / 3.;
+            mean_chisquared2_lEta += result2->Chi2() / 3.;
+            _p->SetMarkerColor(Color[count_color_lEta]); _p->SetLineColor(Color[count_color_lEta]);
+            _fl->SetLineColor(Color[count_color_lEta]); count_color_lEta++;
+            mg_lEta->Add(_p);
+            mg_lEta->Add(_q);
+        }
+        if (list_variables_lEta_uT.count(var[i]) || testScan) {
+            mean_chisquared_lEta_uT += result->Chi2() / 3.;
+            mean_chisquared2_lEta_uT += result2->Chi2() / 3.;
+            _p->SetMarkerColor(Color[count_color_lEta_uT]); _p->SetLineColor(Color[count_color_lEta_uT]);
+            _fl->SetLineColor(Color[count_color_lEta_uT]); count_color_lEta_uT++;
+            mg_lEta_uT->Add(_p);
+            mg_lEta_uT->Add(_q);
+        }
+
         oftxt << var[i] << "_p0: " << _fl->GetParameter(0) << std::endl;
         oftxt << var[i] << "_p1: " << _fl->GetParameter(1) << std::endl;
         oftxt << var[i] << "_p0_err: " << _fl->GetParError(0) << std::endl;
         oftxt << var[i] << "_p1_err: " << _fl->GetParError(1) << std::endl;
 
-        // now check the extrapolated point 0.025 (instead of 0.00)
-        //
-
         double _up, _down;
-
-        _up = _fl->GetParameter(1) + _fl->GetParError(1) +
-              (_fl->GetParameter(0) - _fl->GetParError(0)) * extrap_target;
-        _down = _fl->GetParameter(1) - _fl->GetParError(1) +
-                (_fl->GetParameter(0) + _fl->GetParError(0)) * extrap_target;
+        _up = _fl->GetParameter(1) + _fl->GetParError(1) + (_fl->GetParameter(0) - _fl->GetParError(0)) * extrap_target;
+        _down = _fl->GetParameter(1) - _fl->GetParError(1) + (_fl->GetParameter(0) + _fl->GetParError(0)) * extrap_target;
         double staterr_p0 = fabs(-_fl->GetParError(0)) * extrap_target;
         double staterr_p1 = fabs(_fl->GetParError(1));
-        
-        if (var[i] == "ptn" || var[i] == "muPt" || var[i] == "elPt" || var[i] == "mT") {
-            vec_CentralValue.push_back(_fl->GetParameter(1) +_fl->GetParameter(0) * extrap_target);  // extrapolate to 0.025
-            
-            // difference between Y-intercept and central value is the first uncertainty
-            vec_InterceptErr.push_back( _fl->GetParameter(1)); 
-            
-            // Stat error from linear fit
-            vec_StatErr.push_back(sqrt(pow(staterr_p0, 2) + pow(staterr_p1, 2))); 
-
-        }
-        else {
-            std::cout
-                << "Only the first 3 observables are used for the linear scan!"
-                << endl;
-        }
 
         oftxt << var[i] << "_CenVal: " << (_up + _down) / 2. << endl;
         oftxt << var[i] << "_002Err: " << fabs(_fl->GetParameter(0) * extrap_target) << endl;
-        oftxt << var[i] << "_StatErr: " << sqrt(pow(staterr_p0, 2) + pow(staterr_p1, 2)) << endl;
-        oftxt << var[i] << "_TotErr: " << sqrt(pow(staterr_p0, 2) + pow(staterr_p1, 2) + pow(_fl->GetParameter(0)*extrap_target, 2)) << endl;
+        oftxt << var[i] << "_FitErr: " << sqrt(pow(staterr_p0, 2) + pow(staterr_p1, 2)) << endl;
+        oftxt << var[i] << "_QuaErr: " << fabs(_fl2->Eval(0.025) - _fl->Eval(0.025)) << endl;
+        oftxt << var[i] << "_TotErr: " << sqrt(pow(staterr_p0, 2) + pow(staterr_p1, 2) + pow(_fl->GetParameter(0)*extrap_target, 2) + pow(_fl2->Eval(0.025)-_fl->Eval(0.025), 2) ) << endl;
         oftxt << std::endl;
     }
 
-    // oftxt << "CenVal: "<< (p1_up+p1_down)/2 << std::endl;
-    // oftxt << "Err: "<< (p1_up-p1_down)/2 << std::endl;
-    double output_CenVal = 0.;
-    double output_CenExtrap = 0.;
-    double output_CenStat = 0.;
-    double output_Err = 0.;
-    for (int i_vec = 0; i_vec < int(vec_CentralValue.size()); i_vec++) {
-        output_CenVal += vec_CentralValue[i_vec];
-    }
-    output_CenVal /= vec_CentralValue.size();
-    for (int i_vec = 0; i_vec < int(vec_InterceptErr.size()); i_vec++) {
-        // if(fabs(vec_CentralValue[i_vec] -
-        // vec_InterceptErr[i_vec])>output_Err)
-        // output_Err=fabs(vec_CentralValue[i_vec] - vec_InterceptErr[i_vec]);
-        output_CenExtrap += fabs(vec_InterceptErr[i_vec] - vec_CentralValue[i_vec]);
-        output_CenStat += fabs(vec_StatErr[i_vec]);
-    }
-    output_CenExtrap /= vec_InterceptErr.size();
-    output_CenStat /= vec_StatErr.size();
-    output_Err = sqrt(pow(output_CenExtrap, 2) + pow(output_CenStat, 2));
+    linearPlot(pt, "_Standard", list_variables, var, *fl, *fl2, *p, mg, mean_chisquared_std, mean_chisquared2_std, TSqrtS, testScan);
+    linearPlot(pt, "_lEta", list_variables_lEta, var, *fl, *fl2, *p, mg_lEta, mean_chisquared_lEta, mean_chisquared2_lEta, TSqrtS, false);
+    linearPlot(pt, "_lEta_uT", list_variables_lEta_uT, var, *fl, *fl2, *p, mg_lEta_uT, mean_chisquared_lEta_uT, mean_chisquared2_lEta_uT, TSqrtS, false);
 
-    oftxt << "CenVal: " << output_CenVal << std::endl;  // avg central value
-    oftxt << "CenExtrap: " << output_CenExtrap << std::endl;  // change extrapolation target
-    oftxt << "CenStat: " << output_CenStat << std::endl;  // linear fit uncertainty
-    oftxt << "Err: " << output_Err << std::endl;  // quad. sum of 2 sources
+}
 
+
+
+
+void MJmodules::linearPlot(string pt, string vcase, std::set<std::string> list_variables, vector<string> var, 
+    vector<TF1 *> fl, vector<TF1 *> fl2, vector<TGraphErrors *> p, TMultiGraph *mg,
+    double mean_chisquared, double mean_chisquared2 , Double_t TSqrtS, bool testScan) {
+
+    TCanvas *myc = new TCanvas(("myc" + vcase).c_str() , "Fitting 3 TGraphErrors with linear functions");
     TLegend *leg = new TLegend(0.7, 0.12, 0.9, 0.32);
     leg->SetBorderSize(0);
     leg->SetFillStyle(0);
     for (int i = 0; i < int(var.size()); i++) {
-        if (var[i] == "ptn" || var[i] == "muPt" || var[i] == "elPt" || var[i] == "mT") {
-            leg->AddEntry(fl->at(i), var[i].c_str(), "L");
+        if (list_variables.count(var[i]) || testScan) {
+            leg->AddEntry(fl.at(i), var[i].c_str(), "L");
+            fl.at(i)->Draw("same");
+            fl2.at(i)->Draw("same");
+            p.at(i)->Draw("same, error");
         }
     }
-
-    double x1[2];     // x values will be from 1 to 10
-    double y1[2];     // y values will all be 10 (the horizontal line)
-    double y_err[2];  // error bars (uncertainty)
-    x1[0] = 0;
-    x1[1] = 0.5;
-    y1[0] = output_CenVal;
-    y1[1] = output_CenVal;
-    y_err[0] = output_Err;
-    y_err[1] = output_Err;
-
-    TGraphErrors *unc_graph = new TGraphErrors(2, x1, y1, nullptr, y_err);
-
-    unc_graph->SetLineColor(kBlue);
-    unc_graph->SetLineWidth(2);
-    unc_graph->SetFillColorAlpha(kBlue, 0.6);
-    unc_graph->SetFillStyle(1001);
-
-    // for(int i = 0; i< n_var; i++){
-    for (int i = 0; i < int(var.size()); i++) {
-        if (var[i] == "ptn" || var[i] == "muPt" || var[i] == "elPt" || var[i] == "mT") {
-            fl->at(i)->Draw("same");
-            //		fl2->at(i)->Draw("same");
-            //       p->at(i)->Draw("*same, error");
-        }
-    }
+    leg->AddEntry(fl2.at(0), "Quadratic Fit", "L");
 
     mg->SetMinimum(0000.);
-    mg->SetMaximum(1500);
-
+    // mg->SetMaximum(1500);
     mg->Draw("ap");
     leg->Draw("same");
-    // unc_graph->Draw("same, 3");
     mg->GetHistogram()->GetXaxis()->SetLimits(0., 0.5);
     mg->GetHistogram()->GetXaxis()->SetTitle("Isolation variable");
     // mg->GetHistogram()->GetXaxis()->SetTitle("ptcone20/Min(pT,50)[%]");
     mg->GetHistogram()->GetYaxis()->SetTitle("Evaluated MJ Yield");
     mg->GetHistogram()->GetYaxis()->SetTitleOffset(1.55);
 
-    TLine *verticalLine =
-        new TLine(0.025, mg->GetHistogram()->GetYaxis()->GetXmin(), 0.025,
-                  mg->GetHistogram()->GetYaxis()->GetXmax());
+    TLine *verticalLine = new TLine(0.025, mg->GetHistogram()->GetYaxis()->GetXmin(), 0.025, mg->GetHistogram()->GetYaxis()->GetXmax());
     verticalLine->SetLineColor(kRed);
     verticalLine->SetLineStyle(2);
     verticalLine->SetLineWidth(2);
@@ -2141,705 +2111,26 @@ void MJmodules::fitLinear(string pt, int nbin, vector<string> var,
     l.SetTextSize(25);
     l.SetTextColor(kBlack);
     l.DrawLatex(0.2, 0.82, "#font[72]{ATLAS}");
-    // l.DrawLatex(0.26,0.82,"#font[42]{Internal}");
-    //  process_string="#scale[0.8]{"+process_string+"}";
-    //  l.DrawLatex(0.2,0.8, process_string);
-    //  if(TSqrtS == "13"){
-    l.DrawLatex(0.2, 0.76, "#scale[0.8]{#sqrt{s} = 13 TeV, 338 pb^{-1}}");
-    std::string chi2_str = "#scale[0.8]{Linear #chi^{2} = " +
-                           std::to_string(int(std::round(mean_chisquared))) +
-                           "}";
-    l.DrawLatex(0.2, 0.7, chi2_str.c_str());
-    std::string chi2_str2 = "#scale[0.8]{Quad. #chi^{2} = " +
-                            std::to_string(int(std::round(mean_chisquared2))) +
-                            "}";
-    //		l.DrawLatex(0.2, 0.64, chi2_str2.c_str());
-    // }
-    // else{
-    // 	l.DrawLatex(0.2,0.8,"#scale[0.8]{#sqrt{s} = 5.02 TeV, 255 pb^{-1}}");
-    // }
+    l.DrawLatex(0.35,0.82,"#font[42]{Internal}");
+    
+    if(TSqrtS == 13){l.DrawLatex(0.2, 0.76, "#scale[0.8]{#sqrt{s} = 13 TeV, 338 pb^{-1}}");}
+    else {l.DrawLatex(0.2,0.76,"#scale[0.8]{#sqrt{s} = 5.02 TeV, 255 pb^{-1}}");}
 
+    std::ostringstream ss1, ss2;
+    ss1 << std::fixed << std::setprecision(2) << mean_chisquared;
+    std::string chi2_str ="#scale[0.7]{Linear #chi^{2}/dof = " + ss1.str() + " / 2}";
+    l.DrawLatex(0.2, 0.7, chi2_str.c_str());
+
+    ss2 << std::fixed << std::setprecision(2) << mean_chisquared2;
+    std::string chi2_str2 ="#scale[0.7]{Quad. #chi^{2}/dof = " + ss2.str() + " / 1}";
+    l.DrawLatex(0.2, 0.64, chi2_str2.c_str());
+   
     myc->Modified();
     myc->Update();
-    myc->SaveAs((pt + "LinearFit.pdf").c_str());
-    myc->SaveAs((pt + "LinearFit.C").c_str());
+    myc->SaveAs((pt + "LinearFit" + vcase + ".pdf").c_str());
+    // myc->SaveAs((pt + "LinearFit" + vcase + ".C").c_str());
+
 }
 
-
-
-
-// void MJmodules::fitLinear_old(string pt, int nbin, vector<string> var,
-//                           vector<Double_t *> *x, vector<Double_t *> *y,
-//                           vector<Double_t *> *e) {
-
-//     ofstream oftxt, oftxt2;
-//     oftxt.open((pt + "ScanFit.txt").c_str(), ofstream::trunc);
-//     int Color[] = {kBlue, kGreen, kBlack, 5, 6};
-//     TCanvas *myc =
-//         new TCanvas("myc", "Fitting 3 TGraphErrors with linear functions");
-//     myc->SetGrid();
-//     TMultiGraph *mg = new TMultiGraph();
-//     vector<TGraphErrors *> *p = new vector<TGraphErrors *>();
-//     vector<TF1 *> *fl = new vector<TF1 *>();
-//     vector<TF1 *> *fl2 = new vector<TF1 *>();
-//     double p1_up = -10.;
-//     double p1_down = 1e14;
-//     vector<double> vec_CentralValue;  // the yield at 0.025 for each observable
-//     vector<double> vec_InterceptErr;  // the difference of yield between 0 and
-//                                       // 0.025, for each observable
-//     // hard code for yield uncertainty 1/3
-//     int count_met_uTbins = 0;
-//     int count_mT_uTbins = 0;
-//     double yield_met_uTbins = 0;
-//     double yield_mT_uTbins = 0;
-//     int count_color = 0;
-//     double mean_chisquared = 0.;
-//     double mean_chisquared2 = 0.;
-//     // end hard code
-//     for (int i = 0; i < int(var.size()); i++) {
-//         std::cout << var[i] << " Mean isolation 1 " << (x->at(i))[0] << endl;
-//         std::cout << var[i] << " Mean isolation 2 " << (x->at(i))[1] << endl;
-//         std::cout << var[i] << " Mean isolation 3 " << (x->at(i))[2] << endl;
-//         std::cout << var[i] << " Mean isolation 4 " << (x->at(i))[3] << endl;
-
-//         TGraphErrors *_p =
-//             new TGraphErrors(nbin, x->at(i), y->at(i), 0, e->at(i));
-//         TF1 *_fl = new TF1(var[i].c_str(), "x ++ 1", 0, 100.);
-//         TFitResultPtr result =
-//             _p->Fit(_fl, "S");  // "S" means fit with the statistics returned
-//         double chi_squ = result->Chi2();
-
-//         TGraphErrors *_q = (TGraphErrors *)_p->Clone();
-//         TF1 *_fl2 = new TF1(var[i].c_str(), "[0]*x + [1] + [2]*x^2", 0, 100.);
-//         TFitResultPtr result2 = _q->Fit(_fl2, "S");
-//         double chi_squ2 = result2->Chi2();
-
-//         if (var[i] == "met" || var[i] == "muPt" || var[i] == "elPt" ||
-//             var[i] == "mT") {
-//             mean_chisquared += chi_squ / 3.;
-//             mean_chisquared2 += chi_squ2 / 3.;
-//         }
-
-//         //_p->SetMarkerStyle(4);
-//         _p->SetMinimum(0);
-//         _p->GetXaxis()->SetRangeUser(0, 1.5);  // test20230419
-//         if (var[i] == "met" || var[i] == "muPt" || var[i] == "elPt" ||
-//             var[i] == "mT") {
-//             _p->SetMarkerColor(Color[count_color]);
-//             _p->SetLineColor(Color[count_color]);
-//         }
-//         _fl = _p->GetFunction(var[i].c_str());
-//         if (var[i] == "met" || var[i] == "muPt" || var[i] == "elPt" ||
-//             var[i] == "mT") {
-//             _fl->SetLineColor(Color[count_color]);
-//             count_color++;
-//         }
-//         _fl->SetLineWidth(2.5);
-//         _fl->SetRange(0., 1.5);  // test20230419
-
-//         _fl2 = _q->GetFunction(var[i].c_str());
-//         _fl2->SetLineColor(kPink + 9);
-//         _fl2->SetLineWidth(1.5);
-//         _fl2->SetRange(0., 1.5);  // test20230419
-
-//         p->push_back(_p);
-//         fl->push_back(_fl);
-//         fl2->push_back(_fl2);
-//         if (var[i] == "met" || var[i] == "muPt" || var[i] == "elPt" ||
-//             var[i] == "mT") {
-//             mg->Add(_p);
-//             // mg->Add(_q);
-//         }
-//         oftxt << var[i] << "_p0: " << _fl->GetParameter(0) << std::endl;
-//         oftxt << var[i] << "_p1: " << _fl->GetParameter(1) << std::endl;
-//         oftxt << var[i] << "_p0_err: " << _fl->GetParError(0) << std::endl;
-//         oftxt << var[i] << "_p1_err: " << _fl->GetParError(1) << std::endl;
-
-//         // now check the extrapolated point 0.025 (instead of 0.00)
-//         //
-
-//         double _up, _down;
-
-//         _up = _fl->GetParameter(1) + _fl->GetParError(1) +
-//               (_fl->GetParameter(0) - _fl->GetParError(0)) * extrap_target;
-//         _down = _fl->GetParameter(1) - _fl->GetParError(1) +
-//                 (_fl->GetParameter(0) + _fl->GetParError(0)) * extrap_target;
-//         double staterr_p0 = fabs(-_fl->GetParError(0)) * extrap_target;
-//         double staterr_p1 = fabs(_fl->GetParError(1));
-//         if (_up > p1_up)
-//             p1_up = _up;
-//         if (_down < 0.)
-//             _down = 0.;
-//         if (_down < p1_down)
-//             p1_down = _down;
-//         if (var[i] == "met" || var[i] == "muPt" || var[i] == "elPt" ||
-//             var[i] == "mT") {
-//             vec_CentralValue.push_back(
-//                 _fl->GetParameter(1) +
-//                 _fl->GetParameter(0) * extrap_target);  // extrapolate to 0.025
-//             vec_InterceptErr.push_back(
-//                 _fl->GetParameter(1));  // difference between Y-intercept and
-//                                         // central value is the uncertainty
-//         }
-//         // hard code for yield uncertainty 2/3
-//         TString this_var = var[i];
-//         if (this_var.BeginsWith("met_u")) {
-//             count_met_uTbins++;
-//             yield_met_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         } else if (this_var.BeginsWith("mT_u")) {
-//             count_mT_uTbins++;
-//             yield_mT_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         }
-//         // end hard code
-//         else {
-//             std::cout
-//                 << "Only the first 3 observables are used for the linear scan!"
-//                 << endl;
-//         }
-
-//         oftxt << var[i] << "_CenVal: " << (_up + _down) / 2. << endl;
-//         oftxt << var[i]
-//               << "_002Err: " << fabs(_fl->GetParameter(0) * extrap_target)
-//               << endl;
-//         oftxt << var[i] << "_CenErr: " << fabs((_up - _down) / 2.) << endl;
-//         oftxt << var[i]
-//               << "_StatErr: " << sqrt(pow(staterr_p0, 2) + pow(staterr_p1, 2))
-//               << endl;
-//         oftxt << std::endl;
-//     }
-
-//     // oftxt << "CenVal: "<< (p1_up+p1_down)/2 << std::endl;
-//     // oftxt << "Err: "<< (p1_up-p1_down)/2 << std::endl;
-//     double output_CenVal = 0.;
-//     double output_CenExtrap = 0.;
-//     double output_CenSlice = 0.;
-//     double output_Err = 0.;
-//     for (int i_vec = 0; i_vec < int(vec_CentralValue.size()); i_vec++) {
-//         output_CenVal += vec_CentralValue[i_vec];
-//     }
-//     output_CenVal /= vec_CentralValue.size();
-//     for (int i_vec = 0; i_vec < int(vec_InterceptErr.size()); i_vec++) {
-//         // if(fabs(vec_CentralValue[i_vec] -
-//         // vec_InterceptErr[i_vec])>output_Err)
-//         // output_Err=fabs(vec_CentralValue[i_vec] - vec_InterceptErr[i_vec]);
-//         output_CenExtrap +=
-//             fabs(vec_InterceptErr[i_vec] - vec_CentralValue[i_vec]);
-//     }
-//     output_CenExtrap /= vec_InterceptErr.size();
-
-//     // hard code for yield uncertainty 3/3
-//     if (count_mT_uTbins >= 5) {
-//         // if(fabs(yield_mT_uTbins-output_CenVal)>output_Err){
-//         if (fabs(yield_mT_uTbins - output_CenVal) > output_CenSlice) {
-//             // output_Err=fabs(yield_mT_uTbins - output_CenVal);
-//             output_CenSlice = fabs(yield_mT_uTbins - output_CenVal);
-//         }
-//     }
-//     if (count_met_uTbins == 5) {
-//         // if(fabs(yield_met_uTbins-output_CenVal)>output_Err){
-//         if (fabs(yield_met_uTbins - output_CenVal) > output_CenSlice) {
-//             // output_Err=fabs(yield_met_uTbins-output_CenVal);
-//             output_CenSlice = fabs(yield_met_uTbins - output_CenVal);
-//         }
-//     }
-//     output_Err = sqrt(pow(output_CenExtrap, 2) + pow(output_CenSlice, 2));
-//     // end hard code
-//     oftxt << "CenVal: " << output_CenVal << std::endl;  // avg central value
-//     oftxt << "CenExtrap: " << output_CenExtrap
-//           << std::endl;  // change extrapolation target
-//     oftxt << "CenSlice: " << output_CenSlice
-//           << std::endl;                           // uT-dependence uncertainty
-//     oftxt << "Err: " << output_Err << std::endl;  // quad. sum of 2 sources
-
-//     TLegend *leg = new TLegend(0.7, 0.12, 0.9, 0.32);
-//     leg->SetBorderSize(0);
-//     leg->SetFillStyle(0);
-//     for (int i = 0; i < int(var.size()); i++) {
-//         if (var[i] == "met" || var[i] == "muPt" || var[i] == "elPt" ||
-//             var[i] == "mT") {
-//             leg->AddEntry(fl->at(i), var[i].c_str(), "L");
-//         }
-//     }
-
-//     double x1[2];     // x values will be from 1 to 10
-//     double y1[2];     // y values will all be 10 (the horizontal line)
-//     double y_err[2];  // error bars (uncertainty)
-//     x1[0] = 0;
-//     x1[1] = 0.5;
-//     y1[0] = output_CenVal;
-//     y1[1] = output_CenVal;
-//     y_err[0] = output_Err;
-//     y_err[1] = output_Err;
-
-//     TGraphErrors *unc_graph = new TGraphErrors(2, x1, y1, nullptr, y_err);
-
-//     unc_graph->SetLineColor(kBlue);
-//     unc_graph->SetLineWidth(2);
-//     unc_graph->SetFillColorAlpha(kBlue, 0.6);
-//     unc_graph->SetFillStyle(1001);
-
-//     // for(int i = 0; i< n_var; i++){
-//     for (int i = 0; i < int(var.size()); i++) {
-//         if (var[i] == "met" || var[i] == "muPt" || var[i] == "elPt" ||
-//             var[i] == "mT") {
-//             fl->at(i)->Draw("same");
-//             //		fl2->at(i)->Draw("same");
-//             //       p->at(i)->Draw("*same, error");
-//         }
-//     }
-
-//     mg->SetMinimum(0000.);
-//     // mg->SetMaximum(8000);
-
-//     mg->Draw("ap");
-//     leg->Draw("same");
-//     //	unc_graph->Draw("same, 3");
-//     mg->GetHistogram()->GetXaxis()->SetLimits(0., 0.5);
-//     mg->GetHistogram()->GetXaxis()->SetTitle("Isolation variable");
-//     // mg->GetHistogram()->GetXaxis()->SetTitle("ptcone20/Min(pT,50)[%]");
-//     mg->GetHistogram()->GetYaxis()->SetTitle("Evaluated MJ Yield");
-//     mg->GetHistogram()->GetYaxis()->SetTitleOffset(1.55);
-
-//     TLine *verticalLine =
-//         new TLine(0.025, mg->GetHistogram()->GetYaxis()->GetXmin(), 0.025,
-//                   mg->GetHistogram()->GetYaxis()->GetXmax());
-//     verticalLine->SetLineColor(kRed);
-//     verticalLine->SetLineStyle(2);
-//     verticalLine->SetLineWidth(2);
-//     verticalLine->Draw("same");
-
-//     TLatex l;
-//     l.SetNDC();
-//     l.SetTextFont(43);
-//     l.SetTextSize(25);
-//     l.SetTextColor(kBlack);
-//     l.DrawLatex(0.2, 0.82, "#font[72]{ATLAS}");
-//     // l.DrawLatex(0.26,0.82,"#font[42]{Internal}");
-//     //  process_string="#scale[0.8]{"+process_string+"}";
-//     //  l.DrawLatex(0.2,0.8, process_string);
-//     //  if(TSqrtS == "13"){
-//     l.DrawLatex(0.2, 0.76, "#scale[0.8]{#sqrt{s} = 13 TeV, 338 pb^{-1}}");
-//     std::string chi2_str = "#scale[0.8]{Linear #chi^{2} = " +
-//                            std::to_string(int(std::round(mean_chisquared))) +
-//                            "}";
-//     l.DrawLatex(0.2, 0.7, chi2_str.c_str());
-//     std::string chi2_str2 = "#scale[0.8]{Quad. #chi^{2} = " +
-//                             std::to_string(int(std::round(mean_chisquared2))) +
-//                             "}";
-//     //		l.DrawLatex(0.2, 0.64, chi2_str2.c_str());
-//     // }
-//     // else{
-//     // 	l.DrawLatex(0.2,0.8,"#scale[0.8]{#sqrt{s} = 5.02 TeV, 255 pb^{-1}}");
-//     // }
-
-//     myc->Modified();
-//     myc->Update();
-//     myc->SaveAs((pt + "LinearFit.pdf").c_str());
-//     myc->SaveAs((pt + "LinearFit.C").c_str());
-// }
-
-
-
-
-// // Linear fit acrossing ut/vars, for Intersection study
-
-// void MJmodules::fitLinearND(string pt, int n,
-//                             std::map<string, vector<Double_t *>> *x,
-//                             std::map<string, vector<Double_t *>> *y,
-//                             std::map<string, vector<Double_t *>> *e) {
-
-//     ofstream oftxt, oftxt2;
-//     oftxt.open((pt + "ScanFitND.txt").c_str(), ofstream::trunc);
-//     string var[3] = {"pfo_mT", "pfo_met", "leppt"};
-//     int n_var = 3;
-//     // int Color[]={2,3,4,6};
-//     int Color[] = {1, 2, 3, 4, 28};
-//     // int Style[]={24, 26, 34, 27, 28, 29, 30};
-//     int Style2[] = {10, 9, 3, 2, 1, 4};
-//     TCanvas *myc =
-//         new TCanvas("myc", "Fitting 3 TGraphErrors with linear functions");
-//     myc->SetGrid();
-//     //   map<string, vector< TGraphErrors *> *>  mg;
-//     TMultiGraph *mg = new TMultiGraph();
-
-//     vector<TGraphErrors *> *p = new vector<TGraphErrors *>();
-//     vector<TF1 *> *fl = new vector<TF1 *>();
-//     double p1_up = -10.;
-//     double p1_down = 1e14;
-//     int Nset = 0;
-
-//     TLegend *legline = new TLegend(0.5, 0.3, 0.8, 0.5);
-//     legline->SetBorderSize(0.);
-//     for (auto _map = x->begin(); _map != x->end(); _map++, Nset++) {
-//         string _ut = _map->first;
-//         //      mg[_map->first] = new vector< TGraphErrors *>();
-
-//         for (int i = 0; i < n_var; i++) {
-//             TGraphErrors *_p = new TGraphErrors(n, (_map->second).at(i),
-//                                                 ((*y)[_map->first]).at(i), 0,
-//                                                 ((*e)[_map->first]).at(i));
-//             TF1 *_fl = new TF1(var[i].c_str(), "x ++ 1", 0, 1.);
-//             _p->Fit(_fl);
-//             //_p->SetMarkerStyle(Style[Nset]);
-//             _p->SetMarkerSize(1.8);
-//             _p->SetMarkerColor(Color[i]);
-//             _fl = _p->GetFunction(var[i].c_str());
-//             _fl->SetLineColor(Color[i]);
-//             _fl->SetLineWidth(1.5);
-//             _fl->SetLineStyle(Style2[Nset]);
-//             _fl->SetRange(0., 50);
-//             p->push_back(_p);
-//             fl->push_back(_fl);
-//             if (i != 2)
-//                 mg->Add(_p);
-//             //      mg[_map->first]->push_back(_p);
-//             if (i == 0) {
-//                 TF1 *temp = (TF1 *)_fl->Clone(Form("temp%d", Nset));
-//                 temp->SetLineColor(kBlack);
-//                 // temp->SetMarkerStyle(Style[Nset]);
-//                 legline->AddEntry(temp, _ut.c_str(), "P");
-//             }
-//             oftxt << var[i] << "_p0: " << _fl->GetParameter(0) << std::endl;
-//             oftxt << var[i] << "_p1: " << _fl->GetParameter(1) << std::endl;
-//             oftxt << var[i] << "_p0_err: " << _fl->GetParError(0) << std::endl;
-//             oftxt << var[i] << "_p1_err: " << _fl->GetParError(1) << std::endl;
-//             //    oftxt<<std::endl;
-//             //    double _up = _fl->GetParameter(1) + _fl->GetParError(1)  ;
-//             //    double _down = _fl->GetParameter(1) - _fl->GetParError(1)  ;
-//             // std::cout<<_up << " " << _down << " "<< std::endl;
-//             //    if(_up>p1_up) p1_up = _up;
-//             //    if(_down<0.) _down = 0.;
-//             //    if(_down < p1_down) p1_down = _down;
-//         }
-//     }
-//     oftxt << "CenVal: " << (p1_up + p1_down) / 2 << std::endl;
-//     oftxt << "Err: " << (p1_up - p1_down) / 2 << std::endl;
-
-//     TLegend *leg = new TLegend(0.7, 0.7, 0.9, 0.9);
-//     for (int i = 0; i < n_var; i++)
-//         leg->AddEntry(fl->at(i), var[i].c_str(), "L");
-//     /*
-//      for(int i = 0; i< n_var; i++){
-//       fl->at(i)->Draw("same");
-//       p->at(i)->Draw("*same");
-//       }
-//       */
-//     //   mg->SetMaximum(45000);
-//     //  auto _map2  = (mg.begin())->second;/
-//     //  _map2->at(0)->SetMinimum(0.);
-//     //  _map2->at(0) ->GetHistogram()->GetXaxis()->SetLimits(0.,50);
-//     //  _map2->at(0) ->GetHistogram()->GetXaxis()->SetTitle("ptvarcone/pT[%]");
-//     // _map2->at(0) ->GetHistogram()->GetYaxis()->SetTitle("evaluated MJ");
-//     //  _map2->at(0) ->GetHistogram()->GetYaxis()->SetTitleOffset(1.55);
-//     //  mg->Draw("AP");
-//     mg->SetMinimum(0.);
-
-//     mg->Draw("AP");
-//     mg->GetXaxis()->SetLimits(0., 50);
-//     mg->GetXaxis()->SetTitle("ptvarcone/pT[%]");
-//     mg->GetYaxis()->SetTitle("evaluated MJ");
-//     mg->GetYaxis()->SetTitleOffset(1.55);
-//     leg->Draw("same");
-//     legline->Draw("same");
-
-//     //  for(auto _map = mg.begin(); _map!=mg.end(); _map++ ){
-//     //  auto _map2 = _map->second;
-//     //  for(int i = 0; i < n_var-1; i++){
-//     //   _map2->at(i)->Draw("APsame");
-//     //  }
-
-//     //}
-//     myc->Update();
-//     myc->SaveAs((pt + "NDLinearFit.png").c_str());
-//     myc->SaveAs((pt + "NDLinearFit.C").c_str());
-// }
-
-// void MJmodules::fitLinearNew(string pt, int nbin, vector<string> var,
-//                              vector<Double_t *> *x, vector<Double_t *> *y,
-//                              vector<Double_t *> *e) {
-
-//     ofstream oftxt, oftxt2;
-//     oftxt.open((pt + "ScanFitNew.txt").c_str(), ofstream::trunc);
-//     int count_color = 0;
-//     int Color[] = {kBlue, kGreen, kBlack, 6, 7, kViolet};
-//     TCanvas *myc =
-//         new TCanvas("myc", "Fitting 3 TGraphErrors with linear functions");
-//     myc->SetGrid();
-//     TMultiGraph *mg = new TMultiGraph();
-//     vector<TF1 *> *fl = new vector<TF1 *>();
-
-//     double p1_up = -10.;
-//     double p1_down = 1e14;
-//     vector<double> vec_CentralValue;
-//     vector<double> vec_InterceptErr;
-//     vector<TString> vec_var;
-//     double yield_mT_uTbins = 0;
-//     double yield_mT_lEta1_uTbins = 0;
-//     double yield_mT_lEta2_uTbins = 0;
-//     double yield_mT_lEta3_uTbins = 0;
-//     double yield_mT_lEta4_uTbins = 0;
-
-//     double yield_ptl_uTbins = 0;
-//     double yield_ptl_lEta1_uTbins = 0;
-//     double yield_ptl_lEta2_uTbins = 0;
-//     double yield_ptl_lEta3_uTbins = 0;
-//     double yield_ptl_lEta4_uTbins = 0;
-
-//     Double_t *x_summed = new Double_t[4];
-//     Double_t *y_summed = new Double_t[4];
-//     Double_t *e_summed = new Double_t[4];
-
-//     // Initialize the array to zero
-//     std::fill(x_summed, x_summed + 4, 0.0);
-//     std::fill(y_summed, y_summed + 4, 0.0);
-//     std::fill(e_summed, e_summed + 4, 0.0);
-
-//     for (int i = 0; i < int(var.size()); i++) {
-
-//         TGraphErrors *_p =
-//             new TGraphErrors(nbin, x->at(i), y->at(i), 0, e->at(i));
-//         TF1 *_fl = new TF1(var[i].c_str(), "x ++ 1", 0, 100.);
-//         _p->Fit(_fl);
-//         _p->SetMinimum(0);
-//         _p->GetXaxis()->SetRangeUser(0, 1.5);
-//         _fl = _p->GetFunction(var[i].c_str());
-//         _fl->SetRange(0., 1.5);
-//         fl->push_back(_fl);
-
-//         oftxt << var[i] << "_p0: " << _fl->GetParameter(0) << std::endl;
-//         oftxt << var[i] << "_p1: " << _fl->GetParameter(1) << std::endl;
-//         oftxt << var[i] << "_p0_err: " << _fl->GetParError(0) << std::endl;
-//         oftxt << var[i] << "_p1_err: " << _fl->GetParError(1) << std::endl;
-
-//         TString this_var2 = var[i];
-//         if (this_var2.BeginsWith("ptl_lEta4")) {
-//             _p->SetMarkerColor(Color[count_color]);
-//             _p->SetLineColor(Color[count_color]);
-//             _fl->SetLineColor(Color[count_color]);
-//             _fl->SetLineWidth(2);
-//             count_color += 1;
-//             mg->Add(_p);
-//         }
-
-//         double _up, _down;
-
-//         _up = _fl->GetParameter(1) + _fl->GetParError(1) +
-//               (_fl->GetParameter(0) - _fl->GetParError(0)) * extrap_target;
-//         _down = _fl->GetParameter(1) - _fl->GetParError(1) +
-//                 (_fl->GetParameter(0) + _fl->GetParError(0)) * extrap_target;
-//         double staterr_p0 = fabs(-_fl->GetParError(0)) * extrap_target;
-//         double staterr_p1 = fabs(_fl->GetParError(1));
-//         if (_up > p1_up)
-//             p1_up = _up;
-//         if (_down < 0.)
-//             _down = 0.;
-//         if (_down < p1_down)
-//             p1_down = _down;
-//         if (var[i] == "muPt" || var[i] == "elPt" || var[i] == "ptl_lEta1" ||
-//             var[i] == "ptl_lEta2" || var[i] == "ptl_lEta3" ||
-//             var[i] == "ptl_lEta4" || var[i] == "mT" || var[i] == "mT_lEta1" ||
-//             var[i] == "mT_lEta2" || var[i] == "mT_lEta3" ||
-//             var[i] == "mT_lEta4") {
-//             vec_var.push_back(var[i]);
-//             vec_CentralValue.push_back(
-//                 _fl->GetParameter(1) +
-//                 _fl->GetParameter(0) * extrap_target);  // extrapolate to 0.025
-//             vec_InterceptErr.push_back(
-//                 _fl->GetParameter(1));  // difference between Y-intercept and
-//                                         // central value is the uncertainty
-//         }
-
-//         TString this_var = var[i];
-//         if (this_var.BeginsWith("mT_u"))
-//             yield_mT_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         else if (this_var.BeginsWith("mT_lEta1_u"))
-//             yield_mT_lEta1_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         else if (this_var.BeginsWith("mT_lEta2_u"))
-//             yield_mT_lEta2_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         else if (this_var.BeginsWith("mT_lEta3_u"))
-//             yield_mT_lEta3_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         else if (this_var.BeginsWith("mT_lEta4_u"))
-//             yield_mT_lEta4_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-
-//         if (this_var.BeginsWith("ptl_u"))
-//             yield_ptl_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         else if (this_var.BeginsWith("ptl_lEta1_u"))
-//             yield_ptl_lEta1_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         else if (this_var.BeginsWith("ptl_lEta2_u"))
-//             yield_ptl_lEta2_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         else if (this_var.BeginsWith("ptl_lEta3_u"))
-//             yield_ptl_lEta3_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-//         else if (this_var.BeginsWith("ptl_lEta4_u")) {
-//             yield_ptl_lEta4_uTbins +=
-//                 _fl->GetParameter(1) + _fl->GetParameter(0) * extrap_target;
-
-//             for (size_t j = 0; j < 4; ++j) {
-//                 // Double_t* temp = new Double_t[size];
-//                 x_summed[j] = x->at(i)[j];
-//                 y_summed[j] = y->at(i)[j] + y_summed[j];
-//                 e_summed[j] = sqrt(pow(e->at(i)[j], 2) + +pow(e_summed[j], 2));
-//             }
-//         }
-
-//         oftxt << var[i] << "_CenVal: " << (_up + _down) / 2. << endl;
-//         oftxt << var[i]
-//               << "_002Err: " << fabs(_fl->GetParameter(0) * extrap_target)
-//               << endl;
-//         oftxt << var[i] << "_CenErr: " << fabs((_up - _down) / 2.) << endl;
-//         oftxt << var[i]
-//               << "_StatErr: " << sqrt(pow(staterr_p0, 2) + pow(staterr_p1, 2))
-//               << endl;
-//         oftxt << var[i] << "_TotErr: "
-//               << sqrt(pow(staterr_p0, 2) + pow(staterr_p1, 2) +
-//                       fabs(_fl->GetParameter(0) * extrap_target))
-//               << endl;
-//         oftxt << std::endl;
-//     }
-
-//     TGraphErrors *_p2 = new TGraphErrors(nbin, x_summed, y_summed, 0, e_summed);
-//     TF1 *_fl2 = new TF1("summed_ut_slices", "x ++ 1", 0, 100.);
-//     _p2->Fit(_fl2);
-//     _p2->SetMinimum(0);
-//     _p2->GetXaxis()->SetRangeUser(0, 1.5);
-//     _fl2 = _p2->GetFunction("summed_ut_slices");
-//     _fl2->SetRange(0., 1.5);
-//     _p2->SetMarkerColor(kBlack);
-//     _p2->SetLineColor(kBlack);
-//     _fl2->SetLineColor(kBlack);
-//     _fl2->SetLineWidth(2);
-//     mg->Add(_p2);
-
-//     TLegend *leg = new TLegend(0.7, 0.32, 0.9, 0.62);
-//     leg->SetBorderSize(0);
-//     leg->SetFillStyle(0);
-//     for (int i = 0; i < int(var.size()); i++) {
-//         TString this_var1 = var[i];
-//         if (this_var1.BeginsWith("ptl_lEta4")) {
-//             leg->AddEntry(fl->at(i), var[i].c_str(), "L");
-//         }
-//     }
-//     leg->AddEntry(_fl2, "Summed u_{T} Slices", "L");
-
-//     mg->Draw("ap");
-//     leg->Draw("same");
-//     mg->GetHistogram()->GetXaxis()->SetLimits(0., 0.5);
-//     mg->GetHistogram()->GetXaxis()->SetTitle("Isolation variable");
-//     mg->GetHistogram()->GetYaxis()->SetTitle("Evaluated MJ Yield");
-//     mg->GetHistogram()->GetYaxis()->SetTitleOffset(1.55);
-//     TLine *verticalLine =
-//         new TLine(0.025, mg->GetHistogram()->GetYaxis()->GetXmin(), 0.025,
-//                   mg->GetHistogram()->GetYaxis()->GetXmax());
-//     verticalLine->SetLineColor(kRed);
-//     verticalLine->SetLineStyle(2);
-//     verticalLine->SetLineWidth(2);
-//     verticalLine->Draw("same");
-
-//     TLatex l;
-//     l.SetNDC();
-//     l.SetTextFont(43);
-//     l.SetTextSize(25);
-//     l.SetTextColor(kBlack);
-//     l.DrawLatex(0.2, 0.82, "#font[72]{ATLAS}");
-//     l.DrawLatex(0.2, 0.76, "#scale[0.8]{#sqrt{s} = 13 TeV, 338 pb^{-1}}");
-
-//     myc->Modified();
-//     myc->Update();
-//     myc->SaveAs((pt + "LinearFit2.pdf").c_str());
-
-//     oftxt << "================================================================="
-//              "===================="
-//           << endl;
-
-//     for (int i = 0; i < int(vec_CentralValue.size()); i++) {
-
-//         double yield_ut_bins = 0;
-//         if (vec_var[i] == "mT")
-//             yield_ut_bins = yield_mT_uTbins;
-//         else if (vec_var[i] == "mT_lEta1")
-//             yield_ut_bins = yield_mT_lEta1_uTbins;
-//         else if (vec_var[i] == "mT_lEta2")
-//             yield_ut_bins = yield_mT_lEta2_uTbins;
-//         else if (vec_var[i] == "mT_lEta3")
-//             yield_ut_bins = yield_mT_lEta3_uTbins;
-//         else if (vec_var[i] == "mT_lEta4")
-//             yield_ut_bins = yield_mT_lEta4_uTbins;
-//         else if (vec_var[i] == "muPt" || vec_var[i] == "elPt")
-//             yield_ut_bins = yield_ptl_uTbins;
-//         else if (vec_var[i] == "ptl_lEta1")
-//             yield_ut_bins = yield_ptl_lEta1_uTbins;
-//         else if (vec_var[i] == "ptl_lEta2")
-//             yield_ut_bins = yield_ptl_lEta2_uTbins;
-//         else if (vec_var[i] == "ptl_lEta3")
-//             yield_ut_bins = yield_ptl_lEta3_uTbins;
-//         else if (vec_var[i] == "ptl_lEta4")
-//             yield_ut_bins = yield_ptl_lEta4_uTbins;
-
-//         double output_CenSlice = fabs(yield_ut_bins - vec_CentralValue[i]);
-//         double output_CenExtrap =
-//             fabs(vec_InterceptErr[i] - vec_CentralValue[i]);
-//         double output_Err =
-//             sqrt(pow(output_CenExtrap, 2) + pow(output_CenSlice, 2));
-
-//         oftxt << vec_var[i] << "_CenVal: " << vec_CentralValue[i]
-//               << std::endl;  // avg central value
-//         oftxt << vec_var[i] << "_CenExtrap: " << output_CenExtrap
-//               << std::endl;  // change extrapolation target
-//         oftxt << vec_var[i] << "_CenSlice: " << output_CenSlice
-//               << std::endl;  // uT-dependence uncertainty
-//         oftxt << vec_var[i] << "_Err: " << output_Err
-//               << std::endl;  // quad. sum of 2 sources
-//         oftxt << std::endl;
-//     }
-
-//     // double output_CenVal=0.;
-//     // double output_CenExtrap=0.;
-//     // double output_CenSlice=0.;
-//     // double output_Err=0.;
-//     // for(int i_vec=0;i_vec<int(vec_CentralValue.size());i_vec++){
-//     //   output_CenVal+=vec_CentralValue[i_vec];
-//     // }
-//     // output_CenVal/=vec_CentralValue.size();
-//     // for(int i_vec=0;i_vec<int(vec_InterceptErr.size());i_vec++){
-//     //   //if(fabs(vec_CentralValue[i_vec] -
-//     //   vec_InterceptErr[i_vec])>output_Err)
-//     //   output_Err=fabs(vec_CentralValue[i_vec] - vec_InterceptErr[i_vec]);
-//     //   output_CenExtrap+=fabs(vec_InterceptErr[i_vec]-vec_CentralValue[i_vec]);
-//     // }
-//     // output_CenExtrap/=vec_InterceptErr.size();
-
-//     // //hard code for yield uncertainty 3/3
-//     // if(count_mT_uTbins>=5){
-//     //   //if(fabs(yield_mT_uTbins-output_CenVal)>output_Err){
-//     //   if(fabs(yield_mT_uTbins-output_CenVal)>output_CenSlice){
-//     // 	//output_Err=fabs(yield_mT_uTbins - output_CenVal);
-//     // 	output_CenSlice=fabs(yield_mT_uTbins - output_CenVal);
-//     //   }
-//     // }
-//     // if(count_met_uTbins==5){
-//     //   //if(fabs(yield_met_uTbins-output_CenVal)>output_Err){
-//     //   if(fabs(yield_met_uTbins-output_CenVal)>output_CenSlice){
-//     // 	//output_Err=fabs(yield_met_uTbins-output_CenVal);
-//     // 	output_CenSlice=fabs(yield_met_uTbins-output_CenVal);
-//     //   }
-//     // }
-//     // output_Err=sqrt(pow(output_CenExtrap,2)+pow(output_CenSlice,2));
-//     // //end hard code
-//     // oftxt << "CenVal: "<< output_CenVal << std::endl; // avg central value
-//     // oftxt << "CenExtrap: "<< output_CenExtrap <<std::endl;// change
-//     // extrapolation target oftxt << "CenSlice: " << output_CenSlice
-//     // <<std::endl;// uT-dependence uncertainty oftxt << "Err: "<< output_Err <<
-//     // std::endl;// quad. sum of 2 sources
-// }
 
 #endif

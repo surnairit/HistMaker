@@ -35,7 +35,7 @@ void CutAndRebinHistogram(TH1D*& hist, double minXCut, int rebinFactor);
 void getFiles(string path, vector<string> &files);
 
 void dofit(string file);
-void doscan(string file);
+void doscan(string file, bool testScan);
 void doobtain(string file);
 
 string iso_var = "ptcone20";
@@ -52,20 +52,24 @@ int main(int argc, char **argv) {
     arg.keys << "--input"
              << "--obtain"
              << "--fit"
-             << "--scan";
+             << "--scan"
+             << "--testscan";
+
     arg.Process();
     string input = "inputlist";
     bool isObtain = false;  //	Get MJ from CR using given numbers
     bool isFit = false;     //  Fit MJ with FR and CR
     bool isScan = false;    //	Scan MJ with all vars and isos
+    bool testScan = false;   //  Scan MJ and plot for all variables
     if (arg.Key("--input"))     input = arg.Get<string>("--input");
     if (arg.Key("--fit"))       isFit = arg.Get<bool>("--fit");
     if (arg.Key("--obtain"))    isObtain = arg.Get<bool>("--obtain");
     if (arg.Key("--scan"))      isScan = arg.Get<bool>("--scan");
+    if (arg.Key("--testscan"))  testScan = arg.Get<bool>("--testscan");
 
     if (isFit)              dofit(input);
     else if (isObtain)      doobtain(input);
-    else if (isScan)        doscan(input);
+    else if (isScan)        doscan(input, testScan);
     else                    cout << "Missing Input" << endl;
     
     return 1;
@@ -334,7 +338,7 @@ void dofit(string file) {
 // Scan Function
 // #####################################################################################################################################
 
-void doscan(string file) {
+void doscan(string file, bool testScan) {
 
     string dir_path = file;
     vector<string> set_files;
@@ -345,6 +349,9 @@ void doscan(string file) {
     getFiles(file, set_files);
     vector<Double_t *> *x, *y;
     map<string, vector<Double_t *>> *e;
+    
+    Double_t SqrtS = 13;
+    if (dir_path.find("5TeV") != std::string::npos) {SqrtS = 5;}
 
     x = new vector<Double_t *>();
     y = new vector<Double_t *>();
@@ -396,7 +403,7 @@ void doscan(string file) {
         // outdir = "./ScanFit/"+_err+"/";
         outdir = "./ScanFit/";
         system(("mkdir -p " + outdir).c_str());
-        test->fitLinear(outdir, nbin, vars, x, y, &(*e)[_err]);
+        test->fitLinear(outdir, nbin, vars, x, y, &(*e)[_err], SqrtS, testScan);
     }
     return;
 }
@@ -426,14 +433,16 @@ void doobtain(string file) {
     // m_set2->GetValue("CenSlice", 0.); vector<float> ctr_vec (vars.size());
     map<string, float> ctr_vec;
     vector<float> err_extrap_vec(vars.size());
-    vector<float> err_stat_vec(vars.size());
+    vector<float> err_fit_vec(vars.size());
+    vector<float> err_squ_vec(vars.size());
     vector<float> err_tot_vec(vars.size());
 
     for (unsigned int j = 0; j < vars.size(); j++) {
         ctr_vec[vars[j]] = m_set2->GetValue((vars[j] + "_CenVal").c_str(), 0.);
         err_extrap_vec[j] = m_set2->GetValue((vars[j] + "_002Err").c_str(), 0.);
+        err_fit_vec[j] = m_set2->GetValue((vars[j] + "_FitErr").c_str(), 0.);
+        err_squ_vec[j] = m_set2->GetValue((vars[j] + "_QuaErr").c_str(), 0.);
         err_tot_vec[j] = m_set2->GetValue((vars[j] + "_TotErr").c_str(), 0.);
-        err_stat_vec[j] = m_set2->GetValue((vars[j] + "_StatErr").c_str(), 0.);
     }
 
 
@@ -486,7 +495,7 @@ void doobtain(string file) {
         }
     }
     MJmodules *test = new MJmodules();
-    test->ObtainMJ_Wmass(ctr_vec, err_extrap_vec, err_stat_vec, err_tot_vec, outdir + ch + ".root",
+    test->ObtainMJ_Wmass(ctr_vec, err_extrap_vec, err_fit_vec, err_squ_vec, err_tot_vec, outdir + ch + ".root",
         hist_mc_antiiso, hist_data_antiiso, hist_mc_antiiso_moved, hist_data_antiiso_moved);
     return;
 }

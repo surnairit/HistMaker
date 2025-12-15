@@ -108,12 +108,20 @@ def sigma_plot (data, mc, xlabel, ylabel, sqrts, ymin, ymax, name, pt_bin=False)
     ax1.text(0.2, 0.84, "#sqrt{s} = "+ str(sqrts) + " TeV, Z #rightarrow" + channel, size=22, align=13)
 
     legend = ax1.legend(
-        loc=(0.73, 0.65, 1 - root.gPad.GetRightMargin() - 0.03, 1 - root.gPad.GetTopMargin() - 0.03),
+        loc=(0.63, 0.65, 1 - root.gPad.GetRightMargin() - 0.05, 1 - root.gPad.GetTopMargin() - 0.03),
         textsize=22
     )
     legend.AddEntry(data_graph, "Data" , "EP")
     legend.AddEntry(mc_std, "MC", "L")
     legend.AddEntry(err_band, "MC #sigma_{stat}", "F")
+
+    show_chi2 = data_std.Chi2Test(mc_std, "CHI2,WW")
+    show_ndf =show_chi2 / (data_std.Chi2Test(mc_std, "CHI2/NDF,WW")) +0.5
+    aux_chi = root.TH1D()
+    aux_chi.SetFillColor(0)
+    aux_chi.SetLineColor(0)
+    aux_chi.SetMarkerColor(0)
+    legend.AddEntry(aux_chi, f"#chi^{{2}}/dof = {show_chi2:.0f}/{int(show_ndf)}", "")
 
     fig.savefig("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/Recoil/" + name + "_std.pdf")
 
@@ -221,12 +229,20 @@ def mean_plot (data, mc, xlabel, ylabel, sqrts, ymin, ymax, name, pt_bin=False):
     ax1.text(0.2, 0.84, "#sqrt{s} = "+ str(sqrts) + " TeV, Z #rightarrow" + channel, size=22, align=13)
 
     legend = ax1.legend(
-        loc=(0.73, 0.65, 1 - root.gPad.GetRightMargin() - 0.03, 1 - root.gPad.GetTopMargin() - 0.03),
+        loc=(0.63, 0.65, 1 - root.gPad.GetRightMargin() - 0.05, 1 - root.gPad.GetTopMargin() - 0.03),
         textsize=22
     )
     legend.AddEntry(data_graph, "Data", "EP")
     legend.AddEntry(mc_std, "MC", "L")
     legend.AddEntry(err_band, "MC #sigma_{stat}", "F")
+
+    show_chi2 = data_std.Chi2Test(mc_std, "CHI2,WW")
+    show_ndf =show_chi2 / (data_std.Chi2Test(mc_std, "CHI2/NDF,WW")) +0.5
+    aux_chi = root.TH1D()
+    aux_chi.SetFillColor(0)
+    aux_chi.SetLineColor(0)
+    aux_chi.SetMarkerColor(0)
+    legend.AddEntry(aux_chi, f"#chi^{{2}}/dof = {show_chi2:.0f}/{int(show_ndf)}", "")
 
     fig.savefig("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/Recoil/" + name + "_mean.pdf")
 

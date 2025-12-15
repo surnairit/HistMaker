@@ -1,6 +1,7 @@
 import ROOT as root
 import atlasplots as aplt
 import argparse
+from array import array
 
 aplt.set_atlas_style()
 root.gROOT.SetBatch()
@@ -52,6 +53,11 @@ def plot(data_hist, sig_hist, bkg_hist, xlabel, ylabel, xmin, xmax, name, additi
     bkg_and_sig.Add(sig_hist)
     ax1.plot(bkg_and_sig)
 
+    h_sum = sig_hist.Clone("MC_sum")
+    h_sum.Reset()
+    h_sum.Add(sig_hist)
+    h_sum.Add(bkg_hist)
+
     err_band = aplt.root_helpers.hist_to_graph(bkg_and_sig.GetStack().Last(), show_bin_width=True)
     ax1.plot(err_band, "2", fillcolor=1, fillstyle=3254, linewidth=0)
 
@@ -100,6 +106,14 @@ def plot(data_hist, sig_hist, bkg_hist, xlabel, ylabel, xmin, xmax, name, additi
     legend.AddEntry(sig_hist, "MC", "F")
     legend.AddEntry(bkg_hist, "Background", "F")
     legend.AddEntry(err_band, "MC Stat. Unc.", "F")
+
+    show_chi2 = data_hist.Chi2Test(h_sum, "CHI2,UW")
+    show_ndf =show_chi2 / (data_hist.Chi2Test(h_sum, "CHI2/NDF,UW")) +0.5
+    aux_chi = root.TH1D()
+    aux_chi.SetFillColor(0)
+    aux_chi.SetLineColor(0)
+    aux_chi.SetMarkerColor(0)
+    legend.AddEntry(aux_chi, f"#chi^{{2}}/dof = {show_chi2:.0f}/{int(show_ndf)}", "")
 
     fig.savefig("Results/" + str(sqrts) + "TeV_Z" + channel + "_Plots/" + name + ".pdf")
 
@@ -172,7 +186,7 @@ if "upar" in hlist:
     sig_hist = file_MC.Get("Z" + channel + "Selection/CHECKUpar" + cut)
     bkg_hist = file_bkg.Get("Z" + channel + "Selection/CHECKUpar" + cut)
 
-    plot(data_hist, sig_hist, bkg_hist, r"u_{#parallel} [GeV]", "Number of Events", -20, 20, "upar" + cut)
+    plot(data_hist, sig_hist, bkg_hist, r"u_{#parallel} [GeV]", "Number of Events", -100, 40, "upar" + cut)
 
 #===================================================================================================================================================================================================================================================================================
 # Bias
