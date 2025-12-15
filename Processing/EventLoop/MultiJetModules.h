@@ -39,6 +39,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <set>
 
 #include "TGraphPainter.h"
 #include "TLorentzVector.h"
@@ -89,7 +90,7 @@ class MJmodules {
                       hist_data_antiiso);  
     void ObtainMJ_Wmass(
         std::map<std::string, float> Nmj, std::vector<float> err_Extrap,
-        std::vector<float> err_Stat, std::vector<float> err_Tot, std::string outpath,
+        std::vector<float> err_Fit, std::vector<float> err_Qua, std::vector<float> err_Tot, std::string outpath,
         std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso,
         std::map<std::string, std::vector<TH1D *>>hist_data_antiiso,
         std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso_moved,
@@ -99,14 +100,11 @@ class MJmodules {
 
     void fitLinear(std::string pt, int nbin, std::vector<std::string> var,
                    std::vector<Double_t *> *x, std::vector<Double_t *> *y,
-                   std::vector<Double_t *> *e);
-    // void fitLinearND(std::string pt, int n,
-    //                  std::map<std::string, std::vector<Double_t *>> *x,
-    //                  std::map<std::string, std::vector<Double_t *>> *y,
-    //                  std::map<std::string, std::vector<Double_t *>> *e);
-    // void fitLinearNew(std::string pt, int nbin, std::vector<std::string> var,
-    //                   std::vector<Double_t *> *x, std::vector<Double_t *> *y,
-    //                   std::vector<Double_t *> *e);
+                   std::vector<Double_t *> *e, Double_t SqrtS, bool testScan);
+
+    void linearPlot(std::string pt, std::string vcase, std::set<std::string> list_variables, std::vector<std::string> var, 
+                std::vector<TF1 *> fl, std::vector<TF1 *> fl2, std::vector<TGraphErrors *> p, TMultiGraph *mg, 
+                double mean_chisquared, double mean_chisquared2 , Double_t TSqrtS, bool testScan);
 
     std::map<std::string, float> *doRooFit(TH1D *hdata, TH1D *hew, TH1D *hmj,
                                            float fitval_down, float fitval_up);
