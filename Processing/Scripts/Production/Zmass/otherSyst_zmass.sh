@@ -148,16 +148,16 @@ $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
 
 ######### other physics modeling variations #########
 
-# Z pT reweighting with USENORM = false
+# Z pT reweighting with USENORM = true
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM2_USENORM: 0" -f "syst_ZptRewNoNorm"
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM2_USENORM: 1" -f "syst_ZptRewNoNorm"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM2_USENORM: 0" -f "syst_ZptRewNoNorm"
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM2_USENORM: 1" -f "syst_ZptRewNoNorm"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM2_USENORM: 0" -f "syst_ZptRewNoNorm"
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM2_USENORM: 1" -f "syst_ZptRewNoNorm"
 
 # Switch off Z pT reweighting
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
