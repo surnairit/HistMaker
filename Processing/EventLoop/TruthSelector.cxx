@@ -88,6 +88,24 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
         m_ptymReweightingTool->setUseAbsY(useabsy);
     }
 
+    m_ptymReweight2 = m_config->getIntParam("PTYM2_REWEIGHT", 0);
+    correctionFile = m_calibPath + m_calibTag +
+                     m_config->getStringParam("PTYM2_CORRFILE", "");
+    source = m_config->getStringParam("PTYM2_SOURCE", "");
+    target = m_config->getStringParam("PTYM2_TARGET", "");
+    PtYMReweightingTool::RwtMode rwtmode2 =
+        PtYMReweightingTool::toEnum(m_config->getStringParam("PTYM2_RWTMODE"));
+    if (m_ptymReweight2 && m_isMC) {
+        cout << endl
+             << "TruthSelector::TruthSelector: Initializing (pT,y,m) Second "
+                "reweighting"
+             << endl;
+        m_ptymReweightingTool2 =
+            new PtYMReweightingTool(source, target, correctionFile, rwtmode2);
+        bool useabsy = m_config->getIntParam("PTYM2_USEABSY", 1);
+        m_ptymReweightingTool2->setUseAbsY(useabsy);
+    }
+
     // ... Ai reweighting
 
     m_aiReweight = m_config->getIntParam("AI_REWEIGHT", 0);
@@ -116,6 +134,7 @@ bool TruthSelector::fillAll() {
         return true;
 
     // debug condition
+    //   bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
     bool print_debug = (m_DEBUG > 0 && m_treeIn->EvtNumber % m_DEBUG == 0);
 
     // MC event weight
@@ -135,13 +154,18 @@ bool TruthSelector::fillAll() {
                 m_isMCWm = true;
                 if (m_ptymReweightingTool)
                     m_ptymReweightingTool->initialize("W-", m_sqrts);
+                if (m_ptymReweightingTool2)
+                    m_ptymReweightingTool2->initialize("W-", m_sqrts);
                 m_lst =
                     new LineShapeTool(m_massNominal / 1000.,
                                       m_widthNominal / 1000., false, m_DEBUG);
+
             } else if (m_proctype.find("Wplus") != std::string::npos) {
                 m_isMCWp = true;
                 if (m_ptymReweightingTool)
                     m_ptymReweightingTool->initialize("W+", m_sqrts);
+                if (m_ptymReweightingTool2)
+                    m_ptymReweightingTool2->initialize("W+", m_sqrts);
                 m_lst =
                     new LineShapeTool(m_massNominal / 1000.,
                                       m_widthNominal / 1000., false, m_DEBUG);
@@ -149,6 +173,8 @@ bool TruthSelector::fillAll() {
                 m_isMCZ = true;
                 if (m_ptymReweightingTool)
                     m_ptymReweightingTool->initialize("Z", m_sqrts);
+                if (m_ptymReweightingTool2)
+                    m_ptymReweightingTool2->initialize("Z", m_sqrts);
                 m_lst = new LineShapeTool(constants::Mz(), constants::Gz(),
                                           true, m_DEBUG);
             }
@@ -492,12 +518,23 @@ double TruthSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     // further truth weights (pT, y, Ai)
     double weight_truth = 1.;
 
-    // PtY weight
-    if ((m_isMCZ || m_isMCWp || m_isMCWm) && m_ptymReweightingTool &&
-        m_treeOut->truthFilled) {
-        weight_truth = m_ptymReweightingTool->GetWeight(
-            m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
-            m_treeOut->genBoson_tlv.Rapidity());
+    if ((m_isMCZ || m_isMCWp || m_isMCWm) && m_treeOut->truthFilled) {
+        // first PTYM reweighter
+        if (m_ptymReweightingTool && m_ptymReweight) {
+            weight_truth *= m_ptymReweightingTool->GetWeight(
+                m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
+                m_treeOut->genBoson_tlv.Rapidity());
+
+            // cout<<"!!!!!!!!!!!!!! the truth weight is  !!!!!!!!!!!! "<<
+            // weight_truth<<endl;
+        }
+
+        // second PTYM reweighter
+        if (m_ptymReweightingTool2 && m_ptymReweight2) {
+            weight_truth *= m_ptymReweightingTool2->GetWeight(
+                m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
+                m_treeOut->genBoson_tlv.Rapidity());
+        }
     }
 
     // Ai weight

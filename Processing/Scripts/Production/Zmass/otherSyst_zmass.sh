@@ -83,33 +83,49 @@ reconf_opt() {
    fi
 }
 
-## physics modeling: QED
+# Switch off QED reweighting
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM_REWEIGHT: 0" -f "syst_noQEDRew"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM_REWEIGHT: 0" -f "syst_noQEDRew"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM_REWEIGHT: 0" -f "syst_noQEDRew"
 
-for o in HO NLO; do
-   ptym_reconf="PTYM_CORRFILE: wzkin/ZBosonKinematicsReweight_13TeV_Powheg_EW_June24_PtY_data_FullRun2.root; PTYM_SOURCE: PtY_MC_13TeV_M_Powheg_EW_AZNLO_13TeV; PTYM_TARGET: PtY_Data_13TeV_M_Powheg_EW_${o}EW_13TeV; PTYM_RWTMODE: Dim3_pTYM"
-
-   # MC signal (by year)
-   $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
-      -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-      -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; ${ptym_reconf}" -f "syst_qed_${o}"
-   $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
-      -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-      -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; ${ptym_reconf}" -f "syst_qed_${o}"
-   $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
-      -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-      -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; ${ptym_reconf}" -f "syst_qed_${o}"
-done
+# Z pT reweighting with USENORM = false
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM2_USENORM: 0" -f "syst_ZptRewNoNorm"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM2_USENORM: 0" -f "syst_ZptRewNoNorm"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM2_USENORM: 0" -f "syst_ZptRewNoNorm"
 
 # Switch off Z pT reweighting
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM_REWEIGHT: 0" -f "syst_noZptRew"
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM2_REWEIGHT: 0" -f "syst_noZptRew"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM_REWEIGHT: 0" -f "syst_noZptRew"
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM2_REWEIGHT: 0" -f "syst_noZptRew"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM_REWEIGHT: 0" -f "syst_noZptRew"
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM2_REWEIGHT: 0" -f "syst_noZptRew"
+
+# Switch on ZAi reweighting
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; AI_REWEIGHT: 1" -f "syst_yesAiRew"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; AI_REWEIGHT: 1" -f "syst_yesAiRew"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; AI_REWEIGHT: 1" -f "syst_yesAiRew"
 
 ## PDF
 # these jobs take a longer time
