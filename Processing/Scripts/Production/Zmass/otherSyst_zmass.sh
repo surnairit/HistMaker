@@ -83,16 +83,70 @@ reconf_opt() {
    fi
 }
 
-# Switch off QED reweighting
+######### EW reweighting variations #########
+
+# Switch off EW reweighting
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM_REWEIGHT: 0" -f "syst_noQEDRew"
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM_REWEIGHT: 0" -f "syst_noEWRew"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM_REWEIGHT: 0" -f "syst_noQEDRew"
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM_REWEIGHT: 0" -f "syst_noEWRew"
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
    -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
-   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM_REWEIGHT: 0" -f "syst_noQEDRew"
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM_REWEIGHT: 0" -f "syst_noEWRew"
+
+# EW reweighting to HO
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM_TARGET: Powheg_HO_EW_June24_fit" -f "syst_EWrewHO"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM_TARGET: Powheg_HO_EW_June24_fit" -f "syst_EWrewHO"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM_TARGET: Powheg_HO_EW_June24_fit" -f "syst_EWrewHO"
+
+# EW reweighting using dressed leptons kinematics
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM_SOURCE: Powheg_LO_EW_June24_d; PTYM_TARGET: Powheg_NLO_EW_June24_d_fit; KINTYPE: 3" \
+   -f "syst_EWrewNLOdressed"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM_SOURCE: Powheg_LO_EW_June24_d; PTYM_TARGET: Powheg_NLO_EW_June24_d_fit; KINTYPE: 3" \
+   -f "syst_EWrewNLOdressed"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM_SOURCE: Powheg_LO_EW_June24_d; PTYM_TARGET: Powheg_NLO_EW_June24_d_fit; KINTYPE: 3" \
+   -f "syst_EWrewNLOdressed"
+
+# EW reweighting using Born leptons kinematics
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM_SOURCE: Powheg_LO_EW_June24_b; PTYM_TARGET: Powheg_NLO_EW_June24_b; KINTYPE: 1" \
+   -f "syst_EWrewNLOBorn"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM_SOURCE: Powheg_LO_EW_June24_b; PTYM_TARGET: Powheg_NLO_EW_June24_b; KINTYPE: 1" \
+   -f "syst_EWrewNLOBorn"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM_SOURCE: Powheg_LO_EW_June24_b; PTYM_TARGET: Powheg_NLO_EW_June24_b; KINTYPE: 1" \
+   -f "syst_EWrewNLOBorn"
+
+# EW reweighting using raw distributions instead of fitted ones
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20a.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 16); DATAINTLUMI : ${lumi1516}; PTYM_TARGET: Powheg_NLO_EW_June24" -f "syst_EWrewNLO_nofit"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20d.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 17); DATAINTLUMI : ${lumi17}; PTYM_TARGET: Powheg_NLO_EW_June24" -f "syst_EWrewNLO_nofit"
+$script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
+   -s ${WZDIR}/Inputs/Lists_${listdir}/zmumu_mc20e.list -v prod_${analysis}_${calibtype}  -n ${NPERJOB} -m "--isMC 1 --sqrts 13" \
+   -r "$(reconf_opt 18); DATAINTLUMI : ${lumi18}; PTYM_TARGET: Powheg_NLO_EW_June24" -f "syst_EWrewNLO_nofit"
+
+######### other physics modeling variations #########
 
 # Z pT reweighting with USENORM = false
 $script -a ${analysis}/${channel}_MC_${sqrts}TeV_${calibtype}.config \
