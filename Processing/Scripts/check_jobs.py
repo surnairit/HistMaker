@@ -373,12 +373,12 @@ print(f"Job status statistics before (in {args.jobdb}):")
 for s in jobstatuses.keys():
     numjobs_s = len([f for f, js in statuses_orig.items() if js == s])
     if numjobs_s > 0:
-        print(f"{jobstatuses[s]}: {numjobs_s}")
+        print(f"{jobstatuses[s]} ({s}): {numjobs_s}")
 print(f"Job status statistics now (in {args.jobdb_updated}):")
 for s in jobstatuses.keys():
     numjobs_s = len([f for f, js in statuses_now.items() if js == s])
     if numjobs_s > 0:
-        print(f"{jobstatuses[s]}: {numjobs_s}")
+        print(f"{jobstatuses[s]} ({s}): {numjobs_s}")
 
 # update the CSV
 keys = jobdict_updated[next(iter(jobdict_updated))].keys()
