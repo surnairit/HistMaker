@@ -39,8 +39,8 @@ LHAPDFReweighter::LHAPDFReweighter(MiniTreeMakerCommon* treeIn,
                 m_weightValues.push_back(1.);
             }
         } else {
-            m_pdf_targets.push_back(mkPDF(pdf_target, i));
-            m_weightNames.push_back(pdf_target + "_" + to_string(i));
+            m_pdf_targets.push_back(mkPDF(pdf_target, pdf_id));
+            m_weightNames.push_back(pdf_target + "_" + to_string(pdf_id));
             m_weightValues.push_back(1.);
         }
     }
