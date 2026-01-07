@@ -82,20 +82,10 @@ done
 
 ## Make plots
 ```
-cd ${WZDIR}/../Plotting_Z
-source setup.sh
-mkdir plots_full_prod
-cp config.json plots_full_prod
-
-# edit the config to fit your needs:
-# - there should be as many items in "files" as in "labels"
-# - paths are relative to the "--input" option provided in the next step to plotAllAuto.py
-# - "histfornorm" will be used for normalisation if "--normfactor" is not provided (i.e. normalise MC to data)
-vim plots_full_prod/config.json
-
-# make plots
-python plotAllAuto.py --config plots_full_prod/config.json --input ${prod_output}/ --output plots_full_prod
+source ${WZDIR}/Scripts/controlplots_Zmass/controlplots_mz.sh ${prod_output} /absolute/path/to/plot/output
 ```
+
+See also `$WZDIR/Scripts/controlplots_Zmass/README.md`
 
 ## HM2TRF
 Step which converts the HistMaker output into inputs to TRExFitter.
