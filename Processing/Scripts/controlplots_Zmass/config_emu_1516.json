@@ -1,0 +1,20 @@
+{"files" : [
+   "ZmassAnalysis_emu_DATA_13TeV_SimFit/Nominal/data1516.root",
+   "ZmassAnalysis_emu_ss_DATA_13TeV_SimFit/Nominal/data1516.root",
+   "ZmassAnalysis_emu_MC_13TeV_SimFit/Nominal/user.echapon.mc20_13TeV.PowhegPy8EG_CT10nloME_AZNLOCTEQ6L1_WWlvlv.PHYS.e4616_s3681_r13167_r13146_p5855_vemu_20250112b_outTree.root.root",
+   "ZmassAnalysis_emu_MC_13TeV_SimFit/Nominal/wz_1516.root",
+   "ZmassAnalysis_emu_MC_13TeV_SimFit/Nominal/zz_1516.root",
+   "ZmassAnalysis_emu_MC_13TeV_SimFit/Nominal/ttbar_1516.root",
+   "ZmassAnalysis_emu_MC_13TeV_SimFit/Nominal/user.echapon.mc20_13TeV.PowhegPythia8EvtGen_AZNLOCTEQ6L1_Ztautau.PHYS.e3601_s3681_r13167_r13146_p6490_vemu_20250112b_outTree.root.root"
+],
+   "labels" : [
+      "Data",
+      "Multijet (SS data)",
+      "WW",
+      "WZ",
+      "ZZ",
+      "tt",
+      "Z #rightarrow #tau#tau"
+   ],
+   "histfornorm" : "ZmumuSelection/mllGeV_cut7"
+}

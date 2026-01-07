@@ -1,0 +1,262 @@
+\documentclass[8pt,aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usetheme{Antibes}
+
+\begin{document}
+
+
+\begin{frame}
+    \frametitle{Overview}
+
+    \begin{block}{}
+        \begin{itemize}
+            \item Year: YEAR 
+            \item Histos: \url{HISTDIR}
+            \item All PDF plots: \url{OUTPUT}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \tableofcontents
+\end{frame}
+
+\section{Nominal plots}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \tableofcontents[current]
+\end{frame}
+
+\begin{frame}
+    \frametitle{Cutflow}
+
+    \centering \includegraphics[width=0.5\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelectionCutFlow}
+\end{frame}
+
+\begin{frame}
+    \frametitle{$m_{\mu\mu}$}
+
+    Left: linear scale; right: log
+
+    \centering \includegraphics[width=0.44\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelection/mllGeV_cut7}
+    \includegraphics[width=0.44\textwidth]{OUTPUT/dataMC_YEAR_log/ZmumuSelection/mllGeV_cut7}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Other dimuon kinematics}
+
+    \centering
+    \includegraphics[width=0.44\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelection/yll_fine_cut7}
+    \includegraphics[width=0.44\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelection/ZpT_Reco_2GeVBin_cut7}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Leading muon kinematics}
+
+    \centering
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelection/muEtaL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelection/muPhiL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelection/muPtL_cut7}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Sub-leading muon kinematics}
+
+    \centering
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelection/muEtaSL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelection/muPhiSL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_YEAR/ZmumuSelection/muPtSL_cut7}
+\end{frame}
+
+\section{e$\mu$}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \tableofcontents[current]
+\end{frame}
+
+\begin{frame}
+    \frametitle{Cutflow}
+
+    \centering \includegraphics[width=0.5\textwidth]{OUTPUT/dataMC_emu_YEAR/emuSelectionCutFlow}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Other e$\mu$ kinematics}
+
+    \centering
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_emu_YEAR/emuSelection/mllGeV_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_emu_YEAR/emuSelection/yll_fine_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_emu_YEAR/emuSelection/ZpT_Reco_2GeVBin_cut7}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Muon kinematics}
+
+    \centering
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_emu_YEAR/emuSelection/muEtaL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_emu_YEAR/emuSelection/muPhiL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/dataMC_emu_YEAR/emuSelection/muPtL_cut7}
+\end{frame}
+
+\section{Mass templates}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \tableofcontents[current]
+\end{frame}
+
+\begin{frame}
+    \frametitle{Mass templates}
+
+    \centering
+    \includegraphics[width=0.44\textwidth]{OUTPUT/templates_YEAR/ZmumuSelection/mllGeV_cut7_dM}
+    \includegraphics[width=0.44\textwidth]{OUTPUT/templates_YEAR/ZmumuSelection/mllGeV_cut7_dG}
+\end{frame}
+
+\section{Sagitta bias}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \tableofcontents[current]
+\end{frame}
+
+\begin{frame}
+    \frametitle{Sagitta bias}
+
+    \centering
+
+    \includegraphics[width=0.32\textwidth]{OUTPUT/sagbias_syst_YEAR/ZmumuSelection/mllGeV_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/sagbias_syst_YEAR/ZmumuSelection/muPtL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/sagbias_syst_YEAR/ZmumuSelection/muEtaL_cut7}
+\end{frame}
+
+\section{Muon momentum scale and resolution}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \tableofcontents[current]
+\end{frame}
+
+\begin{frame}
+    \frametitle{Muon momentum scale and resolution (stat)}
+
+    \centering
+
+    \includegraphics[width=0.32\textwidth]{OUTPUT/momcor_stat_YEAR/ZmumuSelection/mllGeV_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/momcor_stat_YEAR/ZmumuSelection/muPtL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/momcor_stat_YEAR/ZmumuSelection/muEtaL_cut7}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Muon momentum scale and resolution (syst)}
+
+    \centering
+
+    \includegraphics[width=0.32\textwidth]{OUTPUT/momcor_syst_YEAR/ZmumuSelection/mllGeV_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/momcor_syst_YEAR/ZmumuSelection/muPtL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/momcor_syst_YEAR/ZmumuSelection/muEtaL_cut7}
+\end{frame}
+
+\section{Physics modeling}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \tableofcontents[current]
+\end{frame}
+
+\subsection{Electroweak reweighting}
+
+\begin{frame}
+    \frametitle{Electroweak reweighting}
+
+    \centering
+    \includegraphics[width=0.32\textwidth]{OUTPUT/EWrew_YEAR/ZmumuSelection/mllGeV_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/EWrew_YEAR/ZmumuSelection/muPtL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/EWrew_YEAR/ZmumuSelection/ZpT_Reco_2GeVBin_cut7}
+\end{frame}
+
+\subsection{PDF}
+
+\begin{frame}
+    \frametitle{PDF}
+
+    \centering
+    \includegraphics[width=0.44\textwidth]{OUTPUT/PDFs_YEAR/ZmumuSelection/mllGeV_cut7_nominal}
+\end{frame}
+
+\begin{frame}
+    \frametitle{PDF (normalisation removed)}
+
+    \centering
+    \includegraphics[width=0.44\textwidth]{OUTPUT/PDFs_nonorm_YEAR/ZmumuSelection/mllGeV_cut7_nominal}
+\end{frame}
+
+\begin{frame}
+    \frametitle{PDF: all eigenvectors}
+    Left: CT10nlo; right: CT18NLO
+
+    \centering
+    \includegraphics[width=0.44\textwidth]{OUTPUT/PDFs_YEAR/ZmumuSelection/mllGeV_cut7_CT10nlo_allsets}
+    \includegraphics[width=0.44\textwidth]{OUTPUT/PDFs_YEAR/ZmumuSelection/mllGeV_cut7_CT18NLO_allsets}
+\end{frame}
+
+\begin{frame}
+    \frametitle{PDF: uncertainty band (68\%)}
+    Left: CT10nlo; right: CT18NLO
+
+    \centering
+    \includegraphics[width=0.44\textwidth]{OUTPUT/PDFs_YEAR/ZmumuSelection/mllGeV_cut7_CT10nlo}
+    \includegraphics[width=0.44\textwidth]{OUTPUT/PDFs_YEAR/ZmumuSelection/mllGeV_cut7_CT18NLO}
+\end{frame}
+
+\begin{frame}
+    \frametitle{PDF: correlation matrix (normalisation removed)}
+    Left: CT10nlo; right: CT18NLO
+
+    \centering
+    \includegraphics[width=0.44\textwidth]{OUTPUT/PDFs_nonorm_YEAR/ZmumuSelection/mllGeV_cut7_CT10nlo_cor}
+    \includegraphics[width=0.44\textwidth]{OUTPUT/PDFs_nonorm_YEAR/ZmumuSelection/mllGeV_cut7_CT18NLO_cor}
+\end{frame}
+
+\subsection{Other physics modeling variations}
+
+\begin{frame}
+    \frametitle{Physics modeling}
+
+    \centering
+    \includegraphics[width=0.32\textwidth]{OUTPUT/physicsModelling_YEAR/ZmumuSelection/mllGeV_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/physicsModelling_YEAR/ZmumuSelection/muPtL_cut7}
+    \includegraphics[width=0.32\textwidth]{OUTPUT/physicsModelling_YEAR/ZmumuSelection/ZpT_Reco_2GeVBin_cut7}
+\end{frame}
+
+\section{Norm and SF variations}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \tableofcontents[current]
+\end{frame}
+
+\begin{frame}
+    \frametitle{Norm and SF variations}
+
+    Left: normalisation; right: scale factors. Variations generating a difference smaller than 1e-5 are not shown.
+
+    \centering
+    \includegraphics[width=0.49\textwidth]{OUTPUT/NormVariations_YEAR/ZmumuSelection/mllGeV_cut7_var}
+    \includegraphics[width=0.49\textwidth]{OUTPUT/WeightVariations_YEAR/ZmumuSelection/mllGeV_cut7_var}
+
+\end{frame}
+
+\end{document}
