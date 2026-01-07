@@ -109,6 +109,16 @@ for year in 1516 17 18; do
    python $WZDIR/../Plotting_Z/plotThVariations.py --input $pdffile --output $output/PDFs_nonorm_${year} --normvars
 
    ############################################
+   # - mass profiles vs Z pt and y
+   if [ $year == 1516 ]; then
+      datafile=$histdir/ZmassAnalysis_zmumu_DATA_13TeV_SimFit/Nominal/data1516.root
+   else
+      datafile=$histdir/ZmassAnalysis_zmumu_DATA_13TeV_SimFit/Nominal/user.echapon.data${year}_13TeV.periodAllYear.physics_Main.PHYS.grp${year}_v01_p5631_v03_skimmed_v3_outTree_skimmed.root.root
+   fi
+   mcfile=$histdir/ZmassAnalysis_zmumu_MC_13TeV_SimFit/Nominal/user.echapon.mc20.Zmumu.e3601_s3681_${rtag}_r13146_p6490_v20241220_skimmed_v6_outTree_skimmed.root.root
+   python $WZDIR/../Plotting_Z/plotMassProfiles.py $datafile $mcfile --outputdir $output/profiles_${year} --cut cut7 --diffmin -0.2 --diffmax 0.2
+
+   ############################################
    # - make slides from a selection of plots
    cp $WZDIR/Scripts/controlplots_Zmass/plots.tex $output/plots_${year}.tex
    cd $output
