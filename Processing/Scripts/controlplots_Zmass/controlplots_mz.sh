@@ -71,6 +71,7 @@ for year in 1516 17 18; do
    ############################################
    # - SF variations (cut7 only)
    python $WZDIR/../Plotting_Z/plotWeightVariations.py --input $histdir/ZmassAnalysis_zmumu_MC_13TeV_SimFit/Nominal/user.echapon.mc20.Zmumu.e3601_s3681_${rtag}_r13146_p6490_v20241220_skimmed_v6_outTree_skimmed.root.root --output $output/WeightVariations_${year} --prune 1e-5 --pattern up --suffix WeightVariations --ratiomin 0.94 --ratiomax 1.06
+   python $WZDIR/../Plotting_Z/plotWeightVariations.py --input $histdir/ZmassAnalysis_zmumu_MC_13TeV_SimFit/Nominal/user.echapon.mc20.Zmumu.e3601_s3681_${rtag}_r13146_p6490_v20241220_skimmed_v6_outTree_skimmed.root.root --output $output/WeightVariations_${year}_norm --prune 1e-5 --pattern up --suffix WeightVariations --ratiomin 0.99 --ratiomax 1.01 --normvars
 
    ############################################
    # - sagbias variations (cut7 only)
