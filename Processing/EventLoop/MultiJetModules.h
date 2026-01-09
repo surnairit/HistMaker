@@ -60,17 +60,13 @@ class MJmodules {
     void InputIsolation_FR(float iso_down, float iso_up);
 
     void InputData_SR(TH1D *hist);
-    void InputMC_SR(std::vector<TH1D *> hist_vec,
-                    std::vector<std::string> name_vec);
+    void InputMC_SR(std::vector<TH1D *> hist_vec, std::vector<std::string> name_vec);
 
     void MultiInputData_CR_tight(TH1D *hist);
-    void MultiInputMC_CR_tight(std::vector<TH1D *> hist_vec,
-                               std::vector<std::string> name_vec);
+    void MultiInputMC_CR_tight(std::vector<TH1D *> hist_vec, std::vector<std::string> name_vec);
     void MultiInputData_CR_loose(TH1D *hist);
-    void MultiInputMC_CR_loose(std::vector<TH1D *> hist_vec,
-                               std::vector<std::string> name_vec);
-    void InputIsolationVec_CR(std::vector<float> iso_vec,
-                              std::vector<float> center_vec);
+    void MultiInputMC_CR_loose(std::vector<TH1D *> hist_vec, std::vector<std::string> name_vec);
+    void InputIsolationVec_CR(std::vector<float> iso_vec, std::vector<float> center_vec);
 
     void InputFitValueRange(float fitval_down, float fitval_up);
 
@@ -83,11 +79,6 @@ class MJmodules {
     void goScan();
     void goPlot(TString Tvar, TString TSqrtS, TString Tch);
     void goWriteOut();
-    void ObtainMJ(double Nmj, double err_Extrap, double err_Slice,
-                  std::string outpath,
-                  std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso,
-                  std::map<std::string, std::vector<TH1D *>>
-                      hist_data_antiiso);  
     void ObtainMJ_Wmass(
         std::map<std::string, float> Nmj, std::vector<float> err_Extrap,
         std::vector<float> err_Fit, std::vector<float> err_Qua, std::vector<float> err_Tot, std::string outpath,
@@ -106,11 +97,8 @@ class MJmodules {
                 std::vector<TF1 *> fl, std::vector<TF1 *> fl2, std::vector<TGraphErrors *> p, TMultiGraph *mg, 
                 double mean_chisquared, double mean_chisquared2 , Double_t TSqrtS, bool testScan);
 
-    std::map<std::string, float> *doRooFit(TH1D *hdata, TH1D *hew, TH1D *hmj,
-                                           float fitval_down, float fitval_up);
-    std::map<std::string, float> *doTFractionFit(TH1D *hdata, TH1D *hew,
-                                                 TH1D *hmj, float fitval_down,
-                                                 float fitval_up);
+    std::map<std::string, float> *doRooFit(TH1D *hdata, TH1D *hew, TH1D *hmj, float fitval_down, float fitval_up);
+    std::map<std::string, float> *doTFractionFit(TH1D *hdata, TH1D *hew, TH1D *hmj, float fitval_down, float fitval_up);
 
     void MJ_extraction_CR_tight(TString Tvar);
     void MJ_extraction_CR_loose();
@@ -135,8 +123,7 @@ class MJmodules {
     float lumi_err = 0.02;
     float eff_err = 0.01;
     float Xs_err = 0.05;
-    float stat_on =
-        true;  // calculate statistical uncertainty (for a rough break down)
+    float stat_on = true;  // calculate statistical uncertainty (for a rough break down)
     float global_MC_Scale = 1.0;
     std::string outpath = "./output";
     TString kineUnion = "pl", kineName = "test";
@@ -146,17 +133,13 @@ class MJmodules {
     TH1D *hist_data_FR, *hist_data_SR, *hist_ew_FR, *hist_ew_SR;
     std::map<std::string, TH1D *> hist_mcmap_FR;
 
-    std::vector<double>
-        vec_loose_IsoCenter;  // get the center of isolation in CR1+FR
-    std::vector<double>
-        vec_tight_IsoCenter;  // get the center of isolation in CR2+SR
+    std::vector<double> vec_loose_IsoCenter;  // get the center of isolation in CR1+FR
+    std::vector<double> vec_tight_IsoCenter;  // get the center of isolation in CR2+SR
 
     std::map<std::string, float> val_FR, val_Scan;
     std::vector<std::map<std::string, float> *> val_fit_vec;
     std::map<std::string, TH1D *> hist_mcmap_SR;
-    std::vector<TH1D *> hist_data_CR_tight_vec, hist_data_CR_loose_vec,
-        hist_ew_CR_tight_vec, hist_ew_CR_loose_vec, hist_mj_CR_loose_vec,
-        hist_mj_CR_tight_vec;
+    std::vector<TH1D *> hist_data_CR_tight_vec, hist_data_CR_loose_vec, hist_ew_CR_tight_vec, hist_ew_CR_loose_vec, hist_mj_CR_loose_vec, hist_mj_CR_tight_vec;
     std::vector<TH1D *> hist_mj_normalized_vec;
     std::vector<std::map<std::string, float> *> val_CR_vec;
 
@@ -183,9 +166,11 @@ class MJmodules {
                 fitrange_data_str = "fitrange_data",
                 fitrange_mj_str = "fitrange_mj",
                 fitrange_ew_str = "fitrange_ew",
-                fit_mj_scale_str = "fit_mj_scale";
+                fit_mj_scale_str = "fit_mj_scale",
+                fit_mj_scale_err_str = "fit_mj_scale_err";
     std::string fit_mj_err_str = "fit_mj_err",
                 fit_ew_scale_str = "fit_ew_scale",
+                fit_ew_scale_err_str = "fit_ew_scale_err",
                 total_data_str = "total_data", total_ew_str = "total_ew";
     std::string mj_stat_err_CR_loose_str = "mj_stat_err_CR_loose",
                 mj_eff_err_CR_loose_str = "mj_eff_err_CR_loose",

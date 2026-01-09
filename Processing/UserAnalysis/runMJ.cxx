@@ -344,7 +344,7 @@ void doscan(string file, bool testScan) {
     vector<string> set_files;
     string outdir = "./ScanFit/";
     system(("mkdir -p " + outdir).c_str());
-    cout << "Now using constum configs under " + dir_path << endl;
+    cout << "Now using custom configs under " + dir_path << endl;
     vector<string> vars;
     getFiles(file, set_files);
     vector<Double_t *> *x, *y;

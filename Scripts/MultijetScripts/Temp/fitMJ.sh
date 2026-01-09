@@ -16,7 +16,6 @@ i=0
 while [ $i -lt $len_ptW ]
 do
 j=0
-EOF
 while [ $j -lt $len_sqrt ]
 do
 k=0
@@ -63,7 +62,10 @@ do
   sqrt=${array_sqrt[$j]}
   samplepath="$curpath/../Merge"
   subdir=$workpath/PTW_$ptw/${sqrt}TeV/$ch/$var
-  echo $subdir
+  echo ""
+  echo "============================================================================================================================"
+  echo " Variable: " $var "      CME : " ${sqrt} "      Channel : " $ch
+  echo "============================================================================================================================"
   mkdir -p $subdir
 cd $subdir
 chcopy="W"${ch#w}
@@ -112,6 +114,10 @@ done
 
 l=$(( l+1 ))
 done
+echo ""
+echo "============================================================================================================================"
+echo " Scanning " "      CME : " ${sqrt} "      Channel : " $ch
+echo "============================================================================================================================"
 
 cd $workpath/PTW_$ptw/${sqrt}TeV/$ch/
 runMJ --scan 1 --input $workpath/PTW_$ptw/${sqrt}TeV/$ch/
