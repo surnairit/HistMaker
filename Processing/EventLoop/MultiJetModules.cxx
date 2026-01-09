@@ -223,11 +223,12 @@ void MJmodules::Process(TString Tvar, TString TSqrtS, TString Tch) {
 
 //---------------------------------------------------------------------------------------------------
 // Perform Fit
-void MJmodules::goFit() {  // do the fit in all CRs and store result in
-                           // val_fit_vec
+void MJmodules::goFit() {  // do the fit in all CRs and store result in val_fit_vec
 
     for (unsigned int i = 0; i < hist_data_CR_tight_vec.size(); i++) {
         std::map<std::string, float> *_tempfit = nullptr;
+        cout << "----------------------------------------------------------------" << endl;
+        cout << "Isolation fit in [" << 0.1+i*0.1 << ", " << 0.2+i*0.1 << "]" << endl;
         if (isRooFit)
             _tempfit =doRooFit(hist_data_FR, hist_ew_FR, hist_mj_CR_loose_vec.at(i),
                          val_FR[fitval_down_str], val_FR[fitval_up_str]);
@@ -420,8 +421,7 @@ void MJmodules::goUncertainty() {  // do the uncertainty calculation
     return;
 }
 
-float MJmodules::DivideUnc_Calculator(float ctr1, float err1, float ctr2,
-                                      float err2) {
+float MJmodules::DivideUnc_Calculator(float ctr1, float err1, float ctr2, float err2) {
     return fabs(ctr1 / ctr2 * sqrt(pow(err1 / ctr1, 2) + pow(err2 / ctr2, 2)));
 }
 
@@ -431,20 +431,19 @@ float MJmodules::DivideUnc_Calculator(float ctr1, float err1, float ctr2,
 
 void MJmodules::goScan() {  // do the Scan
 
+    gErrorIgnoreLevel = kWarning;
     int n = val_fit_vec.size();
     Float_t *_x = new Float_t[n];
     Float_t *_y = new Float_t[n];
     Float_t *_e = new Float_t[n];
     for (int i = 0; i < n; i++) {
         _x[i] = (*(val_CR_vec.at(i)))[iso_mid_str];
-        _y[i] = (*(val_fit_vec.at(i)))[mj_normalized_str] /
-                (*(val_fit_vec.at(i)))[fit_mj_str];
-        _e[i] = (*(val_fit_vec.at(i)))[mj_normalized_total_err_str] /
-                (*(val_fit_vec.at(
-                    i)))[fit_mj_str];  // only consider stat error of the
-                                       // templates as well as the uncertainty
-                                       // of the fit parameter
+        _y[i] = (*(val_fit_vec.at(i)))[mj_normalized_str] / (*(val_fit_vec.at(i)))[fit_mj_str];
+        _e[i] = (*(val_fit_vec.at(i)))[mj_normalized_total_err_str] /(*(val_fit_vec.at(i)))[fit_mj_str];
+        // only consider stat error of the templates as well as the uncertainty of the fit parameter
     }
+    cout << "----------------------------------------------------------------" << endl;
+    cout << "Scanning" << endl;
 
     TGraphErrors *_p = new TGraphErrors(n, _x, _y, 0, _e);
     _p->SetTitle("");
@@ -455,7 +454,7 @@ void MJmodules::goScan() {  // do the Scan
     _p->SetMinimum(0);
     TF1 *_fl = new TF1("FitFunction", "x ++ 1", 0, 1.);
     _p->Fit(_fl);
-    _p->SetMarkerStyle(4);
+    _p->SetMarkerStyle(9);
     _p->SetMarkerColor(kBlack);
     _p->SetLineColor(kBlack);
     _p->SetLineWidth(2);
@@ -474,10 +473,9 @@ void MJmodules::goScan() {  // do the Scan
 
     // plot part:
     //
-    TCanvas *SCan =
-        new TCanvas("SCan", "Fitting TGraphErrors with linear functions");
+    TCanvas *SCan = new TCanvas("Scan", "Fitting TGraphErrors with linear functions");
     SCan->SetGrid();
-    _p->Draw("apl, error");
+    _p->Draw("ap, error");
     system(("mkdir -p " + outpath).c_str());
 
     TLine *verticalLine = new TLine(0.025, 0, 0.025, _p->GetYaxis()->GetXmax());
@@ -492,12 +490,7 @@ void MJmodules::goScan() {  // do the Scan
     l.SetTextSize(25);
     l.SetTextColor(kBlack);
     l.DrawLatex(0.2, 0.82, "#font[72]{ATLAS}");
-    // l.DrawLatex(0.26,0.82,"#font[42]{Internal}");
-    //  process_string="#scale[0.8]{"+process_string+"}";
-    //  l.DrawLatex(0.2,0.8, process_string);
-    //  if(TSqrtS == "13"){
-    l.DrawLatex(0.2, 0.76, "#scale[0.8]{#sqrt{s} = 13 TeV, 338 pb^{-1}}");
-    SCan->SaveAs((outpath + "/Scan.png").c_str());
+    // SCan->SaveAs((outpath + "/Scan.png").c_str());
     SCan->SaveAs((outpath + "/Scan.pdf").c_str());
 
     val_Scan[p0_str] = _fl->GetParameter(0);
@@ -513,9 +506,9 @@ void MJmodules::goScan() {  // do the Scan
 // Plotting
 // #####################################################################################################################################
 
-void MJmodules::goPlot(TString Tvar, TString TSqrtS,
-                       TString Tch) {  // draw some plot
+void MJmodules::goPlot(TString Tvar, TString TSqrtS, TString Tch) {  // draw some plot
 
+    gErrorIgnoreLevel = kWarning; //ignore messages while plotting
     system(("mkdir -p " + outpath).c_str());
 
     //---------------------------------------------------------------------------------------------------
@@ -553,10 +546,8 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         hist_data_FR->SetLineStyle(1);
         hist_data_FR->SetMarkerStyle(8);
         hist_data_FR->SetMarkerSize(0.5);
-        TH1D *hist_mj_FR = (TH1D *)(hist_mj_CR_loose_vec.at(i))
-                               ->Clone(Form("hist_mj_FR_%d", i));
-        hist_mj_FR->Scale((*(val_fit_vec.at(i)))[fit_mj_str] /
-                          hist_mj_FR->Integral());
+        TH1D *hist_mj_FR = (TH1D *)(hist_mj_CR_loose_vec.at(i))->Clone(Form("hist_mj_FR_%d", i));
+        hist_mj_FR->Scale((*(val_fit_vec.at(i)))[fit_mj_str] / hist_mj_FR->Integral());
 
         hist_mj_FR->SetLineColor(kBlack);
         hist_mj_FR->SetFillColor(kViolet + 4);
@@ -573,8 +564,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         vector<TH1D *> vec_TH1D;
         TString process_string = "";
 
-        for (std::map<std::string, TH1D *>::iterator hist_iter =
-                 hist_mcmap_FR.begin();
+        for (std::map<std::string, TH1D *>::iterator hist_iter = hist_mcmap_FR.begin();
              hist_iter != hist_mcmap_FR.end(); hist_iter++) {
             hist_iter->second->SetLineColor(kBlack);
             hist_iter->second->SetFillColor(color[ncolor]);
@@ -608,8 +598,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
             TH1D *hist_temp = (TH1D *)hist_iter->second->Clone();
             hist_temp->SetDirectory(0);
             hist_temp->Scale((*(val_fit_vec.at(i)))[fit_ew_scale_str]);
-            hist_postfit->Add(
-                hist_temp);  // get the total postfit distribution for chi2
+            hist_postfit->Add(hist_temp);  // get the total postfit distribution for chi2
 
             // stack->Add(hist_temp);
             vec_TString.push_back(leg_name);
@@ -736,23 +725,15 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         hist_data_FR->SetMarkerStyle(20);
         hist_data_FR->SetLineWidth(2);
         hist_data_FR->Draw("E,same");
-        double show_chi2 = hist_data_FR->Chi2Test(
-            hist_postfit, "CHI2,UW");  // get the chi2 value
-        int show_ndf =
-            show_chi2 / (hist_data_FR->Chi2Test(hist_postfit, "CHI2/NDF,UW")) +
-            0.5;
-        // cout << "testchi2 " << show_chi2 << " " << show_ndf << " "
-        //      << hist_data_FR->GetBinContent(40) << " "
-        //      << hist_postfit->GetBinContent(40) << endl;
+        double show_chi2 = hist_data_FR->Chi2Test(hist_postfit, "CHI2,UW");  // get the chi2 value
+        int show_ndf =show_chi2 / (hist_data_FR->Chi2Test(hist_postfit, "CHI2/NDF,UW")) + 0.5;
 
         TH1D *aux_chi = new TH1D("aux_chi2" + TString::Itoa(i, 10) + "_" +
-                                     process_string + Tvar + TSqrtS,
-                                 "aux_chi2", 100, 0, 100);
+                                     process_string + Tvar + TSqrtS, "aux_chi2", 100, 0, 100);
         aux_chi->SetFillColor(0);
         aux_chi->SetLineColor(0);
         aux_chi->SetMarkerColor(0);
-        leg->AddEntry(aux_chi, Form("#chi^{2}/dof = %i/%i",
-                                    int(show_chi2 + 0.5), show_ndf));
+        leg->AddEntry(aux_chi, Form("#chi^{2}/dof = %i/%i", int(show_chi2 + 0.5), show_ndf));
 
         leg->Draw();
         l.SetTextFont(43);
@@ -783,7 +764,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         // l.DrawLatex(0.63,0.48, Form("#scale[0.8]{#chi^{2} / ndf = %d/%d}",
         // int(show_chi2+0.5), show_ndf));
 
-        // pad1->SetLogy(); //TODO:
+        // pad1->SetLogy();
 
         //////l.DrawLatex(0.6,0.17, Form("chi^{2} / ndf = %1.2f",
         /// pow((*val_fit_vec.at(i))[mj_frac_chi2_str], 2)));
@@ -948,7 +929,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
 
         FRCan->Update();
         FRCan->SaveAs((outpath + "/FR.pdf").c_str());
-        FRCan->SaveAs((outpath + "/FR.C").c_str());
+        // FRCan->SaveAs((outpath + "/FR.C").c_str());
     }
 
     //---------------------------------------------------------------------------------------------------
@@ -989,11 +970,6 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
 
         TH1D *hist_mj_SR = (TH1D *)(hist_mj_normalized_vec.at(i))
                                ->Clone(Form("hist_mj_SR_%d", i));
-        // TH1D * hist_mj_SR = (TH1D *)
-        // (hist_mj_CR_tight_vec.at(i))->Clone(Form("hist_mj_SR_%d", i));
-        // hist_mj_SR->Scale((*(val_fit_vec.at(i)))[fit_mj_str] /
-        // hist_mj_SR->Integral()); 				//TODO: See if
-        // this is needed
 
         hist_mj_SR->SetLineColor(kBlack);
         hist_mj_SR->SetFillColor(kViolet + 4);
@@ -1173,21 +1149,14 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
         hist_data_SR->Draw("E,same");
         double show_chi2 = hist_data_SR->Chi2Test(
             hist_postfit, "CHI2,UW");  // get the chi2 value
-        int show_ndf =
-            show_chi2 / (hist_data_SR->Chi2Test(hist_postfit, "CHI2/NDF,UW")) +
-            0.5;
-        // cout << "testchi2 " << show_chi2 << " " << show_ndf << " "
-        //      << hist_data_SR->GetBinContent(40) << " "
-        //      << hist_postfit->GetBinContent(40) << endl;
+        int show_ndf = show_chi2 / (hist_data_SR->Chi2Test(hist_postfit, "CHI2/NDF,UW")) + 0.5;
 
-        TH1D *aux_chi = new TH1D("aux_chi2" + TString::Itoa(i, 10) + "_" +
-                                     process_string + Tvar + TSqrtS,
-                                 "aux_chi2", 100, 0, 100);
+        TH1D *aux_chi = new TH1D("SRaux_chi2" + TString::Itoa(i, 10) + "_" +
+                                     process_string + Tvar + TSqrtS, "aux_chi2", 100, 0, 100);
         aux_chi->SetFillColor(0);
         aux_chi->SetLineColor(0);
         aux_chi->SetMarkerColor(0);
-        leg->AddEntry(aux_chi, Form("#chi^{2}/dof = %i/%i",
-                                    int(show_chi2 + 0.5), show_ndf));
+        leg->AddEntry(aux_chi, Form("#chi^{2}/dof = %i/%i", int(show_chi2 + 0.5), show_ndf));
 
         leg->Draw();
         l.SetTextFont(43);
@@ -1382,7 +1351,7 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
 
         SRCan->Update();
         SRCan->SaveAs((outpath + "/SR.pdf").c_str());
-        SRCan->SaveAs((outpath + "/SR.C").c_str());
+        // SRCan->SaveAs((outpath + "/SR.C").c_str());
     }
 }
 
@@ -1394,93 +1363,55 @@ void MJmodules::goPlot(TString Tvar, TString TSqrtS,
 
 void MJmodules::goWriteOut() {
     for (unsigned int i = 0; i < hist_data_CR_loose_vec.size(); i++) {
-        std::string _tempdir =
-            outpath + "/" +
-            Form("%1.2f_%1.2f", (*(val_CR_vec.at(i)))[iso_down_str],
-                 (*(val_CR_vec.at(i)))[iso_up_str]);
+        std::string _tempdir = outpath + "/" + Form("%1.2f_%1.2f", (*(val_CR_vec.at(i)))[iso_down_str], (*(val_CR_vec.at(i)))[iso_up_str]);
         std::ofstream oftxt;
         oftxt.open(_tempdir + "_MJoutput.txt", std::ofstream::trunc);
-        oftxt << "CR_Loose_data: " << (hist_data_CR_loose_vec.at(i))->Integral()
-              << std::endl;
-        oftxt << "CR_Loose_ew: " << (hist_ew_CR_loose_vec.at(i))->Integral()
-              << std::endl;
-        oftxt << "CR_Loose_MJ: " << ((hist_mj_CR_loose_vec.at(i))->Integral())
-              << std::endl;
-        oftxt << "CR_Loose_MJ_stat_err: "
-              << (*val_fit_vec.at(i))[mj_stat_err_CR_loose_str] << std::endl;
-        oftxt << "CR_Loose_MJ_eff_err: "
-              << (*val_fit_vec.at(i))[mj_eff_err_CR_loose_str] << std::endl;
-        oftxt << "CR_Loose_MJ_lumi_err: "
-              << (*val_fit_vec.at(i))[mj_lumi_err_CR_loose_str] << std::endl;
+        oftxt << "CR_Loose_data: " << (hist_data_CR_loose_vec.at(i))->Integral() << std::endl;
+        oftxt << "CR_Loose_ew: " << (hist_ew_CR_loose_vec.at(i))->Integral() << std::endl;
+        oftxt << "CR_Loose_MJ: " << ((hist_mj_CR_loose_vec.at(i))->Integral()) << std::endl;
+        oftxt << "CR_Loose_MJ_stat_err: " << (*val_fit_vec.at(i))[mj_stat_err_CR_loose_str] << std::endl;
+        oftxt << "CR_Loose_MJ_eff_err: " << (*val_fit_vec.at(i))[mj_eff_err_CR_loose_str] << std::endl;
+        oftxt << "CR_Loose_MJ_lumi_err: " << (*val_fit_vec.at(i))[mj_lumi_err_CR_loose_str] << std::endl;
         oftxt << std::endl;
-        oftxt << "Data_FR_fitrange: " << (*val_fit_vec.at(i))[fitrange_data_str]
-              << std::endl;
-        oftxt << "MC_FR_fitrange: " << (*val_fit_vec.at(i))[fitrange_ew_str]
-              << std::endl;
-        oftxt << "MJ_FR_fitrange: " << (*val_fit_vec.at(i))[fitrange_mj_str]
-              << std::endl;
-        // oftxt<< "EW factor debug: "<< (*val_fit_vec.at(i))[debug_ew_free]
-        // <<std::endl; oftxt<< "MJ factor debug: "<<
-        // (*val_fit_vec.at(i))[debug_mj_free] <<std::endl;
-        oftxt << "EW_fraction: " << (*val_fit_vec.at(i))[ew_frac_str]
-              << std::endl;
-        oftxt << "MJ_fraction: " << (*val_fit_vec.at(i))[mj_frac_str]
-              << std::endl;
-        oftxt << "MJ_fraction_err: " << (*val_fit_vec.at(i))[mj_frac_err_str]
-              << std::endl;
-        oftxt << "EW_scale (data*frac/ew): "
-              << (*val_fit_vec.at(i))[fit_ew_scale_str] << std::endl;
-        oftxt << "MJ_scale (data*frac/mj): "
-              << (*val_fit_vec.at(i))[fit_mj_scale_str] << std::endl;
+        oftxt << "Data_FR_fitrange: " << (*val_fit_vec.at(i))[fitrange_data_str] << std::endl;
+        oftxt << "MC_FR_fitrange: " << (*val_fit_vec.at(i))[fitrange_ew_str] << std::endl;
+        oftxt << "MJ_FR_fitrange: " << (*val_fit_vec.at(i))[fitrange_mj_str] << std::endl;
+        // oftxt << "EW factor debug: "<< (*val_fit_vec.at(i))[debug_ew_free] << std::endl;
+        // oftxt << "MJ factor debug: "<< (*val_fit_vec.at(i))[debug_mj_free] << std::endl;
+        oftxt << "EW_fraction: " << (*val_fit_vec.at(i))[ew_frac_str] << std::endl;
+        oftxt << "MJ_fraction: " << (*val_fit_vec.at(i))[mj_frac_str] << std::endl;
+        oftxt << "MJ_fraction_err: " << (*val_fit_vec.at(i))[mj_frac_err_str] << std::endl;
+        oftxt << "EW_scale: " << (*val_fit_vec.at(i))[fit_ew_scale_str] << std::endl;
+        oftxt << "EW_scale_err: " << (*val_fit_vec.at(i))[fit_ew_scale_err_str] << std::endl;
+        oftxt << "MJ_scale: " << (*val_fit_vec.at(i))[fit_mj_scale_str] << std::endl;
+        oftxt << "MJ_scale_err: " << (*val_fit_vec.at(i))[fit_mj_scale_err_str] << std::endl;
         oftxt << "MJ_FR: " << (*val_fit_vec.at(i))[fit_mj_str] << std::endl;
-        oftxt << "MJ_FR_err: " << (*val_fit_vec.at(i))[fit_mj_err_str]
-              << std::endl;
+        oftxt << "MJ_FR_err: " << (*val_fit_vec.at(i))[fit_mj_err_str] << std::endl;
+        oftxt << std::endl;
 
-        oftxt << "CR_Tight_data: " << (hist_data_CR_tight_vec.at(i))->Integral()
-              << std::endl;
-        oftxt << "CR_Tight_ew: " << (hist_ew_CR_tight_vec.at(i))->Integral()
-              << std::endl;
-        oftxt << "CR_Tight_MJ: " << (hist_mj_CR_tight_vec.at(i))->Integral()
-              << std::endl;
-        oftxt << "CR_Tight_MJ_stat_err: "
-              << (*val_fit_vec.at(i))[mj_stat_err_CR_tight_str] << std::endl;
-        oftxt << "CR_Tight_MJ_eff_err: "
-              << (*val_fit_vec.at(i))[mj_eff_err_CR_tight_str] << std::endl;
-        oftxt << "CR_Tight_MJ_lumi_err: "
-              << (*val_fit_vec.at(i))[mj_lumi_err_CR_tight_str] << std::endl;
+        oftxt << "CR_Tight_data: " << (hist_data_CR_tight_vec.at(i))->Integral() << std::endl;
+        oftxt << "CR_Tight_ew: " << (hist_ew_CR_tight_vec.at(i))->Integral() << std::endl;
+        oftxt << "CR_Tight_MJ: " << (hist_mj_CR_tight_vec.at(i))->Integral() << std::endl;
+        oftxt << "CR_Tight_MJ_stat_err: " << (*val_fit_vec.at(i))[mj_stat_err_CR_tight_str] << std::endl;
+        oftxt << "CR_Tight_MJ_eff_err: " << (*val_fit_vec.at(i))[mj_eff_err_CR_tight_str] << std::endl;
+        oftxt << "CR_Tight_MJ_lumi_err: " << (*val_fit_vec.at(i))[mj_lumi_err_CR_tight_str] << std::endl;
+        oftxt << std::endl;
 
-        oftxt << "Extrapolation_factor: "
-              << (*val_fit_vec.at(i))[mj_extrapolation_factor_str] << std::endl;
-        oftxt << "Extrapolation_factor_stat_err: "
-              << (*val_fit_vec.at(i))[extrapolation_factor_stat_err_str]
-              << std::endl;
-        oftxt << "Extrapolation_factor_lumi_err: "
-              << (*val_fit_vec.at(i))[extrapolation_factor_lumi_err_str]
-              << std::endl;
-        oftxt << "Extrapolation_factor_eff_err: "
-              << (*val_fit_vec.at(i))[extrapolation_factor_eff_err_str]
-              << std::endl;
-        oftxt << "Extrapolation_factor_total_err: "
-              << (*val_fit_vec.at(i))[extrapolation_factor_total_err_str]
-              << std::endl;
+        oftxt << "Extrapolation_factor: " << (*val_fit_vec.at(i))[mj_extrapolation_factor_str] << std::endl;
+        oftxt << "Extrapolation_factor_stat_err: " << (*val_fit_vec.at(i))[extrapolation_factor_stat_err_str] << std::endl;
+        oftxt << "Extrapolation_factor_lumi_err: " << (*val_fit_vec.at(i))[extrapolation_factor_lumi_err_str] << std::endl;
+        oftxt << "Extrapolation_factor_eff_err: " << (*val_fit_vec.at(i))[extrapolation_factor_eff_err_str] << std::endl;
+        oftxt << "Extrapolation_factor_total_err: " << (*val_fit_vec.at(i))[extrapolation_factor_total_err_str] << std::endl;
 
-        oftxt << "Isolation_mean: " << (*(val_CR_vec.at(i)))[iso_mid_str]
-              << std::endl;
+        oftxt << "Isolation_mean: " << (*(val_CR_vec.at(i)))[iso_mid_str] << std::endl;
 
-        oftxt << "MJ_normalized: " << (*val_fit_vec.at(i))[mj_normalized_str]
-              << std::endl;
-        oftxt << "MJ_normalized_fit_err: "
-              << (*val_fit_vec.at(i))[mj_normalized_fit_err_str] << std::endl;
-        oftxt << "MJ_normalized_stat_err: "
-              << (*val_fit_vec.at(i))[mj_normalized_stat_err_str] << std::endl;
-        oftxt << "MJ_normalized_eff_err: "
-              << (*val_fit_vec.at(i))[mj_normalized_eff_err_str] << std::endl;
-        oftxt << "MJ_normalized_lumi_err: "
-              << (*val_fit_vec.at(i))[mj_normalized_lumi_err_str] << std::endl;
-        oftxt << "MJ_normalized_Xs_err: "
-              << (*val_fit_vec.at(i))[mj_normalized_Xs_err_str] << std::endl;
-        oftxt << "MJ_normalized_total_err: "
-              << (*val_fit_vec.at(i))[mj_normalized_total_err_str] << std::endl;
+        oftxt << "MJ_normalized: " << (*val_fit_vec.at(i))[mj_normalized_str] << std::endl;
+        oftxt << "MJ_normalized_fit_err: " << (*val_fit_vec.at(i))[mj_normalized_fit_err_str] << std::endl;
+        oftxt << "MJ_normalized_stat_err: " << (*val_fit_vec.at(i))[mj_normalized_stat_err_str] << std::endl;
+        oftxt << "MJ_normalized_eff_err: " << (*val_fit_vec.at(i))[mj_normalized_eff_err_str] << std::endl;
+        oftxt << "MJ_normalized_lumi_err: " << (*val_fit_vec.at(i))[mj_normalized_lumi_err_str] << std::endl;
+        oftxt << "MJ_normalized_Xs_err: " << (*val_fit_vec.at(i))[mj_normalized_Xs_err_str] << std::endl;
+        oftxt << "MJ_normalized_total_err: " << (*val_fit_vec.at(i))[mj_normalized_total_err_str] << std::endl;
 
         oftxt.close();
     }
@@ -1502,110 +1433,143 @@ void MJmodules::goWriteOut() {
 // Fit Help Function
 // #####################################################################################################################################
 
+std::map<std::string, float>* MJmodules::doRooFit(
+    TH1D* hdata,
+    TH1D* hew,
+    TH1D* hmj,
+    float fitval_down,
+    float fitval_up
+) {
+    auto* fitresult = new std::map<std::string, float>();
 
-std::map<std::string, float> *MJmodules::doRooFit(TH1D *hdata, TH1D *hew,
-                                                  TH1D *hmj, float fitval_down,
-                                                  float fitval_up) {
+    RooMsgService::instance().setGlobalKillBelow(RooFit::WARNING); // disable print of fit settings
 
-    std::map<std::string, float> *fitresult =
-        new std::map<std::string, float>();
+    // --------------------------------------------------
+    // Fit range bins
+    // --------------------------------------------------
     int fitbin_down = hdata->FindBin(fitval_down);
-    int fitbin_up = hdata->FindBin(fitval_up) - 1;
+    int fitbin_up   = hdata->FindBin(fitval_up) - 1;
 
-    RooRealVar roofit("roofit", "rooft", fitval_down, fitval_up);
-    RooDataHist rdhData("data", "Data", roofit, hdata);
-    RooDataHist rdhEW("EW", "EW", roofit, hew);
-    RooDataHist rdhQCD("QCD", "QCD", roofit, hmj);
-    RooRealVar EW_yield("EW_yield", "EW fraction", 0.2, 0, 1);
-    RooRealVar MJ_free("MJ_free", "MJ free", 1, 0,
-                       100);  // try to free the scale of MJ template >1
-    RooRealVar EW_free("EW_free", "EW free", 1, 0,
-                       2);  // try to free the scale of MJ template >1
+    // --------------------------------------------------
+    // Clone templates so originals are untouched
+    // --------------------------------------------------
+    TH1D* hew_fit = (TH1D*)hew->Clone("hew_fit");
+    TH1D* hmj_fit = (TH1D*)hmj->Clone("hmj_fit");
 
-    RooHistPdf modelData("modelData", "modelData", roofit, rdhData);
-    RooHistPdf modelEW("modelEW", "modelEW", roofit, rdhEW);
-    RooHistPdf modelQCD("modelQCD", "modelQCD", roofit, rdhQCD);
-    RooAddPdf model("model", "model", RooArgList(modelEW, modelQCD), EW_yield);
+    hew_fit->SetDirectory(nullptr);
+    hmj_fit->SetDirectory(nullptr);
 
-    double nom_EW_frac = hew->Integral(fitbin_down, fitbin_up) /
-                         hdata->Integral(fitbin_down, fitbin_up);
-    #if FixMCScale == 1
-        RooGaussian fconstext("fconstext", "fconstext", EW_yield,
-                            RooFit::RooConst(nom_EW_frac),
-                            RooFit::RooConst(0.0001 * nom_EW_frac));
-    #endif
-    EW_yield.setVal(nom_EW_frac);
-    // EW_yield.setConstant(true);
-    // RooRealSumFunc
-    // model_MJfree("model_MJfree","model_MJfree",RooArgList(modelEW,
-    // modelQCD),RooArgList(EW_free, MJ_free)); RooRealSumPdf
-    // model("model","model",RooArgList(model_MJfree), EW_yield);
-    // EW_yield.setVal(EW_free.getVal()/(EW_free.getVal()+MJ_free.getVal()));
+    // --------------------------------------------------
+    // Protect against empty bins (important for RooHistPdf)
+    // --------------------------------------------------
+    for (int i = 1; i <= hew_fit->GetNbinsX(); ++i) {
+        if (hew_fit->GetBinContent(i) <= 0)
+            hew_fit->SetBinContent(i, 1e-6);
+        if (hmj_fit->GetBinContent(i) <= 0)
+            hmj_fit->SetBinContent(i, 1e-6);
+    }
 
-    RooFitResult *RFresult;
-    #if FixMCScale == 1
-        RFresult =
-            model.fitTo(rdhData, RooFit::Range(fitval_down, fitval_up),
-                        RooFit::SumCoefRange("TheRange"),
-                        RooFit::ExternalConstraints(fconstext), RooFit::Save(true));
-    #else
-        RFresult =
-            model.fitTo(rdhData, RooFit::Range(fitval_down, fitval_up),
-                        RooFit::SumCoefRange("TheRange"), RooFit::Save(true));
-    #endif
-    int n_param = RFresult->floatParsFinal().getSize();
-    cout << "RFresult" << endl;
-    RFresult->floatParsFinal().Print("s");
-    float s_chi2toN = sqrt((EW_yield.frame())->chiSquare(n_param) / n_param);
-    cout << s_chi2toN << " " << n_param << endl;
-    (*fitresult)[ew_frac_str] = EW_yield.getVal();
-    (*fitresult)[ew_err_str] = EW_yield.getError();
-    (*fitresult)[mj_frac_str] = 1 - EW_yield.getVal();
-    (*fitresult)[mj_frac_err_str] =
-        EW_yield.getError();  //* s_chi2toN;		//mul by chi2 failed..
-    (*fitresult)[total_data_FR_str] =
-        hdata->Integral(0, -1);  // total integral of data in FR
-    (*fitresult)[total_ew_FR_str] =
-        hew->Integral(0, -1);  // total integral EW+top in FR
+    // --------------------------------------------------
+    // Normalize templates to UNITY IN FIT RANGE
+    // --------------------------------------------------
+    double intEW = hew_fit->Integral(fitbin_down, fitbin_up);
+    double intMJ = hmj_fit->Integral(fitbin_down, fitbin_up);
 
-    (*fitresult)[total_mj_FR_str] =
-        hmj->Integral(0, -1);  // total integral of MJ template in CR1
-    //(*fitresult)[total_mj_FR_str] = MJ_free.getVal()*hmj->Integral();
-    (*fitresult)[fitrange_data_str] = hdata->Integral(
-        fitbin_down, fitbin_up);  // integral of data in the fit range of FR
-    (*fitresult)[fitrange_ew_str] = hew->Integral(
-        fitbin_down, fitbin_up);  // integral of EW+top in the fit range of FR
-    (*fitresult)[fitrange_mj_str] = hmj->Integral(
-        fitbin_down, fitbin_up);  // integral of MJ in the fit range of CR1
-    //(*fitresult)[fitrange_mj_str] =
-    // MJ_free.getVal()*hmj->Integral(fitbin_down, fitbin_up);
-    (*fitresult)[fit_mj_scale_str] =
-        (*fitresult)[fitrange_data_str] * (*fitresult)[mj_frac_str] /
-        (*fitresult)[fitrange_mj_str];  // MJ in FR/MJ in CR1
-    (*fitresult)[fit_mj_str] =
-        (*fitresult)[fit_mj_scale_str] *
-        (*fitresult)[total_mj_FR_str];  // The total integral of MJ in FR
-    (*fitresult)[fit_mj_err_str] =
-        (*fitresult)[fitrange_data_str] *
-        (*fitresult)[mj_frac_err_str];  // propagate the error of fraction to
-                                        // the error of MJ integral in FR
-    (*fitresult)[fit_ew_scale_str] =
-        (*fitresult)[fitrange_data_str] * (*fitresult)[ew_frac_str] /
-        (*fitresult)[fitrange_ew_str];  // The scale of EW+top
+    if (intEW > 0) hew_fit->Scale(1.0 / intEW);
+    if (intMJ > 0) hmj_fit->Scale(1.0 / intMJ);
 
-    //******debug******
-    (*fitresult)[debug_mj_FR_str] = hmj->Integral();
-    (*fitresult)[debug_ew_free] = EW_free.getVal();
-    (*fitresult)[debug_mj_free] = MJ_free.getVal();
-    // end debug
+    // --------------------------------------------------
+    // Observable
+    // --------------------------------------------------
+    RooRealVar x("x", "x", fitval_down, fitval_up);
+
+    // --------------------------------------------------
+    // Data & templates as RooDataHist
+    // --------------------------------------------------
+    RooDataHist data("data", "data", x, hdata);
+    RooDataHist ew  ("ew",   "ew",   x, hew_fit);
+    RooDataHist mj  ("mj",   "mj",   x, hmj_fit);
+
+    // --------------------------------------------------
+    // PDFs (shape only!)
+    // --------------------------------------------------
+    RooHistPdf pdfEW("pdfEW", "EW pdf", x, ew);
+    RooHistPdf pdfMJ("pdfMJ", "MJ pdf", x, mj);
+
+    // --------------------------------------------------
+    // Nominal yields IN FIT RANGE
+    // --------------------------------------------------
+    double nData = hdata->Integral(fitbin_down, fitbin_up);
+    double nEW   = hew->Integral  (fitbin_down, fitbin_up);
+    double nMJ   = hmj->Integral  (fitbin_down, fitbin_up);
+
+    // --------------------------------------------------
+    // Extended fit parameters (yields)
+    // --------------------------------------------------
+    RooRealVar nEW_fit("nEW_fit", "EW yield", nEW, 0.5 * nEW, 3.0 * nEW);
+    RooRealVar nMJ_fit("nMJ_fit", "MJ yield", nMJ, 0. * nMJ, 100.0 * nMJ);
+
+    // --------------------------------------------------
+    // Model
+    // --------------------------------------------------
+    RooAddPdf model(
+        "model", "EW + MJ model",
+        RooArgList(pdfEW, pdfMJ),
+        RooArgList(nEW_fit, nMJ_fit)
+    );
+
+    // --------------------------------------------------
+    // Fit
+    // --------------------------------------------------
+    RooFitResult* rf = model.fitTo(
+        data,
+        RooFit::Extended(true),
+        RooFit::Range(fitval_down, fitval_up),
+        RooFit::Save(true),
+        RooFit::MaxCalls(10000),
+        RooFit::Verbose(false),
+        RooFit::PrintLevel(-1) //set to 1 for debugging
+    );
+
+    rf->Print("v");
+
+    // Debug
+    // std::cout << "nData = " << nData << std::endl;
+    // std::cout << "MINUIT status = " << rf->status() << std::endl; // should be 0
+    // std::cout << "covQual = " << rf->covQual() << std::endl; // should be 3
+    // std::cout << "EDM = " << rf->edm() << std::endl; // should be small (estimated distance to minimum)
+
+    // --------------------------------------------------
+    // Extract results
+    // --------------------------------------------------
+    double ew_yield = nEW_fit.getVal();
+    double mj_yield = nMJ_fit.getVal();
+    double ew_err = nEW_fit.getError();
+    double mj_err = nMJ_fit.getError();
+
+    (*fitresult)[fit_mj_str] = mj_yield;
+    (*fitresult)[fit_mj_err_str]  = mj_err;
+
+    (*fitresult)[ew_frac_str]  = ew_yield / (ew_yield + mj_yield);
+    (*fitresult)[mj_frac_str]  = mj_yield / (ew_yield + mj_yield);
+    (*fitresult)[ew_err_str]   = ew_err / (ew_yield + mj_yield);
+    (*fitresult)[mj_frac_err_str]  = mj_err / (ew_yield + mj_yield);
+
+    (*fitresult)[fit_mj_scale_str] = mj_yield / nMJ;
+    (*fitresult)[fit_mj_scale_err_str]  = mj_err / nMJ;
+    (*fitresult)[fit_ew_scale_str] = ew_yield / nEW;
+    (*fitresult)[fit_ew_scale_err_str]  = ew_err / nEW;
+
+    (*fitresult)[fitrange_data_str] = nData;
+    (*fitresult)[fitrange_ew_str]   = nEW;
+    (*fitresult)[fitrange_mj_str]   = nMJ;
 
     return fitresult;
 }
 
-std::map<std::string, float> *MJmodules::doTFractionFit(TH1D *hdata, TH1D *hew,
-                                                        TH1D *hmj,
-                                                        float fitval_down,
-                                                        float fitval_up) {
+
+
+std::map<std::string, float> *MJmodules::doTFractionFit(TH1D *hdata, TH1D *hew, TH1D *hmj, float fitval_down, float fitval_up) {
 
     std::map<std::string, float> *fitresult =
         new std::map<std::string, float>();
@@ -1969,6 +1933,7 @@ void MJmodules::ConvertHistogramMeVtoGeV(TH1D *&h_mev) {
 
 void MJmodules::fitLinear(string pt, int nbin, vector<string> var, vector<Double_t *> *x, vector<Double_t *> *y, vector<Double_t *> *e , Double_t TSqrtS, bool testScan) {
 
+    gErrorIgnoreLevel = kWarning;
     ofstream oftxt, oftxt2;
     oftxt.open((pt + "ScanFit.txt").c_str(), ofstream::trunc);
     int Color[] = {kBlue, kGreen, kBlack, 5, 6};
@@ -1992,7 +1957,8 @@ void MJmodules::fitLinear(string pt, int nbin, vector<string> var, vector<Double
 
 
     for (int i = 0; i < int(var.size()); i++) {
-
+        cout << endl << "----------------------------------------------------------------" << endl;
+        cout << var[i] << endl;
         TGraphErrors *_p = new TGraphErrors(nbin, x->at(i), y->at(i), 0, e->at(i));
         TF1 *_fl = new TF1(var[i].c_str(), "x ++ 1", 0, 100.);
         TFitResultPtr result =_p->Fit(_fl, "S");  // "S" means fit with the statistics returned
@@ -2026,7 +1992,7 @@ void MJmodules::fitLinear(string pt, int nbin, vector<string> var, vector<Double
             mg->Add(_p);
             mg->Add(_q);
         }
-        if (list_variables_lEta.count(var[i]) || testScan) {
+        if (list_variables_lEta.count(var[i]) && !testScan) {
             mean_chisquared_lEta += result->Chi2() / 3.;
             mean_chisquared2_lEta += result2->Chi2() / 3.;
             _p->SetMarkerColor(Color[count_color_lEta]); _p->SetLineColor(Color[count_color_lEta]);
@@ -2034,7 +2000,7 @@ void MJmodules::fitLinear(string pt, int nbin, vector<string> var, vector<Double
             mg_lEta->Add(_p);
             mg_lEta->Add(_q);
         }
-        if (list_variables_lEta_uT.count(var[i]) || testScan) {
+        if (list_variables_lEta_uT.count(var[i]) && !testScan) {
             mean_chisquared_lEta_uT += result->Chi2() / 3.;
             mean_chisquared2_lEta_uT += result2->Chi2() / 3.;
             _p->SetMarkerColor(Color[count_color_lEta_uT]); _p->SetLineColor(Color[count_color_lEta_uT]);
@@ -2063,9 +2029,10 @@ void MJmodules::fitLinear(string pt, int nbin, vector<string> var, vector<Double
     }
 
     linearPlot(pt, "_Standard", list_variables, var, *fl, *fl2, *p, mg, mean_chisquared_std, mean_chisquared2_std, TSqrtS, testScan);
-    linearPlot(pt, "_lEta", list_variables_lEta, var, *fl, *fl2, *p, mg_lEta, mean_chisquared_lEta, mean_chisquared2_lEta, TSqrtS, false);
-    linearPlot(pt, "_lEta_uT", list_variables_lEta_uT, var, *fl, *fl2, *p, mg_lEta_uT, mean_chisquared_lEta_uT, mean_chisquared2_lEta_uT, TSqrtS, false);
-
+    if (!testScan) {
+        linearPlot(pt, "_lEta", list_variables_lEta, var, *fl, *fl2, *p, mg_lEta, mean_chisquared_lEta, mean_chisquared2_lEta, TSqrtS, false);
+        linearPlot(pt, "_lEta_uT", list_variables_lEta_uT, var, *fl, *fl2, *p, mg_lEta_uT, mean_chisquared_lEta_uT, mean_chisquared2_lEta_uT, TSqrtS, false);
+    }
 }
 
 
