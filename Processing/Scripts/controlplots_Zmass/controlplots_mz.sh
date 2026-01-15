@@ -114,7 +114,7 @@ for year in 1516 17 18; do
    if [ $year == 1516 ]; then
       datafile=$histdir/ZmassAnalysis_zmumu_DATA_13TeV_SimFit/Nominal/data1516.root
    else
-      datafile=$histdir/ZmassAnalysis_zmumu_DATA_13TeV_SimFit/Nominal/user.echapon.data${year}_13TeV.periodAllYear.physics_Main.PHYS.grp${year}_v01_p5631_v03_skimmed_v3_outTree_skimmed.root.root
+      datafile=`ls $histdir/ZmassAnalysis_zmumu_DATA_13TeV_SimFit/Nominal/user.echapon.data${year}_13TeV.periodAllYear.physics_Main.PHYS.grp${year}_v0?_p5631_v0?_skimmed_v3_outTree_skimmed.root.root`
    fi
    mcfile=$histdir/ZmassAnalysis_zmumu_MC_13TeV_SimFit/Nominal/user.echapon.mc20.Zmumu.e3601_s3681_${rtag}_r13146_p6490_v20241220_skimmed_v6_outTree_skimmed.root.root
    python $WZDIR/../Plotting_Z/plotMassProfiles.py $datafile $mcfile --outputdir $output/profiles_${year} --cut cut7 --diffmin -0.2 --diffmax 0.2
