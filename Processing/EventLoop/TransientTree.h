@@ -139,11 +139,15 @@ class TransientTree {
     double genBoson_mT;
     TLorentzVector genBoson_tlv;
     TLorentzVector* genBoson_tlv_branch;
+    TLorentzVector genBoson_born_tlv;
+    TLorentzVector* genBoson_born_tlv_branch;
 
     int genLeptons_n;
     vector<int> genLeptons_type;
     vector<TLorentzVector> genLeptons_tlv;
     vector<TLorentzVector>* genLeptons_tlv_branch;
+    vector<TLorentzVector> genLeptons_born_tlv;
+    vector<TLorentzVector>* genLeptons_born_tlv_branch;
 
     int genNeutrinos_n;
     vector<int> genNeutrinos_type;

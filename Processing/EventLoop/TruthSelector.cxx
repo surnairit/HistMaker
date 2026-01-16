@@ -86,6 +86,7 @@ TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
             new PtYMReweightingTool(source, target, correctionFile, rwtmode);
         bool useabsy = m_config->getIntParam("PTYM_USEABSY", 1);
         m_ptymReweightingTool->setUseAbsY(useabsy);
+        m_ptymReweight_useborn = m_config->getIntParam("PTYM_USEBORN", 0);
     }
 
     m_ptymReweight2 = m_config->getIntParam("PTYM2_REWEIGHT", 0);
@@ -185,7 +186,7 @@ bool TruthSelector::fillAll() {
 
     // charged leptons
 
-    if (m_kinType == 1)
+    if (m_kinType == 1)  // Born
 
         for (unsigned int i = 0; i < m_treeIn->tlep_born_pt->size(); i++) {
             TLorentzVector tlv;
@@ -198,7 +199,7 @@ bool TruthSelector::fillAll() {
             m_treeOut->genLeptons_n++;
         }
 
-    else if (m_kinType == 2)
+    else if (m_kinType == 2)  // Bare
 
         for (unsigned int i = 0; i < m_treeIn->tlep_dressed_pt->size(); i++) {
             TLorentzVector tlv;
@@ -212,7 +213,7 @@ bool TruthSelector::fillAll() {
             m_treeOut->genLeptons_n++;
         }
 
-    else if (m_kinType == 3)
+    else if (m_kinType == 3)  // Dressed
 
         for (unsigned int i = 0; i < m_treeIn->tlep_bare_pt->size(); i++) {
             TLorentzVector tlv;
@@ -230,6 +231,30 @@ bool TruthSelector::fillAll() {
         WHEREAMI();
         std::cout << " -> wrong value for m_kinType (should be 1, 2, 3)"
                   << std::endl;
+    }
+
+    // we want the Born kinematics no matter what
+    if (((unsigned int)m_treeOut->genLeptons_n) !=
+        m_treeIn->tlep_born_pt->size())
+        std::cout << "ERROR TruthSelector: Size mismatch for Born leptons! "
+                  << m_treeOut->genLeptons_n << " "
+                  << m_treeIn->tlep_born_pt->size() << std::endl;
+    else {
+        for (unsigned int i = 0; i < m_treeIn->tlep_born_pt->size(); i++) {
+            TLorentzVector tlv;
+            tlv.SetPtEtaPhiE(
+                (*m_treeIn->tlep_born_pt)[i], (*m_treeIn->tlep_born_eta)[i],
+                (*m_treeIn->tlep_born_phi)[i], (*m_treeIn->tlep_born_e)[i]);
+            m_treeOut->genLeptons_born_tlv.push_back(tlv);
+
+            // checks
+            if (m_treeOut->genLeptons_type[i] !=
+                (*m_treeIn->tlep_born_pdgId)[i])
+                std::cout
+                    << "ERROR TruthSelector: Type mismatch for Born leptons! "
+                    << i << ": " << m_treeOut->genLeptons_type[i] << " "
+                    << (*m_treeIn->tlep_born_pdgId)[i] << std::endl;
+        }
     }
 
     // neutral leptons
@@ -281,6 +306,11 @@ bool TruthSelector::fillAll() {
                           m_treeOut->genLeptons_tlv[1].Phi())));
         m_treeOut->genPhiStar = TLVUtils::PhiStar(m_treeOut->genLeptons_tlv[0],
                                                   m_treeOut->genLeptons_tlv[1]);
+
+        // Born kinematics
+        if (m_treeOut->genLeptons_born_tlv.size() > 1)
+            m_treeOut->genBoson_born_tlv = m_treeOut->genLeptons_born_tlv[0] +
+                                           m_treeOut->genLeptons_born_tlv[1];
     }
 
     // fill smeared variables, if requested
@@ -521,9 +551,15 @@ double TruthSelector::getWeight(Selector::WeightType wtype, unsigned int idx) {
     if ((m_isMCZ || m_isMCWp || m_isMCWm) && m_treeOut->truthFilled) {
         // first PTYM reweighter
         if (m_ptymReweightingTool && m_ptymReweight) {
-            weight_truth *= m_ptymReweightingTool->GetWeight(
-                m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
-                m_treeOut->genBoson_tlv.Rapidity());
+            if (!m_ptymReweight_useborn)
+                weight_truth *= m_ptymReweightingTool->GetWeight(
+                    m_treeOut->genBoson_tlv.M(), m_treeOut->genBoson_tlv.Pt(),
+                    m_treeOut->genBoson_tlv.Rapidity());
+            else
+                weight_truth *= m_ptymReweightingTool->GetWeight(
+                    m_treeOut->genBoson_born_tlv.M(),
+                    m_treeOut->genBoson_born_tlv.Pt(),
+                    m_treeOut->genBoson_born_tlv.Rapidity());
 
             // cout<<"!!!!!!!!!!!!!! the truth weight is  !!!!!!!!!!!! "<<
             // weight_truth<<endl;
