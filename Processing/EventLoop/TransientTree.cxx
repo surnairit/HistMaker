@@ -228,16 +228,22 @@ void TransientTree::branchTruth() {
     m_tree->Branch("truthWeight", &truthWeight);
 
     genBoson_tlv_branch = &genBoson_tlv;
+    genBoson_born_tlv_branch = &genBoson_born_tlv;
     m_tree->Branch("genBoson_type", &genBoson_type);
     m_tree->Branch("genBoson_mT", &genBoson_mT);
     m_tree->Branch("genBoson_tlv", "TLorentzVector", &genBoson_tlv_branch,
                    32000, -1);
+    m_tree->Branch("genBoson_born_tlv", "TLorentzVector",
+                   &genBoson_born_tlv_branch, 32000, -1);
 
     genLeptons_tlv_branch = &genLeptons_tlv;
+    genLeptons_born_tlv_branch = &genLeptons_born_tlv;
     m_tree->Branch("genLeptons_n", &genLeptons_n);
     m_tree->Branch("genLeptons_type", &genLeptons_type);
     m_tree->Branch("genLeptons_tlv", "vector<TLorentzVector>",
                    &genLeptons_tlv_branch, 32000, 0);
+    m_tree->Branch("genLeptons_born_tlv", "vector<TLorentzVector>",
+                   &genLeptons_born_tlv_branch, 32000, 0);
 
     genNeutrinos_tlv_branch = &genNeutrinos_tlv;
     m_tree->Branch("genNeutrinos_n", &genNeutrinos_n);
@@ -265,11 +271,13 @@ void TransientTree::clearTruth() {
 
     genBoson_type = 0;
     genBoson_tlv.SetPxPyPzE(0., 0., 0., 0.);
+    genBoson_born_tlv.SetPxPyPzE(0., 0., 0., 0.);
     genBoson_mT = 0;
 
     genLeptons_n = 0;
     genLeptons_type.clear();
     genLeptons_tlv.clear();
+    genLeptons_born_tlv.clear();
 
     genNeutrinos_n = 0;
     genNeutrinos_type.clear();
