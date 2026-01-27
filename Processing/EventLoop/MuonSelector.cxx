@@ -56,8 +56,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
 
         // define defaults
         int yr = m_year - 2000;
-        string sagdir_default = ""; // empty = default = $WZDIR/CalibCorr
-        string mc16de = (yr==17) ? "mc16d" : "mc16e";
+        string sagdir_default = "";  // empty = default = $WZDIR/CalibCorr
+        string mc16de = (yr == 17) ? "mc16d" : "mc16e";
         string sagfile_default = "muons/SagittaBias_Pseudomass_r21/Data" + to_string(yr) + "_vs_" + mc16de + "_minimalVars.root";
         string saghist_default = "dSagitta_withD0_" + trktype + "_m40_180";
         string saghist_err_default = "dSagittaErr_withD0_" + trktype + "_m40_180";
@@ -144,6 +144,7 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                 m_config->getStringParam("MUONCALIB_MOMCORR", momfile_default);
             m_CalibrationStyle = m_config->getStringParam(
                 "MUONCALIB_STYLE", scaleres_style_default);
+            bool dostep2 = m_config->getIntParam("MUONCALIB_DOSTEPTWO", 1);
             if (correctionFile_calib != "") {
                 string corrfile = correctionFile_calib;
                 // if this is a relative path, prepend the calib path
@@ -155,13 +156,15 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                 cout << endl
                      << " - correction file : " << corrfile << endl;
                 cout << endl
-                     << " - syst. suffix for histos : " << systsuffix << endl;
+                     << " - syst. suffix for histos : " << systsuffix << endl
+                     << " - do step 2 of corr. : " << dostep2 << endl;
                 m_momcorr->initialize(corrfile,
                                       (m_CalibrationStyle == "ErrorScaling"
                                            ? MomentumCorrection::DataRel
                                            : MomentumCorrection::MCRel),
                                       MomentumCorrection::Tracker, m_isMC,
                                       m_CalibrationStyle, systsuffix);
+                m_momcorr->setDoStep2(dostep2);
                 std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
             }
         }
