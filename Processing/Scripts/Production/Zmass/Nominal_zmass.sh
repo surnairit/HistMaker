@@ -7,7 +7,7 @@ listdir=${HMSITE}_xrootd_r22
 dryrun=
 force=
 
-# MCP or SimFit
+# MCP or SimFit or Matrix
 calibtype=SimFit
 
 lumi1516=36640
@@ -21,7 +21,7 @@ fi
 
 usage() {
     echo
-    echo "Usage $0: [-h] [-d] [-f] [-c MCP or SimFit]"
+    echo "Usage $0: [-h] [-d] [-f] [-c MCP or SimFit or Matrix]"
     echo
     echo "If option -d is provided, jobs are not submitted"
     echo "If option -f is provided, \"--force\" is passed to submit_jobs.py"
@@ -40,8 +40,8 @@ while getopts "hdfc:" option; do
 done
 
 # check calibtype
-if [[ $calibtype != "MCP" && $calibtype != "SimFit" ]]; then
-   echo "ERROR the calibration type (-c option) should be either MCP or SimFit"
+if [[ $calibtype != "MCP" && $calibtype != "SimFit" && $calibtype != "Matrix" ]]; then
+   echo "ERROR the calibration type (-c option) should be either MCP or SimFit or Matrix"
    exit 0
 fi
 
@@ -72,6 +72,20 @@ reconf_opt() {
          yy2=18
       fi
       res=${res}"MUONCALIB_MOMCORR:  muons/MCP_Jpsi/rec_mcp_20${yy2}.root"
+      echo $res
+   elif [ $calibtype == "Matrix" ]; then
+      # Matrix has different files for 15 and 16
+      yy2=$1
+
+      # use the official MCP sagitta bias maps
+      res="MUONCALIB_SAGCORR: muons/varmin_Data${yy}.root; "
+      res="${res}MUONCALIB_SAGCORR_HISTONAME_SAG: deltas_GeV_varmin_Data${yy}_ID; "
+      res="${res}MUONCALIB_SAGCORR_HISTONAME_UNC: deltas_GeV_varmin_Data${yy}_ID; "
+
+      res=${res}"MUONCALIB_MOMCORR:  muons/MatrixScaleResolutionJpsiR22/Jpsicorrection/ID_${yy2}.root; "
+
+      # weak modes
+      res=${res}"MUONCALIB_WEAKMODE_FILE: muons/WeakModes_Run2_r22/Maps_BR/ID_${yy2}_Map.root "
       echo $res
    else
       res="MUONCALIB_SAGCORR: muons/Sagitta_Pseudomass_Run2_r22/etasag_L2_20${yy}.root; "
