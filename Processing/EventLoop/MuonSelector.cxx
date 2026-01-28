@@ -118,6 +118,7 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
             m_config->getStringParam("MUONCALIB_MOMCORR", "");
         m_CalibrationStyle =
             m_config->getStringParam("MUONCALIB_STYLE", "Wmass");
+        bool dostep2 = m_config->getIntParam("MUONCALIB_DOSTEPTWO", 1);
         if (correctionFile_calib != "") {
             string corrfile = correctionFile_calib;
             // if this is a relative path, prepend the calib path
@@ -128,7 +129,8 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                 m_config->getStringParam("MUONCALIB_SYST_SUFFIX", "");
             cout << endl << " - correction file : " << corrfile << endl;
             cout << endl
-                 << " - syst. suffix for histos : " << systsuffix << endl;
+                 << " - syst. suffix for histos : " << systsuffix << endl
+                 << " - do step 2 of corr. : " << dostep2 << endl;
             m_momcorr->initialize(
                 corrfile,
                 (m_CalibrationStyle == "ErrorScaling" && systsuffix == ""
@@ -136,6 +138,7 @@ MuonSelector::MuonSelector(MiniTreeMakerCommon* treeIn, TransientTree* treeOut,
                      : MomentumCorrection::MCRel),
                 MomentumCorrection::Tracker, m_isMC, m_CalibrationStyle,
                 systsuffix);
+            m_momcorr->setDoStep2(dostep2);
             std::cout << "CALIBRATION IS GOING GOOD" << std::endl;
         }
     }
