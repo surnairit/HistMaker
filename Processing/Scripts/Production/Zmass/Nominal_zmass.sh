@@ -7,7 +7,7 @@ listdir=${HMSITE}_xrootd_r22
 dryrun=
 force=
 
-# MCP or SimFit or Matrix
+# MCP or SimFit or Matrix or nocalib
 calibtype=SimFit
 
 lumi1516=36640
@@ -21,7 +21,7 @@ fi
 
 usage() {
     echo
-    echo "Usage $0: [-h] [-d] [-f] [-c MCP or SimFit or Matrix]"
+    echo "Usage $0: [-h] [-d] [-f] [-c MCP or SimFit or Matrix or nocalib]"
     echo
     echo "If option -d is provided, jobs are not submitted"
     echo "If option -f is provided, \"--force\" is passed to submit_jobs.py"
@@ -40,8 +40,8 @@ while getopts "hdfc:" option; do
 done
 
 # check calibtype
-if [[ $calibtype != "MCP" && $calibtype != "SimFit" && $calibtype != "Matrix" ]]; then
-   echo "ERROR the calibration type (-c option) should be either MCP or SimFit or Matrix"
+if [[ $calibtype != "MCP" && $calibtype != "SimFit" && $calibtype != "Matrix" && $calibtype != "nocalib" ]]; then
+   echo "ERROR the calibration type (-c option) should be either MCP or SimFit or Matrix or nocalib"
    exit 0
 fi
 
@@ -86,6 +86,10 @@ reconf_opt() {
 
       # weak modes
       res=${res}"MUONCALIB_WEAKMODE_FILE: muons/WeakModes_Run2_r22/Maps_BR/ID_${yy2}_Map.root "
+      echo $res
+   elif [ $calibtype == "nocalib" ]; then
+      # no correction at all
+      res="MUONCALIB_USR: 0; MUONCALIB_USR_SCALE_RES: 0"
       echo $res
    else
       res="MUONCALIB_SAGCORR: muons/Sagitta_Pseudomass_Run2_r22/etasag_L2_20${yy}.root; "
