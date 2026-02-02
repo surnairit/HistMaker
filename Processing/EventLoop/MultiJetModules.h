@@ -37,9 +37,9 @@
 #include <fstream>
 #include <iostream>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
-#include <set>
 
 #include "TGraphPainter.h"
 #include "TLorentzVector.h"
@@ -74,28 +74,28 @@ class MJmodules {
     void SetTFractionFit();
     void Process(TString Tvar, TString TSqrtS, TString Tch);
     void goFit();
-    void goNormalization();
+    void goNormalization(TString Tvar);
     void goUncertainty();
     void goScan();
     void goPlot(TString Tvar, TString TSqrtS, TString Tch);
     void goWriteOut();
     void ObtainMJ_Wmass(
-        std::map<std::string, float> Nmj, std::vector<float> err_Extrap,
-        std::vector<float> err_Fit, std::vector<float> err_Qua, std::vector<float> err_Tot, std::string outpath,
+        std::map<std::string, float> Nmj, std::map<std::string, float> err_Extrap,
+        std::map<std::string, float> err_Fit, std::map<std::string, float> err_Qua, std::map<std::string, float> err_Tot, std::string outpath,
         std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso,
-        std::map<std::string, std::vector<TH1D *>>hist_data_antiiso,
+        std::map<std::string, std::vector<TH1D *>> hist_data_antiiso,
         std::map<std::string, std::vector<TH1D *>> hist_mc_antiiso_moved,
-        std::map<std::string, std::vector<TH1D *>>hist_data_antiiso_moved);  
+        std::map<std::string, std::vector<TH1D *>> hist_data_antiiso_moved);
     void CleanNegative(TH1D *hist);
     void ConvertHistogramMeVtoGeV(TH1D *&h_mev);
-
+    void CustomSmooth(TH1D *h, float xmin);
     void fitLinear(std::string pt, int nbin, std::vector<std::string> var,
                    std::vector<Double_t *> *x, std::vector<Double_t *> *y,
                    std::vector<Double_t *> *e, Double_t SqrtS, bool testScan);
 
-    void linearPlot(std::string pt, std::string vcase, std::set<std::string> list_variables, std::vector<std::string> var, 
-                std::vector<TF1 *> fl, std::vector<TF1 *> fl2, std::vector<TGraphErrors *> p, TMultiGraph *mg, 
-                double mean_chisquared, double mean_chisquared2 , Double_t TSqrtS, bool testScan);
+    void linearPlot(std::string pt, std::string vcase, std::set<std::string> list_variables, std::vector<std::string> var,
+                    std::vector<TF1 *> fl, std::vector<TF1 *> fl2, std::vector<TGraphErrors *> p, TMultiGraph *mg,
+                    double mean_chisquared, double mean_chisquared2, Double_t TSqrtS, bool testScan);
 
     std::map<std::string, float> *doRooFit(TH1D *hdata, TH1D *hew, TH1D *hmj, float fitval_down, float fitval_up);
     std::map<std::string, float> *doTFractionFit(TH1D *hdata, TH1D *hew, TH1D *hmj, float fitval_down, float fitval_up);
