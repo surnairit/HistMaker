@@ -15,7 +15,7 @@ MJsyst: # the central value
   ]
   TDirCentral: hist
   arr_sources: [
-     StatErr_downhist, StatErr_uphist,
+     FitErr_downhist, FitErr_uphist,
      ExtrapErr_downhist, ExtrapErr_uphist,
      shape_downhist, shape_uphist,
   ]

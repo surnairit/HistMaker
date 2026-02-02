@@ -31,7 +31,7 @@ using namespace std;
 
 vector<string> split(string str, string sep = " ");
 vector<double> dsplit(string str, string pattern = " ");
-void CutAndRebinHistogram(TH1D*& hist, double minXCut, int rebinFactor);
+void CutAndRebinHistogram(TH1D *&hist, double minXCut, int rebinFactor);
 void getFiles(string path, vector<string> &files);
 
 void dofit(string file);
@@ -40,7 +40,6 @@ void doobtain(string file);
 
 string iso_var = "ptcone20";
 // string iso_var="topoetcone20";
-
 
 // #####################################################################################################################################
 // Main
@@ -60,21 +59,29 @@ int main(int argc, char **argv) {
     bool isObtain = false;  //	Get MJ from CR using given numbers
     bool isFit = false;     //  Fit MJ with FR and CR
     bool isScan = false;    //	Scan MJ with all vars and isos
-    bool testScan = false;   //  Scan MJ and plot for all variables
-    if (arg.Key("--input"))     input = arg.Get<string>("--input");
-    if (arg.Key("--fit"))       isFit = arg.Get<bool>("--fit");
-    if (arg.Key("--obtain"))    isObtain = arg.Get<bool>("--obtain");
-    if (arg.Key("--scan"))      isScan = arg.Get<bool>("--scan");
-    if (arg.Key("--testscan"))  testScan = arg.Get<bool>("--testscan");
+    bool testScan = false;  //  Scan MJ and plot for all variables
+    if (arg.Key("--input"))
+        input = arg.Get<string>("--input");
+    if (arg.Key("--fit"))
+        isFit = arg.Get<bool>("--fit");
+    if (arg.Key("--obtain"))
+        isObtain = arg.Get<bool>("--obtain");
+    if (arg.Key("--scan"))
+        isScan = arg.Get<bool>("--scan");
+    if (arg.Key("--testscan"))
+        testScan = arg.Get<bool>("--testscan");
 
-    if (isFit)              dofit(input);
-    else if (isObtain)      doobtain(input);
-    else if (isScan)        doscan(input, testScan);
-    else                    cout << "Missing Input" << endl;
-    
+    if (isFit)
+        dofit(input);
+    else if (isObtain)
+        doobtain(input);
+    else if (isScan)
+        doscan(input, testScan);
+    else
+        cout << "Missing Input" << endl;
+
     return 1;
 }
-
 
 // #####################################################################################################################################
 // Fit Function
@@ -91,7 +98,7 @@ void dofit(string file) {
     m_set->ReadFile(set_file, EEnvLevel(0));
 
     std::string ch = m_set->GetValue("Channel", "");
-    double SqrtS = std::stod(m_set->GetValue("SqrtS","13"));  // general scale to MC, not recommended for lumi test
+    double SqrtS = std::stod(m_set->GetValue("SqrtS", "13"));  // general scale to MC, not recommended for lumi test
     std::string var = m_set->GetValue("Var", "");
     std::string cat_iso = m_set->GetValue("CatIso", iso_var.c_str());
     std::string ut_cut = m_set->GetValue("ut_cut", "");
@@ -102,7 +109,8 @@ void dofit(string file) {
     float mc_scale = std::stod(m_set->GetValue("MC_scale", "1.0"));  // general scale to MC, not recommended for lumi test
 
     test->SetMCScale(mc_scale);
-    if (isRooFit) test->SetRooFit();
+    if (isRooFit)
+        test->SetRooFit();
 
     std::vector<TFile *> vdata, vsig, vbkg;
     TFile *data;
@@ -113,10 +121,10 @@ void dofit(string file) {
 
     string tightDir = ch + "Selection_Tight";
     string looseDir = ch + "Selection_Loose";
-    
+
     string cuttight = m_set->GetValue("cuttight", "");
     string cutloose = m_set->GetValue("cutloose", "");
-    
+
     //---------------------------------------------------------------------------------------------------
     // Defining fit ranges, potential rebinning and names
 
@@ -129,20 +137,20 @@ void dofit(string file) {
     float range_up = 200.;
 
     int rebin = 1;
-    int rebin_cutoff_CR = 0.; 
-    int rebin_cutoff_SR = 0.; //25000;
-    
+    int rebin_cutoff_CR = 0.;
+    int rebin_cutoff_SR = 0.;  // 25000;
+
     if (Tvar.Contains("mT")) {
         range_down = 0.e3;
         range_up = 150.e3;
         svar = "m^{T}[MeV]";
-        rebin_cutoff_SR = 0 ; //50000;
+        rebin_cutoff_SR = 0;  // 50000;
     }
     if (Tvar.Contains("ptn")) {
         range_down = 0.e3;
         range_up = 100.e3;
         svar = "E_{T}#{miss}[MeV]";
-        rebin_cutoff_SR = 0 ; //25000;
+        rebin_cutoff_SR = 0;  // 25000;
     }
     if (Tvar.Contains("uT")) {
         range_down = 0.;
@@ -153,26 +161,28 @@ void dofit(string file) {
         range_down = 25.e3;
         range_up = 100.e3;
         rebin_cutoff_SR = 0.;
-        if (isMu)   svar = "muon p_{T}[MeV]";
-        else        svar = "elec p_{T}[MeV]";
+        if (isMu)
+            svar = "muon p_{T}[MeV]";
+        else
+            svar = "elec p_{T}[MeV]";
     }
     if (Tvar.Contains("SET")) {
         range_down = 0.e3;
         range_up = 1000.e3;
         svar = "E^{T}[MeV]";
-        rebin_cutoff_SR = 0 ;
+        rebin_cutoff_SR = 0;
     }
-    if ( Tvar.Contains("Eta_") || Tvar.Contains("EtaSF") || Tvar.Contains("Phi")) {
+    if (Tvar.Contains("Eta_") || Tvar.Contains("EtaSF") || Tvar.Contains("Phi")) {
         range_down = -4;
         range_up = 4;
-        rebin_cutoff_SR = -4 ;
-        rebin_cutoff_CR = -4 ;
+        rebin_cutoff_SR = -4;
+        rebin_cutoff_CR = -4;
     }
     if (Tvar.Contains("uPar") || Tvar.Contains("uPerp")) {
         range_down = -100.e3;
         range_up = 100.e3;
-        rebin_cutoff_SR = -100.e3 ;
-        rebin_cutoff_CR = -100.e3 ;
+        rebin_cutoff_SR = -100.e3;
+        rebin_cutoff_CR = -100.e3;
     }
 
     test->InputVarName(svar);
@@ -206,43 +216,53 @@ void dofit(string file) {
         if (i == 0)
             _temp1D = _temp2D->ProjectionX(
                 (tightDir + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                 std::to_string(i) + "_Data_Tight").c_str(), 1, 2);
+                 std::to_string(i) + "_Data_Tight")
+                    .c_str(),
+                1, 2);
         else
             _temp1D = _temp2D->ProjectionX(
                 (tightDir + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                 std::to_string(i) + "_Data_Tight").c_str(), bin.at(i) + 1, bin.at(i + 1));
+                 std::to_string(i) + "_Data_Tight")
+                    .c_str(),
+                bin.at(i) + 1, bin.at(i + 1));
 
         CutAndRebinHistogram(_temp1D, rebin_cutoff_SR, rebin);
 
-        if (i == 0)     test->InputData_SR(_temp1D);
-        else            test->MultiInputData_CR_tight(_temp1D);
-
+        if (i == 0)
+            test->InputData_SR(_temp1D);
+        else
+            test->MultiInputData_CR_tight(_temp1D);
 
         // Data loose (CR1 & CR2)
         _cut = cutloose;
         _temp2D = (TH2F *)data->Get((looseDir + "/" + var + "_vs_" + iso_var + "topT_" + _cut).c_str());
-        
+
         if (i == 0)
             _temp1D = _temp2D->ProjectionX(
                 (tightDir + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                 std::to_string(i) + "_Data_Loose").c_str(), 1, 2);
+                 std::to_string(i) + "_Data_Loose")
+                    .c_str(),
+                1, 2);
         else
             _temp1D = _temp2D->ProjectionX(
                 (tightDir + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                 std::to_string(i) + "_Data_Loose").c_str(), bin.at(i) + 1, bin.at(i + 1));
+                 std::to_string(i) + "_Data_Loose")
+                    .c_str(),
+                bin.at(i) + 1, bin.at(i + 1));
 
         CutAndRebinHistogram(_temp1D, rebin_cutoff_CR, rebin);
 
-        if (i == 0)     test->InputData_FR(_temp1D);
-        else            test->MultiInputData_CR_loose(_temp1D);
-        
+        if (i == 0)
+            test->InputData_FR(_temp1D);
+        else
+            test->MultiInputData_CR_loose(_temp1D);
 
         // MC tight (SR & FR)
         _cut = cuttight;
         _tempMC->clear();
         string _str = tightDir;
         for (unsigned int j = 0; j < vmc.size(); j++) {
-            
+
             _temp2D = (TH2F *)(vmc.at(j))->Get((_str + "/" + var + "_vs_" + iso_var + "topT_" + _cut).c_str());
 
             if (i == 0)
@@ -262,9 +282,10 @@ void dofit(string file) {
 
             _tempMC->push_back(_temp1D);
         }
-        if (i == 0)     test->InputMC_SR(*_tempMC, vmc_name);
-        else            test->MultiInputMC_CR_tight(*_tempMC, vmc_name);
-        
+        if (i == 0)
+            test->InputMC_SR(*_tempMC, vmc_name);
+        else
+            test->MultiInputMC_CR_tight(*_tempMC, vmc_name);
 
         // MC loose (CR1 & CR2)
         _cut = cutloose;
@@ -272,35 +293,40 @@ void dofit(string file) {
         _str = looseDir;
         for (unsigned int j = 0; j < vmc.size(); j++) {
             _temp2D = (TH2F *)(vmc.at(j))->Get((_str + "/" + var + "_vs_" + iso_var + "topT_" + _cut).c_str());
-            
+
             if (i == 0)
                 _temp1D = _temp2D->ProjectionX(
                     (_str + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                     std::to_string(i) + "_" + vmc_name.at(j) + _str).c_str(), 1, 2);
+                     std::to_string(i) + "_" + vmc_name.at(j) + _str)
+                        .c_str(),
+                    1, 2);
             else
                 _temp1D = _temp2D->ProjectionX(
                     (_str + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                    std::to_string(i) + "_" + vmc_name.at(j) + _str).c_str(),
+                     std::to_string(i) + "_" + vmc_name.at(j) + _str)
+                        .c_str(),
                     bin.at(i) + 1, bin.at(i + 1));
 
-          
             CutAndRebinHistogram(_temp1D, rebin_cutoff_CR, rebin);
             _tempMC->push_back(_temp1D);
         }
-        if (i == 0)     test->InputMC_FR(*_tempMC, vmc_name);
-        else            test->MultiInputMC_CR_loose(*_tempMC, vmc_name);
+        if (i == 0)
+            test->InputMC_FR(*_tempMC, vmc_name);
+        else
+            test->MultiInputMC_CR_loose(*_tempMC, vmc_name);
     }
-
 
     //---------------------------------------------------------------------------------------------------
     // Calculating isolation centers
-    
+
     TH1F *CR2_data_ptcone20 = nullptr, *CR2_ew_ptcone20 = nullptr, *CR2_mj_ptcone20 = nullptr;
 
     for (unsigned int j = 0; j < vmc.size(); j++) {
         TH1F *temp1D = (TH1F *)(vmc.at(j))->Get((tightDir + "/" + cat_iso + "topT_" + cuttight).c_str());
-        if (j == 0)     CR2_ew_ptcone20 = temp1D;
-        else            CR2_ew_ptcone20->Add(temp1D);
+        if (j == 0)
+            CR2_ew_ptcone20 = temp1D;
+        else
+            CR2_ew_ptcone20->Add(temp1D);
     }
     CR2_data_ptcone20 = (TH1F *)data->Get((tightDir + "/" + cat_iso + "topT_" + cuttight).c_str());
     CR2_mj_ptcone20 = (TH1F *)CR2_data_ptcone20->Clone("mj_ptcone20topT");
@@ -316,8 +342,8 @@ void dofit(string file) {
         temp->GetXaxis()->SetRange(down, up);
         iso_mid.push_back(temp->GetMean());
     }
-    
-    std::vector<float> iso = {0.1, 0.2, 0.3, 0.4,0.5};  // use this for default CRs
+
+    std::vector<float> iso = {0.1, 0.2, 0.3, 0.4, 0.5};  // use this for default CRs
     // std::vector<float> iso = {0.15,0.25,0.35,0.45,0.55};  //use this for CRs moved by 0.05 to the right
 
     //---------------------------------------------------------------------------------------------------
@@ -329,10 +355,6 @@ void dofit(string file) {
     test->Process(Tvar, TSqrtS, Tch);
     return;
 }
-
-
-
-
 
 // #####################################################################################################################################
 // Scan Function
@@ -349,9 +371,11 @@ void doscan(string file, bool testScan) {
     getFiles(file, set_files);
     vector<Double_t *> *x, *y;
     map<string, vector<Double_t *>> *e;
-    
+
     Double_t SqrtS = 13;
-    if (dir_path.find("5TeV") != std::string::npos) {SqrtS = 5;}
+    if (dir_path.find("5TeV") != std::string::npos) {
+        SqrtS = 5;
+    }
 
     x = new vector<Double_t *>();
     y = new vector<Double_t *>();
@@ -408,7 +432,6 @@ void doscan(string file, bool testScan) {
     return;
 }
 
-
 // #####################################################################################################################################
 // Obtain Function
 // #####################################################################################################################################
@@ -432,19 +455,18 @@ void doobtain(string file) {
     // uncertainty receives two sources. float err_Slice =
     // m_set2->GetValue("CenSlice", 0.); vector<float> ctr_vec (vars.size());
     map<string, float> ctr_vec;
-    vector<float> err_extrap_vec(vars.size());
-    vector<float> err_fit_vec(vars.size());
-    vector<float> err_squ_vec(vars.size());
-    vector<float> err_tot_vec(vars.size());
+    map<string, float> err_extrap_vec;
+    map<string, float> err_fit_vec;
+    map<string, float> err_squ_vec;
+    map<string, float> err_tot_vec;
 
     for (unsigned int j = 0; j < vars.size(); j++) {
         ctr_vec[vars[j]] = m_set2->GetValue((vars[j] + "_CenVal").c_str(), 0.);
-        err_extrap_vec[j] = m_set2->GetValue((vars[j] + "_002Err").c_str(), 0.);
-        err_fit_vec[j] = m_set2->GetValue((vars[j] + "_FitErr").c_str(), 0.);
-        err_squ_vec[j] = m_set2->GetValue((vars[j] + "_QuaErr").c_str(), 0.);
-        err_tot_vec[j] = m_set2->GetValue((vars[j] + "_TotErr").c_str(), 0.);
+        err_extrap_vec[vars[j]] = m_set2->GetValue((vars[j] + "_002Err").c_str(), 0.);
+        err_fit_vec[vars[j]] = m_set2->GetValue((vars[j] + "_FitErr").c_str(), 0.);
+        err_squ_vec[vars[j]] = m_set2->GetValue((vars[j] + "_QuaErr").c_str(), 0.);
+        err_tot_vec[vars[j]] = m_set2->GetValue((vars[j] + "_TotErr").c_str(), 0.);
     }
-
 
     map<string, vector<TH1D *>> hist_mc_antiiso, hist_data_antiiso;
     map<string, vector<TH1D *>> hist_mc_antiiso_moved, hist_data_antiiso_moved;
@@ -456,8 +478,7 @@ void doobtain(string file) {
     string tightDir = ch + "Selection_Tight";
     string cuttight = m_set->GetValue("cuttight", "");
 
-    
-    int rebin = 1; //3;
+    int rebin = 1;  // 3;
 
     for (unsigned int i = 1; i < bin.size() - 1; i++) {
         for (unsigned int j = 0; j < vars.size(); j++) {
@@ -469,38 +490,44 @@ void doobtain(string file) {
 
             _temp2D = (TH2F *)data->Get((tightDir + "/" + var + "_vs_" + iso_var + "topT_" + _cut).c_str());
             _temp1D = _temp2D->ProjectionX((tightDir + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                    std::to_string(i) + "_Data_Tight").c_str(), bin.at(i) + 1, bin.at(i + 1));
+                                            std::to_string(i) + "_Data_Tight")
+                                               .c_str(),
+                                           bin.at(i) + 1, bin.at(i + 1));
             CutAndRebinHistogram(_temp1D, 0, rebin);
             hist_data_antiiso[var].push_back(_temp1D);
-            
+
             _temp2D = (TH2F *)mc->Get((tightDir + "/" + var + "_vs_" + iso_var + "topT_" + _cut).c_str());
             _temp1D = _temp2D->ProjectionX(
                 (tightDir + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                 std::to_string(i) + "_EW_Tight").c_str(), bin.at(i) + 1, bin.at(i + 1));
+                 std::to_string(i) + "_EW_Tight")
+                    .c_str(),
+                bin.at(i) + 1, bin.at(i + 1));
             CutAndRebinHistogram(_temp1D, 0, rebin);
             hist_mc_antiiso[var].push_back(_temp1D);
-            
+
             _temp2D = (TH2F *)data->Get((tightDir + "/" + var + "_vs_" + iso_var + "topT_" + _cut).c_str());
             _temp1D = _temp2D->ProjectionX((tightDir + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                    std::to_string(i) + "_Data_Tight_moved").c_str(), bin_moved.at(i) + 1, bin_moved.at(i + 1));
+                                            std::to_string(i) + "_Data_Tight_moved")
+                                               .c_str(),
+                                           bin_moved.at(i) + 1, bin_moved.at(i + 1));
             CutAndRebinHistogram(_temp1D, 0, rebin);
             hist_data_antiiso_moved[var].push_back(_temp1D);
-            
+
             _temp2D = (TH2F *)mc->Get((tightDir + "/" + var + "_vs_" + iso_var + "topT_" + _cut).c_str());
             _temp1D = _temp2D->ProjectionX(
                 (tightDir + _temp2D->GetName() + "_" + iso_var + "topT_" +
-                 std::to_string(i) + "_EW_Tight_moved").c_str(), bin_moved.at(i) + 1, bin_moved.at(i + 1));
+                 std::to_string(i) + "_EW_Tight_moved")
+                    .c_str(),
+                bin_moved.at(i) + 1, bin_moved.at(i + 1));
             CutAndRebinHistogram(_temp1D, 0, rebin);
             hist_mc_antiiso_moved[var].push_back(_temp1D);
         }
     }
     MJmodules *test = new MJmodules();
     test->ObtainMJ_Wmass(ctr_vec, err_extrap_vec, err_fit_vec, err_squ_vec, err_tot_vec, outdir + ch + ".root",
-        hist_mc_antiiso, hist_data_antiiso, hist_mc_antiiso_moved, hist_data_antiiso_moved);
+                         hist_mc_antiiso, hist_data_antiiso, hist_mc_antiiso_moved, hist_data_antiiso_moved);
     return;
 }
-
-
 
 // #####################################################################################################################################
 // Other Functions
@@ -560,7 +587,7 @@ vector<double> dsplit(string str, string pattern) {
     return result;
 }
 
-void CutAndRebinHistogram(TH1D*& hist, double minXCut, int rebinFactor) {
+void CutAndRebinHistogram(TH1D *&hist, double minXCut, int rebinFactor) {
 
     int nbins = hist->GetNbinsX();
     double xmax = hist->GetXaxis()->GetXmax();
@@ -579,7 +606,7 @@ void CutAndRebinHistogram(TH1D*& hist, double minXCut, int rebinFactor) {
 
     // Create a new histogram
     TString name = TString(hist->GetName()) + "_cut_rebinned";
-    TH1D* newHist = new TH1D(name, hist->GetTitle(), newNbins, newXmin, xmax);
+    TH1D *newHist = new TH1D(name, hist->GetTitle(), newNbins, newXmin, xmax);
 
     // Copy content from old to new
     for (int i = startBin; i <= nbins; ++i) {
