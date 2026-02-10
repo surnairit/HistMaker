@@ -18,6 +18,13 @@ Event:
 - ["mllGeV_ZpT_2GeVBin_prof; Z p_{T} [GeV]; m_{ll} [GeV]",   "1>0", "recoZ_tlv.Pt()/1e3", "0, 2, 4, 6, 8, 10, 12, 14, 17, 20, 23, 26, 29, 33, 37, 41, 47, 53, 60, 70, 80, 100, 150, 200, 600", "recoZ_tlv.M()/1e3" ]
 - ["mllGeV_yll_prof; |y_{#mu#mu}|; m_{ll} [GeV]",   "1>0", "abs(recoZ_tlv.Rapidity())", 6, 0, 2.4, "recoZ_tlv.M()/1e3" ]
 - ["mllGeV_yll_fine_prof; |y_{#mu#mu}|; m_{ll} [GeV]",   "1>0", "abs(recoZ_tlv.Rapidity())", 30, 0, 1.2, "recoZ_tlv.M()/1e3" ]
+- ["mllGeV_costhetaCS_prof; cos(#theta_{CS}); m_{ll} [GeV]",   "1>0", "recoCosThetaCS", 10, -1, 1, "recoZ_tlv.M()/1e3" ]
+- ["mllGeV_phiCS_prof; #phi_{CS}; m_{ll} [GeV]",   "1>0", "recoPhiCS", 12, -3.2, 3.2, "recoZ_tlv.M()/1e3" ]
+
+# mass profiles vs muon kinematics (80<m<100 and both muon within 0.2 of each other in eta)
+- ["mllGeV_muptL_prof; p_{T}^{#mu} [GeV]; m_{ll} [GeV]",   "recoZ_tlv.M()/1e3>80&&recoZ_tlv.M()/1e3<100&&abs(mucut_tlv[1].Eta()-mucut_tlv[0].Eta())<0.2", "mucut_tlv[0].Pt()/1e3", "30,40,50,60,80,120,200", "recoZ_tlv.M()/1e3" ]
+- ["mllGeV_muetaL_prof; #eta^{#mu}; m_{ll} [GeV]",   "recoZ_tlv.M()/1e3>80&&recoZ_tlv.M()/1e3<100&&abs(mucut_tlv[1].Eta()-mucut_tlv[0].Eta())<0.2", "mucut_tlv[0].Eta()", 12, -1.2, 1.2, "recoZ_tlv.M()/1e3" ]
+- ["mllGeV_muphiL_prof; #phi^{#mu}; m_{ll} [GeV]",   "recoZ_tlv.M()/1e3>80&&recoZ_tlv.M()/1e3<100&&abs(mucut_tlv[1].Eta()-mucut_tlv[0].Eta())<0.2", "mucut_tlv[0].Phi()", 12, -3.2, 3.2, "recoZ_tlv.M()/1e3" ]
 
 # 2D
 - ["mllGeV_ZpT; Z p_{T} [GeV]; m_{ll} [GeV]",   "1>0", "recoZ_tlv.Pt()/1e3", "0,20,40,60,80,120,300", "recoZ_tlv.M()/1e3", 50, 66, 116 ]
