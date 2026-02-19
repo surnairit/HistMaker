@@ -193,6 +193,17 @@ class TransientTree {
 
     void branchTruthSmeared();
     void clearTruthSmeared();
+
+    //unrolled migration matrix    
+    int mt_truth_map;
+    int mt_reco_map;
+    
+    int lpt_truth_map;
+    int lpt_reco_map;
+
+    int nvpt_truth_map;
+    int nvpt_reco_map;
+
 };
 
 #endif

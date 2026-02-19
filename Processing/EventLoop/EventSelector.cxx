@@ -5,6 +5,83 @@
 
 int EventSelector::m_counter = 0;
 
+int GetBinIndex(double value, const std::vector<int>& binEdges) {
+    int binIndex = -1;
+    for (size_t i = 0; i < binEdges.size(); i++) {
+        if (value >= binEdges[binEdges.size()-1]){//binIndex=binEdges.size()-1;
+            continue;}
+        if (value >= binEdges[i] && value < binEdges[i + 1]) {
+            binIndex = i;
+            continue;
+        }
+    }
+    return binIndex;
+}
+int EventSelector::Map_reco(bool ismu,int islpt){
+    std::vector<double> wpt={0,5,10,15,20,25};
+    std::vector<double> eta;
+    if(ismu)
+      eta={0,0.8,1.4,2.0,2.4};
+    else
+        eta={0,0.6,1.2,1.8,2.47};
+    
+    double reco_wpt=m_treeOut->recoW_tlv.Pt()/1000.;
+    double reco_leta=-9999999;
+    if(ismu)reco_leta=fabs(m_treeOut->mucut_tlv[0].Eta());
+    else{
+        //cout<<m_treeOut->elcut_tlv.size()<<endl;
+        reco_leta=fabs(m_treeOut->elcut_tlv[0].Eta());
+    }
+    int wptIndex = -1;
+    for (int i = 0; i < 5; i++) {
+        if(reco_wpt >=25) {wptIndex=5;continue;}//overflow
+        else if (reco_wpt >= wpt[i] && reco_wpt < wpt[i+1]) {
+            wptIndex = i;
+            continue;
+        }
+    }
+    
+    int letaIndex = -1;
+    for (int i = 0; i < 4; i++) {
+        if(reco_leta >=eta[4]) {letaIndex=4;continue;}//overflow
+        if (reco_leta >= eta[i] && reco_leta < eta[i+1]) {
+            letaIndex = i;
+            continue;
+        }
+    }
+    //BIN
+    double mt_reco=m_treeOut->recoW_mT/1000.;
+    double lpt_reco=-999999999;
+    if(ismu)lpt_reco=m_treeOut->mucut_tlv[0].Pt()/1000.;
+    else lpt_reco=m_treeOut->elcut_tlv[0].Pt()/1000.;
+    double nvpt_reco=m_treeOut->met_tlv.Pt()/1000.;
+    //bin settings
+    std::vector<int> mtbin={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,210,220,230,240,250,260,270,280,290,300};
+    std::vector<int> lptbin={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100};
+    std::vector<int> nvptbin={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100};
+     //lptbin={0,50,100};
+    int mtBinIndex = GetBinIndex(mt_reco, mtbin);
+    int lptBinIndex = GetBinIndex(lpt_reco, lptbin);
+    int nvptBinIndex = GetBinIndex(nvpt_reco, nvptbin);
+    int map=-999;
+    if(islpt==1)map=(5*wptIndex+letaIndex)*(lptbin.size()-1)+lptBinIndex;
+    else if (islpt==0) map=(5*wptIndex+letaIndex)*(mtbin.size()-1)+mtBinIndex;
+    else if (islpt==2) map=(5*wptIndex+letaIndex)*(nvptbin.size()-1)+nvptBinIndex;
+    
+   /* int bin_index=-9999999;
+    if(islpt)bin_index=lptBinIndex;
+    else bin_index=mtBinIndex;
+    if(bin_index<0) map=-999;*/
+    return map;
+    /*if(5*wptIndex+letaIndex<0){
+        cout<<"INDEX: "<<5*wptIndex+letaIndex<<endl;
+        cout<<"wpt INDEX: "<<wptIndex<<endl;
+        cout<<"leta INDEX: "<<letaIndex<<endl;
+        cout<<"wpt : "<<reco_wpt<<endl;
+        cout<<"leta : "<<reco_leta<<endl;
+    }
+    return (5*wptIndex+letaIndex);*/
+}
 EventSelector::EventSelector(MiniTreeMakerCommon* treeIn,
                              TransientTree* treeOut, string cutname,
                              string cutfile, ConfigTool* config, bool isMC,
@@ -812,6 +889,8 @@ bool EventSelector::fillAll() {
             TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->elcut_tlv[0],
                                      m_treeOut->uParLepton,
                                      m_treeOut->uPerpLepton);
+	    m_treeOut->mt_reco_map=Map_reco(0,0);//unroll mig
+            m_treeOut->lpt_reco_map=Map_reco(0,1);
         }
 
         if (m_treeOut->mucut_n >= 1 /*&& m_treeOut->elcut_n==0*/) {
@@ -826,6 +905,9 @@ bool EventSelector::fillAll() {
             TLVUtils::getProjections(m_treeOut->ut_tlv, m_treeOut->mucut_tlv[0],
                                      m_treeOut->uParLepton,
                                      m_treeOut->uPerpLepton);
+	    m_treeOut->mt_reco_map=Map_reco(1,0);
+            m_treeOut->lpt_reco_map=Map_reco(1,1);
+
         }
 
         // ... Z variables

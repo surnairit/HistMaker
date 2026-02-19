@@ -133,6 +133,7 @@ class EventSelector : public Selector {
         m_feff;  // cross-section, filter effciciency;
     string m_proctype;
     string m_McGen;  // Sherpa or PowhegPythia
+    int Map_reco(bool ismu,int islpt);
     double log_squash(double v,
                       double scale = 1.);  // needed for ONNX calibration
     double undo_log_squash(double v,

@@ -177,6 +177,10 @@ void TransientTree::branchEvent() {
     m_tree->Branch("uPerpGenBoson", &uPerpGenBoson);
     m_tree->Branch("uParLepton", &uParLepton);
     m_tree->Branch("uPerpLepton", &uPerpLepton);
+
+    m_tree->Branch("mt_reco_map",          &mt_reco_map);
+    m_tree->Branch("lpt_reco_map",          &lpt_reco_map);
+    m_tree->Branch("nvpt_reco_map",          &nvpt_reco_map);
 }
 
 void TransientTree::clearEvent() {
@@ -253,6 +257,10 @@ void TransientTree::branchTruth() {
     m_tree->Branch("genCosThetaCS", &genCosThetaCS);
     m_tree->Branch("genPhiCS", &genPhiCS);
     m_tree->Branch("genPhiStar", &genPhiStar);
+
+    m_tree->Branch("mt_truth_map",            &mt_truth_map);
+    m_tree->Branch("lpt_truth_map",            &lpt_truth_map);
+    m_tree->Branch("nvpt_truth_map",            &nvpt_truth_map);
 }
 
 void TransientTree::clearTruth() {
@@ -281,6 +289,11 @@ void TransientTree::clearTruth() {
     genCosThetaCS = 0;
     genPhiCS = 0;
     genPhiStar = 0;
+
+    lpt_truth_map=-999;
+    mt_truth_map=-999;
+    nvpt_truth_map=-999;
+
 }
 
 // Smeared truth

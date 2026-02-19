@@ -5,6 +5,82 @@
 
 int TruthSelector::m_counter = 0;
 
+int getBinIndex(double value, const std::vector<int>& binEdges) {
+    int binIndex = -1;
+    for (size_t i = 0; i < binEdges.size(); i++) {
+        if (value >= binEdges[binEdges.size()-1]){//binIndex=binEdges.size()-1;
+            continue;}
+        if (value >= binEdges[i] && value < binEdges[i + 1]) {
+            binIndex = i;
+            continue;
+        }
+    }
+    return binIndex;
+}
+
+int TruthSelector::Map_truth(bool ismu,int islpt){
+    std::vector<double> wpt={0,5,10,15,20,25};
+    std::vector<double> eta;
+    if(ismu)
+      eta={0,0.8,1.4,2.0,2.4};
+    else
+        eta={0,0.6,1.2,1.8,2.47};
+    
+    double truth_wpt=m_treeOut->genBoson_tlv.Pt()/1000.;
+    double truth_leta=fabs(m_treeOut->genLeptons_tlv[0].Eta());
+    //cout<<"ETA = "<<truth_leta<<endl;
+    int wptIndex = -1;
+    for (int i = 0; i < 5; i++) {
+        if(truth_wpt >=25) {wptIndex=5;continue;}//overflow
+        else if (truth_wpt >= wpt[i] && truth_wpt < wpt[i+1]) {
+            wptIndex = i;
+            continue;
+        }
+    }
+    int letaIndex = -1;
+    for (int i = 0; i < 4; i++) {
+        if(truth_leta >=eta[4]) {letaIndex=4;continue;}//overflow
+        if (truth_leta >= eta[i] && truth_leta < eta[i+1]) {
+            letaIndex = i;
+            continue;
+        }
+    }
+    //BIN
+    double mt_truth=m_treeOut->genBoson_mT/1000.;
+    double lpt_truth=m_treeOut->genLeptons_tlv[0].Pt()/1000.;
+    double nvpt_truth=m_treeOut->genNeutrinos_tlv[0].Pt()/1000.; 
+    //bin settings
+    std::vector<int> mtbin={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,210,220,230,240,250,260,270,280,290,300};
+    std::vector<int> lptbin={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100};
+    //lptbin={0,50,100};
+    std::vector<int> nvptbin={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100};
+
+    int mtBinIndex = getBinIndex(mt_truth, mtbin);
+    int lptBinIndex = getBinIndex(lpt_truth, lptbin);
+    int nvptBinIndex = getBinIndex(nvpt_truth, nvptbin);
+
+    int map=-999;
+    if(islpt==1)map=(5*wptIndex+letaIndex)*(lptbin.size()-1)+lptBinIndex;
+    else if (islpt==0) map=(5*wptIndex+letaIndex)*(mtbin.size()-1)+mtBinIndex;
+    else if (islpt==2) map=(5*wptIndex+letaIndex)*(nvptbin.size()-1)+nvptBinIndex; //neutrino
+
+   /* int bin_index=-9999999;
+    if(islpt)bin_index=lptBinIndex;
+    else bin_index=mtBinIndex;
+
+    if(bin_index<0) map=-999;
+    */
+    return map;
+    /*if(5*wptIndex+letaIndex>29){
+        cout<<"tr INDEX: "<<5*wptIndex+letaIndex<<endl;
+        cout<<"wpt INDEX: "<<wptIndex<<endl;
+        cout<<"leta INDEX: "<<letaIndex<<endl;
+        cout<<"wpt : "<<truth_wpt<<endl;
+        cout<<"leta : "<<truth_leta<<endl;
+    }
+   // return (5*wptIndex+letaIndex);*/
+}
+
 TruthSelector::TruthSelector(MiniTreeMakerCommon* treeIn,
                              TransientTree* treeOut, string cutname,
                              string cutfile, ConfigTool* config, bool isMC,
@@ -264,6 +340,11 @@ bool TruthSelector::fillAll() {
         m_treeOut->genPhiStar = TLVUtils::PhiStar(m_treeOut->genLeptons_tlv[0],
                                                   m_treeOut->genLeptons_tlv[1]);
     }
+    
+    //unrolled mig
+    m_treeOut->lpt_truth_map=Map_truth(fabs(m_treeOut->genLeptons_type[0])==13,1);
+    m_treeOut->mt_truth_map=Map_truth(fabs(m_treeOut->genLeptons_type[0])==13,0);
+    m_treeOut->nvpt_truth_map=Map_truth(fabs(m_treeOut->genLeptons_type[0])==13,2);
 
     // fill smeared variables, if requested
 

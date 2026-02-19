@@ -65,6 +65,7 @@ class TruthSelector : public Selector {
     AiReweightingTool* m_aiReweightingTool = 0;
 
     int m_DEBUG;
+    int Map_truth(bool ismu,int islpt);
 };
 
 #endif  // EVENTSELECTOR_H
