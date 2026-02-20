@@ -27,3 +27,6 @@ ${WZDIR}/Scripts/mWScripts/mWscript_recoilSyst.sh -a ${analysis} -c wplusenu -s 
 
 ${WZDIR}/Scripts/mWScripts/mWscript_recoilSyst.sh -a ${analysis} -c wminusmunu -s $sqrts -n 20000000
 ${WZDIR}/Scripts/mWScripts/mWscript_recoilSyst.sh -a ${analysis} -c wplusmunu -s $sqrts -n 20000000
+
+${WZDIR}/Scripts/mWScripts/mWscript_ZrecoSys.sh -a ${analysis} -c zee -s $sqrts -n 2000000
+${WZDIR}/Scripts/mWScripts/mWscript_ZrecoSys.sh -a ${analysis} -c zmumu -s $sqrts -n 2000000
