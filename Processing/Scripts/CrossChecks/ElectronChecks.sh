@@ -1,4 +1,7 @@
 #!/bin/bash
+# Script to submit electron calibration checks for W mass analyses 
+# Feb2026 To note that the configuration for the ELECCALIB_USR : 1 are obsolete for the low-mu W mass analsyis and should *not* be used.
+# Official calibration for electron both for 13 TeV and 5 TeV are at level of Minitree eg [ ELECCALIB_USR : 0 ] 
 
 sqrts=5
 analysis=pTWanalysis

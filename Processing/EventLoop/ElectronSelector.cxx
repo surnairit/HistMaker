@@ -169,9 +169,11 @@ bool ElectronSelector::fillSelected() {
                 }
             }
             if (print_debug) {
-                cout << "CP-calibrated pT:" << endl;
+                cout << "CP-calibrated pT:" << (*m_treeIn->el_pt)[*it] << endl;
                 cout << "pT "
                      << " = " << pt << endl;
+                cout << " For Reference, uncalibrated pT = " << (*m_treeIn->el_uncalib_pt)[*it]
+                     << endl;
             }
         } else {
             // User-calibrated pT (nominal or syst variation)
@@ -181,8 +183,8 @@ bool ElectronSelector::fillSelected() {
             if (!m_isMC && m_elecCalibSysVar == MomentumCorrection::Nominal) {
                 // Data
                 if (print_debug)
-                    cout << "Data1 " << (*m_treeIn->el_uncalib_pt)[*it] << "  "
-                         << pt << " " << m_elecCalibSysVar << " "
+                    cout << "Data uncalibrated PT : " << (*m_treeIn->el_uncalib_pt)[*it] << "  "
+                         << pt << " sysVar: " << m_elecCalibSysVar << " SysBin: "
                          << m_elecCalibSysBinNb << endl;
 
                 if (m_config->getIntParam("ELECCALIB_USR_ONLYMCandNominal",
@@ -200,15 +202,15 @@ bool ElectronSelector::fillSelected() {
                         (*m_treeIn->el_eta)[*it]);
                 }
                 if (print_debug)
-                    cout << "Data2 " << (*m_treeIn->el_uncalib_pt)[*it]
-                         << " -> " << pt << " " << m_elecCalibSysVar << " "
+                    cout << "Data Uncalibrated PT : " << (*m_treeIn->el_uncalib_pt)[*it]
+                         << " -> Calibrated PT : " << pt << " sysVar: " << m_elecCalibSysVar << " SysBin: "
                          << m_elecCalibSysBinNb << endl;
 
             } else if (m_isMC) {
 
                 if (print_debug)
-                    cout << "MC1 " << (*m_treeIn->el_uncalib_pt)[*it] << " "
-                         << pt << " " << m_elecCalibSysVar << " "
+                    cout << "MC Uncalibrated pT : " << (*m_treeIn->el_uncalib_pt)[*it] << " "
+                         << pt << " CalibSYsVar: " << m_elecCalibSysVar << " CalibSysBinNb: "
                          << m_elecCalibSysBinNb << " " << selObjects.size()
                          << endl;
 
@@ -225,7 +227,7 @@ bool ElectronSelector::fillSelected() {
                     m_elecCalibSysVar, m_elecCalibSysBinNb, seed);
 
                 if (print_debug)
-                    cout << "MC2 - after resol "
+                    cout << "MC - after calibration correction: "
                          << (*m_treeIn->el_uncalib_pt)[*it] << " -> " << pt
                          << endl;
 
