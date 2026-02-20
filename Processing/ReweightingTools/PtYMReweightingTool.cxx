@@ -57,7 +57,8 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
                   << m_weightsFileName << " -> Exiting!!" << std::endl;
         exit(10);
     } else {
-        std::cout << std::endl << "PtYMReweightingTool" << std::endl;
+        std::cout << std::endl
+                  << "PtYMReweightingTool" << std::endl;
         std::cout << "Successfully opened file: " << m_weightsFileName
                   << std::endl;
     }
@@ -65,7 +66,8 @@ bool PtYMReweightingTool::initialize(string btype, double sqrts) {
     if (btype != "W+" && btype != "W-" && btype != "Z") {
         std::cout << std::endl
                   << "ERROR: incorrect boson type: " << btype << std::endl;
-        std::cout << std::endl << "       should be W+, W- or Z " << std::endl;
+        std::cout << std::endl
+                  << "       should be W+, W- or Z " << std::endl;
         return false;
     }
 
