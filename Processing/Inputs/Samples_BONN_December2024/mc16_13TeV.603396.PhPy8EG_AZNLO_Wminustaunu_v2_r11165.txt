@@ -1,0 +1,1 @@
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/b8/5a/mc16_13TeV.603396.PhPy8EG_AZNLO_Wminustaunu_v2.e8552_e7400_s3126_r11165_r10726_p3665.root

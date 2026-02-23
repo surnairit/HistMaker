@@ -1,0 +1,6 @@
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/b3/bd/data17_13TeV.00341294.physics_Main.r10803_p3630_p3653_December2024.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/37/8d/data17_13TeV.00341312.physics_Main.r10803_p3630_p3653_December2024.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/3d/b8/data17_13TeV.00341419.physics_Main.r10803_p3630_p3653_December2024.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/e7/6e/data17_13TeV.00341534.physics_Main.r10803_p3630_p3653_December2024.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/bd/38/data17_13TeV.00341615.physics_Main.r10803_p3630_p3653_December2024.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/6d/04/data17_13TeV.00341649.physics_Main.r10803_p3630_p3653_December2024.root

@@ -1,0 +1,8 @@
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/65/8a/mc16_13TeV.604351.PhPy8EG_A14NNPDF23_Wplusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_0.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/5d/6a/mc16_13TeV.604351.PhPy8EG_A14NNPDF23_Wplusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_1.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/65/0b/mc16_13TeV.604351.PhPy8EG_A14NNPDF23_Wplusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_2.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/7e/8c/mc16_13TeV.604351.PhPy8EG_A14NNPDF23_Wplusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_3.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/46/47/mc16_13TeV.604351.PhPy8EG_A14NNPDF23_Wplusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_4.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/0a/63/mc16_13TeV.604351.PhPy8EG_A14NNPDF23_Wplusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_5.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/00/f7/mc16_13TeV.604351.PhPy8EG_A14NNPDF23_Wplusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_6.root
+/cephfs/grid/atlas/atlaslocalgroupdisk/rucio/user/fballi/54/ce/mc16_13TeV.604351.PhPy8EG_A14NNPDF23_Wplusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_7.root
