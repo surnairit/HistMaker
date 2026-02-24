@@ -2,6 +2,7 @@ import ROOT as root
 import atlasplots as aplt
 import argparse
 from array import array
+import math
 
 aplt.set_atlas_style()
 root.gROOT.SetBatch()
@@ -100,8 +101,7 @@ def plot(data_hist, sig_hist, bkg_hist, xlabel, ylabel, xmin, xmax, name, additi
     line = root.TLine(xmin, 1, xmax, 1)
     ax2.plot(line)
 
-    ratio_hist = data_hist.Clone("ratio_hist")
-    ratio_hist.Divide(bkg_and_sig.GetStack().Last())
+    ratio_hist = divide_num_only(data_hist, bkg_and_sig.GetStack().Last())
     ratio_graph = aplt.root_helpers.hist_to_graph(ratio_hist)
     ax2.plot(ratio_graph, "P0")
 
@@ -163,6 +163,31 @@ def sysdiff (sys1_hist, sys2_hist):
         sys_hist.SetBinContent(i, diff)
 
     return sys_hist
+
+def divide_num_only(h_num, h_den, name="h_ratio"):
+
+    if h_num.GetNbinsX() != h_den.GetNbinsX():
+        raise ValueError("Histograms must have same number of bins")
+
+    h_ratio = h_num.Clone(name)
+    h_ratio.Reset()
+
+    for i in range(1, h_num.GetNbinsX() + 1):
+        N  = h_num.GetBinContent(i)
+        D  = h_den.GetBinContent(i)
+        eN = h_num.GetBinError(i)
+
+        if D != 0:
+            R  = N / D
+            eR = eN / D
+        else:
+            R  = 0.0
+            eR = 0.0
+
+        h_ratio.SetBinContent(i, R)
+        h_ratio.SetBinError(i, eR)
+
+    return h_ratio
 
 
 #===================================================================================================================================================================================================================================================================================

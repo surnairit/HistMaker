@@ -1,6 +1,7 @@
 import ROOT as root
 import atlasplots as aplt
 import argparse
+import math
 
 aplt.set_atlas_style()
 root.gROOT.SetBatch()
@@ -106,9 +107,7 @@ def sigma_plot (data, mc, xlabel, ylabel, sqrts, ymin, ymax, name, pt_bin=False,
     line = root.TLine(xmin, 1, xmax, 1)
     ax2.plot(line)
 
-    ratio_hist = data_std.Clone("ratio_hist")
-    if doRecoSys: ratio_hist.Divide(mc_std_fullUnc)
-    else: ratio_hist.Divide(mc_std)
+    ratio_hist = divide_num_only(data_std, mc_std_fullUnc)
     ratio_graph = aplt.root_helpers.hist_to_graph(ratio_hist)
     ratio_graph.SetLineColor(root.kBlack)
     ratio_graph.SetMarkerColor(root.kBlack)
@@ -255,9 +254,7 @@ def mean_plot (data, mc, xlabel, ylabel, sqrts, ymin, ymax, name, pt_bin=False, 
     line = root.TLine(xmin, 0, xmax, 0)
     ax2.plot(line)
 
-    ratio_hist = data_std.Clone("ratio_hist")
-    if doRecoSys: ratio_hist.Add(mc_std_fullUnc, -1.)
-    else: ratio_hist.Add(mc_std, -1.)
+    ratio_hist = subtract_first_only(data_std, mc_std_fullUnc)
     ratio_graph = aplt.root_helpers.hist_to_graph(ratio_hist)
     ratio_graph.SetLineColor(root.kBlack)
     ratio_graph.SetMarkerColor(root.kBlack)
@@ -335,6 +332,56 @@ def GetHists(namestring):
     else:
         return data_hist, mc_hist, 0
     
+def divide_num_only(h_num, h_den, name="h_ratio"):
+
+    if h_num.GetNbinsX() != h_den.GetNbinsX():
+        raise ValueError("Histograms must have same number of bins")
+
+    h_ratio = h_num.Clone(name)
+    h_ratio.Reset()
+
+    for i in range(1, h_num.GetNbinsX() + 1):
+        N  = h_num.GetBinContent(i)
+        D  = h_den.GetBinContent(i)
+        eN = h_num.GetBinError(i)
+
+        if D != 0:
+            R  = N / D
+            eR = eN / D
+        else:
+            R  = 0.0
+            eR = 0.0
+
+        h_ratio.SetBinContent(i, R)
+        h_ratio.SetBinError(i, eR)
+
+    return h_ratio
+
+import ROOT
+
+def subtract_first_only(h1, h2, name="h_diff"):
+
+    if h1.GetNbinsX() != h2.GetNbinsX():
+        raise ValueError("Histograms must have same number of bins")
+
+    h_diff = h1.Clone(name)
+    h_diff.Reset()
+    h_diff.Sumw2()
+
+    for i in range(1, h1.GetNbinsX() + 1):
+        A  = h1.GetBinContent(i)
+        B  = h2.GetBinContent(i)
+        eA = h1.GetBinError(i)
+
+        R  = A - B
+        eR = eA 
+
+        h_diff.SetBinContent(i, R)
+        h_diff.SetBinError(i, eR)
+
+    return h_diff
+
+
 # =========================================================================================================================================================
 # Zpt plots
 # =========================================================================================================================================================    
