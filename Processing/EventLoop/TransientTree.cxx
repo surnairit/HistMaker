@@ -166,6 +166,8 @@ void TransientTree::branchEvent() {
     m_tree->Branch("recoZ_metPlus", &recoZ_metPlus);
     m_tree->Branch("recoZ_metMinus", &recoZ_metMinus);
     m_tree->Branch("recoZ_tlv", "TLorentzVector", &recoZ_tlv_branch, 32000, -1);
+    m_tree->Branch("recoZ_psm_plus", &recoZ_psm_plus);
+    m_tree->Branch("recoZ_psm_minus", &recoZ_psm_minus);
 
     m_tree->Branch("recoCosThetaCS", &recoCosThetaCS);
     m_tree->Branch("recoPhiCS", &recoPhiCS);
@@ -206,6 +208,8 @@ void TransientTree::clearEvent() {
     recoZ_metPlus = 0;
     recoZ_metMinus = 0;
     recoZ_tlv.SetPxPyPzE(0., 0., 0., 0.);
+    recoZ_psm_plus = 0;
+    recoZ_psm_minus = 0;
 
     recoCosThetaCS = 0;
     recoPhiCS = 0;

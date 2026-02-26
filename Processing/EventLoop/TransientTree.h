@@ -112,6 +112,8 @@ class TransientTree {
     double recoZ_metMinus;
     TLorentzVector recoZ_tlv;
     TLorentzVector* recoZ_tlv_branch;
+    double recoZ_psm_plus;
+    double recoZ_psm_minus;
 
     double recoCosThetaCS;
     double recoPhiCS;
