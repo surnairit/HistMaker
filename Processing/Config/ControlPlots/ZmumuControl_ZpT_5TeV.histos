@@ -17,4 +17,8 @@ Event:
 - ["muPhiSL;     #phi_{#mu}",                      "1>0",               "mucut_tlv[1].Phi()",100, -3.2, 3.2 ]
 - ["muPhiPlus;     #phi_{#mu+}",                      "mucut_charge>0",               "mucut_tlv.Phi()", 100, -3.2, 3.2 ]
 - ["muPhiMinus;     #phi_{#mu-}",                      "mucut_charge<0",               "mucut_tlv.Phi()", 100, -3.2, 3.2 ]
+- ["muPsmPlus; pseudomass (#mu+)", "1>0", "recoZ_psm_plus/1000.", 100, 50, 150]
+- ["muPsmMinus; pseudomass (#mu+)", "1>0", "recoZ_psm_minus/1000.", 100, 50, 150]
+- ["muPsmPlusVsEta; #eta_{#mu^{+}}; pseudomass (#mu+)", "mucut_charge>0", "mucut_tlv.Eta()", 24, -2.4, 2.4, "recoZ_psm_plus/1000."]
+- ["muPsmMinusVsEta; #eta_{#mu^{-}} pseudomass (#mu-)", "mucut_charge<0", "mucut_tlv.Eta()", 24, -2.4, 2.4, "recoZ_psm_minus/1000."]
 include: ControlPlots/AllZControl_ZpT_5TeV.histos 1

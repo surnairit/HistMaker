@@ -574,23 +574,23 @@ bool EventSelector::fillAll() {
                         tcone20.SetPtEtaPhiM(
                             recoil_maxcone * m_MJIsolationScale_maxcone,
                             tcone20.Eta(), tcone20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
+                            0.);                       // recoil correction, same direction of
+                                                       // lepton, "0" mass->bias?
                         m_treeOut->ut_tlv += tcone20;  //     add to uT
                     } else {
                         tcone20.SetPtEtaPhiM(
                             m_treeOut->elcut_ptcone20[i] *
                                 m_MJIsolationScale_ptcone,
                             tcone20.Eta(), tcone20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
+                            0.);                       // recoil correction, same direction of
+                                                       // lepton, "0" mass->bias?
                         m_treeOut->ut_tlv += tcone20;  //     add to uT
                         topo20.SetPtEtaPhiM(
                             m_treeOut->elcut_topoetcone20[i] *
                                 m_MJIsolationScale_topoetcone,
                             topo20.Eta(), topo20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
+                            0.);                      // recoil correction, same direction of
+                                                      // lepton, "0" mass->bias?
                         m_treeOut->ut_tlv += topo20;  //     add to uT
                     }
                 }
@@ -606,23 +606,23 @@ bool EventSelector::fillAll() {
                         tcone20.SetPtEtaPhiM(
                             recoil_maxcone * m_MJIsolationScale_maxcone,
                             tcone20.Eta(), tcone20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
+                            0.);                       // recoil correction, same direction of
+                                                       // lepton, "0" mass->bias?
                         m_treeOut->ut_tlv += tcone20;  //     add to uT
                     } else {
                         tcone20.SetPtEtaPhiM(
                             m_treeOut->mucut_ptcone20[i] *
                                 m_MJIsolationScale_ptcone,
                             tcone20.Eta(), tcone20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
+                            0.);                       // recoil correction, same direction of
+                                                       // lepton, "0" mass->bias?
                         m_treeOut->ut_tlv += tcone20;  //     add to uT
                         topo20.SetPtEtaPhiM(
                             m_treeOut->mucut_topoetcone20[i] *
                                 m_MJIsolationScale_topoetcone,
                             topo20.Eta(), topo20.Phi(),
-                            0.);  // recoil correction, same direction of
-                                  // lepton, "0" mass->bias?
+                            0.);                      // recoil correction, same direction of
+                                                      // lepton, "0" mass->bias?
                         m_treeOut->ut_tlv += topo20;  //     add to uT
                     }
                 }
@@ -651,7 +651,8 @@ bool EventSelector::fillAll() {
         // ... MET
 
         if (print_debug) {
-            cout << endl << "EventSelector : MET calculation" << endl;
+            cout << endl
+                 << "EventSelector : MET calculation" << endl;
             cout << "  initial value : " << m_treeOut->met_tlv.Pt() << endl;
         }
         m_treeOut->met_tlv = -m_treeOut->ut_tlv;
@@ -675,7 +676,7 @@ bool EventSelector::fillAll() {
 
         indices.clear();
         for (int i = 0; i < m_treeOut->elcut_n;
-             i++)  // loop over selected electrons
+             i++)                                         // loop over selected electrons
             if (elInRecoil[m_treeOut->elcut_index[i]]) {  //   if inRecoil,
                 indices.push_back(
                     m_treeOut->elcut_index[i]);  //     store its minitree index
@@ -738,7 +739,8 @@ bool EventSelector::fillAll() {
             }
 
         if (print_debug)
-            cout << "EventSelector : MET calculation done" << endl << endl;
+            cout << "EventSelector : MET calculation done" << endl
+                 << endl;
 
         // ... spam
 
@@ -746,7 +748,8 @@ bool EventSelector::fillAll() {
 
             WHEREAMI();
 
-            cout << endl << "Electrons in input tree" << endl;
+            cout << endl
+                 << "Electrons in input tree" << endl;
             for (unsigned int i = 0; i < m_treeIn->el_pt->size(); i++)
                 cout << (*m_treeIn->el_pt)[i]
                      << " Is in recoil: " << elInRecoil[i] << endl;
@@ -756,7 +759,8 @@ bool EventSelector::fillAll() {
                      << " El index in transient: " << m_treeOut->elcut_index[i]
                      << endl;
 
-            cout << endl << "Muons in input tree" << endl;
+            cout << endl
+                 << "Muons in input tree" << endl;
             for (unsigned int i = 0; i < m_treeIn->mu_pt->size(); i++)
                 cout << (*m_treeIn->mu_pt)[i]
                      << " Is in recoil:  " << (*m_treeIn->mu_inrecoil)[i]
@@ -767,13 +771,15 @@ bool EventSelector::fillAll() {
                      << " Mu index in transient: " << m_treeOut->mucut_index[i]
                      << endl;
 
-            cout << endl << "Recoil / MET : " << endl;
+            cout << endl
+                 << "Recoil / MET : " << endl;
             cout << "  Recoil = " << m_treeOut->ut_tlv.Pt()
                  << "  :: input tree::  " << (*m_treeIn->u_pt)[m_recoilAlg]
                  << " truth pT::  " << m_treeOut->genBoson_tlv.Pt() << endl;
             cout << "  MET    = " << m_treeOut->met_tlv.Pt() << endl;
 
-            cout << endl << "Lepton selection summary : " << endl;
+            cout << endl
+                 << "Lepton selection summary : " << endl;
             cout << "Electrons: " << m_treeOut->elcut_n << endl;
             for (int i = 0; i < m_treeOut->elcut_n; i++)
                 cout << " " << i << " " << m_treeOut->elcut_tlv[i].Pt() << " "
@@ -864,6 +870,17 @@ bool EventSelector::fillAll() {
 
             m_treeOut->recoPhiStar = TLVUtils::PhiStar(m_treeOut->mucut_tlv[0],
                                                        m_treeOut->mucut_tlv[1]);
+
+            // pseudomass
+            double m2 = 2 * m_treeOut->mucut_tlv[0].P() * m_treeOut->mucut_tlv[1].P() *
+                        (1 - cos(m_treeOut->mucut_tlv[0].Angle(m_treeOut->mucut_tlv[1].Vect())));
+            if (m_treeOut->mucut_charge[0] > 0) {
+                m_treeOut->recoZ_psm_plus = sqrt(m2 * m_treeOut->mucut_tlv[0].Pt() / m_treeOut->mucut_tlv[1].Pt());
+                m_treeOut->recoZ_psm_minus = sqrt(m2 * m_treeOut->mucut_tlv[1].Pt() / m_treeOut->mucut_tlv[0].Pt());
+            } else {
+                m_treeOut->recoZ_psm_minus = sqrt(m2 * m_treeOut->mucut_tlv[0].Pt() / m_treeOut->mucut_tlv[1].Pt());
+                m_treeOut->recoZ_psm_plus = sqrt(m2 * m_treeOut->mucut_tlv[1].Pt() / m_treeOut->mucut_tlv[0].Pt());
+            }
         }
 
         // ... done kinematics
