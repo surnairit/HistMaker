@@ -9,6 +9,9 @@ Observable:
   path_syst: /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250510/ #Histmaker systematic variations 
   path_PDF: /eos/atlas/atlascerngroupdisk/phys-sm/LowMu2017WZ/histograms/v20250510/ #PDF path
   pathMJ: /eos/user/b/backes/MJplot_Andres/ # new lumi calibration
+  path_EWcorr: ./ # path to external EW correction root files
+  file_EWcorr_mT: correction_mt_g.root
+  file_EWcorr_ptl: correction_lpt_g.root
   Output: /eos/home-a/anpintop/HM_v55/FitInputsGen/ # xml and root files 
 
   histname_core_part_ptl_munu: [ptl_uT1_lEta1_cut8, ptl_uT1_lEta2_cut8, ptl_uT1_lEta3_cut8, ptl_uT1_lEta4_cut8, ptl_uT2_lEta1_cut8, ptl_uT2_lEta2_cut8, ptl_uT2_lEta3_cut8, ptl_uT2_lEta4_cut8, ptl_uT3_lEta1_cut8, ptl_uT3_lEta2_cut8, ptl_uT3_lEta3_cut8, ptl_uT3_lEta4_cut8, ptl_uT4_lEta1_cut8, ptl_uT4_lEta2_cut8, ptl_uT4_lEta3_cut8, ptl_uT4_lEta4_cut8, ptl_uT5_lEta1_cut8, ptl_uT5_lEta2_cut8, ptl_uT5_lEta3_cut8, ptl_uT5_lEta4_cut8, ptl_lEta1_cut8, ptl_lEta2_cut8, ptl_lEta3_cut8, ptl_lEta4_cut8,]
@@ -42,7 +45,7 @@ IncludeSyst:
   includePDF: false
   includeWpT: false
   includeAi: false # not ready yet
-  #includeEW: false # not ready yet
+  includeEW: false # external correction NP
   
   includeBKG: true
   

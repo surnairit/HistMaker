@@ -141,6 +141,7 @@ includeSF=cfg_CH["IncludeSyst"]["includeSF"]
 includePDF=cfg_CH["IncludeSyst"]["includePDF"]
 includeWpT=cfg_CH["IncludeSyst"]["includeWpT"]
 includeAi=cfg_CH["IncludeSyst"]["includeAi"]
+includeEW=cfg_CH["IncludeSyst"].get("includeEW", False)
 
 # B. BKG part
 includeBKG=cfg_CH["IncludeSyst"]["includeBKG"]
@@ -179,6 +180,7 @@ summary_WpT5TeVplus=[]
 summary_WpT13TeVminus=[]
 summary_WpT13TeVplus=[]
 summary_Ai=[]
+summary_EW=[]
 
 # B. BKG part
 summary_BKGcommon5TeV_var = []
@@ -212,6 +214,84 @@ if doShapeAna:
   print("Shape variations of systematics will be used in the probability model.")
 else:
   print("Use absolute variations for systematics.")
+
+def BuildEWCorrectionVars(cats_hist_nominal_cut, list_cats, corr_hist, observable_name, linkcode):
+  cats_arr_hist_EW_cut = []
+  if observable_name not in ("ptl", "mT"):
+    return []
+
+  corr_stride = 100 if observable_name == "ptl" else 130 #correction binnig
+  corr_name = corr_hist.GetName() if corr_hist else "None"
+  print(f"Building EW correction vars from {corr_name} for {observable_name}...")
+
+  for i_cat in range(len(list_cats)):
+    this_cat_name = list_cats[i_cat]
+    parsed = re.search(r"_uT(\d+)_lEta(\d+)_", this_cat_name)
+    if not parsed:
+      continue
+
+    ut = int(parsed.group(1))
+    eta = int(parsed.group(2))
+    hist_nominal_cat = cats_hist_nominal_cut[i_cat]
+
+    syst_prefix = this_cat_name
+    hist_down = hist_nominal_cat.Clone(syst_prefix + "_EW_DOWN")
+    hist_up = hist_nominal_cat.Clone(syst_prefix + "_EW_UP")
+    hist_down.Reset()
+    hist_up.Reset()
+
+    for i_bin in range(1, hist_nominal_cat.GetNbinsX() + 1):
+      corr_obs_bin = i_bin + 30
+      if observable_name == "mT":
+        corr_obs_bin = i_bin * 2 + 60 #to change correction binnning 1GeV --> 2 GeV, take left now
+
+      corr_histo_index = (ut - 1) * 5 + (eta - 1)
+      corr_global_bin = corr_histo_index * corr_stride + corr_obs_bin
+
+      corr = 1.0
+      corr_err = 0.0
+      if corr_global_bin >= 1 and corr_global_bin <= corr_hist.GetNbinsX():
+        corr = corr_hist.GetBinContent(corr_global_bin)
+        corr_err = corr_hist.GetBinError(corr_global_bin)
+      else:
+        print(f"Warning: EW mapping out of range (cat={this_cat_name}, bin={i_bin}, corr_bin={corr_global_bin})")
+
+      nom = hist_nominal_cat.GetBinContent(i_bin)
+      nom_err = hist_nominal_cat.GetBinError(i_bin)
+
+      up_val = nom * corr
+      up_err = ROOT.TMath.Sqrt((nom_err * corr) * (nom_err * corr) + (nom * corr_err) * (nom * corr_err))
+
+      down_factor = 2.0 - corr
+      down_val = nom * down_factor
+      down_err = ROOT.TMath.Sqrt((nom_err * down_factor) * (nom_err * down_factor) + (nom * corr_err) * (nom * corr_err))
+
+      hist_up.SetBinContent(i_bin, up_val)
+      hist_up.SetBinError(i_bin, up_err)
+      hist_down.SetBinContent(i_bin, down_val)
+      hist_down.SetBinError(i_bin, down_err)
+
+    cats_arr_hist_EW_cut.append([hist_down, hist_up])
+
+  print("EW categories used:", len(cats_arr_hist_EW_cut))
+
+  arr_hist_EW_processed = ArrLinkCats(cats_arr_hist_EW_cut, linkcode, False)
+  out = []
+  for h in arr_hist_EW_processed:
+    if h is None:
+      continue
+    try:
+      _ = h.GetNbinsX()
+      _ = h.GetName()
+    except Exception:
+      continue
+    # Clone to detach from transient ownership and avoid null proxy writes.
+    h_fix = h.Clone(h.GetName())
+    h_fix.SetDirectory(0)
+    out.append(h_fix)
+  if len(out) % 2 != 0:
+    out = out[:-1]
+  return out
 
 # W mass templates
 DataIntegral = 0 # The normalization target for shape analysis
@@ -888,6 +968,51 @@ if includeWpT==True:
     summary_WpT13TeVplus=arr_hist_WpTVar_processed
     summary_WpT13TeVplus+=arr_hist_WpTVar_processed_uTinclusive
 
+# External EW correction
+if includeEW==True:
+  print("Adding EW correction variations...")
+  EWcorr_cfg = cfg_CH["Observable"]
+  EWcorr_hist_name = f"{cme}TeV_W{process}"
+  EWcorr_file = ""
+  if variable == "mT":
+    EWcorr_file = EWcorr_cfg.get("file_EWcorr_mT", "")
+  elif variable == "ptl":
+    EWcorr_file = EWcorr_cfg.get("file_EWcorr_ptl", "")
+
+  EWcorr_path = EWcorr_cfg.get("path_EWcorr", "")
+  EWcorr_fullpath = EWcorr_file
+  if EWcorr_path != "":
+    EWcorr_fullpath = os.path.join(EWcorr_path, EWcorr_file)
+
+  if EWcorr_file == "":
+    print("Warning: includeEW=True but correction file is not configured. Skipping EWcorr.")
+  elif not os.path.exists(EWcorr_fullpath):
+    print("Warning: EW correction file does not exist:", EWcorr_fullpath)
+  else:
+    EWcorr_input = TFile.Open(EWcorr_fullpath, "READ")
+    EWcorr_hist = EWcorr_input.Get(EWcorr_hist_name)
+    if not EWcorr_hist:
+      print("Warning: cannot find EW correction histogram:", EWcorr_hist_name)
+    else:
+      arr_hist_EW_processed = BuildEWCorrectionVars(cats_hist_nominal_cut, histname_core_part, EWcorr_hist, variable, linkcode)
+
+      if len(arr_hist_EW_processed):
+        print("EW processed variations:", len(arr_hist_EW_processed))
+        print("EW processed Nbins:", [h.GetNbinsX() for h in arr_hist_EW_processed])
+
+        if includePDF==True:
+          for ihist in arr_hist_EW_processed:
+            MultiplyPDFratio(hist_PDFreweighting, ihist)
+
+        if doShapeAna==True:
+          arrDoNormalization(SignalIntegral, arr_hist_EW_processed)
+
+        arrSymmetrization(hist_nominal_processed, arr_hist_EW_processed)
+        summary_EW = arr_hist_EW_processed
+      else:
+        print("Warning: EWcorr produced no valid histograms after EW build/sanitization.")
+    EWcorr_input.Close()
+
 ##save the summary of histograms in this channel
 print("Save intermediate root files...")
 label_link=""
@@ -959,6 +1084,7 @@ write_syst_vars(summary_signal_out, "WpT5TeVplus", summary_WpT5TeVplus, doLumiMu
 write_syst_vars(summary_signal_out, "WpT13TeVminus", summary_WpT13TeVminus, doLumiMulti, LumiMulti)
 write_syst_vars(summary_signal_out, "WpT13TeVplus", summary_WpT13TeVplus, doLumiMulti, LumiMulti)
 write_syst_vars(summary_signal_out, "Ai", summary_Ai, doLumiMulti, LumiMulti)
+write_syst_vars(summary_signal_out, "EWcorr", summary_EW, doLumiMulti, LumiMulti)
 
 summary_signal_out.Close()
 print("SAVING: ", summary_signal_out.GetName())

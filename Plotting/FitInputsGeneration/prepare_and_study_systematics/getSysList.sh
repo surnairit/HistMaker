@@ -685,6 +685,15 @@ echo "    --> 13TeV: ${PM13_files[@]}"
   echo "  ]"
   echo
 
+  echo "# EXTERNAL EW CORRECTION"
+  echo
+  echo "EWcorr:"
+  echo "  dirname: EWcorr"
+  echo "  NPtype: theo"
+  echo "  array_correlation: [1,2,3,4,5,6,7,8]"
+  echo "  array_sources: [EWcorr_DOWN, EWcorr_UP]"
+  echo
+
 
 
 #} > "$rel_path/$output_YAML"
@@ -694,6 +703,5 @@ echo "    --> 13TeV: ${PM13_files[@]}"
 
 echo "Syst. list finished: YAML written to $Output/summary/$output_YAML"
 echo " "
-
 
 

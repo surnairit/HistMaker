@@ -1,5 +1,9 @@
 #!/bin/bash
 
+path_EWcorr="${path_EWcorr:-./}"
+file_EWcorr_mT="${file_EWcorr_mT:-correction_mt_g.root}"
+file_EWcorr_ptl="${file_EWcorr_ptl:-correction_lpt_g.root}"
+
 #######################################################
 echo "Configuration:"
 echo "  Input dir                   : $input_dir"
@@ -12,6 +16,7 @@ echo -e "\033[42;1;37m  Nominal Histograms path     : ${path}\033[0m"
 echo -e "\033[42;1;37m  Variations Histograms path  : ${path_syst}\033[0m"
 echo -e "\033[42;1;37m  PDF variations path         : ${path_PDF}\033[0m"
 echo -e "\033[42;1;37m  MJ Histograms path          : ${pathMJ}\033[0m"
+echo -e "\033[42;1;37m  EW correction path          : ${path_EWcorr}\033[0m"
 echo -e "\033[42;1;37m  HistMaker SysList path      : ${SystListPath}\033[0m"
 echo "  output path                 : ${Output}"
 echo "PDF Options:"
@@ -104,6 +109,9 @@ do
   sed -i "s|^  path_syst:.*|  path_syst: ${path_syst}/|" ${config_CH}
   sed -i "s|^  path_PDF:.*|  path_PDF: ${path_PDF}/|" ${config_CH}
   sed -i "s|^  pathMJ:.*|  pathMJ: ${pathMJ}/|" ${config_CH}
+  sed -i "s|^  path_EWcorr:.*|  path_EWcorr: ${path_EWcorr}|" ${config_CH}
+  sed -i "s|^  file_EWcorr_mT:.*|  file_EWcorr_mT: ${file_EWcorr_mT}|" ${config_CH}
+  sed -i "s|^  file_EWcorr_ptl:.*|  file_EWcorr_ptl: ${file_EWcorr_ptl}|" ${config_CH}
   sed -i "s|^  Output:.*|  Output: ${Output}/|" ${config_CH}
   sed -i "s/^  min_xRange:.*/  min_xRange: ${min_x}/" "${config_CH}"
   sed -i "s/^  max_xRange:.*/  max_xRange: ${max_x}/" "${config_CH}"
@@ -168,5 +176,3 @@ do
 done
 
 echo "Fit inputs are saved in: ${Output}"
-
-
