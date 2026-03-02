@@ -37,7 +37,7 @@ class PlotHelper {
   ~PlotHelper();
 
   void labelize(string label="ATLAS");
-  void compare(vector<TH1*> vh, string xtitle="", string ytitle="", double xmin=-999, double xmax=-999, double ymin=-999, double ymax=-999, string prefix="");
+  void compare(const vector<TH1*> const_vh, string xtitle="", string ytitle="", double xmin=-999, double xmax=-999, double ymin=-999, double ymax=-999, string prefix="");
 
   bool allBlack=false;
 

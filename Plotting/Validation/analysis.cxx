@@ -10,8 +10,7 @@ void fill_coll_Scetlib(ifstream &filein, vector<string> &varstnp, vector<string>
   string dummy, file;
   while (filein >> dummy >> file) {
       if (dummy.find("UP") != std::string::npos) {
-        if (dummy.find("lambda") != std::string::npos ||
-            dummy.find("b0_over_bmax") != std::string::npos) {
+        if (dummy.find("lambda") != std::string::npos) {
             varsnonpert.push_back(file);
         }
 
@@ -68,6 +67,7 @@ void plots(vector<string> vfiles, vector<string> titles, vector<PlotVar> plotvar
     for(unsigned j=0; j<vfiles.size(); j++) {
       TFile f(vfiles[j].c_str());
       vhist.push_back( (TH1*)f.Get((plotvars[i].m_name).c_str()) );
+      std::cout << "File: " << vfiles[j] << "  Histogram: " << plotvars[i].m_name << std::endl;
       vhist[j]->SetDirectory(0);
       vhist[j]->SetTitle(titles[j].c_str());
       vhist[j]->Rebin(plotvars[i].m_rebin);
@@ -89,7 +89,7 @@ void plots(vector<string> vfiles, vector<string> titles, vector<PlotVar> plotvar
     ph.ratio=false;
     ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax, -999, -999, outdir);
 
-    ph.norm=true;
+    ph.norm=false;
     ph.ratio=true;
     ph.compare(vhist, "", "", plotvars[i].m_xmin, plotvars[i].m_xmax, plotvars[i].m_ymin, plotvars[i].m_ymax, outdir);
 

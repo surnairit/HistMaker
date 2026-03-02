@@ -43,12 +43,17 @@ void PlotHelper::labelize(string label) {
 }
 
 
-void PlotHelper::compare(vector<TH1*> vh, string xtitle, string ytitle, double xmin, double xmax, double ymin, double ymax, string prefix) {
+void PlotHelper::compare(const vector<TH1*> const_vh, string xtitle, string ytitle, double xmin, double xmax, double ymin, double ymax, string prefix) {
 
   TCanvas c;
-
+  
   if(logy)
     c.SetLogy();
+  
+  vector<TH1*> vh;
+  vh.reserve(const_vh.size());
+
+  for (auto h : const_vh) vh.push_back((TH1*)h->Clone());
 
   int icol[] = {1, 2, 4, 6, 8, 45, 50, 94};
 

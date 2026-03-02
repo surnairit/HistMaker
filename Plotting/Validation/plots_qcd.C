@@ -41,11 +41,6 @@ void plots_qcd(string path) {
   legends1.push_back("g_{1} = 0.7");
   legends1.push_back("Powheg");
   legends1.push_back("Powheg, old rew.");
-<<<<<<< HEAD
-
-=======
-  // DYTURBO Mass
->>>>>>> 2cffbbc910d9c4a60ce3caa051e9ac0bb835edf5
   vector<string> legends2;
   legends2.push_back("Nominal");
   legends2.push_back("m_{b} = 4 GeV");
@@ -69,7 +64,6 @@ void plots_qcd(string path) {
   // SCETLib Non-Pert UP variation
   vector<string> legends4;
   legends4.push_back("Nominal");
-  legends4.push_back("b_{0}/b_{max}^{#nu} UP");
   legends4.push_back("#lambda_{2}^{#nu} UP");
   legends4.push_back("#lambda_{4}^{#nu} UP");
   legends4.push_back("#lambda_{#infty}^{#nu} UP");
