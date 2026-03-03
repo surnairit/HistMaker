@@ -1,0 +1,6 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/61/e5/data17_13TeV.00341294.physics_Main.r10803_p3630_p3653_lowpt_September2025.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/4d/f4/data17_13TeV.00341312.physics_Main.r10803_p3630_p3653_lowpt_September2025.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/10/f4/data17_13TeV.00341419.physics_Main.r10803_p3630_p3653_lowpt_September2025.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/61/57/data17_13TeV.00341534.physics_Main.r10803_p3630_p3653_lowpt_September2025.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/63/2d/data17_13TeV.00341615.physics_Main.r10803_p3630_p3653_lowpt_September2025.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlaslocalgroupdisk/rucio/user/fballi/18/9f/data17_13TeV.00341649.physics_Main.r10803_p3630_p3653_lowpt_September2025.root
