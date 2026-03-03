@@ -10,10 +10,15 @@
 #RSE=IN2P3-CC_LOCALGROUPDISK
 #VERSION=December2024 
 
-# September 2025 (move to this)
-CONTAINER=user.fballi.lowmuW_September2025_prod
-RSE=IN2P3-CC_LOCALGROUPDISK
-VERSION=September2025
+# September 2025
+#CONTAINER=user.fballi.lowmuW_September2025_prod
+#RSE=IN2P3-CC_LOCALGROUPDISK
+#VERSION=September2025
+
+# February 2026 (use this)
+CONTAINER=user.fballi:user.fballi.lowmuW_February2026_prod
+RSE=IN2P3-CC_PHYS-SM
+VERSION=February2026
 
 usage() {
     echo

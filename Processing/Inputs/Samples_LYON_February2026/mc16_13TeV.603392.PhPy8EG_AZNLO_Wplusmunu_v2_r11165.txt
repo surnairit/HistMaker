@@ -1,0 +1,8 @@
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/bc/e8/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_September2025_00.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/ec/be/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_September2025_01.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/d2/53/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_September2025_02.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/6e/43/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_September2025_03.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/e8/94/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_September2025_04.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/f5/b5/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_September2025_05.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/33/d1/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_September2025_06.root
+root://ccxrootdatlas.in2p3.fr:1094//pnfs/in2p3.fr/data/atlas/atlasgroupdisk/phys-sm/rucio/user/fballi/a0/ee/mc16_13TeV.603392.PhPy8EG_AZNLO_Wplusmunu_v2.e8552_e7400_s3126_r11165_r10726_p3665_September2025_07.root
