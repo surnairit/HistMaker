@@ -414,7 +414,7 @@ else:
 
 # HTCondor (CERN)
 if args.batch == "HTCondor":
-    
+
     if os.getenv('HMSITE') == "HD":
         print("Run dedicated setup for Heidelberg.")
         NEWscriptname = scriptdir + "/HD_submission_script_" + args.vartag + "_" + thedate + "_" + thestring + ".sh"
@@ -471,7 +471,7 @@ if args.batch == "HTCondor":
             "MY.SendCredential": True,
             "+JobFlavour": '"%s"' % args.queue,
         }
-    
+
     if args.maxretries > 0:
         jobdict["max_retries"] = args.maxretries
         jobdict["num_retries"] = args.maxretries
@@ -557,4 +557,3 @@ else:  # LYON
 if jobdbfile is not None:
     jobdbfile.close()
     print("Wrote job database to " + jobdbfile.name)
-
