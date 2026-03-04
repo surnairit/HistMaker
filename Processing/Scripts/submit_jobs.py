@@ -236,6 +236,11 @@ elif [ "$#" -eq 2 ]; then
     echo "Two arguments were passed: $1 and $2"
     archive=$2
     job_index=$1
+elif [ "$#" -eq 0 ]; then
+    # this is the case of HTCondor at Heidelberg
+    echo "Heidelberg: Two arguments were passed: INPUT1 and INPUT2"
+    archive=INPUT2
+    job_index=INPUT1
 else
     echo "The script requires one or two arguments..."
     return
@@ -409,17 +414,64 @@ else:
 
 # HTCondor (CERN)
 if args.batch == "HTCondor":
-    # the submission file
-    jobdict = {
-        "JobBatchName": args.versiontag + "_" + mainconfig_nopath,
-        "executable": scriptname,
-        "arguments": "$(ProcId) %s" % tarfilename,
-        "output": "condor/$(ClusterId).$(ProcId).out",
-        "error": "condor/$(ClusterId).$(ProcId).err",
-        "log": "condor/$(ClusterId).log",
-        "MY.SendCredential": True,
-        "+JobFlavour": '"%s"' % args.queue,
-    }
+    
+    if os.getenv('HMSITE') == "HD":
+        print("Run dedicated setup for Heidelberg.")
+        NEWscriptname = scriptdir + "/HD_submission_script_" + args.vartag + "_" + thedate + "_" + thestring + ".sh"
+        scriptnamestart = scriptdir + "/submission_script_" + args.vartag + "_" + thedate + "_" + thestring
+
+        subprocess.run(["chmod", "+x", scriptname], check=True)
+        with open(NEWscriptname, "w") as f:
+            f.write("#!/bin/bash\n")
+
+            f.write("export ATLAS_LOCAL_ROOT_BASE=/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase \n")
+            f.write("source $ATLAS_LOCAL_ROOT_BASE/user/atlasLocalSetup.sh \n")
+            f.write("""arg1=$(printf '%s' "$1" | sed 's/[\\&/]/\\\\&/g')\n""")
+            f.write("""arg2=$(printf '%s' "$2" | sed 's/[\\&/]/\\\\&/g')\n""")
+            f.write(f'sed "s|INPUT1|$arg1|g; s|INPUT2|$arg2|g" {scriptname} > {scriptnamestart}_$arg1.sh \n')
+            f.write(f'chmod +x {scriptnamestart}_$arg1.sh \n')
+
+            payload_cmd = f'{scriptnamestart}_$arg1.sh'
+            f.write(f'setupATLAS -c el9 \\\n')
+            f.write('    -m /data/silo01/users/backes/ \\\n')
+            f.write('    -m /data/field03/users/backes/ \\\n')
+            f.write('    -m /data/barn01/backes/HistMaker/ \\\n')
+            f.write(f'    -r "{payload_cmd}"\n')
+
+        subprocess.run(["chmod", "+x", scriptname], check=True)
+        subprocess.run(["chmod", "+x", NEWscriptname], check=True)
+
+        # the submission file
+        jobdict = {
+            "JobBatchName": args.versiontag + "_" + mainconfig_nopath,
+            "executable": NEWscriptname,
+            "arguments": "$(Process) %s" % tarfilename,
+            "output": "condor/$(Cluster).$(Process).out",
+            "error": "condor/$(Cluster).$(Process).err",
+            "log": "condor/$(Cluster).log",
+            "request_memory": "4GB",
+            "request_disk": "10GB",
+            "notify_user": "mathias.backes@kip.uni-heidelberg.de",
+            "notification": "error",
+            "+UseCC7": "true",
+            "+UseTurkey": "true",
+            "+UsePeacock": "true",
+            "+UsePeacockHDD": "true",
+            "concurrency_limits": "IO_LIMIT:2"
+        }
+    else:
+        # the submission file
+        jobdict = {
+            "JobBatchName": args.versiontag + "_" + mainconfig_nopath,
+            "executable": scriptname,
+            "arguments": "$(ProcId) %s" % tarfilename,
+            "output": "condor/$(ClusterId).$(ProcId).out",
+            "error": "condor/$(ClusterId).$(ProcId).err",
+            "log": "condor/$(ClusterId).log",
+            "MY.SendCredential": True,
+            "+JobFlavour": '"%s"' % args.queue,
+        }
+    
     if args.maxretries > 0:
         jobdict["max_retries"] = args.maxretries
         jobdict["num_retries"] = args.maxretries
@@ -505,3 +557,4 @@ else:  # LYON
 if jobdbfile is not None:
     jobdbfile.close()
     print("Wrote job database to " + jobdbfile.name)
+
