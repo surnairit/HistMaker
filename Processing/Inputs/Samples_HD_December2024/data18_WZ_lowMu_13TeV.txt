@@ -1,0 +1,5 @@
+/data/silo01/users/backes/W_Samples/fballi/bc/b1/data18_13TeV.00354396.physics_Main.f947_m1993_p3583_December2024.root
+/data/silo01/users/backes/W_Samples/fballi/89/19/data18_13TeV.00355331.physics_Main.f948_m1993_p3583_December2024.root
+/data/silo01/users/backes/W_Samples/fballi/45/78/data18_13TeV.00355389.physics_Main.f948_m1993_p3583_December2024.root
+/data/silo01/users/backes/W_Samples/fballi/e6/cb/data18_13TeV.00355416.physics_Main.f948_m1993_p3583_December2024.root
+/data/silo01/users/backes/W_Samples/fballi/71/dc/data18_13TeV.00355468.physics_Main.f948_m1993_p3583_December2024.root
