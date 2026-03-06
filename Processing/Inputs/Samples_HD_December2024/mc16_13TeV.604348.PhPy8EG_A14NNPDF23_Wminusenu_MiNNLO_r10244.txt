@@ -1,0 +1,8 @@
+/data/silo01/users/backes/W_Samples/fballi/ff/26/mc16_13TeV.604348.PhPy8EG_A14NNPDF23_Wminusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_0.root
+/data/silo01/users/backes/W_Samples/fballi/6f/28/mc16_13TeV.604348.PhPy8EG_A14NNPDF23_Wminusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_1.root
+/data/silo01/users/backes/W_Samples/fballi/d7/67/mc16_13TeV.604348.PhPy8EG_A14NNPDF23_Wminusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_2.root
+/data/silo01/users/backes/W_Samples/fballi/6e/d8/mc16_13TeV.604348.PhPy8EG_A14NNPDF23_Wminusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_3.root
+/data/silo01/users/backes/W_Samples/fballi/46/68/mc16_13TeV.604348.PhPy8EG_A14NNPDF23_Wminusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_4.root
+/data/silo01/users/backes/W_Samples/fballi/30/a4/mc16_13TeV.604348.PhPy8EG_A14NNPDF23_Wminusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_5.root
+/data/silo01/users/backes/W_Samples/fballi/86/72/mc16_13TeV.604348.PhPy8EG_A14NNPDF23_Wminusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_6.root
+/data/silo01/users/backes/W_Samples/fballi/7b/d4/mc16_13TeV.604348.PhPy8EG_A14NNPDF23_Wminusenu_MiNNLO.e8552_s3126_r10244_p3665_December2024_7.root
