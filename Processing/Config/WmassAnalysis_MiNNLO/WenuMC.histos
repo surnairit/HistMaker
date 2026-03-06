@@ -1,2 +1,2 @@
-include: WmassAnalysi_MiNNLO/Wenu.histos
+include: WmassAnalysis_MiNNLO/Wenu.histos
 include: WmassAnalysis_MiNNLO/Truth.histos 1
