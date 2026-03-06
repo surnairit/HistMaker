@@ -1,0 +1,3 @@
+include: WmassAnalysis_MiNNLO/Wmunu.histos
+# truth histos after selection
+include: WmassAnalysis_MiNNLO/Truth.histos 1
