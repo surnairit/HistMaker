@@ -645,8 +645,13 @@ def GetAllMJHist(pathMJ, fnameMJ, tdir_central, list_tdir_systname, list_cats):
   # MJ central value
   for i_cat in range(len(list_cats)):
     #print(tdir_central+'/'+list_cats[i_cat])
-    thishist = fMJ.Get(tdir_central+'/'+list_cats[i_cat])
-    thishist_name=thishist.GetName()
+    if re.search(r"_lEta\d+[mp]_cut\d+", list_cats[i_cat]):
+      hMJname = re.sub(r"_lEta(\d+)[mp](_cut\d+)", r"_lEta\1\2", list_cats[i_cat])
+      thishist = fMJ.Get(tdir_central+'/'+hMJname)
+      thishist.Scale(0.5)
+    else: 
+      thishist = fMJ.Get(tdir_central+'/'+list_cats[i_cat])
+    
     thishist.SetName(list_cats[i_cat]+'_MJcentral')
     thishist.SetDirectory(0)
     output_cats_central.append(thishist)
@@ -655,8 +660,13 @@ def GetAllMJHist(pathMJ, fnameMJ, tdir_central, list_tdir_systname, list_cats):
   for i_cat in range(len(list_cats)):
     arr_vars = []
     for i_syst in range(len(list_tdir_systname)):
-      thishist = fMJ.Get(list_tdir_systname[i_syst]+'/'+list_cats[i_cat])
-      thishist_name=thishist.GetName()
+      if re.search(r"_lEta\d+[mp]_cut\d+", list_cats[i_cat]):
+        hMJname = re.sub(r"_lEta(\d+)[mp](_cut\d+)", r"_lEta\1\2", list_cats[i_cat])
+        thishist = fMJ.Get(list_tdir_systname[i_syst]+'/'+hMJname)
+        thishist.Scale(0.5)
+      else:
+        thishist = fMJ.Get(list_tdir_systname[i_syst]+'/'+list_cats[i_cat])
+
       thishist.SetName(list_cats[i_cat]+'_'+list_tdir_systname[i_syst])
       thishist.SetDirectory(0)
       for ibin in range(1, thishist.GetNbinsX()+1):
