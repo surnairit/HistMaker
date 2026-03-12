@@ -164,6 +164,72 @@ do
   done
   
 
+  ############################################################################################################################
+  
+  # Adding positive and negative eta instead of only considering absolute eta (comment out if not needed)
+
+  for new_eta in $new_eta_list; do
+
+    eta_Output="${Output}/Eta${new_eta}pm"
+
+    mkdir -p "${eta_Output}"
+    echo "$eta_Output created"
+
+    new_enu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}p_cut8, ${observable}_lEta${new_eta}m_cut8"
+    new_munu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}p_cut8, ${observable}_lEta${new_eta}m_cut8"
+
+    sed -i "s|^  Output:.*|  Output: ${eta_Output}/|" ${config_CH}
+    new_enu_list="[ ${new_enu_list} ]"
+    new_munu_list="[ ${new_munu_list} ]"
+    sed -i "s/^  histname_core_part_${observable}_enu:.*/  histname_core_part_${observable}_enu: ${new_enu_list}/" "${config_CH}"
+    sed -i "s/^  histname_core_part_${observable}_munu:.*/  histname_core_part_${observable}_munu: ${new_munu_list}/" "${config_CH}"
+
+    python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
+    python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+    sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}_uTinclusive.xml
+  done
+
+  for new_eta in $new_eta_list; do
+
+    eta_Output="${Output}/Eta${new_eta}p"
+
+    mkdir -p "${eta_Output}"
+    echo "$eta_Output created"
+
+    new_enu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}p_cut8"
+    new_munu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}p_cut8"
+
+    sed -i "s|^  Output:.*|  Output: ${eta_Output}/|" ${config_CH}
+    new_enu_list="[ ${new_enu_list} ]"
+    new_munu_list="[ ${new_munu_list} ]"
+    sed -i "s/^  histname_core_part_${observable}_enu:.*/  histname_core_part_${observable}_enu: ${new_enu_list}/" "${config_CH}"
+    sed -i "s/^  histname_core_part_${observable}_munu:.*/  histname_core_part_${observable}_munu: ${new_munu_list}/" "${config_CH}"
+
+    python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
+    python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+    sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}_uTinclusive.xml
+  done
+
+  for new_eta in $new_eta_list; do
+
+    eta_Output="${Output}/Eta${new_eta}m"
+
+    mkdir -p "${eta_Output}"
+    echo "$eta_Output created"
+
+    new_enu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}m_cut8"
+    new_munu_list="${observable}_uT1_lEta${new_eta}_cut8, ${observable}_uT2_lEta${new_eta}_cut8, ${observable}_uT3_lEta${new_eta}_cut8, ${observable}_uT4_lEta${new_eta}_cut8, ${observable}_uT5_lEta${new_eta}_cut8, ${observable}_lEta${new_eta}m_cut8"
+
+    sed -i "s|^  Output:.*|  Output: ${eta_Output}/|" ${config_CH}
+    new_enu_list="[ ${new_enu_list} ]"
+    new_munu_list="[ ${new_munu_list} ]"
+    sed -i "s/^  histname_core_part_${observable}_enu:.*/  histname_core_part_${observable}_enu: ${new_enu_list}/" "${config_CH}"
+    sed -i "s/^  histname_core_part_${observable}_munu:.*/  histname_core_part_${observable}_munu: ${new_munu_list}/" "${config_CH}"
+
+    python $rel_path/ReadChannel.py "${config_CH}" "${Output}/summary" "PDF$PDF_INDEX" "$rel_path" "$output_YAML"
+    python $rel_path/WriteInput.py 800 "$config_CH" "${index_CH}" "${Output}/summary" "True" "$rel_path" "PDF$PDF_INDEX" "$output_YAML"
+    sed -i "s/Name=\"mW\"/Name=\"mW${new_eta}\"/" ${eta_Output}/config_CH${index_CH}_${observable}_uTinclusive.xml
+  done
 
 done
 
